@@ -15,6 +15,10 @@ import { completedChapters, toggleChapterCompleted, withEffectiveTier, SCOPE_TEX
 import { loadSettings, getSettings, saveSettings, setToken, getToken, noteLink } from "./settings.js";
 import { initSync, syncNow, syncStatus, resumeSync } from "./sync.js";
 import { hideChapterQuestionToc, showChapterQuestionToc } from "./question-toc.js";
+import { renderExam } from "./exam.js";
+import { renderStats } from "./stats.js";
+import { initTheme } from "./theme.js";
+import { initShortcuts } from "./shortcuts.js";
 
 const state = {
   meta: null,
@@ -116,6 +120,8 @@ function renderNav(activeChapterId) {
   mainGroup.appendChild(navLink("#/", "首页 · 概览", null, activeChapterId === "home"));
   mainGroup.appendChild(navLink("#/review", "错题回顾", null, activeChapterId === "review"));
   mainGroup.appendChild(navLink("#/favorites", "我的收藏", null, activeChapterId === "favorites"));
+  mainGroup.appendChild(navLink("#/exam", "模拟考试", null, activeChapterId === "exam"));
+  mainGroup.appendChild(navLink("#/stats", "学习统计", null, activeChapterId === "stats"));
   nav.appendChild(mainGroup);
 
   const groups = [
@@ -196,6 +202,8 @@ async function renderHome() {
   }
   actions.appendChild(el("a", { class: "btn", href: "#/ch/1", text: "查看第一章题单" }));
   actions.appendChild(el("a", { class: "btn ghost", href: "#/review", text: "错题回顾" }));
+  actions.appendChild(el("a", { class: "btn", href: "#/exam", text: "模拟考试 / 随机组卷" }));
+  actions.appendChild(el("a", { class: "btn ghost", href: "#/stats", text: "学习统计" }));
   hero.appendChild(actions);
 
   container.appendChild(hero);
@@ -969,6 +977,13 @@ async function route() {
     }
     else if (name === "review") { renderNav("review"); await renderReview(params); }
     else if (name === "favorites") { renderNav("favorites"); renderFavorites(params); }
+    else if (name === "exam") {
+      renderNav("exam");
+      const dispose = await renderExam(container, { meta: state.meta, index: state.index }, isCurrent);
+      if (!isCurrent()) { if (dispose) dispose(); return; }
+      state.dispose = dispose;
+    }
+    else if (name === "stats") { renderNav("stats"); renderStats(container, { meta: state.meta, index: state.index }); }
     else if (name === "settings") { renderNav("settings"); renderSettings(); }
     else if (name === "search") { renderNav(null); await renderSearch(container, params, isCurrent); }
     else if (name === "source") { renderNav(null); renderSource(); }
@@ -1108,8 +1123,10 @@ async function boot() {
   window.addEventListener("hashchange", route);
   window.addEventListener("os-exercises:synced", () => {
     const current = parseHash().name;
-    if (["home","chapter","favorites","review"].includes(current)) route();
+    if (["home","chapter","favorites","review","stats"].includes(current)) route();
   });
+  initTheme();
+  initShortcuts();
   await route();
   resumeSync();
 }

@@ -1,4 +1,4 @@
-/** 极简 hash 路由：#/ 、#/ch/1 、#/practice/1?scope=core&i=0 、#/q/<id> 、#/review 、#/search?q= 、#/source */
+/** 极简 hash 路由：#/ 、#/ch/1 、#/practice/1?scope=core&i=0 、#/q/<id> 、#/exam 、#/stats 、#/review 、#/search?q= 、#/source */
 
 export function parseHash(hash) {
   const raw = (hash || window.location.hash || "#/").replace(/^#/, "");
@@ -26,6 +26,8 @@ export function parseHash(hash) {
   } };
   if (head === "review") return { name: "review", params: { ch: query.get("ch") || "" } };
   if (head === "favorites") return { name: "favorites", params: { ch: query.get("ch") || "" } };
+  if (head === "exam") return { name: "exam", params: {} };
+  if (head === "stats") return { name: "stats", params: {} };
   if (head === "search") {
     return {
       name: "search",

@@ -22,8 +22,31 @@
   color-scheme: light;
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #14181e;
+  --surface: #1c222b;
+  --surface-2: #242c37;
+  --border: #333d4b;
+  --text: #e6ebf2;
+  --text-dim: #9aa7b8;
+  --accent: #6fa8f5;
+  --accent-soft: #1e2c42;
+  --ok: #67d39b;
+  --ok-soft: #16301f;
+  --bad: #f18d80;
+  --bad-soft: #331c19;
+  --warn: #e0b25c;
+  --warn-soft: #33280f;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .3);
+  color-scheme: dark;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #14181e;
     --surface: #1c222b;
     --surface-2: #242c37;
@@ -511,4 +534,128 @@ mark { background: var(--warn-soft); color: var(--warn); border-radius: 3px; pad
   .layout { padding-block: 12px 40px; }
   .stat { flex: 1 1 46%; min-width: 0; }
   .btn { padding: 9px 13px; font-size: 14.5px; }
+}
+
+/* ---------- 主题切换与窄屏顶栏 ---------- */
+.icon-btn.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-width: 38px; height: 38px;
+}
+@media (max-width: 480px) {
+  .search { min-width: 0; }
+  .search input { min-width: 0; font-size: 14px; padding: 8px 10px; }
+}
+
+/* ---------- 模拟考试 ---------- */
+.exam-section { margin-top: 16px; }
+.exam-section-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; flex-wrap: wrap; margin-bottom: 8px;
+}
+.exam-mini-actions { display: flex; gap: 8px; }
+.exam-chapters {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px; margin-top: 8px;
+}
+.exam-check, .exam-radio {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface-2); font-size: 14px; cursor: pointer;
+}
+.exam-radios { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.exam-head-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+}
+.exam-timer {
+  font-family: var(--mono); font-size: 18px; font-weight: 700;
+  padding: 4px 10px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exam-timer.is-urgent {
+  color: var(--bad); background: var(--bad-soft); border-color: var(--bad);
+}
+.exam-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.exam-grid-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  font: 13px var(--mono); cursor: pointer;
+}
+.exam-grid-btn.is-answered {
+  background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600;
+}
+.exam-grid-btn[aria-current="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.exam-score {
+  font-size: clamp(28px, 4vw, 40px); font-weight: 700; color: var(--accent);
+  margin: 10px 0 6px; font-variant-numeric: tabular-nums;
+}
+.table-wrap { width: 100%; overflow-x: auto; }
+.exam-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.exam-table th, .exam-table td {
+  text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.exam-table th { color: var(--text-dim); font-weight: 600; }
+
+/* ---------- 学习统计 ---------- */
+.stat-chapters { display: grid; gap: 10px; }
+.stat-chapter {
+  display: grid; grid-template-columns: minmax(150px, 1.3fr) minmax(100px, 1.4fr) auto;
+  gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.stat-chapter:last-child { border-bottom: 0; }
+.stat-ch-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.stat-ch-name:hover { color: var(--accent); }
+.stat-bar {
+  display: block; height: 8px; border-radius: 999px;
+  background: var(--border); overflow: hidden;
+}
+.stat-bar > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.stat-ch-meta {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--text-dim); white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .stat-chapter { grid-template-columns: 1fr; gap: 6px; }
+  .stat-ch-meta { white-space: normal; flex-wrap: wrap; }
+}
+.heatmap {
+  display: grid; grid-template-rows: repeat(7, 12px);
+  grid-auto-flow: column; grid-auto-columns: 12px;
+  gap: 3px; overflow-x: auto; padding: 6px 2px;
+}
+.heat-cell {
+  width: 12px; height: 12px; border-radius: 3px;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.heat-cell[data-level="1"] { background: color-mix(in srgb, var(--accent) 25%, var(--surface-2)); border-color: transparent; }
+.heat-cell[data-level="2"] { background: color-mix(in srgb, var(--accent) 50%, var(--surface-2)); border-color: transparent; }
+.heat-cell[data-level="3"] { background: color-mix(in srgb, var(--accent) 75%, var(--surface-2)); border-color: transparent; }
+.heat-cell[data-level="4"] { background: var(--accent); border-color: transparent; }
+
+/* ---------- 快捷键帮助弹窗 ---------- */
+.help-dialog {
+  width: min(460px, 92vw); padding: 18px 20px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+  margin: auto;
+}
+.help-dialog::backdrop { background: rgba(0, 0, 0, .48); }
+.help-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; margin-bottom: 12px;
+}
+.help-head h2 { margin: 0; font-size: 18px; }
+.help-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.help-table td { padding: 8px 4px; border-bottom: 1px solid var(--border); }
+.help-table tr:last-child td { border-bottom: 0; }
+.help-table kbd {
+  font: 12px var(--mono); padding: 2px 7px; border-radius: 5px;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+
+/* ---------- 交互过渡与无障碍动效 ---------- */
+.opt, .qitem, .btn { transition: background .15s, border-color .15s; }
+.qitem:hover { background: var(--accent-soft); }
+@media (prefers-reduced-motion: reduce) {
+  .opt, .qitem, .btn, .toast, .sidebar, .question-toc { transition: none !important; }
 }

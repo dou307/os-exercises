@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OS 练习室 · 按笔记章节练习</title>
 <link rel="icon" href="data:,">
+<script>try{var t=localStorage.getItem('os-exercises:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="styles.css?v=20261124-3">
+<link rel="stylesheet" href="styles.css?v=20261208-1">
 <script defer src="vendor/katex/katex.min.js"></script>
 </head>
 <body>
@@ -20,6 +21,7 @@
     <label class="sr-only" for="searchInput">搜索题目</label>
     <input id="searchInput" type="search" placeholder="搜索题干 / 知识点 / 题号" autocomplete="off">
   </form>
+  <button class="icon-btn theme-toggle" id="themeToggle" type="button"><span aria-hidden="true">◐</span><span class="sr-only">切换主题</span></button>
   <button class="icon-btn toc-toggle" id="tocToggle" type="button" aria-expanded="false" aria-controls="questionToc">
     <span aria-hidden="true">☷</span><span class="sr-only">打开本章题目目录</span>
   </button>
