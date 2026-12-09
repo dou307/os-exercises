@@ -699,17 +699,10 @@ mark { background: var(--warn-soft); color: var(--warn); border-radius: 3px; pad
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 10px 12px 8px; border-bottom: 1px solid var(--border); flex: none;
 }
+.ai-head-title { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
 .ai-head h3 { margin: 0; font-size: 14px; }
-.ai-head-btns { display: flex; gap: 4px; align-items: center; }
-.ai-config-inline {
-  display: grid; gap: 8px; padding: 10px 12px;
-  background: var(--surface-2); border-bottom: 1px solid var(--border); flex: none;
-}
-.ai-config-inline .setting-input { padding: 7px 9px; font-size: 13px; }
-.ai-session-check {
-  display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-dim); cursor: pointer;
-}
-.ai-cfg-actions { display: flex; gap: 8px; align-items: center; }
+.ai-model-badge { font-family: var(--mono); font-size: 11px; padding: 1px 7px; }
+.ai-head-btns { display: flex; gap: 4px; align-items: center; flex: none; }
 .ai-actions {
   display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
   padding: 9px 12px; border-bottom: 1px solid var(--border); flex: none;

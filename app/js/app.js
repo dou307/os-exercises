@@ -12,7 +12,7 @@ import { parseHash, navigate, buildHash, questionHash } from "./router.js";
 import { matchesListFilters, questionGroup, questionNumber, questionNumbers } from "./numbering.js";
 import { renderSearch, searchVisibleQuestions } from "./search.js";
 import { completedChapters, toggleChapterCompleted, withEffectiveTier, SCOPE_TEXT } from "./tiers.js";
-import { loadSettings, getSettings, saveSettings, setToken, getToken, setAiKey, getAiKey, getAiConfig, noteLink } from "./settings.js";
+import { loadSettings, getSettings, saveSettings, setToken, getToken, noteLink } from "./settings.js";
 import { initSync, syncNow, syncStatus, resumeSync } from "./sync.js";
 import { hideChapterQuestionToc, showChapterQuestionToc } from "./question-toc.js";
 import { renderExam } from "./exam.js";
@@ -912,47 +912,6 @@ function renderSettings() {
     finally { connect.disabled = false; }
   });
   container.appendChild(form);
-
-  const aiCard = el("form", { class: "card" });
-  aiCard.appendChild(el("h2", { text: "AI 快捷讲解接口（OpenAI 兼容）" }));
-  const aiCfg = getAiConfig();
-  const aiBase = field(aiCard, "接口地址（Base URL）", aiCfg.baseUrl, { type: "url", placeholder: "例如 https://api.deepseek.com/v1" });
-  const aiModel = field(aiCard, "模型名称", aiCfg.model, { placeholder: "例如 deepseek-chat" });
-  const aiKeyInput = field(aiCard, "API Key", "", { type: "password", autocomplete: "off",
-    placeholder: aiCfg.apiKey ? "已保存 Key，留空保留" : "本地 Ollama 等无鉴权接口可留空" });
-  aiCard.appendChild(el("p", { class: "sub", text: "API Key 默认保存在本机浏览器，不进入公开源码、导出备份或 GitHub 同步仓库。接口需支持浏览器跨域（CORS）。" }));
-  const aiSessionLabel = el("label", { class: "setting-field" });
-  const aiSessionCheck = el("input", { type: "checkbox" }); aiSessionCheck.checked = aiCfg.sessionOnly;
-  aiSessionLabel.appendChild(aiSessionCheck); aiSessionLabel.appendChild(el("span", { text: "仅本次会话保存 API Key（关闭标签页后清除）" }));
-  aiCard.appendChild(aiSessionLabel);
-  const aiStatus = el("p", { id: "aiConfigStatus", role: "status", class: "notice",
-    text: aiCfg.baseUrl && aiCfg.model ? `已配置模型：${aiCfg.model}` : "尚未配置 AI 接口" });
-  aiCard.appendChild(aiStatus);
-  const aiActions = el("div", { class: "actions" });
-  aiActions.appendChild(el("button", { type: "submit", class: "btn primary", text: "保存 AI 配置" }));
-  const clearAiBtn = el("button", { type: "button", class: "btn ghost", text: "清除 Key" });
-  clearAiBtn.addEventListener("click", () => {
-    setAiKey("");
-    aiKeyInput.value = "";
-    aiKeyInput.placeholder = "本地 Ollama 等无鉴权接口可留空";
-    aiStatus.textContent = "已清除本地保存的 API Key";
-  });
-  aiActions.appendChild(clearAiBtn);
-  aiCard.appendChild(aiActions);
-  aiCard.addEventListener("submit", event => {
-    event.preventDefault();
-    const baseUrl = aiBase.value.trim();
-    const model = aiModel.value.trim();
-    const sessionOnly = aiSessionCheck.checked;
-    saveSettings({ aiBaseUrl: baseUrl, aiModel: model, aiKeySessionOnly: sessionOnly });
-    if (aiKeyInput.value.trim()) setAiKey(aiKeyInput.value, sessionOnly);
-    else if (getAiKey()) setAiKey(getAiKey(), sessionOnly);
-    aiKeyInput.value = "";
-    aiKeyInput.placeholder = getAiKey() ? "已保存 Key，留空保留" : "本地 Ollama 等无鉴权接口可留空";
-    aiStatus.textContent = baseUrl && model ? `已保存配置：${model}` : "已保存（请补充接口地址与模型名）";
-    showToast("AI 配置已保存");
-  });
-  container.appendChild(aiCard);
 }
 
 function filterChip(href, text, active, count) {

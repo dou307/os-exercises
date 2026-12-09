@@ -1,10 +1,11 @@
-/** 本机设置与密钥不随公开构建发布；令牌与 AI Key 默认持久存在本机，也可设为仅本次会话。 */
+/** 本机设置与令牌不随公开构建发布；GitHub 同步令牌默认持久存在本机，也可设为仅本次会话。 */
 const KEY = "os-exercises:settings:v1";
 const TOKEN = "os-exercises:github-token";
-const AI_KEY = "os-exercises:ai-key";
+const DEFAULT_AI_BASE = "/api/ai";
+const DEFAULT_LOCAL_AI_BASE = "http://127.0.0.1:8765/api/ai";
+const DEFAULT_AI_MODEL = "auto/gpt-6-luna";
 let current = {};
 let token = "";
-let aiKey = "";
 
 function readSecret(key) {
   try {
@@ -33,7 +34,6 @@ export function loadSettings() {
   try { current = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { current = {}; }
   if (!current || typeof current !== "object" || Array.isArray(current)) current = {};
   token = readSecret(TOKEN);
-  aiKey = readSecret(AI_KEY);
   return { ...current };
 }
 
@@ -50,18 +50,17 @@ export function setToken(value, sessionOnly = Boolean(current.syncTokenSessionOn
 
 export function getToken() { return token; }
 
-export function setAiKey(value, sessionOnly = Boolean(current.aiKeySessionOnly)) {
-  aiKey = writeSecret(AI_KEY, value, sessionOnly);
+function defaultAiBase() {
+  if (typeof location !== "undefined" && (location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
+    return DEFAULT_AI_BASE;
+  }
+  return DEFAULT_LOCAL_AI_BASE;
 }
-
-export function getAiKey() { return aiKey; }
 
 export function getAiConfig() {
   return {
-    baseUrl: String(current.aiBaseUrl || "").trim(),
-    model: String(current.aiModel || "").trim(),
-    apiKey: aiKey,
-    sessionOnly: Boolean(current.aiKeySessionOnly),
+    baseUrl: String(current.aiBaseUrl || defaultAiBase()).trim(),
+    model: String(current.aiModel || DEFAULT_AI_MODEL).trim(),
   };
 }
 

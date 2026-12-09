@@ -1,7 +1,7 @@
-/** 右侧极简 AI 快捷讲解窗口：OpenAI 兼容流式接口 + 知识点提取与划词收藏。 */
+/** 右侧极简 AI 快捷讲解窗口：直连本机代理（默认 auto/gpt-6-luna）+ 知识点提取与划词收藏。 */
 
 import * as storage from "./storage.js";
-import { getAiConfig, getAiKey, saveSettings, setAiKey } from "./settings.js";
+import { getAiConfig } from "./settings.js";
 import { renderMath } from "./math.js";
 import { showToast } from "./toast.js";
 
@@ -197,40 +197,44 @@ function endpointUrl(baseUrl) {
   return clean.endsWith("/chat/completions") ? clean : `${clean}/chat/completions`;
 }
 
+function parseErrorMessage(rawText, status) {
+  if (status === 404 || status === 405) {
+    return "当前页面未连上本机 AI 代理（127.0.0.1:8765），请确认本机后台服务已启动（可运行 .\\scripts\\install-autostart.ps1 配置开机自启）。";
+  }
+  const text = String(rawText || "").trim();
+  if (text) {
+    try {
+      const parsed = JSON.parse(text);
+      if (typeof parsed?.error === "string" && parsed.error) return parsed.error;
+      if (typeof parsed?.error?.message === "string" && parsed.error.message) return parsed.error.message;
+    } catch {}
+    return `接口返回 ${status}：${text.slice(0, 200)}`;
+  }
+  return `接口返回 ${status}`;
+}
+
 export function mountAiPanel(host, { question, topics }) {
   host.replaceChildren();
   if (!question) return () => {};
 
+  const cfg = getAiConfig();
   let controller = null;
   let currentMode = null;
   let currentText = "";
   let disposed = false;
 
   const head = el("div", { class: "ai-head" });
-  head.appendChild(el("h3", { text: "AI 快捷讲解" }));
+  head.appendChild(el("div", { class: "ai-head-title" }, [
+    el("h3", { text: "AI 快捷讲解" }),
+    el("span", { class: "badge ai-model-badge", text: cfg.model }),
+  ]));
   const headBtns = el("div", { class: "ai-head-btns" });
   const regenBtn = el("button", { type: "button", class: "btn ghost small", text: "↻", title: "重新生成", "aria-label": "重新生成", hidden: true });
   const stopBtn = el("button", { type: "button", class: "btn ghost small", text: "停止", hidden: true });
-  const cfgBtn = el("button", { type: "button", class: "btn ghost small", text: "⚙", title: "接口配置", "aria-label": "配置 AI 接口", "aria-expanded": "false" });
-  headBtns.append(regenBtn, stopBtn, cfgBtn);
+  headBtns.append(regenBtn, stopBtn);
   head.appendChild(headBtns);
   host.appendChild(head);
 
-  // 内嵌配置表单
-  const cfgForm = el("form", { class: "ai-config-inline", hidden: true });
-  const cfg = getAiConfig();
-  const baseInput = el("input", { class: "setting-input", type: "url", placeholder: "Base URL，如 https://api.deepseek.com/v1", value: cfg.baseUrl, "aria-label": "AI 接口地址" });
-  const modelInput = el("input", { class: "setting-input", type: "text", placeholder: "模型名，如 deepseek-chat", value: cfg.model, "aria-label": "AI 模型名称" });
-  const keyInput = el("input", { class: "setting-input", type: "password", autocomplete: "off", placeholder: cfg.apiKey ? "已保存 Key（留空保留）" : "API Key（本地模型可留空）", "aria-label": "AI API Key" });
-  const sessionCheck = el("input", { type: "checkbox" });
-  sessionCheck.checked = cfg.sessionOnly;
-  const sessionLabel = el("label", { class: "ai-session-check" }, [sessionCheck, el("span", { text: "仅本次会话保存 Key" })]);
-  const saveCfgBtn = el("button", { type: "submit", class: "btn primary small", text: "保存" });
-  const settingLink = el("a", { class: "btn ghost small", href: "#/settings", text: "设置页" });
-  cfgForm.append(baseInput, modelInput, keyInput, sessionLabel, el("div", { class: "ai-cfg-actions" }, [saveCfgBtn, settingLink]));
-  host.appendChild(cfgForm);
-
-  // 快捷按钮区
   const actions = el("div", { class: "ai-actions" });
   const explainBtn = el("button", { type: "button", class: "btn small", text: "快捷讲解" });
   const optionsBtn = el("button", { type: "button", class: "btn small", text: "逐项排错" });
@@ -293,16 +297,9 @@ export function mountAiPanel(host, { question, topics }) {
   };
 
   const showIdleHint = () => {
-    const cur = getAiConfig();
-    if (!cur.baseUrl || !cur.model) {
-      statusEl.className = "ai-hint";
-      statusEl.hidden = false;
-      statusEl.textContent = "请先点击右上角 ⚙ 或前往设置页填写 OpenAI 兼容接口信息。";
-    } else {
-      statusEl.className = "ai-hint";
-      statusEl.hidden = false;
-      statusEl.textContent = "点击上方「快捷讲解」或「逐项排错」，可直接将核心知识点存入本题收藏。";
-    }
+    statusEl.className = "ai-hint";
+    statusEl.hidden = false;
+    statusEl.textContent = "点击上方「快捷讲解」或「逐项排错」，可直接将核心知识点存入本题收藏。";
   };
 
   const restoreCached = () => {
@@ -346,13 +343,6 @@ export function mountAiPanel(host, { question, topics }) {
 
     const cur = getAiConfig();
     const url = endpointUrl(cur.baseUrl);
-    if (!url || !cur.model) {
-      cfgForm.hidden = false;
-      cfgBtn.setAttribute("aria-expanded", "true");
-      showToast("请先配置 AI 接口地址与模型名");
-      return;
-    }
-
     if (controller) {
       controller.abort();
       controller = null;
@@ -383,11 +373,9 @@ export function mountAiPanel(host, { question, topics }) {
     };
 
     try {
-      const headers = { "Content-Type": "application/json" };
-      if (cur.apiKey) headers.Authorization = `Bearer ${cur.apiKey}`;
       const res = await fetch(url, {
         method: "POST",
-        headers,
+        headers: { "Content-Type": "application/json" },
         signal: activeController.signal,
         body: JSON.stringify({
           model: cur.model,
@@ -397,8 +385,8 @@ export function mountAiPanel(host, { question, topics }) {
       });
 
       if (!res.ok) {
-        const errBody = (await res.text().catch(() => "")).slice(0, 200);
-        throw new Error(`接口返回 ${res.status}${errBody ? `：${errBody}` : ""}`);
+        const errBody = await res.text().catch(() => "");
+        throw new Error(parseErrorMessage(errBody, res.status));
       }
 
       const contentType = res.headers.get("content-type") || "";
@@ -459,9 +447,9 @@ export function mountAiPanel(host, { question, topics }) {
         statusEl.className = "ai-error";
         statusEl.hidden = false;
         const msg = error.message === "Failed to fetch"
-          ? "请求失败，请检查接口地址、网络或服务端的 CORS 跨域设置。"
+          ? "未能连上本机 AI 代理（127.0.0.1:8765），请确认本机后台服务与 GPT 网关已运行（可运行 .\\scripts\\install-autostart.ps1 配置开机自启）。"
           : error.message;
-        statusEl.textContent = `请求出错：${msg}`;
+        statusEl.textContent = msg;
       }
     } finally {
       if (controller === activeController) controller = null;
@@ -472,28 +460,6 @@ export function mountAiPanel(host, { question, topics }) {
       }
     }
   };
-
-  cfgBtn.addEventListener("click", () => {
-    const nextHidden = !cfgForm.hidden;
-    cfgForm.hidden = nextHidden;
-    cfgBtn.setAttribute("aria-expanded", String(!nextHidden));
-  });
-
-  cfgForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const baseUrl = baseInput.value.trim();
-    const model = modelInput.value.trim();
-    const sessionOnly = sessionCheck.checked;
-    saveSettings({ aiBaseUrl: baseUrl, aiModel: model, aiKeySessionOnly: sessionOnly });
-    if (keyInput.value.trim()) setAiKey(keyInput.value, sessionOnly);
-    else if (getAiKey()) setAiKey(getAiKey(), sessionOnly);
-    keyInput.value = "";
-    keyInput.placeholder = getAiKey() ? "已保存 Key（留空保留）" : "API Key（本地模型可不填）";
-    cfgForm.hidden = true;
-    cfgBtn.setAttribute("aria-expanded", "false");
-    showToast("AI 配置已保存");
-    if (!currentText) showIdleHint();
-  });
 
   explainBtn.addEventListener("click", () => runMode("explain", false));
   optionsBtn.addEventListener("click", () => runMode("options", false));

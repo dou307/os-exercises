@@ -4,8 +4,9 @@
 
 **2026-11-17：760道原题全部完成逐题复核和课程映射；343条勘误/前提备注，52道争议题隔离自动计分。新增单用户GitHub私有进度同步与本机笔记设置。状态与证据见 [执行清单](docs/执行清单.md)。**
 
-- 线上地址：<https://dou307.github.io/os-exercises/>（push 到 `main` 自动构建发布，仓库已按用户选择公开）
-- 本地运行：`.\scripts\start.ps1` → <http://127.0.0.1:8765/>
+- 线上地址：<https://dou307.github.io/os-exercises/>（push 到 `main` 自动构建发布，仓库已按用户选择公开；本机启动后也可直接连本机 AI 代理）
+- 开机自启：`.\scripts\install-autostart.ps1` → 配置 Windows 登录后后台静默运行 <http://127.0.0.1:8765/>（无需每次手动开脚本）
+- 手动启动：`.\scripts\start.ps1` → <http://127.0.0.1:8765/>
 - 本地项目：`D:\desk\1learn\OS\exercises\os-exercises`。
 - 已确认的学习进度：仅第一章 Introduction 学完；其余章节状态 unknown。
 - 第三方内容与许可边界见 [`THIRD_PARTY_NOTICE.md`](THIRD_PARTY_NOTICE.md)：上游无 LICENSE、教材插图版权归原书作者，仅供个人学习。
@@ -17,7 +18,9 @@
 
 ```powershell
 Set-Location 'D:\desk\1learn\OS\exercises\os-exercises'
-.\scripts\start.ps1            # 构建 dist/ 并在 http://127.0.0.1:8765/ 启动
+.\scripts\install-autostart.ps1   # 推荐：一次配置 Windows 开机后台静默自启并立即启动（无需每次手动运行）
+.\scripts\uninstall-autostart.ps1 # 如需取消开机自启并停止后台服务
+.\scripts\start.ps1               # 或者按需手动前台启动（构建 dist/ 并在 http://127.0.0.1:8765/ 启动）
 ```
 
 也可以分步执行：
@@ -53,12 +56,12 @@ python -m http.server 8765 --bind 127.0.0.1 --directory dist
 - **原题库入口**：完整保留上游 5 章页面，可按原样阅读。
 - **模拟考试（`#/exam`）**：从可自动判分的单选题随机组卷，支持按章节多选、题量（10/20/40）、题源筛选（全部/未做过/优先错题与收藏）和限时（每题 1.5 分钟）倒计时；交卷后自动计入学习记录并自动收藏错题，提供分章统计与逐题解析入口（争议题与综合题不参与）。
 - **学习统计（`#/stats`）**：汇总总览指标、各章作答进度与正确率、最近 12 周作答热力图（记录真实每日作答次数并兼容历史时间估算）及最近 10 条模拟考试记录。
-- **右侧 AI 快捷讲解与单题收藏知识点**：做题页右侧栏拆分“上：可滚动/可折叠题目目录 + 下：OpenAI 兼容流式 AI 讲解窗口”（窄屏抽屉顶部 Tab 切换）；提供「快捷讲解」「逐项排错」两个快捷按钮并自动提炼核心知识点，支持一键存入或划选解析/AI 文字存入本题收藏（存入时自动收藏该题），可在题卡和“我的收藏”查看、删除，并随学习记录导出和私有同步。
+- **右侧 AI 快捷讲解与单题收藏知识点**：做题页右侧栏拆分“上：可滚动/可折叠题目目录 + 下：AI 快捷讲解窗口”（窄屏抽屉顶部 Tab 切换）；通过 `.\scripts\install-autostart.ps1`（开机静默后台运行）或 `.\scripts\start.ps1`（`scripts/serve.py` 同源及白名单 CORS 代理 `/api/ai/chat/completions`）免配置直连本机 `127.0.0.1:3425` GPT 网关，默认选用快速模型 `auto/gpt-6-luna`，无需填写表单或 API Key；无论访问 `http://127.0.0.1:8765/` 还是线上 GitHub Pages（在本地服务运行时）均可用。提供「快捷讲解」「逐项排错」「存选中内容」，支持将 AI 提炼的核心知识点或划选文字一键存入本题收藏（自动收藏该题），并在题卡和“我的收藏”页查看、删除，随学习记录导出和私有同步。
 - **手动主题切换**：顶栏按钮与快捷键 `t` 支持在“跟随系统 / 浅色模式 / 深色模式”间切换，刷新无闪烁。
 - **全局快捷键**：`/` 聚焦搜索框、`?` 打开快捷键帮助弹窗、`t` 切换主题，配合原有答题快捷键 `A`–`E` / `1`–`5`、`Enter`、`←` `→`、`Esc`。
 
 学习记录只写入 `os-exercises:v1` 命名空间，不读写原站的 `os408-*` 键；存储不可用时界面会明确告警。
-普通设置另存 `os-exercises:settings:v1`；GitHub 同步令牌（`os-exercises:github-token`）与 AI API Key（`os-exercises:ai-key`）默认持久保存于本机 `localStorage`，也可按需勾选“仅本次会话”，绝不进入公开源码、导出备份或进度仓库。详见 [同步与笔记设置](docs/同步与笔记设置.md)。
+普通设置另存 `os-exercises:settings:v1`；GitHub 同步令牌（`os-exercises:github-token`）默认持久保存于本机 `localStorage`，也可按需勾选“仅本次会话”，绝不进入公开源码、导出备份或进度仓库。本机 AI 网关免鉴权且不写入任何密钥。详见 [同步与笔记设置](docs/同步与笔记设置.md)。
 主题偏好、模拟考试历史与当前试卷会话另存独立键（`localStorage['os-exercises:theme']`、`localStorage['os-exercises:exam-history:v1']` 最多保留 50 条、`sessionStorage['os-exercises:exam-active']`、`sessionStorage['os-exercises:exam-last']`、`sessionStorage['os-exercises:ai-cache:v1']`），**不进入学习记录导出或 GitHub 私有仓库同步**。
 
 ## 目录
