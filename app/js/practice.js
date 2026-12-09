@@ -19,6 +19,8 @@ import { renderMath } from "./math.js";
 import { questionNumber } from "./numbering.js";
 import { noteLink } from "./settings.js";
 import { showChapterQuestionToc } from "./question-toc.js";
+import { showToast } from "./toast.js";
+export { showToast };
 
 const TYPE_TEXT = {
   multi_blank: "多空/复合",
@@ -50,9 +52,8 @@ function autoScored(q) {
 
 function explainDetails(q) {
   const wrap = el("div", { class: "explain" });
-  wrap.appendChild(el("div", { class: "answer-line", text: `原站答案：${q.originalAnswer || "—"}` }));
-  if (q.answerReview) wrap.appendChild(el("p", { class: "qmeta", text: `本地逐题复核（${q.answerReview.reviewedAt}）：${q.answerReview.conclusion}` }));
-  if (q.answerReview && q.mappingReason) wrap.appendChild(el("p", { class: "qmeta", text: `完整归属依据：${q.mappingReason}` }));
+  wrap.appendChild(el("div", { class: "answer-line", text: `参考答案：${q.originalAnswer || "—"}` }));
+  if (q.answerReview) wrap.appendChild(el("p", { class: "qmeta", text: `复核（${q.answerReview.reviewedAt}）：${q.answerReview.conclusion}` }));
   const errata = errataBlock(q);
   if (errata) wrap.appendChild(errata);
   if (q.disputeFollowup) {
@@ -67,8 +68,19 @@ function explainDetails(q) {
       text: "多空题按题干中括号的顺序对应：独立空位会标 ①、②……；“依次对应Ⅰ～Ⅵ”表示答案按 Ⅰ、Ⅱ、Ⅲ… 的顺序排列。",
     }));
   }
-  const body = el("div", { class: "explain-body", html: q.originalExplanationHtml || "<p>（原站没有解析）</p>" });
+  const body = el("div", { class: "explain-body", html: q.originalExplanationHtml || "<p>（暂无解析）</p>" });
   wrap.appendChild(body);
+  const saveSel = el("button", { type: "button", class: "btn ghost small explain-save-sel", text: "存选中解析到收藏" });
+  saveSel.addEventListener("click", () => {
+    const text = (window.getSelection ? window.getSelection().toString() : "").trim();
+    if (!text) {
+      showToast("请先划选解析中的文字");
+      return;
+    }
+    const res = storage.addQuestionNote(q.id, text);
+    if (res.ok) showToast(res.duplicate ? "该内容已在收藏中" : "已存入本题收藏");
+  });
+  wrap.appendChild(el("div", { class: "actions explain-actions" }, [saveSel]));
   return wrap;
 }
 
@@ -129,14 +141,12 @@ export function buildCard(q, ctx) {
     class: "qmeta",
     text: `${q.source.sectionTitle}${q.source.subsectionTitle ? ` / ${q.source.subsectionTitle}` : ""}`,
   }));
-  if (q.source.title) card.appendChild(el("p", { class: "qmeta", text: `原题标题：${q.source.title}（年份为原站标注）` }));
-  if (q.errata?.length) card.appendChild(el("p", { class: "notice warn", text: "本题有本地审核备注；请先自答，提交或查看解析后对照原答案与勘误。" }));
+  if (q.source.title) card.appendChild(el("p", { class: "qmeta", text: `原题标题：${q.source.title}` }));
   const needed = (q.prerequisiteTopicIds || []).filter((id) => {
     const topic = topics.get(id);
     return topic && !(ctx.meta ? completedChapters(ctx.meta) : new Set()).has(String(topic.chapterId));
   });
   if (needed.length) card.appendChild(el("div", { class: "notice", text: `涉及尚未标记学完的知识点：${needed.map((id) => topicTitle(topics, id)).join("、")}。可先阅读相关笔记，再练习本题。` }));
-  if (q.reviewStatus === "systematic") card.appendChild(el("p", { class: "notice", text: "本题答案待复核，暂按原题库答案判分。" }));
   (q.prerequisiteGaps || []).forEach((gap) => card.appendChild(el("div", { class: "notice warn", text: `前置缺口：${gap}` })));
 
   const stem = el("div", { class: "stem", html: q.stemHtml });
@@ -180,7 +190,7 @@ export function buildCard(q, ctx) {
   } else {
     const box = el("div", { class: "self-answer" });
     const id = `draft-${q.id}`;
-    box.appendChild(el("label", { for: id, text: "先自己作答（只保存在本机，不参与判分）" }));
+    box.appendChild(el("label", { for: id, text: "自答草稿" }));
     const area = el("textarea", { id, placeholder: "写下思路、时序表或关键结论…" });
     area.value = storage.getDraft(q.id);
     area.addEventListener("input", () => storage.saveDraft(q.id, area.value));
@@ -204,6 +214,50 @@ export function buildCard(q, ctx) {
   explainBox.hidden = true;
   card.appendChild(explainBox);
 
+  const savedNotesBox = el("div", { class: "saved-notes", hidden: true });
+  card.appendChild(savedNotesBox);
+
+  const renderSavedNotes = () => {
+    const items = storage.getQuestionNotes(q.id);
+    savedNotesBox.replaceChildren();
+    if (!items.length) {
+      savedNotesBox.hidden = true;
+      return;
+    }
+    savedNotesBox.hidden = false;
+    savedNotesBox.appendChild(el("div", { class: "saved-notes-title", text: "已收藏的知识点" }));
+    const ul = el("ul", { class: "saved-notes-list" });
+    items.forEach((item) => {
+      const del = el("button", {
+        type: "button",
+        class: "btn ghost small saved-note-del",
+        text: "×",
+        title: "删除此条知识点",
+        "aria-label": "删除此条知识点",
+      });
+      del.addEventListener("click", () => {
+        storage.removeQuestionNote(q.id, item.id);
+        renderSavedNotes();
+      });
+      ul.appendChild(el("li", { class: "saved-note-item" }, [
+        el("span", { class: "saved-note-text", text: item.text }),
+        del,
+      ]));
+    });
+    savedNotesBox.appendChild(ul);
+  };
+  renderSavedNotes();
+
+  const onNotesChanged = () => {
+    if (!card.isConnected) {
+      window.removeEventListener("os-exercises:changed", onNotesChanged);
+      return;
+    }
+    paintFavorite();
+    renderSavedNotes();
+  };
+  window.addEventListener("os-exercises:changed", onNotesChanged);
+
   if (q.topicIds?.length) {
     card.appendChild(el("p", {
       class: "qmeta qdetails",
@@ -221,12 +275,6 @@ export function buildCard(q, ctx) {
       text: `在笔记中打开 ${firstTopic.noteFile}`,
     }));
     card.appendChild(row);
-  }
-
-  if (q.mappingReason && !q.answerReview) {
-    const details = el("footer", { class: "qdetails" });
-    details.appendChild(el("p", { class: "qmeta", text: `章节归属依据：${q.mappingReason}` }));
-    card.appendChild(details);
   }
 
   function paintSubmitted(record) {
@@ -272,7 +320,7 @@ export function buildCard(q, ctx) {
     } else if (recorded.correct === true) {
       showResult("ok", `回答正确，选 ${recorded.selected}`);
     } else if (recorded.correct === false) {
-      showResult("bad", `回答错误，你选了 ${recorded.selected}，原站答案 ${q.originalAnswer}`);
+      showResult("bad", `回答错误，你选了 ${recorded.selected}，参考答案 ${q.originalAnswer}`);
     } else {
       showResult("neutral", "本题不自动计分，答案与解析见下");
     }
@@ -283,7 +331,7 @@ export function buildCard(q, ctx) {
   function submit() {
     if (submitted) return;
     if (q.reviewStatus === "disputed") {
-      showResult("neutral", `本题为待核对题，不计分。原站答案：${q.originalAnswer}`);
+      showResult("neutral", `本题为待核对题，不计分。参考答案：${q.originalAnswer}`);
       storage.recordAnswer(q.id, selected, null, "excluded");
       storage.clearPending(q.id);
       paintSubmitted({ selected });
@@ -303,7 +351,7 @@ export function buildCard(q, ctx) {
       paintSubmitted({ selected });
       showResult(correct ? "ok" : "bad", correct
         ? `回答正确，选 ${selected}`
-        : `回答错误（按原站答案），你选了 ${selected}，原站答案是 ${q.originalAnswer}，已加入收藏`);
+        : `回答错误，你选了 ${selected}，参考答案 ${q.originalAnswer}，已加入收藏`);
       reveal();
       onChange();
       return;
@@ -453,17 +501,19 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
   const chapter = meta.chapters.find((c) => String(c.id) === String(chapterId));
   const chapterTitle = chapter ? (chapter.kind === "supplement" ? `补充 · ${chapter.titleZh}` : `第 ${chapterId} 章`) : `第 ${chapterId} 章`;
   const scopeText = SCOPE_TEXT[scope] || scope;
-  showChapterQuestionToc({
-    chapterId,
-    chapterTitle: chapter ? `第 ${chapterId} 章 · ${chapter.titleZh}` : chapterTitle,
-    questions: chapterQuestions,
-    completed,
-    currentId: list[index].id,
-  });
 
   const render = () => {
     const q = list[index];
     storage.setUI({ lastChapter: chapterId, lastQuestionId: q.id });
+    showChapterQuestionToc({
+      chapterId,
+      chapterTitle: chapter ? `第 ${chapterId} 章 · ${chapter.titleZh}` : chapterTitle,
+      questions: chapterQuestions,
+      completed,
+      currentId: q.id,
+      currentQuestion: q,
+      topics,
+    });
     main.innerHTML = "";
 
     // 当前范围内的整体进度：只统计本范围，避免“第 3 章 276 道题”这种与练习无关的数字
@@ -481,7 +531,7 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
     head.appendChild(el("h1", { text: `${chapterTitle}练习 · ${scopeText}` }));
     const summary = el("p", {
       class: "sub",
-      text: `本范围 ${list.length} 道，已作答 ${answeredCount} 道、答对 ${correctCount} 道 · 进度按稳定题目 ID 记录，换端口不会自动继承`,
+      text: `本范围 ${list.length} 道，已作答 ${answeredCount} 道、答对 ${correctCount} 道`,
     });
     head.appendChild(summary);
 
@@ -496,7 +546,7 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
       onChange: () => {
         const answered = list.filter((item) => storage.getAnswer(item.id)).length;
         const correct = list.filter((item) => storage.getAnswer(item.id)?.correct === true).length;
-        summary.textContent = `本范围 ${list.length} 道，已作答 ${answered} 道、答对 ${correct} 道 · 进度按稳定题目 ID 记录，换端口不会自动继承`;
+        summary.textContent = `本范围 ${list.length} 道，已作答 ${answered} 道、答对 ${correct} 道`;
         if (!storage.isPersistent()) showToast("本地存储不可用，本次作答未持久保存");
       },
     });
@@ -553,14 +603,4 @@ export function bindQuestionKeys(main, previous, next, answerKeys = false) {
   document.addEventListener("keydown", keyHandler);
 
   return () => document.removeEventListener("keydown", keyHandler);
-}
-
-let toastTimer = null;
-export function showToast(message) {
-  const node = document.getElementById("toast");
-  if (!node) return;
-  node.textContent = message;
-  node.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => node.classList.remove("show"), 2600);
 }

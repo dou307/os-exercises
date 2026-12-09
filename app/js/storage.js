@@ -20,6 +20,16 @@ const isObject = (value) => value !== null && typeof value === "object" && !Arra
 const validId = (id) => /^c\d+-s\d+-\d+-q\d+(?:-\d+)?$/.test(id);
 const validDate = (value) => typeof value === "string" && Number.isFinite(Date.parse(value));
 const validFavorite = (value) => isObject(value) && typeof value.saved === "boolean" && validDate(value.updatedAt);
+const validNoteItem = (item) => isObject(item)
+  && typeof item.id === "string" && item.id.length > 0 && item.id.length <= 64
+  && typeof item.text === "string" && item.text.trim().length > 0 && item.text.length <= 2000
+  && validDate(item.createdAt);
+const validSavedNotesEntry = (value) => isObject(value)
+  && validDate(value.updatedAt)
+  && Array.isArray(value.items) && value.items.length <= 50
+  && value.items.every(validNoteItem);
+const validDateKey = (key) => /^\d{4}-\d{2}-\d{2}$/.test(key);
+const localDateKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
 function normalizeRecord(record, entry) {
   if (!isObject(record) || typeof record.selected !== "string" || !/^[A-H]?$/.test(record.selected)) return null;
@@ -47,6 +57,8 @@ function blank() {
     answers: {},
     drafts: {},
     favorites: {},
+    savedNotes: {},
+    dailyActivity: {},
     draftChanges: {},
     chapterChanges: {},
     ui: { completedChapters: [], pending: {}, retrying: {} },
@@ -84,7 +96,9 @@ export function init(version, failureCallback, entries = []) {
     const parsed = raw ? JSON.parse(raw) : blank();
     if (!isObject(parsed) || parsed.schemaVersion !== SCHEMA_VERSION || !isObject(parsed.answers)
       || !isObject(parsed.drafts || {})
-      || (parsed.favorites !== undefined && !isObject(parsed.favorites))) throw new Error("记录结构或版本不受支持");
+      || (parsed.favorites !== undefined && !isObject(parsed.favorites))
+      || (parsed.savedNotes !== undefined && !isObject(parsed.savedNotes))
+      || (parsed.dailyActivity !== undefined && !isObject(parsed.dailyActivity))) throw new Error("记录结构或版本不受支持");
     const answers = {};
     for (const [id, record] of Object.entries(parsed.answers)) {
       const normalized = validId(id) && normalizeRecord(record);
@@ -96,6 +110,19 @@ export function init(version, failureCallback, entries = []) {
       if (!validId(id) || !validFavorite(value)) throw new Error("收藏字段无效");
       favorites[id] = { saved: value.saved, updatedAt: new Date(value.updatedAt).toISOString() };
     }
+    const savedNotes = {};
+    for (const [id, value] of Object.entries(parsed.savedNotes || {})) {
+      if (!validId(id) || !validSavedNotesEntry(value)) throw new Error("知识点收藏字段无效");
+      savedNotes[id] = {
+        updatedAt: new Date(value.updatedAt).toISOString(),
+        items: value.items.map((item) => ({ id: item.id, text: item.text, createdAt: item.createdAt })),
+      };
+    }
+    const dailyActivity = {};
+    for (const [day, count] of Object.entries(parsed.dailyActivity || {})) {
+      if (!validDateKey(day) || !Number.isSafeInteger(count) || count < 0) throw new Error("每日作答统计无效");
+      dailyActivity[day] = count;
+    }
     for (const name of ['draftChanges','chapterChanges']) {
       if (parsed[name] !== undefined && !isObject(parsed[name])) throw new Error("同步字段无效");
       for (const [id, value] of Object.entries(parsed[name] || {})) {
@@ -105,7 +132,7 @@ export function init(version, failureCallback, entries = []) {
       }
     }
     state = { ...blank(), answers, drafts: Object.fromEntries(Object.entries(parsed.drafts || {})
-      .filter(([id, text]) => validId(id) && typeof text === "string")), favorites, ui: normalizeUI(parsed.ui || {}) };
+      .filter(([id, text]) => validId(id) && typeof text === "string")), favorites, savedNotes, dailyActivity, ui: normalizeUI(parsed.ui || {}) };
     state.datasetVersion = datasetVersion;
     state.draftChanges = parsed.draftChanges || {};
     state.chapterChanges = parsed.chapterChanges || {};
@@ -181,6 +208,8 @@ export function recordAnswer(id, selected, correct, scoring) {
   if (state.ui.pending) delete state.ui.pending[id];
   const policy = questionPolicies.get(id);
   if (correct === false && scoring === "auto" && policy?.scoring === "auto" && policy.review !== "disputed") updateFavorite(id, true);
+  const day = localDateKey(new Date());
+  state.dailyActivity[day] = (state.dailyActivity[day] || 0) + 1;
   persist();
   return state.answers[id];
 }
@@ -341,6 +370,55 @@ export function setFavorite(id, saved) {
   return true;
 }
 
+export function getQuestionNotes(id) {
+  const entry = state.savedNotes[id];
+  return entry && Array.isArray(entry.items) ? entry.items.map((item) => ({ ...item })) : [];
+}
+
+export function addQuestionNote(id, text) {
+  if (!validId(id) || !questionPolicies.has(id)) return { ok: false, reason: "invalid" };
+  const clean = String(text || "").replace(/\s+/g, " ").trim().slice(0, 2000);
+  if (!clean) return { ok: false, reason: "empty" };
+  const prev = state.savedNotes[id];
+  const existing = prev && Array.isArray(prev.items) ? prev.items : [];
+  if (existing.some((item) => item.text === clean)) {
+    updateFavorite(id, true);
+    persist();
+    return { ok: true, duplicate: true };
+  }
+  if (existing.length >= 50) return { ok: false, reason: "limit" };
+  const now = new Date().toISOString();
+  const item = {
+    id: "n-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
+    text: clean,
+    createdAt: now,
+  };
+  state.savedNotes[id] = {
+    items: existing.concat([item]),
+    updatedAt: nextTimestamp(prev),
+  };
+  updateFavorite(id, true);
+  persist();
+  return { ok: true, item: { ...item } };
+}
+
+export function removeQuestionNote(id, noteId) {
+  const prev = state.savedNotes[id];
+  if (!prev || !Array.isArray(prev.items)) return false;
+  const nextItems = prev.items.filter((item) => item.id !== noteId);
+  if (nextItems.length === prev.items.length) return false;
+  state.savedNotes[id] = {
+    items: nextItems,
+    updatedAt: nextTimestamp(prev),
+  };
+  persist();
+  return true;
+}
+
+export function getDailyActivity() {
+  return { ...state.dailyActivity };
+}
+
 /** 导出学习记录（跨浏览器备份用），含版本与时间，不含页面 UI 状态。 */
 export function exportData() {
   return {
@@ -350,6 +428,8 @@ export function exportData() {
     answers: state.answers,
     drafts: state.drafts,
     favorites: state.favorites,
+    savedNotes: state.savedNotes,
+    dailyActivity: state.dailyActivity,
     draftChanges: state.draftChanges,
     chapterChanges: state.chapterChanges,
     completedChapters: state.ui.completedChapters,
@@ -381,6 +461,12 @@ export function importData(text, knownIds) {
   if (data.favorites !== undefined && !isObject(data.favorites)) {
     return { ok: false, message: "收藏记录格式无效；未导入任何记录。" };
   }
+  if (data.savedNotes !== undefined && !isObject(data.savedNotes)) {
+    return { ok: false, message: "知识点收藏格式无效；未导入任何记录。" };
+  }
+  if (data.dailyActivity !== undefined && !isObject(data.dailyActivity)) {
+    return { ok: false, message: "每日作答统计格式无效；未导入任何记录。" };
+  }
   for (const name of ["draftChanges", "chapterChanges"]) {
     if (data[name] !== undefined && !isObject(data[name])) return { ok:false, message:"同步状态字段无效；未导入任何记录。" };
     for (const [id,value] of Object.entries(data[name] || {})) {
@@ -408,6 +494,22 @@ export function importData(text, knownIds) {
     if (!knownIds.has(id)) continue;
     if (!validFavorite(value)) return { ok: false, message: "收藏字段或时间无效；未导入任何记录。" };
     favoriteUpdates[id] = { saved: value.saved, updatedAt: new Date(value.updatedAt).toISOString() };
+  }
+  const savedNotesUpdates = {};
+  for (const [id, value] of Object.entries(data.savedNotes || {})) {
+    if (!knownIds.has(id)) continue;
+    if (!validSavedNotesEntry(value)) return { ok: false, message: "知识点收藏字段或时间无效；未导入任何记录。" };
+    savedNotesUpdates[id] = {
+      updatedAt: new Date(value.updatedAt).toISOString(),
+      items: value.items.map((item) => ({ id: item.id, text: item.text, createdAt: item.createdAt })),
+    };
+  }
+  const activityUpdates = {};
+  for (const [day, count] of Object.entries(data.dailyActivity || {})) {
+    if (!validDateKey(day) || !Number.isSafeInteger(count) || count < 0) {
+      return { ok: false, message: "每日作答统计无效；未导入任何记录。" };
+    }
+    activityUpdates[day] = count;
   }
   if (data.favorites === undefined) {
     // 兼容旧备份，只补没有收藏决策的当前错题；不撤销用户已经明确取消的收藏。
@@ -491,6 +593,17 @@ export function importData(text, knownIds) {
       favoritesUpdated += 1;
     }
   });
+  let notesUpdated = 0;
+  Object.entries(savedNotesUpdates).forEach(([id, value]) => {
+    const previous = state.savedNotes[id];
+    if (!previous || Date.parse(value.updatedAt) > Date.parse(previous.updatedAt)) {
+      state.savedNotes[id] = value;
+      notesUpdated += 1;
+    }
+  });
+  Object.entries(activityUpdates).forEach(([day, count]) => {
+    state.dailyActivity[day] = Math.max(state.dailyActivity[day] || 0, count);
+  });
 
   persist();
   return {
@@ -501,6 +614,7 @@ export function importData(text, knownIds) {
     skippedOlder,
     draftsAdded,
     favoritesUpdated,
+    notesUpdated,
     datasetVersion: data.datasetVersion || "unknown",
     persistent: !memoryOnly,
   };

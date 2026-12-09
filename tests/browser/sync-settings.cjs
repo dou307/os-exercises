@@ -94,10 +94,26 @@ const check = (name, ok) => { checks.push({ name, ok: Boolean(ok) }); console.lo
   check("草稿删除与取消已学也能同步",await pb.evaluate(()=>{
    const s=window.__osExercises.storage;return !s.getDraft("c1-s5-0-q001")&&!s.getUI().completedChapters.includes("3");
   }));
-  check("令牌不进入导出或普通本地设置",await pa.evaluate(()=>{
+  check("令牌默认持久保存且不进入导出或普通本地设置",await pa.evaluate(()=>{
+   const tok=localStorage.getItem("os-exercises:github-token");
    const text=JSON.stringify(window.__osExercises.storage.exportData())+(localStorage.getItem("os-exercises:settings:v1")||"");
-   return !text.includes(sessionStorage.getItem("os-exercises:github-token"));
+   return Boolean(tok) && !sessionStorage.getItem("os-exercises:github-token") && !text.includes(tok);
   }));
+  await pa.evaluate(()=>{
+   const s=window.__osExercises.storage;
+   s.addQuestionNote("c1-s1-0-q003","分页消除外部碎片，但存在页内碎片");
+  });
+  check("设备A新增知识点可同步到设备B",(await sync(pa)).ok && (await sync(pb)).ok && await pb.evaluate(()=>{
+   const s=window.__osExercises.storage;
+   return s.isFavorite("c1-s1-0-q003") && s.getQuestionNotes("c1-s1-0-q003").some(n=>n.text.includes("页内碎片"));
+  }));
+  await pb.evaluate(()=>{
+   const s=window.__osExercises.storage;
+   const note=s.getQuestionNotes("c1-s1-0-q003")[0];
+   if (note) s.removeQuestionNote("c1-s1-0-q003",note.id);
+  });
+  await sync(pb);await sync(pa);
+  check("设备B删除知识点能同步到设备A",await pa.evaluate(()=>window.__osExercises.storage.getQuestionNotes("c1-s1-0-q003").length===0));
   if (!LIVE) {
    await pa.evaluate(()=>window.__osExercises.storage.setFavorite("c1-s1-0-q002",true));
    conflict=true;
@@ -168,7 +184,13 @@ const check = (name, ok) => { checks.push({ name, ok: Boolean(ok) }); console.lo
    while(!remote?.favorites?.["c1-s1-0-q005"]?.saved && Date.now()<deadline) await new Promise(resolve=>setTimeout(resolve,100));
    check("启用自动同步后修改会上传",remote?.favorites?.["c1-s1-0-q005"]?.saved);
    await pa.getByRole("button",{name:"断开本次连接",exact:true}).click();
-   check("断开清除会话令牌但保留记录",await pa.evaluate(async()=>!(await import("./js/settings.js")).getToken()&&window.__osExercises.storage.isFavorite("c1-s1-0-q005")));
+   check("断开清除本地与会话令牌但保留记录",await pa.evaluate(async()=>!(await import("./js/settings.js")).getToken()&&!localStorage.getItem("os-exercises:github-token")&&!sessionStorage.getItem("os-exercises:github-token")&&window.__osExercises.storage.isFavorite("c1-s1-0-q005")));
+   await pa.evaluate(async()=>{
+    const settings=await import("./js/settings.js");
+    settings.saveSettings({syncTokenSessionOnly:true});
+    settings.setToken("session-only-tok",true);
+   });
+   check("勾选仅本次会话时仅存sessionStorage",await pa.evaluate(()=>!localStorage.getItem("os-exercises:github-token")&&sessionStorage.getItem("os-exercises:github-token")==="session-only-tok"));
   }
   check("无页面脚本错误",errors.length===0);
  } finally {

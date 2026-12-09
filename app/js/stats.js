@@ -52,6 +52,9 @@ function buildDayCounts() {
     const k2 = Number.isFinite(t2) ? localDateKey(new Date(t2)) : null;
     if (k2 && k2 !== k1) bump(k2);
   });
+  Object.entries(storage.getDailyActivity()).forEach(([day, count]) => {
+    if (count > (counts.get(day) || 0)) counts.set(day, count);
+  });
   return counts;
 }
 
@@ -188,10 +191,6 @@ export function renderStats(main, { meta, index }) {
     }));
   }
   calCard.appendChild(heatmap);
-  calCard.appendChild(el("p", {
-    class: "sub foot-note",
-    text: "依据每题首次与最近作答时间估算，非完整作答日志。",
-  }));
   main.appendChild(calCard);
 
   // 4. 考试记录卡片

@@ -12,7 +12,7 @@ import { parseHash, navigate, buildHash, questionHash } from "./router.js";
 import { matchesListFilters, questionGroup, questionNumber, questionNumbers } from "./numbering.js";
 import { renderSearch, searchVisibleQuestions } from "./search.js";
 import { completedChapters, toggleChapterCompleted, withEffectiveTier, SCOPE_TEXT } from "./tiers.js";
-import { loadSettings, getSettings, saveSettings, setToken, getToken, noteLink } from "./settings.js";
+import { loadSettings, getSettings, saveSettings, setToken, getToken, setAiKey, getAiKey, getAiConfig, noteLink } from "./settings.js";
 import { initSync, syncNow, syncStatus, resumeSync } from "./sync.js";
 import { hideChapterQuestionToc, showChapterQuestionToc } from "./question-toc.js";
 import { renderExam } from "./exam.js";
@@ -181,7 +181,7 @@ async function renderHome() {
   hero.appendChild(el("h1", { text: "OS 练习室" }));
   hero.appendChild(el("p", {
     class: "sub",
-    text: `按本地笔记章节组织练习，共 ${meta.counts.total} 道题。`,
+    text: `按本地笔记章节逐题练习，共 ${meta.counts.total} 道题。`,
   }));
   const statRow = el("div", { class: "stat-row" });
   statRow.appendChild(statBox(stats.answered, "已作答（本机）"));
@@ -213,10 +213,6 @@ async function renderHome() {
   current.appendChild(el("p", {
     class: "sub",
     text: `第一章共 ${ch1.counts.total} 道，含 ${practiceCount} 道当前练习、${supplementCount} 道补充题和 ${ch1.counts.disputed} 道待核对题。`,
-  }));
-  current.appendChild(el("div", {
-    class: "notice",
-    text: "全库 760 道题已逐题复核。待核对题可自评，自动判分跳过这些题。",
   }));
   container.appendChild(current);
 
@@ -258,7 +254,7 @@ function buildRecordsCard() {
   const stats = storage.stats();
   card.appendChild(el("p", {
     class: "sub",
-    text: `本机已记录 ${stats.answered} 道（答对 ${stats.correct}、答错 ${stats.wrong}、自评 ${stats.selfAssessed}）。记录只存在当前浏览器与当前地址，换端口不会自动继承。`,
+    text: `本机已记录 ${stats.answered} 道（答对 ${stats.correct}、答错 ${stats.wrong}、自评 ${stats.selfAssessed}）。支持导出 JSON 备份，或在“设置与同步”中开启 GitHub 私有同步。`,
   }));
 
   const actions = el("div", { class: "actions" });
@@ -336,7 +332,7 @@ async function renderChapter(chapterId) {
   head.appendChild(el("p", { class: "sub", text: `${fileText} · ${statusText(chapter)}` }));
 
   if (!chapter.counts.total) {
-    head.appendChild(el("div", { class: "notice", text: "原题库没有覆盖这一章的小节，按约定不自动造题填补；缺口在此明确显示。" }));
+    head.appendChild(el("div", { class: "notice", text: "本章暂无对应题目。" }));
     container.appendChild(head);
     return;
   }
@@ -397,13 +393,6 @@ async function renderChapter(chapterId) {
     actions.appendChild(toggle);
   }
   head.appendChild(actions);
-
-  if (chapter.counts.systematic) {
-    head.appendChild(el("div", {
-      class: "notice warn",
-      text: `本章有 ${chapter.counts.systematic} 道题的答案待复核，暂按原题库答案判分。`,
-    }));
-  }
   container.appendChild(head);
 
   const groups = [
@@ -512,7 +501,7 @@ async function renderChapter(chapterId) {
   if (uncovered.length) {
     const card = el("div", { class: "card" });
     card.appendChild(el("h2", { text: `没有对应题的知识点（${uncovered.length}）` }));
-    card.appendChild(el("p", { class: "sub", text: "当前映射尚未给这些笔记小节关联题目；这不等于已逐题证明上游没有相关题。后续审核可补充关联，暂不自动造题。" }));
+    card.appendChild(el("p", { class: "sub", text: "以下笔记小节在当前题库中暂无对应题目。" }));
     const wrap = el("div", { class: "topic-list" });
     uncovered.slice(0, 40).forEach((topic) => wrap.appendChild(el("span", { class: "badge", text: topic.title })));
     if (uncovered.length > 40) wrap.appendChild(el("span", { class: "badge", text: `……另有 ${uncovered.length - 40} 个` }));
@@ -676,6 +665,8 @@ async function renderQuestion(id, isCurrent = () => true, filters = {}) {
     questions: chapterQuestions,
     completed,
     currentId: question.id,
+    currentQuestion: question,
+    topics: state.topics,
   });
   const questionCard = buildCard(withEffectiveTier(question, completed), {
     topics: state.topics,
@@ -799,10 +790,12 @@ function renderFavorites(params = {}) {
     const numbers = questionNumbers(state.index.questions, completedChapters(state.meta));
     const ul = el("ul", { class: "qlist" });
     entries.forEach((entry) => {
+      const notes = storage.getQuestionNotes(entry.id);
       const row = el("div", { class: "qitem" });
       row.appendChild(el("span", { class: "no", text: "第" + numbers.get(entry.id) + "题" }));
       row.appendChild(el("a", { class: "txt", href: questionHash(entry.id, { from: "favorites", ch: chapterId }), text: entry.stem }));
       const meta = el("span", { class: "meta" });
+      if (notes.length) meta.appendChild(el("span", { class: "badge core", text: `知识点 ${notes.length}` }));
       meta.appendChild(el("a", { class: "badge", href: "#/ch/" + encodeURIComponent(entry.ch), text: chapterTitleOf(entry.ch) }));
       const remove = el("button", { class: "btn small ghost", type: "button", text: "取消收藏" });
       remove.addEventListener("click", () => {
@@ -812,7 +805,29 @@ function renderFavorites(params = {}) {
       });
       meta.appendChild(remove);
       row.appendChild(meta);
-      ul.appendChild(el("li", null, [row]));
+      const children = [row];
+      if (notes.length) {
+        const notesUl = el("ul", { class: "fav-notes" });
+        notes.forEach((item) => {
+          const del = el("button", {
+            type: "button",
+            class: "btn ghost small fav-note-del",
+            text: "删除",
+            "aria-label": "删除此条知识点",
+          });
+          del.addEventListener("click", () => {
+            storage.removeQuestionNote(entry.id, item.id);
+            renderFavorites(params);
+            showToast("已删除该条知识点");
+          });
+          notesUl.appendChild(el("li", { class: "fav-note-item" }, [
+            el("span", { class: "fav-note-text", text: item.text }),
+            del,
+          ]));
+        });
+        children.push(notesUl);
+      }
+      ul.appendChild(el("li", null, children));
     });
     card.appendChild(ul);
   }
@@ -860,10 +875,14 @@ function renderSettings() {
   form.appendChild(el("h2", { text: "GitHub私有进度同步" }));
   const repository = field(form, "私有数据仓库", config.syncRepository || "dou307/os-exercises-progress");
   const credential = field(form, "此设备的GitHub令牌", "", { type: "password", autocomplete: "off",
-    placeholder: getToken() ? "当前会话已连接，留空保留" : "仅此私有仓库的Contents读写权限" });
+    placeholder: getToken() ? "已保存令牌，留空保留" : "仅此私有仓库的Contents读写权限" });
   form.appendChild(el("a", { href: "https://github.com/settings/personal-access-tokens/new", target: "_blank", rel: "noopener noreferrer",
     text: "在GitHub创建仅授权该私有仓库的令牌" }));
-  form.appendChild(el("p", { class: "sub", text: "令牌仅保存在当前标签页会话，不进入公开源码、导出备份或进度仓库。关闭会话后需重新连接；请勿在聊天中发送令牌。" }));
+  form.appendChild(el("p", { class: "sub", text: "令牌默认保存在本机浏览器，不进入公开源码、导出备份或进度仓库；如在公共设备使用可勾选下方“仅本次会话”。" }));
+  const sessionTokenLabel = el("label", { class: "setting-field" });
+  const sessionTokenCheck = el("input", { type: "checkbox" }); sessionTokenCheck.checked = Boolean(config.syncTokenSessionOnly);
+  sessionTokenLabel.appendChild(sessionTokenCheck); sessionTokenLabel.appendChild(el("span", { text: "仅本次会话保存令牌（关闭标签页后清除）" }));
+  form.appendChild(sessionTokenLabel);
   const autoLabel = el("label", { class: "setting-field" });
   const auto = el("input", { type: "checkbox" }); auto.checked = Boolean(config.syncAuto);
   autoLabel.appendChild(auto); autoLabel.appendChild(el("span", { text: "连接后自动同步（作答后及重新进入页面时）" })); form.appendChild(autoLabel);
@@ -875,26 +894,65 @@ function renderSettings() {
   const disconnect = el("button", { type: "button", class: "btn ghost", text: "断开本次连接" });
   disconnect.addEventListener("click", () => {
     setToken(""); saveSettings({ syncAuto: false }); auto.checked = false;
+    credential.placeholder = "仅此私有仓库的Contents读写权限";
     result.textContent = "已断开，本机学习记录保留";
   });
   actions.appendChild(disconnect); form.appendChild(actions);
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (!/^[\w.-]+\/[\w.-]+$/.test(repository.value.trim())) { result.textContent = "仓库格式应为 账号/仓库名"; return; }
-    if (credential.value.trim()) setToken(credential.value);
+    const sessionOnly = sessionTokenCheck.checked;
+    saveSettings({ syncRepository: repository.value.trim(), syncAuto: auto.checked, syncTokenSessionOnly: sessionOnly });
+    if (credential.value.trim()) setToken(credential.value, sessionOnly);
+    else if (getToken()) setToken(getToken(), sessionOnly);
     credential.value = "";
-    saveSettings({ syncRepository: repository.value.trim(), syncAuto: auto.checked });
+    credential.placeholder = getToken() ? "已保存令牌，留空保留" : "仅此私有仓库的Contents读写权限";
     connect.disabled = true;
     try { await syncNow(); } catch { /* 具体失败由同步状态区显示 */ }
     finally { connect.disabled = false; }
   });
   container.appendChild(form);
-  const device = el("div", { class: "card" });
-  device.appendChild(el("h2", { text: "本设备检查" }));
-  device.appendChild(el("p", { text: "本地存储：" + (storage.isPersistent() ? "可用" : "仅本页内存")
-    + "；屏幕宽度：" + innerWidth + "px；安全连接：" + (isSecureContext ? "是" : "否") }));
-  device.appendChild(el("p", { class: "sub", text: "安卓、iPhone和电脑均可使用。自动化窄屏或WebKit检查不等同真实手机/Safari验收；实际点击、Obsidian打开和系统文件选择须在对应设备确认。" }));
-  container.appendChild(device);
+
+  const aiCard = el("form", { class: "card" });
+  aiCard.appendChild(el("h2", { text: "AI 快捷讲解接口（OpenAI 兼容）" }));
+  const aiCfg = getAiConfig();
+  const aiBase = field(aiCard, "接口地址（Base URL）", aiCfg.baseUrl, { type: "url", placeholder: "例如 https://api.deepseek.com/v1" });
+  const aiModel = field(aiCard, "模型名称", aiCfg.model, { placeholder: "例如 deepseek-chat" });
+  const aiKeyInput = field(aiCard, "API Key", "", { type: "password", autocomplete: "off",
+    placeholder: aiCfg.apiKey ? "已保存 Key，留空保留" : "本地 Ollama 等无鉴权接口可留空" });
+  aiCard.appendChild(el("p", { class: "sub", text: "API Key 默认保存在本机浏览器，不进入公开源码、导出备份或 GitHub 同步仓库。接口需支持浏览器跨域（CORS）。" }));
+  const aiSessionLabel = el("label", { class: "setting-field" });
+  const aiSessionCheck = el("input", { type: "checkbox" }); aiSessionCheck.checked = aiCfg.sessionOnly;
+  aiSessionLabel.appendChild(aiSessionCheck); aiSessionLabel.appendChild(el("span", { text: "仅本次会话保存 API Key（关闭标签页后清除）" }));
+  aiCard.appendChild(aiSessionLabel);
+  const aiStatus = el("p", { id: "aiConfigStatus", role: "status", class: "notice",
+    text: aiCfg.baseUrl && aiCfg.model ? `已配置模型：${aiCfg.model}` : "尚未配置 AI 接口" });
+  aiCard.appendChild(aiStatus);
+  const aiActions = el("div", { class: "actions" });
+  aiActions.appendChild(el("button", { type: "submit", class: "btn primary", text: "保存 AI 配置" }));
+  const clearAiBtn = el("button", { type: "button", class: "btn ghost", text: "清除 Key" });
+  clearAiBtn.addEventListener("click", () => {
+    setAiKey("");
+    aiKeyInput.value = "";
+    aiKeyInput.placeholder = "本地 Ollama 等无鉴权接口可留空";
+    aiStatus.textContent = "已清除本地保存的 API Key";
+  });
+  aiActions.appendChild(clearAiBtn);
+  aiCard.appendChild(aiActions);
+  aiCard.addEventListener("submit", event => {
+    event.preventDefault();
+    const baseUrl = aiBase.value.trim();
+    const model = aiModel.value.trim();
+    const sessionOnly = aiSessionCheck.checked;
+    saveSettings({ aiBaseUrl: baseUrl, aiModel: model, aiKeySessionOnly: sessionOnly });
+    if (aiKeyInput.value.trim()) setAiKey(aiKeyInput.value, sessionOnly);
+    else if (getAiKey()) setAiKey(getAiKey(), sessionOnly);
+    aiKeyInput.value = "";
+    aiKeyInput.placeholder = getAiKey() ? "已保存 Key，留空保留" : "本地 Ollama 等无鉴权接口可留空";
+    aiStatus.textContent = baseUrl && model ? `已保存配置：${model}` : "已保存（请补充接口地址与模型名）";
+    showToast("AI 配置已保存");
+  });
+  container.appendChild(aiCard);
 }
 
 function filterChip(href, text, active, count) {
@@ -912,10 +970,9 @@ function renderSource() {
   const card = el("div", { class: "card" });
   card.appendChild(el("div", { class: "crumbs", html: '<a href="#/">首页</a> / 原题库' }));
   card.appendChild(el("h1", { text: "原题库（完整阅读）" }));
-  card.appendChild(el("p", { class: "notice warn", text: "上游135张讲义截图已逐张检查，其中部分原图边缘有裁切。原题库仍保留原图；涉及缺图、截断或原答案争议时，请以练习室审核备注为准，不依据残图猜数据。真题年份仍为来源标注，不代表官方认证。" }));
   card.appendChild(el("p", {
     class: "sub",
-    text: "这是上游快照的原页面，保留原有导航、搜索与作答脚本。练习记录与本项目互不影响。",
+    text: "原题库页面公式已本地化，作答记录与练习室互不干扰；部分原图边缘存在裁切，有争议时以练习室解析为准。",
   }));
   const ul = el("ul", { class: "qlist" });
   const chapters = [
@@ -935,10 +992,6 @@ function renderSource() {
     ul.appendChild(li);
   });
   card.appendChild(ul);
-  card.appendChild(el("div", {
-    class: "notice",
-    text: "公式已改为本站自带的本地 KaTeX 资源，断网也能渲染；原站自带的作答脚本仍可正常使用，但它把记录写在原站的键下，与练习室的记录互不相通。",
-  }));
   container.appendChild(card);
 }
 

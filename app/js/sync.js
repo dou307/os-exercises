@@ -56,7 +56,7 @@ function endpoint() {
 }
 
 async function perform() {
-  if (!getToken()) throw new Error("请在设置中连接GitHub，令牌仅用于当前标签页会话");
+  if (!getToken()) throw new Error("请在设置中连接 GitHub");
   const root = endpoint();
   // 每次实际同步检查私有属性，防止用户把学习记录写到公开题库仓库。
   const repository = await request(root);
@@ -95,6 +95,7 @@ async function perform() {
       pending = beforeUpload !== revision; return;
     }
     if (!remote && !Object.keys(data.answers).length && !Object.keys(data.favorites).length
+      && !Object.keys(data.savedNotes || {}).length && !Object.keys(data.dailyActivity || {}).length
       && !Object.keys(data.drafts).length && !data.completedChapters.length
       && !Object.keys(data.draftChanges).length && !Object.keys(data.chapterChanges).length) {
       pending = false; return;

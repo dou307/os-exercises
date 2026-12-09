@@ -1,9 +1,10 @@
-/** 当前大题所属章节的题目目录。只负责展示与导航，不改写作答记录。 */
+/** 右侧栏：上方为可折叠/可滚动本章题目目录，下方为极简 AI 快捷讲解窗口。 */
 
 import * as storage from "./storage.js";
 import { questionGroup, questionNumbers } from "./numbering.js";
 import { questionHash } from "./router.js";
 import { SCOPE_TEXT } from "./tiers.js";
+import { mountAiPanel } from "./ai-panel.js";
 
 const GROUPS = [
   { key: "core", label: SCOPE_TEXT.core },
@@ -39,13 +40,13 @@ function setDrawer(open) {
   document.getElementById("tocToggle")?.setAttribute("aria-expanded", String(open));
 }
 
-function scrollCurrentIntoView(host, active) {
-  if (!active) return;
+function scrollCurrentIntoView(container, active) {
+  if (!container || !active) return;
   requestAnimationFrame(() => {
-    const hostBox = host.getBoundingClientRect();
+    const hostBox = container.getBoundingClientRect();
     const activeBox = active.getBoundingClientRect();
-    const offset = activeBox.top - hostBox.top - (host.clientHeight - activeBox.height) / 2;
-    host.scrollTop = Math.max(0, host.scrollTop + offset);
+    const offset = activeBox.top - hostBox.top - (container.clientHeight - activeBox.height) / 2;
+    container.scrollTop = Math.max(0, container.scrollTop + offset);
   });
 }
 
@@ -56,6 +57,7 @@ export function hideChapterQuestionToc() {
     host._dispose();
     host._dispose = null;
   }
+  delete host.dataset.railTab;
   host.replaceChildren();
   host.hidden = true;
   document.body.classList.remove("question-toc-open");
@@ -63,9 +65,9 @@ export function hideChapterQuestionToc() {
 }
 
 /**
- * @param {{chapterId: string, chapterTitle: string, questions: object[], completed: Set<string>, currentId: string}} options
+ * @param {{chapterId: string, chapterTitle: string, questions: object[], completed: Set<string>, currentId: string, currentQuestion?: object, topics?: Map}} options
  */
-export function showChapterQuestionToc({ chapterId, chapterTitle, questions, completed, currentId }) {
+export function showChapterQuestionToc({ chapterId, chapterTitle, questions, completed, currentId, currentQuestion, topics }) {
   const host = document.getElementById("questionToc");
   if (!host) return;
   if (host._dispose) {
@@ -74,6 +76,7 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
   }
 
   host.hidden = false;
+  host.dataset.railTab = "toc";
   host.replaceChildren();
   document.body.classList.add("question-toc-open");
   setDrawer(false);
@@ -85,12 +88,38 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
     if (grouped.has(group)) grouped.get(group).push(question);
   });
 
+  // 窄屏（<=1180px）抽屉顶部 Tab 切换
+  const tabs = el("div", { class: "rail-tabs", role: "tablist", "aria-label": "右侧工具切换" });
+  const tocTab = el("button", { type: "button", class: "rail-tab", role: "tab", "aria-selected": "true", "data-tab": "toc", text: "题目目录" });
+  const aiTab = el("button", { type: "button", class: "rail-tab", role: "tab", "aria-selected": "false", "data-tab": "ai", text: "AI 讲解" });
+  const switchTab = (next) => {
+    host.dataset.railTab = next;
+    tocTab.setAttribute("aria-selected", String(next === "toc"));
+    aiTab.setAttribute("aria-selected", String(next === "ai"));
+  };
+  tocTab.addEventListener("click", () => switchTab("toc"));
+  aiTab.addEventListener("click", () => switchTab("ai"));
+  tabs.append(tocTab, aiTab);
+  host.appendChild(tabs);
+
+  // 上方：可折叠/可滚动题目目录
+  const tocPane = el("section", { class: "toc-pane", "aria-label": "本章题目目录" });
   const head = el("header", { class: "question-toc-head" });
-  head.appendChild(el("h2", { text: "本章题目目录" }));
+  const titleRow = el("div", { class: "question-toc-title-row" });
+  titleRow.appendChild(el("h2", { text: "本章题目目录" }));
+  const collapseBtn = el("button", {
+    type: "button",
+    class: "btn ghost small toc-collapse-btn",
+    text: "收起",
+    "aria-expanded": "true",
+    "aria-label": "收起或展开本章题目目录",
+  });
+  titleRow.appendChild(collapseBtn);
+  head.appendChild(titleRow);
   head.appendChild(el("p", { class: "question-toc-chapter", text: chapterTitle }));
   const progress = el("p", { class: "question-toc-progress" });
   head.appendChild(progress);
-  host.appendChild(head);
+  tocPane.appendChild(head);
 
   const body = el("div", { class: "question-toc-body" });
   const links = [];
@@ -117,7 +146,21 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
     section.appendChild(grid);
     body.appendChild(section);
   });
-  host.appendChild(body);
+  tocPane.appendChild(body);
+  host.appendChild(tocPane);
+
+  collapseBtn.addEventListener("click", () => {
+    const collapsed = tocPane.classList.toggle("is-collapsed");
+    collapseBtn.textContent = collapsed ? "展开" : "收起";
+    collapseBtn.setAttribute("aria-expanded", String(!collapsed));
+  });
+
+  // 下方：AI 快捷讲解面板
+  const aiPane = el("section", { class: "ai-pane", "aria-label": "AI 快捷讲解" });
+  host.appendChild(aiPane);
+  const disposeAi = currentQuestion
+    ? mountAiPanel(aiPane, { question: currentQuestion, topics })
+    : () => {};
 
   const update = () => {
     const answered = questions.filter((question) => {
@@ -136,8 +179,11 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
 
   const changed = () => update();
   window.addEventListener("os-exercises:changed", changed);
-  host._dispose = () => window.removeEventListener("os-exercises:changed", changed);
+  host._dispose = () => {
+    window.removeEventListener("os-exercises:changed", changed);
+    disposeAi();
+  };
 
-  const active = host.querySelector('[aria-current="page"]');
-  scrollCurrentIntoView(host, active);
+  const active = body.querySelector('[aria-current="page"]');
+  scrollCurrentIntoView(body, active);
 }
