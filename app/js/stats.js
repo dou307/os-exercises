@@ -1,8 +1,11 @@
-/** 学习统计面板（#/stats）：总览、章节进度、作答日历、考试记录。 */
+/** 学习统计面板（#/stats）：顶部总览指标 + 24 周作答热力图、章节进度、考试记录。 */
 
 import * as storage from "./storage.js";
 
 const HISTORY_KEY = "os-exercises:exam-history:v1";
+const HEATMAP_WEEKS = 24;
+const WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"];
+const MS_PER_DAY = 86400000;
 
 function el(tag, attrs, children) {
   const node = document.createElement(tag);
@@ -19,9 +22,11 @@ function el(tag, attrs, children) {
   return node;
 }
 
-function statBox(value, label) {
-  return el("div", { class: "stat" }, [
-    el("b", { text: String(value) }),
+function statBox(value, label, { tone = "", unit = "" } = {}) {
+  const valNode = el("b", { text: String(value) });
+  if (unit) valNode.appendChild(el("small", { text: unit }));
+  return el("div", { class: `stat${tone ? ` is-${tone}` : ""}` }, [
+    valNode,
     el("span", { text: label }),
   ]);
 }
@@ -37,6 +42,11 @@ function addDays(base, delta) {
   const d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
   d.setDate(d.getDate() + delta);
   return d;
+}
+
+function utcDayNumber(dateKey) {
+  const [y, m, d] = dateKey.split("-").map(Number);
+  return Math.round(Date.UTC(y, m - 1, d) / MS_PER_DAY);
 }
 
 function buildDayCounts() {
@@ -74,12 +84,222 @@ function calcStreak(dayCounts) {
   return streak;
 }
 
+function calcLongestStreak(dayCounts) {
+  const days = [];
+  dayCounts.forEach((count, key) => {
+    if (count > 0 && /^\d{4}-\d{2}-\d{2}$/.test(key)) {
+      days.push(utcDayNumber(key));
+    }
+  });
+  if (!days.length) return 0;
+  days.sort((a, b) => a - b);
+  let longest = 1;
+  let run = 1;
+  for (let i = 1; i < days.length; i++) {
+    if (days[i] === days[i - 1]) continue;
+    if (days[i] === days[i - 1] + 1) {
+      run += 1;
+      if (run > longest) longest = run;
+    } else {
+      run = 1;
+    }
+  }
+  return longest;
+}
+
 function heatLevel(count) {
   if (!count) return "0";
   if (count <= 2) return "1";
   if (count <= 5) return "2";
   if (count <= 9) return "3";
   return "4";
+}
+
+function formatMonthLabel(date) {
+  const m = date.getMonth() + 1;
+  if (m === 1) return `${String(date.getFullYear()).slice(-2)}年1月`;
+  return `${m}月`;
+}
+
+function computeMonthLabels(startDay, todayEnd, weeks) {
+  const transitions = [];
+  for (let col = 0; col < weeks; col++) {
+    for (let row = 0; row < 7; row++) {
+      const day = addDays(startDay, col * 7 + row);
+      if (day > todayEnd) break;
+      if (day.getDate() === 1) {
+        transitions.push({ col, text: formatMonthLabel(day) });
+        break;
+      }
+    }
+  }
+  const labels = [];
+  const firstTransition = transitions[0];
+  if (!firstTransition || firstTransition.col >= 3) {
+    labels.push({ col: 0, text: formatMonthLabel(startDay) });
+  }
+  transitions.forEach((item) => {
+    const prev = labels[labels.length - 1];
+    if (!prev || item.col - prev.col >= 3) {
+      labels.push(item);
+    }
+  });
+  return labels;
+}
+
+function buildHeatmapPanel(dayCounts) {
+  const today = new Date();
+  const todayEnd = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const todayKey = localDateKey(todayEnd);
+  const todayDow = (todayEnd.getDay() + 6) % 7;
+  const startDay = addDays(todayEnd, -(todayDow + (HEATMAP_WEEKS - 1) * 7));
+
+  let totalInRange = 0;
+  let activeDays = 0;
+  const todayCount = dayCounts.get(todayKey) || 0;
+  const longestStreak = calcLongestStreak(dayCounts);
+
+  const heatmap = el("div", { class: "heatmap", role: "group", "aria-label": "近 24 周每日作答热力图" });
+
+  for (let col = 0; col < HEATMAP_WEEKS; col++) {
+    for (let row = 0; row < 7; row++) {
+      const day = addDays(startDay, col * 7 + row);
+      if (day > todayEnd) {
+        heatmap.appendChild(el("span", { class: "heat-cell-pad", "aria-hidden": "true" }));
+        continue;
+      }
+      const key = localDateKey(day);
+      const count = dayCounts.get(key) || 0;
+      totalInRange += count;
+      if (count > 0) activeDays += 1;
+      const weekday = WEEKDAYS[row];
+      const summary = `${key} 周${weekday} · ${count > 0 ? `作答 ${count} 次` : "暂无作答"}`;
+      heatmap.appendChild(el("button", {
+        type: "button",
+        class: "heat-cell",
+        "data-date": key,
+        "data-count": String(count),
+        "data-level": heatLevel(count),
+        "data-weekday": weekday,
+        "data-today": key === todayKey ? "true" : false,
+        "aria-label": summary,
+      }));
+    }
+  }
+
+  const panel = el("section", { class: "heatmap-panel", "aria-label": "近 24 周作答热力图" });
+
+  const head = el("div", { class: "heatmap-head" }, [
+    el("div", { class: "heatmap-title-wrap" }, [
+      el("h2", { class: "heatmap-title", text: "作答热力图" }),
+      el("span", { class: "badge", text: `近 ${HEATMAP_WEEKS} 周` }),
+    ]),
+    el("div", { class: "heatmap-kpis" }, [
+      el("span", { class: "heatmap-kpi", text: `总计 ${totalInRange} 次` }),
+      el("span", { class: "heatmap-kpi", text: `活跃 ${activeDays} 天` }),
+      el("span", { class: `heatmap-kpi${todayCount > 0 ? " is-active" : ""}`, text: `今日 ${todayCount} 次` }),
+      el("span", { class: "heatmap-kpi", text: `最长连续 ${longestStreak} 天` }),
+    ]),
+  ]);
+
+  const monthsRow = el("div", { class: "heatmap-months", "aria-hidden": "true" });
+  computeMonthLabels(startDay, todayEnd, HEATMAP_WEEKS).forEach(({ col, text }) => {
+    const label = el("span", { text });
+    label.style.gridColumn = String(col + 1);
+    monthsRow.appendChild(label);
+  });
+
+  const weekdaysCol = el("div", { class: "heatmap-weekdays", "aria-hidden": "true" }, [
+    el("span", { text: "一" }),
+    el("span", {}),
+    el("span", { text: "三" }),
+    el("span", {}),
+    el("span", { text: "五" }),
+    el("span", {}),
+    el("span", { text: "日" }),
+  ]);
+
+  const cal = el("div", { class: "heatmap-cal" }, [
+    el("div", { class: "heatmap-months-wrap" }, [
+      el("span", { class: "heatmap-corner", "aria-hidden": "true" }),
+      monthsRow,
+    ]),
+    el("div", { class: "heatmap-grid-wrap" }, [weekdaysCol, heatmap]),
+  ]);
+
+  const scrollEl = el("div", { class: "heatmap-scroll" }, [cal]);
+
+  const legend = el("div", { class: "heatmap-legend", "aria-label": "作答次数图例" }, [
+    el("span", { text: "少" }),
+    el("i", { class: "heat-legend-swatch", "data-level": "0" }),
+    el("i", { class: "heat-legend-swatch", "data-level": "1" }),
+    el("i", { class: "heat-legend-swatch", "data-level": "2" }),
+    el("i", { class: "heat-legend-swatch", "data-level": "3" }),
+    el("i", { class: "heat-legend-swatch", "data-level": "4" }),
+    el("span", { text: "多" }),
+  ]);
+
+  const foot = el("div", { class: "heatmap-foot" }, [
+    el("span", { class: "heatmap-hint", text: "悬停或点击格子查看当日作答" }),
+    legend,
+  ]);
+
+  const tooltip = el("div", { class: "heatmap-tooltip", role: "status", hidden: true });
+
+  const showTip = (cell) => {
+    const date = cell.dataset.date || "";
+    const weekday = cell.dataset.weekday || "";
+    const count = Number(cell.dataset.count || 0);
+    tooltip.textContent = `${date} 周${weekday} · ${count > 0 ? `作答 ${count} 次` : "暂无作答"}`;
+    tooltip.hidden = false;
+
+    const panelRect = panel.getBoundingClientRect();
+    const cellRect = cell.getBoundingClientRect();
+    const rawCenter = cellRect.left - panelRect.left + cellRect.width / 2;
+    const tipWidth = tooltip.offsetWidth || 140;
+    const minLeft = tipWidth / 2 + 8;
+    const maxLeft = Math.max(minLeft, panelRect.width - tipWidth / 2 - 8);
+    const clampedLeft = Math.min(maxLeft, Math.max(minLeft, rawCenter));
+    const topPos = cellRect.top - panelRect.top - 8;
+
+    if (topPos < 34) {
+      tooltip.dataset.placement = "bottom";
+      tooltip.style.top = `${cellRect.bottom - panelRect.top + 8}px`;
+    } else {
+      tooltip.dataset.placement = "top";
+      tooltip.style.top = `${topPos}px`;
+    }
+    tooltip.style.left = `${clampedLeft}px`;
+  };
+
+  const hideTip = () => {
+    tooltip.hidden = true;
+  };
+
+  heatmap.addEventListener("mouseover", (e) => {
+    const cell = e.target.closest(".heat-cell");
+    if (cell) showTip(cell);
+  });
+  heatmap.addEventListener("focusin", (e) => {
+    const cell = e.target.closest(".heat-cell");
+    if (cell) showTip(cell);
+  });
+  heatmap.addEventListener("click", (e) => {
+    const cell = e.target.closest(".heat-cell");
+    if (cell) showTip(cell);
+  });
+  heatmap.addEventListener("mouseleave", hideTip);
+  heatmap.addEventListener("focusout", (e) => {
+    if (!heatmap.contains(e.relatedTarget)) hideTip();
+  });
+
+  panel.append(head, scrollEl, foot, tooltip);
+
+  requestAnimationFrame(() => {
+    scrollEl.scrollLeft = scrollEl.scrollWidth;
+  });
+
+  return panel;
 }
 
 function formatTime(iso) {
@@ -105,23 +325,30 @@ export function renderStats(main, { meta, index }) {
   const scoredTotal = stats.correct + stats.wrong;
   const accuracy = scoredTotal > 0 ? `${Math.round((stats.correct / scoredTotal) * 100)}%` : "—";
 
-  // 1. 总览卡片
-  const overview = el("div", { class: "card" });
-  overview.appendChild(el("h1", { text: "学习统计" }));
-  overview.appendChild(el("p", {
-    class: "sub",
-    text: `基于本机保存的 ${meta.counts.total} 道题作答记录汇总。`,
-  }));
-  const row = el("div", { class: "stat-row" }, [
+  // 1. 顶部总览与作答热力图（左：2×3 指标；右：近 24 周热力图）
+  const hero = el("div", { class: "card stats-hero" });
+  hero.appendChild(el("div", { class: "stats-hero-head" }, [
+    el("h1", { text: "学习统计" }),
+    el("p", {
+      class: "sub",
+      text: `基于本机保存的 ${meta.counts.total} 道题作答记录汇总。`,
+    }),
+  ]));
+
+  const metricsGrid = el("div", { class: "stats-metrics-grid" }, [
     statBox(stats.answered, "已作答"),
-    statBox(stats.correct, "答对"),
-    statBox(stats.wrong, "答错"),
-    statBox(accuracy, "自动判分正确率"),
+    statBox(stats.correct, "答对", { tone: "ok" }),
+    statBox(stats.wrong, "答错", { tone: stats.wrong > 0 ? "bad" : "" }),
+    statBox(accuracy, "自动判分正确率", { tone: "accent" }),
     statBox(storage.favoriteIds().length, "收藏数"),
-    statBox(streak, "连续学习天数"),
+    statBox(streak, "连续学习天数", { unit: "天" }),
   ]);
-  overview.appendChild(row);
-  main.appendChild(overview);
+
+  hero.appendChild(el("div", { class: "stats-hero-body" }, [
+    metricsGrid,
+    buildHeatmapPanel(dayCounts),
+  ]));
+  main.appendChild(hero);
 
   // 2. 章节进度卡片
   const byChapter = new Map();
@@ -175,25 +402,7 @@ export function renderStats(main, { meta, index }) {
   chCard.appendChild(chList);
   main.appendChild(chCard);
 
-  // 3. 最近 12 周作答日历（84 格）
-  const calCard = el("div", { class: "card" });
-  calCard.appendChild(el("h2", { text: "最近 12 周作答热力图" }));
-  const heatmap = el("div", { class: "heatmap", role: "img", "aria-label": "最近 12 周每日作答热力图" });
-  const today = new Date();
-  for (let offset = 83; offset >= 0; offset--) {
-    const day = addDays(today, -offset);
-    const key = localDateKey(day);
-    const count = dayCounts.get(key) || 0;
-    heatmap.appendChild(el("span", {
-      class: "heat-cell",
-      "data-level": heatLevel(count),
-      title: `${key}：${count} 次`,
-    }));
-  }
-  calCard.appendChild(heatmap);
-  main.appendChild(calCard);
-
-  // 4. 考试记录卡片
+  // 3. 考试记录卡片
   const historyCard = el("div", { class: "card" });
   historyCard.appendChild(el("h2", { text: "模拟考试记录" }));
   let history = [];

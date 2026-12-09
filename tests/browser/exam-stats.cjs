@@ -54,11 +54,56 @@ async function runViewport(browser, viewport) {
   const answered = await page.evaluate(() => window.__osExercises.storage.stats().answered);
   assert.ok(answered >= 3, `expected answered >= 3, got: ${answered}`);
 
-  // 5. 打开 #/stats 检查热力图、考试记录与第 1 章进度
+  // 5. 打开 #/stats 检查顶部总览双栏布局、热力图、考试记录与第 1 章进度
   await page.goto(base + "#/stats", { waitUntil: "networkidle" });
   await page.locator("main h1").waitFor();
   await checkNoOverflow("stats");
-  assert.equal(await page.locator(".heat-cell").count(), 84);
+
+  const statsLayout = await page.evaluate((isDesktop) => {
+    const firstCard = document.querySelector("main > .card");
+    const hero = document.querySelector(".stats-hero");
+    const grid = document.querySelector(".stats-metrics-grid");
+    const panel = document.querySelector(".heatmap-panel");
+    const stats = Array.from(document.querySelectorAll(".stats-metrics-grid .stat"));
+    const tops = stats.map((el) => Math.round(el.getBoundingClientRect().top));
+    const rowCounts = new Map();
+    tops.forEach((t) => rowCounts.set(t, (rowCounts.get(t) || 0) + 1));
+    return {
+      firstIsHero: firstCard === hero,
+      hasGrid: Boolean(grid),
+      hasPanel: Boolean(panel),
+      statCount: stats.length,
+      rowSizes: Array.from(rowCounts.values()),
+      gridRight: grid ? grid.getBoundingClientRect().right : 0,
+      panelLeft: panel ? panel.getBoundingClientRect().left : 0,
+      cellCount: document.querySelectorAll(".heatmap .heat-cell").length,
+      monthCount: document.querySelectorAll(".heatmap-months span").length,
+      hasWeekdays: Boolean(document.querySelector(".heatmap-weekdays")),
+      swatchCount: document.querySelectorAll(".heat-legend-swatch").length,
+      isDesktop,
+    };
+  }, viewport.width >= 1200);
+
+  assert.equal(statsLayout.firstIsHero, true, "stats-hero should be the top card");
+  assert.equal(statsLayout.hasGrid, true);
+  assert.equal(statsLayout.hasPanel, true);
+  assert.equal(statsLayout.statCount, 6);
+  if (statsLayout.isDesktop) {
+    assert.deepEqual(statsLayout.rowSizes, [3, 3], `expected 2 rows of 3 stats, got ${JSON.stringify(statsLayout.rowSizes)}`);
+    assert.ok(statsLayout.panelLeft >= statsLayout.gridRight - 2, `heatmap panel (${statsLayout.panelLeft}) should be right of metrics (${statsLayout.gridRight})`);
+  }
+  assert.ok(statsLayout.cellCount >= 162 && statsLayout.cellCount <= 168, `expected 162..168 heat cells, got ${statsLayout.cellCount}`);
+  assert.ok(statsLayout.monthCount >= 4, `expected >= 4 month labels, got ${statsLayout.monthCount}`);
+  assert.equal(statsLayout.hasWeekdays, true);
+  assert.equal(statsLayout.swatchCount, 5);
+
+  const todayCell = page.locator('.heat-cell[data-today="true"]');
+  await todayCell.hover();
+  const tip = page.locator(".heatmap-tooltip");
+  await tip.waitFor({ state: "visible" });
+  const tipText = await tip.innerText();
+  assert.ok(tipText.includes("作答"), `expected tooltip text with 作答, got: ${tipText}`);
+
   assert.ok((await page.locator(".exam-table tbody tr").count()) >= 1);
   const ch1Text = await page.locator('.stat-chapter[data-ch="1"]').innerText();
   const match = ch1Text.match(/已答\s+(\d+)\s*\//);
