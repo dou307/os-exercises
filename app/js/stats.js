@@ -1,5 +1,9 @@
 /** 学习统计面板（#/stats）：顶部总览指标 + 24 周作答热力图、章节进度、考试记录。 */
 
+import { getPrefs } from "./settings.js";
+import { getTopics } from "./questions.js";
+import { notesHash, topicHash } from "./router.js";
+import { headingSlug } from "./markdown.js";
 import * as storage from "./storage.js";
 
 const HISTORY_KEY = "os-exercises:exam-history:v1";
@@ -13,7 +17,6 @@ function el(tag, attrs, children) {
     Object.entries(attrs).forEach(([key, value]) => {
       if (value === undefined || value === null || value === false) return;
       if (key === "class") node.className = value;
-      else if (key === "html") node.innerHTML = value;
       else if (key === "text") node.textContent = value;
       else node.setAttribute(key, value);
     });
@@ -157,6 +160,7 @@ function buildHeatmapPanel(dayCounts) {
   let totalInRange = 0;
   let activeDays = 0;
   const todayCount = dayCounts.get(todayKey) || 0;
+  const { dailyGoal } = getPrefs();
   const longestStreak = calcLongestStreak(dayCounts);
 
   const heatmap = el("div", { class: "heatmap", role: "group", "aria-label": "近 24 周每日作答热力图" });
@@ -197,7 +201,10 @@ function buildHeatmapPanel(dayCounts) {
     el("div", { class: "heatmap-kpis" }, [
       el("span", { class: "heatmap-kpi", text: `总计 ${totalInRange} 次` }),
       el("span", { class: "heatmap-kpi", text: `活跃 ${activeDays} 天` }),
-      el("span", { class: `heatmap-kpi${todayCount > 0 ? " is-active" : ""}`, text: `今日 ${todayCount} 次` }),
+      el("span", {
+        class: `heatmap-kpi${todayCount >= dailyGoal ? " is-active" : ""}`,
+        text: `今日 ${todayCount}/${dailyGoal} 题${todayCount >= dailyGoal ? " ✓" : ""}`,
+      }),
       el("span", { class: "heatmap-kpi", text: `最长连续 ${longestStreak} 天` }),
     ]),
   ]);
@@ -316,7 +323,85 @@ function formatDuration(sec) {
   return m > 0 ? `${m}分${r}秒` : `${r}秒`;
 }
 
-export function renderStats(main, { meta, index }) {
+function weakTopics(questions) {
+  const rows = new Map();
+  for (const q of questions) {
+    const record = storage.getAnswer(q.id);
+    if (!record) continue;
+    for (const id of new Set(q.topics)) {
+      if (!rows.has(id)) rows.set(id, { id, answered: 0, wrong: 0, review: 0, mastered: 0 });
+      const row = rows.get(id);
+      row.answered++;
+      if (record.correct === false) row.wrong++;
+      else if (record.selfAssessment === "review") row.review++;
+      else if (record.correct === true || record.selfAssessment === "got") row.mastered++;
+    }
+  }
+  // 仅查看的题目计入作答量，掌握率只统计有判分或自评的题目。
+  for (const row of rows.values()) {
+    row.misses = row.wrong + row.review;
+    row.rate = row.mastered / (row.mastered + row.misses || 1);
+  }
+  return [...rows.values()].filter((row) => row.misses > 0)
+    .sort((a, b) => b.misses - a.misses || a.rate - b.rate || b.wrong - a.wrong);
+}
+
+function rateTone(rate) {
+  return rate >= 0.8 ? "ok" : rate >= 0.6 ? "warn" : "bad";
+}
+
+async function renderWeakTopics(card, questions, topics) {
+  const head = el("div", { class: "exam-section-head" }, [el("h2", { text: "薄弱知识点诊断" })]);
+  card.appendChild(head);
+  const rows = weakTopics(questions);
+  if (!rows.length) {
+    card.append(
+      el("p", { class: "sub", text: "暂无明显薄弱知识点，去刷几道题或做一套模拟考吧！" }),
+      el("div", { class: "actions" }, [
+        el("a", { class: "btn", href: "#/practice/1?scope=core&i=0", text: "开始练习" }),
+        el("a", { class: "btn ghost", href: "#/exam", text: "模拟考试" }),
+      ]),
+    );
+    return;
+  }
+  head.appendChild(el("a", { class: "btn primary small", href: "#/queue?mode=weak", text: "突击全部薄弱题" }));
+  const hint = el("p", { class: "sub", text: "正在读取知识点…" });
+  card.appendChild(hint);
+  try {
+    topics ??= await getTopics();
+  } catch {
+    hint.textContent = "知识点目录加载失败，请刷新重试。";
+    return;
+  }
+  if (!card.parentNode) return;
+  hint.textContent = "按错题和自评需复习的题数排序，最多显示 12 项。掌握率统计自动判分和已自评的题目。";
+  const list = el("div", { class: "weak-topics-list" });
+  for (const row of rows.filter((item) => topics.has(item.id)).slice(0, 12)) {
+    const topic = topics.get(row.id);
+    const pct = Math.round(row.rate * 100);
+    const item = el("div", { class: "weak-topic-row weak-topic-item", "data-topic": row.id });
+    const info = el("div", { style: "overflow-wrap:anywhere" }, [
+      el("span", { class: "badge", text: `第 ${topic.chapterId} 章` }),
+      el("strong", { class: "weak-topic-title", text: ` ${topic.title}` }),
+      el("div", { class: "weak-topic-sub", text: `错题 ${row.wrong} / 已答 ${row.answered} · 需复习 ${row.review}` }),
+    ]);
+    const meter = el("div", {}, [
+      el("div", { class: "weak-topic-sub", text: `掌握率 ${pct}%` }),
+      el("div", { class: "stat-bar", "aria-hidden": "true" }, [
+        el("i", { style: `width:${pct}%;background:var(--${rateTone(row.rate)})` }),
+      ]),
+    ]);
+    item.append(info, meter, el("div", { class: "weak-topic-actions" }, [
+      el("a", { class: "btn ghost small", text: "看笔记",
+        href: notesHash(topic.chapterId, { section: headingSlug(topic.title), line: topic.noteLine }) }),
+      el("a", { class: "btn small", text: "专项刷题", href: topicHash(topic.id) }),
+    ]));
+    list.appendChild(item);
+  }
+  card.appendChild(list);
+}
+
+export async function renderStats(main, { meta, index, topics } = {}) {
   window.scrollTo(0, 0);
   main.innerHTML = "";
   const stats = storage.stats();
@@ -336,7 +421,7 @@ export function renderStats(main, { meta, index }) {
   ]));
 
   const metricsGrid = el("div", { class: "stats-metrics-grid" }, [
-    statBox(stats.answered, "已作答"),
+    statBox(stats.answered, `已作答 · 覆盖率 ${Math.round(stats.answered * 100 / (meta.counts.total || 1))}%`),
     statBox(stats.correct, "答对", { tone: "ok" }),
     statBox(stats.wrong, "答错", { tone: stats.wrong > 0 ? "bad" : "" }),
     statBox(accuracy, "自动判分正确率", { tone: "accent" }),
@@ -349,6 +434,9 @@ export function renderStats(main, { meta, index }) {
     buildHeatmapPanel(dayCounts),
   ]));
   main.appendChild(hero);
+
+  const weakCard = el("div", { class: "card weak-topics-card" });
+  main.appendChild(weakCard);
 
   // 2. 章节进度卡片
   const byChapter = new Map();
@@ -375,7 +463,6 @@ export function renderStats(main, { meta, index }) {
       if (rec.correct === true) correct += 1;
       else if (rec.correct === false) wrong += 1;
     });
-    const pct = Math.round((answered / ids.length) * 100);
     const chScored = correct + wrong;
     const chAcc = chScored > 0 ? `${Math.round((correct / chScored) * 100)}%` : "—";
     const name = chapter.kind === "supplement" ? `补充 · ${chapter.titleZh}` : `第 ${chapter.id} 章 · ${chapter.titleZh}`;
@@ -383,8 +470,13 @@ export function renderStats(main, { meta, index }) {
     const item = el("div", { class: "stat-chapter", "data-ch": String(chapter.id) });
     item.appendChild(el("a", { class: "stat-ch-name", href: `#/ch/${encodeURIComponent(chapter.id)}`, text: name }));
 
-    const fill = el("i", { style: `width:${pct}%` });
-    const bar = el("span", { class: "stat-bar", "aria-label": `已作答 ${answered}/${ids.length}` }, [fill]);
+    const other = answered - correct - wrong;
+    const bar = el("span", { class: "stat-bar",
+      title: `答对 ${correct} · 答错 ${wrong} · 自评或查看 ${other}` });
+    for (const [kind, count] of [["ok", correct], ["bad", wrong], ["other", other]]) {
+      bar.appendChild(el("i", { class: `stat-bar-${kind}`,
+        style: `width:${count / ids.length * 100}%${kind === "other" ? ";background:#95c5f7" : ""}` }));
+    }
     item.appendChild(bar);
 
     const metaSpan = el("span", { class: "stat-ch-meta" });
@@ -396,6 +488,11 @@ export function renderStats(main, { meta, index }) {
         text: `错题 ${wrong}`,
       }));
     }
+    metaSpan.style.flexWrap = "wrap";
+    metaSpan.append(
+      el("a", { class: "btn ghost small", href: `#/practice/${encodeURIComponent(chapter.id)}?scope=core&i=0`, text: "练" }),
+      el("a", { class: "btn ghost small", href: notesHash(chapter.id), text: "笔记" }),
+    );
     item.appendChild(metaSpan);
     chList.appendChild(item);
   });
@@ -408,7 +505,7 @@ export function renderStats(main, { meta, index }) {
   let history = [];
   try {
     const parsed = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-    if (Array.isArray(parsed)) history = parsed;
+    if (Array.isArray(parsed)) history = parsed.filter((row) => row && typeof row === "object");
   } catch {}
 
   if (!history.length) {
@@ -420,16 +517,22 @@ export function renderStats(main, { meta, index }) {
     table.innerHTML = "<thead><tr><th>时间</th><th>题数</th><th>答对</th><th>正确率</th><th>用时</th></tr></thead><tbody></tbody>";
     const tbody = table.querySelector("tbody");
     recent.forEach((row) => {
-      const rate = row.total ? `${Math.round((row.correct / row.total) * 100)}%` : "—";
+      const ratio = row.total > 0 ? row.correct / row.total : 0;
+      const rate = row.total ? `${Math.round(ratio * 100)}%` : "—";
+      const tone = rateTone(ratio);
       tbody.appendChild(el("tr", {}, [
         el("td", { text: formatTime(row.at) }),
         el("td", { text: String(row.total || 0) }),
         el("td", { text: String(row.correct || 0) }),
-        el("td", { text: rate }),
+        el("td", {}, [el("span", {
+          class: `badge ${tone}`, text: rate,
+          style: tone === "warn" ? "color:var(--warn);background:var(--warn-soft)" : "",
+        })]),
         el("td", { text: formatDuration(row.durationSec) }),
       ]));
     });
     historyCard.appendChild(el("div", { class: "table-wrap" }, [table]));
   }
   main.appendChild(historyCard);
+  await renderWeakTopics(weakCard, index.questions, topics);
 }

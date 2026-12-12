@@ -1,4 +1,4 @@
-/** 极简 hash 路由：#/ 、#/ch/1 、#/practice/1?scope=core&i=0 、#/q/<id> 、#/exam 、#/stats 、#/review 、#/search?q= 、#/source */
+/** 极简 hash 路由：#/ 、#/ch/1 、#/practice/1 、#/q/<id> 、#/notes 、#/topic/<id> 、#/queue 、#/exam 、#/stats 、#/review 、#/favorites 、#/search 、#/source 、#/settings */
 
 export function parseHash(hash) {
   const raw = (hash || window.location.hash || "#/").replace(/^#/, "");
@@ -8,7 +8,15 @@ export function parseHash(hash) {
 
   if (segments.length === 0) return { name: "home", params: {} };
   const [head, ...rest] = segments;
-  if (head === "ch" && rest[0]) return { name: "chapter", params: { chapterId: decodeURIComponent(rest[0]) } };
+  if (head === "ch" && rest[0]) {
+    return {
+      name: "chapter",
+      params: {
+        chapterId: decodeURIComponent(rest[0]),
+        view: query.get("view") || "",
+      },
+    };
+  }
   if (head === "practice" && rest[0]) {
     return {
       name: "practice",
@@ -20,12 +28,66 @@ export function parseHash(hash) {
       },
     };
   }
-  if (head === "q" && rest[0]) return { name: "question", params: {
-    id: decodeURIComponent(rest[0]), type: query.get("type") || "", status: query.get("status") || "",
-    from: query.get("from") || "", ch: query.get("ch") || "", q: query.get("q") || "", tier: query.get("tier") || "",
-  } };
+  if (head === "q" && rest[0]) {
+    return {
+      name: "question",
+      params: {
+        id: decodeURIComponent(rest[0]),
+        type: query.get("type") || "",
+        status: query.get("status") || "",
+        from: query.get("from") || "",
+        ch: query.get("ch") || "",
+        q: query.get("q") || "",
+        tier: query.get("tier") || "",
+      },
+    };
+  }
+  if (head === "notes") {
+    return {
+      name: "notes",
+      params: {
+        chapterId: rest[0] ? decodeURIComponent(rest[0]) : "",
+        section: query.get("section") || "",
+        line: query.get("line") || "",
+        q: query.get("q") || "",
+      },
+    };
+  }
+  if (head === "topic" && rest[0]) {
+    return {
+      name: "topic",
+      params: {
+        topicId: decodeURIComponent(rest[0]),
+        i: query.get("i") || "0",
+        qid: query.get("qid") || "",
+      },
+    };
+  }
+  if (head === "queue") {
+    return {
+      name: "queue",
+      params: {
+        mode: query.get("mode") || "wrong",
+        ch: query.get("ch") || "",
+        type: query.get("type") || "",
+        status: query.get("status") || "",
+        ids: query.get("ids") || "",
+        title: query.get("title") || "",
+        i: query.get("i") || "0",
+        qid: query.get("qid") || "",
+      },
+    };
+  }
   if (head === "review") return { name: "review", params: { ch: query.get("ch") || "" } };
-  if (head === "favorites") return { name: "favorites", params: { ch: query.get("ch") || "" } };
+  if (head === "favorites") {
+    return {
+      name: "favorites",
+      params: {
+        ch: query.get("ch") || "",
+        tab: query.get("tab") || "",
+      },
+    };
+  }
   if (head === "exam") return { name: "exam", params: {} };
   if (head === "stats") return { name: "stats", params: {} };
   if (head === "search") {
@@ -65,4 +127,33 @@ export function buildHash(path, params) {
 export function questionHash(id, params = {}) {
   const { from, ch, q, type, status, tier } = params;
   return buildHash("#/q/" + encodeURIComponent(id), { from, ch, q, type, status, tier });
+}
+
+export function notesHash(chapterId = "", params = {}) {
+  const base = chapterId ? `#/notes/${encodeURIComponent(String(chapterId))}` : "#/notes";
+  return buildHash(base, {
+    section: params.section || "",
+    line: params.line || "",
+    q: params.q || "",
+  });
+}
+
+export function topicHash(topicId, params = {}) {
+  return buildHash(`#/topic/${encodeURIComponent(String(topicId))}`, {
+    i: params.i !== undefined ? String(params.i) : "",
+    qid: params.qid || "",
+  });
+}
+
+export function queueHash(params = {}) {
+  return buildHash("#/queue", {
+    mode: params.mode || "wrong",
+    ch: params.ch || "",
+    type: params.type || "",
+    status: params.status || "",
+    ids: params.ids || "",
+    title: params.title || "",
+    i: params.i !== undefined ? String(params.i) : "",
+    qid: params.qid || "",
+  });
 }

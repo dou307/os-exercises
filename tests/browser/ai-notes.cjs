@@ -44,12 +44,13 @@ const SSE_OPTIONS = [
     const errors = [];
     page.on("pageerror", (err) => errors.push(err.message));
 
-    // 1. 桌面端 1440x900：零配置表单、无输入框、显示 auto/gpt-6-luna
+    // 1. 桌面端 1440x900：零配置表单（无 API Key/URL 输入框）、支持本地笔记联动开关与多轮追问框、显示 auto/gpt-6-luna
     await page.goto(base + "#/q/c1-s1-0-q001", { waitUntil: "networkidle" });
     await page.locator(".qcard[data-qid='c1-s1-0-q001']").waitFor();
     await page.locator(".toc-pane").waitFor({ state: "visible" });
     await page.locator(".ai-pane").waitFor({ state: "visible" });
-    assert.equal(await page.locator(".ai-pane input, .ai-pane textarea").count(), 0);
+    assert.equal(await page.locator('.ai-pane input[type="password"], .ai-pane input[type="url"]').count(), 0);
+    assert.equal(await page.locator(".ai-pane .ai-input").count(), 1);
     assert.equal(await page.locator(".ai-model-badge").innerText(), "auto/gpt-6-luna");
     assert.equal(await page.locator(".ai-actions button", { hasText: "快捷讲解" }).count(), 1);
     assert.equal(await page.locator(".ai-actions button", { hasText: "逐项排错" }).count(), 1);

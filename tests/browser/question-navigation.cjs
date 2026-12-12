@@ -147,13 +147,13 @@ const draft = "c1-s5-0-q001";
 
     await go("#/q/" + draft);
     await cardFor(draft);
-    const answer = page.locator("textarea");
+    const answer = page.locator(".self-answer textarea");
     assert.equal(await answer.inputValue(), "已保存的自答");
     await answer.press("ArrowLeft");
     await cardFor(draft);
     assert.deepEqual(await records(), before);
     await go("#/");
-    await page.getByRole("link", { name: /继续上次的题/ }).click();
+    await page.getByRole("link", { name: /继续上次/ }).click();
     await cardFor(draft);
     assert.equal(await answer.inputValue(), "已保存的自答");
     await page.getByRole("link", { name: "回到章节题单", exact: true }).click();

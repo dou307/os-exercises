@@ -1,10 +1,14 @@
-/** 右侧栏：上方为可折叠/可滚动本章题目目录，下方为极简 AI 快捷讲解窗口。 */
+/** 右侧智慧工作台：上方为可折叠/可筛选本章题目目录，下方为「AI 助手 / Obsidian 笔记」双 Tab（窄屏抽屉为三 Tab）。 */
 
 import * as storage from "./storage.js";
 import { questionGroup, questionNumbers } from "./numbering.js";
 import { questionHash } from "./router.js";
 import { SCOPE_TEXT } from "./tiers.js";
 import { mountAiPanel } from "./ai-panel.js";
+import { mountNotesPane } from "./notes-view.js";
+
+const RAIL_WIDTH_KEY = "os-exercises:rail-width";
+const TOC_COLLAPSED_KEY = "os-exercises:toc-collapsed";
 
 const GROUPS = [
   { key: "core", label: SCOPE_TEXT.core },
@@ -12,6 +16,8 @@ const GROUPS = [
   { key: "supplement", label: SCOPE_TEXT.supplement },
   { key: "disputed", label: "待核对" },
 ];
+
+let activeController = null;
 
 function el(tag, attrs, children) {
   const node = document.createElement(tag);
@@ -50,14 +56,45 @@ function scrollCurrentIntoView(container, active) {
   });
 }
 
+function restoreRailWidth() {
+  try {
+    const saved = Number(localStorage.getItem(RAIL_WIDTH_KEY));
+    if (Number.isFinite(saved) && saved >= 280 && saved <= 620) {
+      document.documentElement.style.setProperty("--rail-width", `${saved}px`);
+    }
+  } catch {}
+}
+
+function readTocCollapsed() {
+  try {
+    return localStorage.getItem(TOC_COLLAPSED_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function writeTocCollapsed(flag) {
+  try {
+    localStorage.setItem(TOC_COLLAPSED_KEY, flag ? "1" : "0");
+  } catch {}
+}
+
+export function openRightPanel(tab = "notes", { topicId = "", askText = "" } = {}) {
+  if (!activeController) return false;
+  activeController.activate(tab, { topicId, askText });
+  return true;
+}
+
 export function hideChapterQuestionToc() {
   const host = document.getElementById("questionToc");
+  activeController = null;
   if (!host) return;
   if (host._dispose) {
     host._dispose();
     host._dispose = null;
   }
   delete host.dataset.railTab;
+  delete host.dataset.workTab;
   host.replaceChildren();
   host.hidden = true;
   document.body.classList.remove("question-toc-open");
@@ -65,9 +102,9 @@ export function hideChapterQuestionToc() {
 }
 
 /**
- * @param {{chapterId: string, chapterTitle: string, questions: object[], completed: Set<string>, currentId: string, currentQuestion?: object, topics?: Map}} options
+ * @param {{chapterId: string, chapterTitle: string, questions: object[], completed: Set<string>, currentId: string, currentQuestion?: object, topics?: Map, meta?: object}} options
  */
-export function showChapterQuestionToc({ chapterId, chapterTitle, questions, completed, currentId, currentQuestion, topics }) {
+export function showChapterQuestionToc({ chapterId, chapterTitle, questions, completed, currentId, currentQuestion, topics, meta }) {
   const host = document.getElementById("questionToc");
   if (!host) return;
   if (host._dispose) {
@@ -75,11 +112,50 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
     host._dispose = null;
   }
 
+  restoreRailWidth();
   host.hidden = false;
   host.dataset.railTab = "toc";
+  host.dataset.workTab = "ai";
   host.replaceChildren();
   document.body.classList.add("question-toc-open");
   setDrawer(false);
+
+  // 桌面端左侧拖拽调宽手柄
+  const resizer = el("div", {
+    class: "rail-resizer",
+    role: "separator",
+    "aria-orientation": "vertical",
+    "aria-label": "拖拽调节右侧工具栏宽度",
+    title: "拖拽调节宽度（双击重置）",
+  });
+  let dragging = false;
+  const onPointerMove = (e) => {
+    if (!dragging) return;
+    const width = Math.min(620, Math.max(280, Math.round(window.innerWidth - e.clientX - 16)));
+    document.documentElement.style.setProperty("--rail-width", `${width}px`);
+  };
+  const onPointerUp = () => {
+    if (!dragging) return;
+    dragging = false;
+    document.body.classList.remove("is-resizing-rail");
+    const val = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--rail-width"), 10);
+    if (Number.isFinite(val)) {
+      try { localStorage.setItem(RAIL_WIDTH_KEY, String(val)); } catch {}
+    }
+  };
+  resizer.addEventListener("pointerdown", (e) => {
+    if (window.innerWidth <= 1180) return;
+    dragging = true;
+    document.body.classList.add("is-resizing-rail");
+    e.preventDefault();
+  });
+  resizer.addEventListener("dblclick", () => {
+    document.documentElement.style.removeProperty("--rail-width");
+    try { localStorage.removeItem(RAIL_WIDTH_KEY); } catch {}
+  });
+  window.addEventListener("pointermove", onPointerMove);
+  window.addEventListener("pointerup", onPointerUp);
+  host.appendChild(resizer);
 
   const numbers = questionNumbers(questions, completed);
   const grouped = new Map(GROUPS.map((group) => [group.key, []]));
@@ -88,21 +164,61 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
     if (grouped.has(group)) grouped.get(group).push(question);
   });
 
-  // 窄屏（<=1180px）抽屉顶部 Tab 切换
+  // 窄屏（<=1180px）抽屉顶部三 Tab 切换
   const tabs = el("div", { class: "rail-tabs", role: "tablist", "aria-label": "右侧工具切换" });
   const tocTab = el("button", { type: "button", class: "rail-tab", role: "tab", "aria-selected": "true", "data-tab": "toc", text: "题目目录" });
+  const notesTab = el("button", { type: "button", class: "rail-tab", role: "tab", "aria-selected": "false", "data-tab": "notes", text: "本地笔记" });
   const aiTab = el("button", { type: "button", class: "rail-tab", role: "tab", "aria-selected": "false", "data-tab": "ai", text: "AI 讲解" });
-  const switchTab = (next) => {
+
+  // 桌面端下方工作区 Tab（AI 助手 / Obsidian 笔记）
+  const workTabs = el("div", { class: "work-tabs", role: "tablist", "aria-label": "助手与笔记切换" });
+  const workAiBtn = el("button", { type: "button", class: "work-tab", role: "tab", "aria-selected": "true", "data-work-tab": "ai", text: "✨ AI 助手" });
+  const workNotesBtn = el("button", { type: "button", class: "work-tab", role: "tab", "aria-selected": "false", "data-work-tab": "notes", text: "📓 本地笔记" });
+
+  const switchMobileTab = (next) => {
     host.dataset.railTab = next;
     tocTab.setAttribute("aria-selected", String(next === "toc"));
+    notesTab.setAttribute("aria-selected", String(next === "notes"));
     aiTab.setAttribute("aria-selected", String(next === "ai"));
+    if (next === "ai" || next === "notes") switchWorkTab(next);
   };
-  tocTab.addEventListener("click", () => switchTab("toc"));
-  aiTab.addEventListener("click", () => switchTab("ai"));
-  tabs.append(tocTab, aiTab);
+
+  let notesMounted = false;
+  let disposeNotes = () => {};
+  const notesPane = el("section", { class: "notes-pane", "aria-label": "本地 Obsidian 笔记" });
+  const aiPane = el("section", { class: "ai-pane", "aria-label": "AI 快捷讲解" });
+
+  const ensureNotesMounted = (initialTopicId = "") => {
+    if (!notesMounted && currentQuestion) {
+      notesMounted = true;
+      disposeNotes = mountNotesPane(notesPane, {
+        question: currentQuestion,
+        meta,
+        topics,
+        initialTopicId,
+        onAskAiSelection: (text) => {
+          openRightPanel("ai", { askText: text });
+        },
+      }) || (() => {});
+    } else if (initialTopicId && typeof notesPane._focusTopic === "function") {
+      notesPane._focusTopic(initialTopicId);
+    }
+  };
+
+  const switchWorkTab = (next) => {
+    host.dataset.workTab = next;
+    workAiBtn.setAttribute("aria-selected", String(next === "ai"));
+    workNotesBtn.setAttribute("aria-selected", String(next === "notes"));
+    if (next === "notes") ensureNotesMounted();
+  };
+
+  tocTab.addEventListener("click", () => switchMobileTab("toc"));
+  notesTab.addEventListener("click", () => switchMobileTab("notes"));
+  aiTab.addEventListener("click", () => switchMobileTab("ai"));
+  tabs.append(tocTab, notesTab, aiTab);
   host.appendChild(tabs);
 
-  // 上方：可折叠/可滚动题目目录
+  // 上方：可折叠/可筛选题目目录
   const tocPane = el("section", { class: "toc-pane", "aria-label": "本章题目目录" });
   const head = el("header", { class: "question-toc-head" });
   const titleRow = el("div", { class: "question-toc-title-row" });
@@ -117,21 +233,48 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
   titleRow.appendChild(collapseBtn);
   head.appendChild(titleRow);
   head.appendChild(el("p", { class: "question-toc-chapter", text: chapterTitle }));
+  const progressRow = el("div", { class: "question-toc-meta-row" });
   const progress = el("p", { class: "question-toc-progress" });
-  head.appendChild(progress);
+  const filterWrap = el("div", { class: "toc-mini-filters", role: "group", "aria-label": "目录筛选" });
+  let tocFilter = "all";
+  const filterBtns = [
+    { key: "all", label: "全部" },
+    { key: "todo", label: "未做" },
+    { key: "wrong", label: "错题" },
+    { key: "fav", label: "收藏" },
+  ].map(({ key, label }) => {
+    const b = el("button", {
+      type: "button",
+      class: `toc-filter-btn${key === "all" ? " is-active" : ""}`,
+      text: label,
+      "data-filter": key,
+    });
+    b.addEventListener("click", () => {
+      tocFilter = key;
+      filterBtns.forEach((btn) => btn.classList.toggle("is-active", btn.dataset.filter === key));
+      update();
+    });
+    filterWrap.appendChild(b);
+    return b;
+  });
+  progressRow.append(progress, filterWrap);
+  head.appendChild(progressRow);
   tocPane.appendChild(head);
 
   const body = el("div", { class: "question-toc-body" });
   const links = [];
+  const groupSections = [];
   GROUPS.forEach((group) => {
     const items = grouped.get(group.key);
     if (!items.length) return;
     const section = el("section", { class: "question-toc-group" });
+    const countSpan = el("span", { class: "question-toc-count", text: String(items.length) });
     section.appendChild(el("h3", null, [
       el("span", { text: group.label }),
-      el("span", { class: "question-toc-count", text: String(items.length) }),
+      countSpan,
     ]));
     const grid = el("div", { class: "question-toc-grid" });
+    const sectionLinks = [];
     items.forEach((question) => {
       const link = el("a", {
         class: "question-toc-link",
@@ -141,25 +284,40 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
       });
       link.appendChild(el("span", { text: String(numbers.get(question.id)) }));
       grid.appendChild(link);
-      links.push({ link, question, number: numbers.get(question.id), groupLabel: group.label });
+      const itemRef = { link, question, number: numbers.get(question.id), groupLabel: group.label };
+      links.push(itemRef);
+      sectionLinks.push(itemRef);
     });
     section.appendChild(grid);
     body.appendChild(section);
+    groupSections.push({ section, countSpan, items: sectionLinks });
   });
   tocPane.appendChild(body);
   host.appendChild(tocPane);
 
-  collapseBtn.addEventListener("click", () => {
-    const collapsed = tocPane.classList.toggle("is-collapsed");
+  const applyCollapsed = (collapsed) => {
+    tocPane.classList.toggle("is-collapsed", collapsed);
     collapseBtn.textContent = collapsed ? "展开" : "收起";
     collapseBtn.setAttribute("aria-expanded", String(!collapsed));
+  };
+  if (readTocCollapsed()) applyCollapsed(true);
+
+  collapseBtn.addEventListener("click", () => {
+    const collapsed = !tocPane.classList.contains("is-collapsed");
+    applyCollapsed(collapsed);
+    writeTocCollapsed(collapsed);
   });
 
-  // 下方：AI 快捷讲解面板
-  const aiPane = el("section", { class: "ai-pane", "aria-label": "AI 快捷讲解" });
-  host.appendChild(aiPane);
+  // 下方：AI 助手 & Obsidian 笔记 双工作区
+  const workspace = el("div", { class: "rail-workspace" });
+  workAiBtn.addEventListener("click", () => switchWorkTab("ai"));
+  workNotesBtn.addEventListener("click", () => switchWorkTab("notes"));
+  workTabs.append(workAiBtn, workNotesBtn);
+  workspace.append(workTabs, aiPane, notesPane);
+  host.appendChild(workspace);
+
   const disposeAi = currentQuestion
-    ? mountAiPanel(aiPane, { question: currentQuestion, topics })
+    ? mountAiPanel(aiPane, { question: currentQuestion, topics, meta })
     : () => {};
 
   const update = () => {
@@ -170,18 +328,55 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
     progress.textContent = `已作答 ${answered} / ${questions.length} 道`;
     links.forEach(({ link, question, number, groupLabel }) => {
       const status = statusFor(question.id);
+      const fav = storage.isFavorite(question.id);
       link.dataset.status = status.key;
-      link.title = `${groupLabel} · 第 ${number} 题 · ${status.text}`;
+      link.classList.toggle("is-fav", fav);
+      link.title = `${groupLabel} · 第 ${number} 题 · ${status.text}${fav ? " · 已收藏" : ""}`;
       link.setAttribute("aria-label", `${groupLabel}，第 ${number} 题，${status.text}`);
+
+      let visible = true;
+      if (tocFilter === "todo") visible = status.key === "todo";
+      else if (tocFilter === "wrong") visible = status.key === "wrong";
+      else if (tocFilter === "fav") visible = fav;
+      link.hidden = !visible;
+    });
+    groupSections.forEach(({ section, countSpan, items }) => {
+      const shown = items.filter((item) => !item.link.hidden).length;
+      section.hidden = shown === 0;
+      countSpan.textContent = tocFilter === "all" ? String(items.length) : `${shown}/${items.length}`;
     });
   };
   update();
+
+  activeController = {
+    activate(tab, { topicId = "", askText = "" } = {}) {
+      if (window.innerWidth <= 1180) {
+        setDrawer(true);
+        switchMobileTab(tab);
+      } else {
+        if (tab === "notes" || tab === "ai") {
+          switchWorkTab(tab);
+        }
+      }
+      if (tab === "notes") {
+        ensureNotesMounted(topicId);
+      } else if (tab === "ai" && askText) {
+        const askFn = (disposeAi && disposeAi.ask) || aiPane._askAi;
+        if (typeof askFn === "function") askFn(askText);
+      }
+    },
+  };
 
   const changed = () => update();
   window.addEventListener("os-exercises:changed", changed);
   host._dispose = () => {
     window.removeEventListener("os-exercises:changed", changed);
-    disposeAi();
+    window.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("pointerup", onPointerUp);
+    document.body.classList.remove("is-resizing-rail");
+    try { if (typeof disposeAi === "function") disposeAi(); } catch {}
+    try { if (typeof disposeNotes === "function") disposeNotes(); } catch {}
+    if (activeController) activeController = null;
   };
 
   const active = body.querySelector('[aria-current="page"]');

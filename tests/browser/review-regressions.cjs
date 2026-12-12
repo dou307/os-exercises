@@ -31,7 +31,7 @@ const check = (name, value, detail = "") => {
       await page.waitForSelector("main h1");
     };
     await goto("");
-    check("首页数量采用互斥口径", (await page.locator("main").innerText()).includes("41 道当前练习、12 道补充题和 3 道待核对题"));
+    check("首页展示全库760题与学习工作台", (await page.locator("main").innerText()).includes("760") && await page.locator(".chapter-card").count() >= 15);
     await goto("#/ch/1");
     const listed = await page.locator('.chapter-lists a.qitem').evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href")));
     check("第一章 56 道全部且仅出现一次，包含 3 道待核对", listed.length === 56 && new Set(listed).size === 56
@@ -67,14 +67,14 @@ const check = (name, value, detail = "") => {
     check("重做正确后退出错题列表", await page.locator(`a.txt[href="#/q/${qid}?from=review"]`).count() === 0);
 
     await goto("#/q/c1-s5-0-q001");
-    await page.locator("textarea").fill("保留这段自答草稿");
+    await page.locator(".self-answer textarea").fill("保留这段自答草稿");
     await page.getByRole("button", { name: "查看解析", exact: true }).click();
     await page.getByRole("button", { name: "自评：还需复习", exact: true }).click();
     await page.getByRole("button", { name: "自评：会做", exact: true }).click();
     const self = await page.evaluate(() => window.__osExercises.storage.getAnswer("c1-s5-0-q001"));
     check("修改同次自评不虚增次数", self.attempts === 1 && self.correct === null && self.selfAssessment === "got");
     await page.getByRole("button", { name: "重做本题", exact: true }).click();
-    check("综合题重做保留自答草稿", await page.locator("textarea").inputValue() === "保留这段自答草稿");
+    check("综合题重做保留自答草稿", await page.locator(".self-answer textarea").inputValue() === "保留这段自答草稿");
     await goto("#/q/c1-s3-0-q009");
     await page.locator(".opt").first().click();
     await page.getByRole("button", { name: "提交答案", exact: true }).click();

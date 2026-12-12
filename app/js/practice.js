@@ -1,5 +1,5 @@
 /**
- * 题目卡与练习流程。
+ * 题目卡与高效练习引擎。
  *
  * 判分规则：
  * - `single_choice` 且 `scoring === "auto"`：提交后自动判分，保存实际选择与首次结果。
@@ -7,18 +7,24 @@
  * - `constructed_response`：先自答，再看参考答案并自评。
  * - `reviewStatus === "disputed"`：显示原答案与勘误，明确标注不计分。
  *
- * 事件一律挂在这一张卡自己的 DOM 上，不往 document 上加监听：
- * 练习页用 hash 直接跳题时不会重新加载文档，留在 document 上的监听会叠加，
- * 导致键盘选中的选项同时落到看不见的旧题卡上。
+ * 实用增强：
+ * - 秒刷模式（点选即判）与答对自动下一题
+ * - 选项排除法（右键选项或点击排除图标划掉干扰项）
+ * - 知识点胶囊一键联动右侧 Obsidian 本地笔记并精准定位小节
+ * - 划词悬浮气泡（一键存入本题收藏 / 问 AI 这句）
+ * - 可折叠演算草稿纸（计算题利器）
+ * - 通用自定义队列连续练习（错题 / 收藏 / 薄弱点 / 知识点专项 / 筛选队列）
  */
 
 import * as storage from "./storage.js";
 import { getMeta, getTopics, getChapterQuestions, topicTitle } from "./questions.js";
-import { completedChapters, filterByScope, SCOPE_TEXT } from "./tiers.js";
+import { completedChapters, filterByScope, SCOPE_TEXT, withEffectiveTier } from "./tiers.js";
 import { renderMath } from "./math.js";
 import { questionNumber } from "./numbering.js";
-import { noteLink } from "./settings.js";
-import { showChapterQuestionToc } from "./question-toc.js";
+import { noteLink, getPrefs, saveSettings } from "./settings.js";
+import { showChapterQuestionToc, openRightPanel } from "./question-toc.js";
+import { notesHash } from "./router.js";
+import { headingSlug } from "./markdown.js";
 import { showToast } from "./toast.js";
 export { showToast };
 
@@ -50,18 +56,110 @@ function autoScored(q) {
   return q.scoring === "auto" && q.type === "single_choice";
 }
 
+/* ------------------------------------------------------------------ */
+/* 全局划词悬浮气泡（存为本题笔记 / 问 AI 这句）                         */
+/* ------------------------------------------------------------------ */
+let popoverEl = null;
+let popoverActiveQid = null;
+
+function hideSelectionPopover() {
+  if (popoverEl) popoverEl.hidden = true;
+}
+
+function ensureSelectionPopover() {
+  if (popoverEl) return popoverEl;
+  popoverEl = el("div", { class: "selection-popover", role: "toolbar", "aria-label": "划词快捷操作", hidden: true });
+  const saveBtn = el("button", { type: "button", class: "sel-pop-btn", text: "+ 存为本题笔记" });
+  const askBtn = el("button", { type: "button", class: "sel-pop-btn is-ai", text: "✨ 问 AI 这句" });
+
+  saveBtn.addEventListener("mousedown", (e) => e.preventDefault());
+  askBtn.addEventListener("mousedown", (e) => e.preventDefault());
+
+  saveBtn.addEventListener("click", () => {
+    const text = (window.getSelection ? window.getSelection().toString() : "").trim();
+    if (!text || !popoverActiveQid) {
+      hideSelectionPopover();
+      return;
+    }
+    const res = storage.addQuestionNote(popoverActiveQid, text);
+    if (res.ok) showToast(res.duplicate ? "该内容已在收藏中" : "已存入本题收藏");
+    else if (res.reason === "limit") showToast("单题最多收藏 50 条知识点");
+    hideSelectionPopover();
+  });
+
+  askBtn.addEventListener("click", () => {
+    const text = (window.getSelection ? window.getSelection().toString() : "").trim();
+    hideSelectionPopover();
+    if (!text) return;
+    openRightPanel("ai", { askText: `请结合本题通俗解释下面这句话的含义与易错点：\n「${text.slice(0, 400)}」` });
+  });
+
+  popoverEl.append(saveBtn, askBtn);
+  document.body.appendChild(popoverEl);
+
+  document.addEventListener("mouseup", () => {
+    setTimeout(() => {
+      if (!popoverActiveQid) {
+        hideSelectionPopover();
+        return;
+      }
+      const sel = window.getSelection ? window.getSelection() : null;
+      const text = sel ? sel.toString().trim() : "";
+      if (!text || text.length < 2 || !sel.rangeCount) {
+        hideSelectionPopover();
+        return;
+      }
+      const anchorEl = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+      if (!anchorEl || !anchorEl.closest(".stem, .explain, .ai-output, .notes-pane-body")) {
+        hideSelectionPopover();
+        return;
+      }
+      const rect = sel.getRangeAt(0).getBoundingClientRect();
+      if (!rect || (rect.width === 0 && rect.height === 0)) {
+        hideSelectionPopover();
+        return;
+      }
+      popoverEl.hidden = false;
+      const popW = popoverEl.offsetWidth || 210;
+      const left = Math.min(window.innerWidth - popW / 2 - 12, Math.max(popW / 2 + 12, rect.left + rect.width / 2));
+      const top = rect.top > 56 ? rect.top - 42 : rect.bottom + 10;
+      popoverEl.style.left = `${left}px`;
+      popoverEl.style.top = `${top}px`;
+    }, 10);
+  });
+
+  document.addEventListener("mousedown", (e) => {
+    if (popoverEl && !popoverEl.hidden && !popoverEl.contains(e.target)) {
+      hideSelectionPopover();
+    }
+  });
+  window.addEventListener("scroll", hideSelectionPopover, { passive: true });
+  return popoverEl;
+}
+
+export function setSelectionPopoverQuestion(qid) {
+  popoverActiveQid = qid || null;
+  if (qid) ensureSelectionPopover();
+  else hideSelectionPopover();
+}
+
+/* ------------------------------------------------------------------ */
+/* 题目解析与勘误                                                       */
+/* ------------------------------------------------------------------ */
 function explainDetails(q) {
   const wrap = el("div", { class: "explain" });
   wrap.appendChild(el("div", { class: "answer-line", text: `参考答案：${q.originalAnswer || "—"}` }));
-  if (q.answerReview) wrap.appendChild(el("p", { class: "qmeta", text: `复核（${q.answerReview.reviewedAt}）：${q.answerReview.conclusion}` }));
+  if (q.answerReview) {
+    wrap.appendChild(el("p", { class: "qmeta", text: `复核（${q.answerReview.reviewedAt}）：${q.answerReview.conclusion}` }));
+  }
   const errata = errataBlock(q);
   if (errata) wrap.appendChild(errata);
   if (q.disputeFollowup) {
-    wrap.appendChild(el("p", { class: "dispute-followup qmeta", text:
-      `争议复审（${q.disputeFollowup.reviewedAt}）：${q.disputeFollowup.resolution}。${q.disputeFollowup.conclusion}` }));
+    wrap.appendChild(el("p", {
+      class: "dispute-followup qmeta",
+      text: `争议复审（${q.disputeFollowup.reviewedAt}）：${q.disputeFollowup.resolution}。${q.disputeFollowup.conclusion}`,
+    }));
   }
-  // 多空题：题干用（ ）占位，答案用 ①②③ 或“依次对应”编号；这里把两者对应关系写清楚，
-  // 否则读者要在长题干里自己数第几个空。
   if (q.type === "multi_blank" && q.optionBlocks && q.optionBlocks.length) {
     wrap.appendChild(el("p", {
       class: "answer-hint",
@@ -70,7 +168,7 @@ function explainDetails(q) {
   }
   const body = el("div", { class: "explain-body", html: q.originalExplanationHtml || "<p>（暂无解析）</p>" });
   wrap.appendChild(body);
-  const saveSel = el("button", { type: "button", class: "btn ghost small explain-save-sel", text: "存选中解析到收藏" });
+  const saveSel = el("button", { type: "button", class: "btn ghost small explain-save-sel", text: "+ 存选中解析到收藏" });
   saveSel.addEventListener("click", () => {
     const text = (window.getSelection ? window.getSelection().toString() : "").trim();
     if (!text) {
@@ -80,7 +178,11 @@ function explainDetails(q) {
     const res = storage.addQuestionNote(q.id, text);
     if (res.ok) showToast(res.duplicate ? "该内容已在收藏中" : "已存入本题收藏");
   });
-  wrap.appendChild(el("div", { class: "actions explain-actions" }, [saveSel]));
+  const askExplainBtn = el("button", { type: "button", class: "btn ghost small", text: "✨ 让 AI 进一步讲解" });
+  askExplainBtn.addEventListener("click", () => {
+    openRightPanel("ai", { askText: "结合参考解析，用更直白易懂的方式把这道题的核心机制和最容易踩的坑讲透。" });
+  });
+  wrap.appendChild(el("div", { class: "actions explain-actions" }, [saveSel, askExplainBtn]));
   return wrap;
 }
 
@@ -90,14 +192,16 @@ function errataBlock(q) {
   box.appendChild(el("h4", { text: "本地审核备注" }));
   const list = el("ul");
   q.errata.forEach((entry) => {
-      const kind = entry.kind === "disputed_answer" ? "答案存疑" : (entry.kind === "assumption" ? "前提说明" : (entry.kind === "explanation" ? "解析勘误" : "措辞备注"));
-      const item = el("li", { text: `${kind}：${entry.issue}${entry.detail ? ` ${entry.detail}` : ""}` });
-      if (entry.suggestedCorrection) item.appendChild(el("p", { text: `修正建议：${entry.suggestedCorrection}` }));
-      (entry.evidenceLinks || []).forEach((source) => {
-        if (!/^https:\/\//.test(source.url)) return;
-        item.appendChild(el("a", { href: source.url, target: "_blank", rel: "noopener noreferrer", text: ` 依据：${source.title}` }));
-      });
-      list.appendChild(item);
+    const kind = entry.kind === "disputed_answer"
+      ? "答案存疑"
+      : (entry.kind === "assumption" ? "前提说明" : (entry.kind === "explanation" ? "解析勘误" : "措辞备注"));
+    const item = el("li", { text: `${kind}：${entry.issue}${entry.detail ? ` ${entry.detail}` : ""}` });
+    if (entry.suggestedCorrection) item.appendChild(el("p", { text: `修正建议：${entry.suggestedCorrection}` }));
+    (entry.evidenceLinks || []).forEach((source) => {
+      if (!/^https:\/\//.test(source.url)) return;
+      item.appendChild(el("a", { href: source.url, target: "_blank", rel: "noopener noreferrer", text: ` 依据：${source.title}` }));
+    });
+    list.appendChild(item);
   });
   box.appendChild(list);
   if (q.errata.some((e) => e.scoring === "excluded")) {
@@ -106,13 +210,18 @@ function errataBlock(q) {
   return box;
 }
 
+/* ------------------------------------------------------------------ */
+/* 题目卡                                                              */
+/* ------------------------------------------------------------------ */
 /**
  * 构建题目卡。
  * @param {object} q 题目
- * @param {{onChange?: Function, topics?: Map, meta?: object, chapterLabel?: Function}} ctx
+ * @param {{onChange?: Function, onAutoNext?: Function, topics?: Map, meta?: object, questionNumber?: number}} ctx
  */
-export function buildCard(q, ctx) {
+export function buildCard(q, ctx = {}) {
   const topics = ctx.topics || new Map();
+  setSelectionPopoverQuestion(q.id);
+
   const card = el("article", { class: "card qcard", "data-qid": q.id });
   if (q.yearAuditNotice) card.appendChild(el("p", { class: "notice warn year-audit", text: q.yearAuditNotice }));
 
@@ -120,7 +229,34 @@ export function buildCard(q, ctx) {
   if (ctx.questionNumber > 0) head.appendChild(badge("第" + ctx.questionNumber + "题", "question-number"));
   if (TYPE_TEXT[q.type]) head.appendChild(badge(TYPE_TEXT[q.type]));
   if (q.reviewStatus === "disputed") head.appendChild(badge("待核对 · 不计分", "disputed"));
-  const favoriteButton = el("button", { type: "button", class: "btn ghost small favorite-toggle" });
+
+  const historyRec = storage.getAnswer(q.id);
+  if (historyRec && historyRec.attempts > 0) {
+    const attemptsText = historyRec.attempts > 1 ? `做过 ${historyRec.attempts} 次` : "已作答";
+    const tone = historyRec.correct === true || historyRec.selfAssessment === "got"
+      ? "ok"
+      : (historyRec.correct === false || historyRec.selfAssessment === "review" ? "bad" : "");
+    head.appendChild(badge(attemptsText, tone));
+  }
+
+  const headRight = el("div", { class: "qhead-actions" });
+  if (q.topicIds && q.topicIds.length) {
+    const firstTopicId = q.topicIds[0];
+    const quickNoteBtn = el("button", {
+      type: "button",
+      class: "btn ghost small q-note-btn",
+      text: "📓 对照笔记",
+      title: "在右侧打开本题对应 Obsidian 笔记（快捷键 N）",
+    });
+    quickNoteBtn.addEventListener("click", () => openRightPanel("notes", { topicId: firstTopicId }));
+    headRight.appendChild(quickNoteBtn);
+  }
+
+  const favoriteButton = el("button", {
+    type: "button",
+    class: "btn ghost small favorite-toggle",
+    title: "收藏 / 取消收藏（快捷键 F）",
+  });
   const paintFavorite = () => {
     const saved = storage.isFavorite(q.id);
     favoriteButton.textContent = saved ? "★ 已收藏" : "☆ 收藏";
@@ -134,19 +270,23 @@ export function buildCard(q, ctx) {
     paintFavorite();
     showToast((saved ? "已加入收藏" : "已取消收藏") + (storage.isPersistent() ? "" : "，仅保留在本页内存中"));
   });
-  head.appendChild(favoriteButton);
+  headRight.appendChild(favoriteButton);
+  head.appendChild(headRight);
   card.appendChild(head);
 
-  card.appendChild(el("p", {
-    class: "qmeta",
-    text: `${q.source.sectionTitle}${q.source.subsectionTitle ? ` / ${q.source.subsectionTitle}` : ""}`,
-  }));
-  if (q.source.title) card.appendChild(el("p", { class: "qmeta", text: `原题标题：${q.source.title}` }));
+  const sourceLine = `${q.source.sectionTitle}${q.source.subsectionTitle ? ` / ${q.source.subsectionTitle}` : ""}${q.source.title ? ` · ${q.source.title}` : ""}`;
+  card.appendChild(el("p", { class: "qmeta", text: sourceLine }));
+
   const needed = (q.prerequisiteTopicIds || []).filter((id) => {
     const topic = topics.get(id);
     return topic && !(ctx.meta ? completedChapters(ctx.meta) : new Set()).has(String(topic.chapterId));
   });
-  if (needed.length) card.appendChild(el("div", { class: "notice", text: `涉及尚未标记学完的知识点：${needed.map((id) => topicTitle(topics, id)).join("、")}。可先阅读相关笔记，再练习本题。` }));
+  if (needed.length) {
+    card.appendChild(el("div", {
+      class: "notice",
+      text: `涉及尚未标记学完的知识点：${needed.map((id) => topicTitle(topics, id)).join("、")}。可点右上角「对照笔记」先快速翻阅。`,
+    }));
+  }
   (q.prerequisiteGaps || []).forEach((gap) => card.appendChild(el("div", { class: "notice warn", text: `前置缺口：${gap}` })));
 
   const stem = el("div", { class: "stem", html: q.stemHtml });
@@ -160,20 +300,62 @@ export function buildCard(q, ctx) {
     && (recorded.attempts || 0) > 0
     && (recorded.correct !== null || recorded.selfAssessment || recorded.scoring === "excluded")
   );
+  let autoNextTimer = null;
+
+  const cancelAutoNext = () => {
+    if (autoNextTimer) {
+      clearTimeout(autoNextTimer);
+      autoNextTimer = null;
+    }
+  };
 
   // ---- 选项 ----
   const optionNodes = new Map();
+  const eliminated = new Set();
+
   if (q.type === "single_choice") {
     const list = el("ul", { class: "options" });
     q.options.forEach((option) => {
-      const btn = el("button", { type: "button", class: "opt", "aria-pressed": String(selected === option.key) });
+      const btn = el("button", {
+        type: "button",
+        class: "opt",
+        "aria-pressed": String(selected === option.key),
+      });
       btn.appendChild(el("span", { class: "key", text: option.key }));
       btn.appendChild(el("span", { class: "opt-text", html: option.html }));
+
+      const elimBtn = el("span", {
+        class: "opt-elim-btn",
+        role: "button",
+        tabindex: "-1",
+        title: "排除此项（或右键选项）",
+        "aria-label": `排除选项 ${option.key}`,
+        text: "✕",
+      });
+      const toggleElim = (e) => {
+        if (submitted) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (eliminated.has(option.key)) eliminated.delete(option.key);
+        else eliminated.add(option.key);
+        btn.classList.toggle("is-eliminated", eliminated.has(option.key));
+      };
+      elimBtn.addEventListener("click", toggleElim);
+      btn.addEventListener("contextmenu", toggleElim);
+      btn.appendChild(elimBtn);
+
       btn.addEventListener("click", () => {
         if (submitted) return;
+        if (eliminated.has(option.key)) {
+          eliminated.delete(option.key);
+          btn.classList.remove("is-eliminated");
+        }
         selected = option.key;
         storage.setPending(q.id, selected);
         optionNodes.forEach((node, key) => node.setAttribute("aria-pressed", String(key === selected)));
+        if (getPrefs().instantSubmit && autoScored(q)) {
+          submit();
+        }
       });
       optionNodes.set(option.key, btn);
       list.appendChild(btn);
@@ -190,8 +372,8 @@ export function buildCard(q, ctx) {
   } else {
     const box = el("div", { class: "self-answer" });
     const id = `draft-${q.id}`;
-    box.appendChild(el("label", { for: id, text: "自答草稿" }));
-    const area = el("textarea", { id, placeholder: "写下思路、时序表或关键结论…" });
+    box.appendChild(el("label", { for: id, text: "自答草稿（自动保存本机）" }));
+    const area = el("textarea", { id, placeholder: "写下思路、甘特图、页表地址拆分或关键结论…" });
     area.value = storage.getDraft(q.id);
     area.addEventListener("input", () => storage.saveDraft(q.id, area.value));
     area.addEventListener("keydown", (event) => event.stopPropagation());
@@ -200,14 +382,42 @@ export function buildCard(q, ctx) {
   }
 
   // ---- 操作区 ----
-  const actions = el("div", { class: "actions" });
+  const actions = el("div", { class: "actions q-primary-actions" });
   const submitBtn = el("button", { type: "button", class: "btn primary", text: "提交答案" });
   const revealBtn = el("button", { type: "button", class: "btn ghost", text: "查看解析" });
-  actions.appendChild(submitBtn);
-  actions.appendChild(revealBtn);
-  card.appendChild(actions);
+  actions.append(submitBtn, revealBtn);
 
-  // 判分结果要能被读屏软件播报：只改 textContent 不会触发朗读，必须有 aria-live 容器
+  // 非综合题也提供可折叠演草纸（做调度/内存/寻道计算题超顺手）
+  let scratchWrap = null;
+  if (q.type !== "constructed_response") {
+    const hasDraft = Boolean(storage.getDraft(q.id));
+    const scratchToggle = el("button", {
+      type: "button",
+      class: `btn ghost small${hasDraft ? " is-active" : ""}`,
+      text: hasDraft ? "✎ 演草纸（有内容）" : "✎ 演草纸",
+    });
+    scratchWrap = el("div", { class: "scratchpad", hidden: !hasDraft });
+    const area = el("textarea", {
+      class: "scratchpad-input",
+      placeholder: "随手演算：时间片、缺页序列、地址位宽、PV 信号量…（自动随本题保存）",
+    });
+    area.value = storage.getDraft(q.id);
+    area.addEventListener("input", () => {
+      storage.saveDraft(q.id, area.value);
+      scratchToggle.textContent = area.value.trim() ? "✎ 演草纸（有内容）" : "✎ 演草纸";
+    });
+    area.addEventListener("keydown", (event) => event.stopPropagation());
+    scratchWrap.appendChild(area);
+    scratchToggle.addEventListener("click", () => {
+      scratchWrap.hidden = !scratchWrap.hidden;
+      scratchToggle.classList.toggle("is-active", !scratchWrap.hidden);
+      if (!scratchWrap.hidden) area.focus();
+    });
+    actions.appendChild(scratchToggle);
+  }
+  card.appendChild(actions);
+  if (scratchWrap) card.appendChild(scratchWrap);
+
   const resultBox = el("div", { class: "result", hidden: "hidden", role: "status", "aria-live": "polite" });
   card.appendChild(resultBox);
   const explainBox = explainDetails(q);
@@ -225,7 +435,7 @@ export function buildCard(q, ctx) {
       return;
     }
     savedNotesBox.hidden = false;
-    savedNotesBox.appendChild(el("div", { class: "saved-notes-title", text: "已收藏的知识点" }));
+    savedNotesBox.appendChild(el("div", { class: "saved-notes-title", text: `已收藏的知识点（${items.length}）` }));
     const ul = el("ul", { class: "saved-notes-list" });
     items.forEach((item) => {
       const del = el("button", {
@@ -251,6 +461,7 @@ export function buildCard(q, ctx) {
   const onNotesChanged = () => {
     if (!card.isConnected) {
       window.removeEventListener("os-exercises:changed", onNotesChanged);
+      cancelAutoNext();
       return;
     }
     paintFavorite();
@@ -258,29 +469,54 @@ export function buildCard(q, ctx) {
   };
   window.addEventListener("os-exercises:changed", onNotesChanged);
 
+  // ---- 知识点交互胶囊 + Obsidian 直达 ----
   if (q.topicIds?.length) {
-    card.appendChild(el("p", {
-      class: "qmeta qdetails",
-      text: "知识点：" + q.topicIds.map((tid) => topicTitle(topics, tid)).join("、"),
-    }));
-  }
+    const topicSection = el("div", { class: "q-topics-bar" });
+    topicSection.appendChild(el("span", { class: "q-topics-label", text: "关联笔记知识点" }));
+    const pillRow = el("div", { class: "q-topics-pills" });
+    q.topicIds.forEach((tid) => {
+      const topic = topics.get(tid);
+      const pill = el("button", {
+        type: "button",
+        class: "topic-pill",
+        text: topic ? topic.title : tid,
+        title: topic ? `在右侧面板中查看《${topic.noteFile}》的「${topic.title}」小节` : tid,
+      });
+      pill.addEventListener("click", () => {
+        if (!openRightPanel("notes", { topicId: tid }) && topic) {
+          location.hash = notesHash(topic.chapterId, { section: headingSlug(topic.title), line: topic.noteLine });
+        }
+      });
+      pillRow.appendChild(pill);
+    });
+    topicSection.appendChild(pillRow);
 
-  const firstTopic = q.topicIds && q.topicIds.length ? topics.get(q.topicIds[0]) : null;
-  const uri = firstTopic && noteLink(firstTopic.noteFile, ctx.meta || {});
-  if (uri) {
-    const row = el("div", { class: "actions" });
-    row.appendChild(el("a", {
-      class: "btn ghost small",
-      href: uri,
-      text: `在笔记中打开 ${firstTopic.noteFile}`,
-    }));
-    card.appendChild(row);
+    const firstTopic = topics.get(q.topicIds[0]) || null;
+    if (firstTopic) {
+      const noteActions = el("div", { class: "q-note-links" });
+      noteActions.appendChild(el("a", {
+        class: "btn ghost small",
+        href: notesHash(firstTopic.chapterId, { section: headingSlug(firstTopic.title), line: firstTopic.noteLine }),
+        text: "全屏阅读本节笔记",
+      }));
+      const uri = noteLink(firstTopic.noteFile, ctx.meta || {}, firstTopic.title);
+      if (uri) {
+        noteActions.appendChild(el("a", {
+          class: "btn ghost small",
+          href: uri,
+          text: `在 Obsidian 打开 ${firstTopic.noteFile}`,
+        }));
+      }
+      topicSection.appendChild(noteActions);
+    }
+    card.appendChild(topicSection);
   }
 
   function paintSubmitted(record) {
     submitted = true;
     optionNodes.forEach((node, key) => {
       node.disabled = true;
+      node.classList.remove("is-eliminated");
       node.setAttribute("aria-pressed", String(record.selected === key));
       if (autoScored(q)) {
         if (key === q.originalAnswer) node.classList.add("is-right");
@@ -295,8 +531,6 @@ export function buildCard(q, ctx) {
     resultBox.hidden = false;
     resultBox.className = `result ${kind}`;
     resultBox.textContent = text;
-    // 手机上一道题常常超过一屏，判分结果在折叠线以下；只有真的看不见时才滚动，
-    // 桌面上结果本来就可见，强行滚动会打断阅读解析。
     const rect = resultBox.getBoundingClientRect();
     if (rect.top > window.innerHeight - 80) {
       resultBox.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -349,14 +583,23 @@ export function buildCard(q, ctx) {
       storage.recordAnswer(q.id, selected, correct, q.scoring);
       storage.clearPending(q.id);
       paintSubmitted({ selected });
-      showResult(correct ? "ok" : "bad", correct
-        ? `回答正确，选 ${selected}`
-        : `回答错误，你选了 ${selected}，参考答案 ${q.originalAnswer}，已加入收藏`);
+      showResult(
+        correct ? "ok" : "bad",
+        correct
+          ? `回答正确，选 ${selected}`
+          : `回答错误，你选了 ${selected}，参考答案 ${q.originalAnswer}，已加入收藏`
+      );
       reveal();
       onChange();
+      if (correct && getPrefs().autoNext && typeof ctx.onAutoNext === "function") {
+        cancelAutoNext();
+        autoNextTimer = setTimeout(() => {
+          autoNextTimer = null;
+          if (card.isConnected) ctx.onAutoNext();
+        }, 780);
+      }
       return;
     }
-    // 多空题与综合题：不自动判分，展开参考答案后自评
     reveal();
     storage.recordAnswer(q.id, "", null, "excluded");
     paintSubmitted({ selected: "" });
@@ -377,32 +620,46 @@ export function buildCard(q, ctx) {
     if (q.type !== "single_choice") selfAssess.show();
   });
 
+  // 供键盘快捷键调用的方法挂在卡片节点上
+  card._qActions = {
+    isSubmitted: () => submitted,
+    submit,
+    reveal: () => {
+      reveal();
+      if (q.type !== "single_choice") selfAssess.show();
+    },
+    toggleFavorite: () => favoriteButton.click(),
+    openNotes: () => {
+      const firstId = q.topicIds && q.topicIds.length ? q.topicIds[0] : "";
+      openRightPanel("notes", { topicId: firstId });
+    },
+    cancelAutoNext,
+  };
+
   renderMath(card);
   return card;
 }
 
-/**
- * 自评区：判断题与综合题用。做成“懒创建”，重复点击不会往卡里追加多份按钮。
- */
 function buildSelfAssess(q, card, explainBox, showResult, ctx) {
   let box = null;
   const show = () => {
     if (box) return;
     box = el("div", { class: "actions self-assess" });
-    const ok = el("button", { type: "button", class: "btn", text: "自评：会做" });
-    const no = el("button", { type: "button", class: "btn", text: "自评：还需复习" });
+    const ok = el("button", { type: "button", class: "btn ok-soft-btn", text: "自评：会做" });
+    const no = el("button", { type: "button", class: "btn bad-soft-btn", text: "自评：还需复习" });
     const mark = (value, text, kind) => {
       storage.recordSelfAssessment(q.id, value);
-      const submit = card.querySelector(".actions .btn.primary");
-      submit.disabled = true;
-      submit.textContent = "已自评";
+      const submit = card.querySelector(".q-primary-actions .btn.primary");
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = "已自评";
+      }
       showResult(kind, text);
       if (ctx.onChange) ctx.onChange(q.id);
     };
     ok.addEventListener("click", () => mark("got", "已记为“会做”。", "ok"));
     no.addEventListener("click", () => mark("review", "已记为“还需复习”，会出现在错题回顾里。", "neutral"));
-    box.appendChild(ok);
-    box.appendChild(no);
+    box.append(ok, no);
     explainBox.after(box);
     renderMath(card);
   };
@@ -419,11 +676,15 @@ export function setQuestionProgress(index = 0, count = 0) {
   progress.setAttribute("aria-valuemax", String(count));
   progress.setAttribute("aria-valuenow", String(position));
   progress.setAttribute("aria-valuetext", `第 ${position} / ${count} 题`);
-  progress.firstElementChild.style.width = `${position / count * 100}%`;
+  progress.firstElementChild.style.width = `${(position / count) * 100}%`;
 }
 
 export function buildPager(placement, index, count, go) {
-  const bar = el("div", { class: `pager-bar pager-${placement}`, role: "group", "aria-label": placement === "bottom" ? "底部题目导航" : "顶部题目导航" });
+  const bar = el("div", {
+    class: `pager-bar pager-${placement}`,
+    role: "group",
+    "aria-label": placement === "bottom" ? "底部题目导航" : "顶部题目导航",
+  });
   const prev = el("button", { type: "button", class: "btn small", text: "← 上一题" });
   prev.disabled = index === 0;
   prev.addEventListener("click", () => go(index - 1));
@@ -431,11 +692,9 @@ export function buildPager(placement, index, count, go) {
   next.disabled = index === count - 1;
   next.addEventListener("click", () => go(index + 1));
   const nav = el("div", { class: "pager-buttons" });
-  nav.appendChild(prev);
-  nav.appendChild(next);
+  nav.append(prev, next);
   const pos = el("span", { class: "pos", text: `第 ${index + 1} / ${count} 题` });
 
-  // 题号直达：276 道题的章节靠“下一题”翻页不现实，输入题号即可跳
   const jump = el("label", { class: "jump" });
   jump.appendChild(el("span", { class: "sr-only", text: "跳到第几题" }));
   const jumpInput = el("input", {
@@ -458,18 +717,53 @@ export function buildPager(placement, index, count, go) {
   jumpBtn.addEventListener("click", doJump);
   jumpInput.addEventListener("keydown", (event) => {
     if (event.key !== "Enter") return;
-    // 回车在这里是“跳题”，不能让全局监听把它当成“提交答案”
     event.preventDefault();
     event.stopPropagation();
     doJump();
   });
-  jump.appendChild(jumpInput);
-  jump.appendChild(jumpBtn);
+  jump.append(jumpInput, jumpBtn);
 
-  bar.appendChild(pos);
-  bar.appendChild(jump);
-  bar.appendChild(nav);
+  bar.append(pos, jump, nav);
   return bar;
+}
+
+/** 紧凑练习开关组（秒刷模式 + 答对自动切题） */
+export function buildPracticeToggles() {
+  const prefs = getPrefs();
+  const wrap = el("div", { class: "practice-toggles" });
+
+  const instantBtn = el("button", {
+    type: "button",
+    class: `toggle-chip${prefs.instantSubmit ? " is-on" : ""}`,
+    "aria-pressed": String(prefs.instantSubmit),
+    title: "开启后点击或按键选择选项即立刻判分展开解析",
+    text: "⚡ 秒刷模式",
+  });
+  instantBtn.addEventListener("click", () => {
+    const next = !getPrefs().instantSubmit;
+    saveSettings({ instantSubmit: next });
+    instantBtn.classList.toggle("is-on", next);
+    instantBtn.setAttribute("aria-pressed", String(next));
+    showToast(next ? "已开启秒刷模式：点选即刻判分" : "已关闭秒刷模式：先选后交");
+  });
+
+  const autoNextBtn = el("button", {
+    type: "button",
+    class: `toggle-chip${prefs.autoNext ? " is-on" : ""}`,
+    "aria-pressed": String(prefs.autoNext),
+    title: "开启后答对单选题时短暂停顿自动切入下一题",
+    text: "➔ 对后自切",
+  });
+  autoNextBtn.addEventListener("click", () => {
+    const next = !getPrefs().autoNext;
+    saveSettings({ autoNext: next });
+    autoNextBtn.classList.toggle("is-on", next);
+    autoNextBtn.setAttribute("aria-pressed", String(next));
+    showToast(next ? "已开启答对自动下一题" : "已关闭答对自动下一题");
+  });
+
+  wrap.append(instantBtn, autoNextBtn);
+  return wrap;
 }
 
 /** 按章节和范围逐题练习，并返回用于离开页面时清理按键监听的函数。 */
@@ -486,7 +780,7 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
     main.appendChild(el("div", { class: "card" }, [
       el("h1", { text: "这个范围暂时没有题目" }),
       el("p", { class: "sub", text: "换一个范围，或回到章节页查看全部题目。" }),
-      el("a", { class: "btn", href: `#/ch/${chapterId}`, text: "返回章节" }),
+      el("a", { class: "btn primary", href: `#/ch/${encodeURIComponent(chapterId)}`, text: "返回章节" }),
     ]));
     return () => {};
   }
@@ -499,8 +793,15 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
   if (index >= list.length) index = list.length - 1;
 
   const chapter = meta.chapters.find((c) => String(c.id) === String(chapterId));
-  const chapterTitle = chapter ? (chapter.kind === "supplement" ? `补充 · ${chapter.titleZh}` : `第 ${chapterId} 章`) : `第 ${chapterId} 章`;
+  const chapterTitle = chapter
+    ? (chapter.kind === "supplement" ? `补充 · ${chapter.titleZh}` : `第 ${chapterId} 章`)
+    : `第 ${chapterId} 章`;
   const scopeText = SCOPE_TEXT[scope] || scope;
+
+  const go = (nextIndex) => {
+    if (nextIndex < 0 || nextIndex >= list.length) return;
+    location.hash = `#/practice/${encodeURIComponent(chapterId)}?scope=${encodeURIComponent(scope)}&i=${nextIndex}&qid=${encodeURIComponent(list[nextIndex].id)}`;
+  };
 
   const render = () => {
     const q = list[index];
@@ -513,91 +814,285 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
       currentId: q.id,
       currentQuestion: q,
       topics,
+      meta,
     });
     main.innerHTML = "";
 
-    // 当前范围内的整体进度：只统计本范围，避免“第 3 章 276 道题”这种与练习无关的数字
-    const answeredCount = list.filter((item) => {
-      const record = storage.getAnswer(item.id);
-      return Boolean(record && (record.attempts || 0) > 0);
-    }).length;
-    const correctCount = list.filter((item) => {
-      const record = storage.getAnswer(item.id);
-      return Boolean(record && record.correct === true);
-    }).length;
+    const calcSummary = () => {
+      const answered = list.filter((item) => {
+        const record = storage.getAnswer(item.id);
+        return Boolean(record && (record.attempts || 0) > 0);
+      }).length;
+      const correct = list.filter((item) => storage.getAnswer(item.id)?.correct === true).length;
+      return `本范围 ${list.length} 道 · 已答 ${answered} · 答对 ${correct}`;
+    };
 
-    const head = el("div", { class: "card" });
-    head.appendChild(el("div", { class: "crumbs", html: `<a href="#/">首页</a> / <a href="#/ch/${encodeURIComponent(chapterId)}">${chapterTitle}</a> / 练习` }));
-    head.appendChild(el("h1", { text: `${chapterTitle}练习 · ${scopeText}` }));
-    const summary = el("p", {
-      class: "sub",
-      text: `本范围 ${list.length} 道，已作答 ${answeredCount} 道、答对 ${correctCount} 道`,
-    });
+    const head = el("div", { class: "card practice-head-card" });
+    const headTop = el("div", { class: "practice-head-top" });
+    const titleBlock = el("div", { class: "practice-title-block" }, [
+      el("div", {
+        class: "crumbs",
+        html: `<a href="#/">首页</a> / <a href="#/ch/${encodeURIComponent(chapterId)}">${chapterTitle}</a> / ${scopeText}`,
+      }),
+      el("h1", { class: "practice-title", text: `${chapterTitle} · ${scopeText}` }),
+    ]);
+    headTop.append(titleBlock, buildPracticeToggles());
+    head.appendChild(headTop);
+
+    const summary = el("p", { class: "sub practice-summary", text: calcSummary() });
     head.appendChild(summary);
-
     head.appendChild(buildPager("top", index, list.length, go));
-    head.appendChild(el("p", { class: "kbd-hint", text: "键盘：A–E 选选项 · Enter 提交 · ← → 切题" }));
     main.appendChild(head);
 
     const questionCard = buildCard(q, {
       topics,
       meta,
       questionNumber: questionNumber(chapterQuestions, q, completed),
+      onAutoNext: () => {
+        if (index + 1 < list.length) go(index + 1);
+      },
       onChange: () => {
-        const answered = list.filter((item) => storage.getAnswer(item.id)).length;
-        const correct = list.filter((item) => storage.getAnswer(item.id)?.correct === true).length;
-        summary.textContent = `本范围 ${list.length} 道，已作答 ${answered} 道、答对 ${correct} 道`;
+        summary.textContent = calcSummary();
         if (!storage.isPersistent()) showToast("本地存储不可用，本次作答未持久保存");
       },
     });
     questionCard.appendChild(buildPager("bottom", index, list.length, go));
     main.appendChild(questionCard);
 
-    const foot = el("div", { class: "actions" });
-    const reset = el("button", { type: "button", class: "btn ghost small", text: "重做本题" });
+    const foot = el("div", { class: "practice-foot" });
+    const footLeft = el("div", { class: "actions", style: "margin-top:0" });
+    const reset = el("button", { type: "button", class: "btn ghost small q-redo-btn", text: "重做本题" });
     reset.addEventListener("click", () => {
       storage.resetQuestion(q.id);
       render();
     });
-    foot.appendChild(reset);
-    foot.appendChild(el("a", { class: "btn ghost small", href: `#/ch/${encodeURIComponent(chapterId)}`, text: "回到章节题单" }));
+    footLeft.append(
+      reset,
+      el("a", { class: "btn ghost small", href: `#/ch/${encodeURIComponent(chapterId)}`, text: "回到章节题单" }),
+      el("a", { class: "btn ghost small", href: notesHash(chapterId), text: "阅读本章笔记" }),
+    );
+    foot.append(
+      footLeft,
+      el("span", { class: "kbd-hint", text: "A–E 选项 · 右键排除 · Enter 提交/下题 · N 笔记 · F 收藏 · ← → 切题" }),
+    );
     main.appendChild(foot);
     setQuestionProgress(index, list.length);
     main.focus({ preventScroll: true });
   };
 
+  render();
+
+  const unbindKeys = bindQuestionKeys(main, () => go(index - 1), () => go(index + 1), true);
+  return () => {
+    unbindKeys();
+    setSelectionPopoverQuestion(null);
+  };
+}
+
+/**
+ * 通用自定义队列连续刷题（支持错题攻坚、收藏连刷、知识点专项、薄弱点突击、筛选题单、模拟考错题重刷）。
+ */
+export async function renderQueuePlayer(main, { title, subtitle, backHref, backLabel, ids, currentIndex = 0, currentQid = "", onNavigate }, isCurrent = () => true) {
+  const [topics, meta] = await Promise.all([getTopics(), getMeta()]);
+  if (!isCurrent()) return () => {};
+  const completed = completedChapters(meta);
+
+  if (!ids || !ids.length) {
+    main.innerHTML = "";
+    main.appendChild(el("div", { class: "card" }, [
+      el("h1", { text: title || "专项连续练习" }),
+      el("p", { class: "empty", text: "当前队列中没有符合条件的题目。" }),
+      el("div", { class: "actions" }, [
+        el("a", { class: "btn primary", href: backHref || "#/", text: backLabel || "返回" }),
+      ]),
+    ]));
+    return () => {};
+  }
+
+  let index = Number.parseInt(currentIndex, 10);
+  if (currentQid) {
+    const found = ids.findIndex((item) => item.id === currentQid);
+    if (found >= 0) index = found;
+  }
+  if (!Number.isFinite(index) || index < 0) index = 0;
+  if (index >= ids.length) index = ids.length - 1;
+
+  const targetEntry = ids[index];
+  const chapterId = String(targetEntry.ch);
+  const chapterQuestions = await getChapterQuestions(chapterId);
+  if (!isCurrent()) return () => {};
+  const question = chapterQuestions.find((q) => q.id === targetEntry.id);
+  if (!question) {
+    main.innerHTML = "";
+    main.appendChild(el("div", { class: "card" }, [
+      el("h1", { text: "题目加载失败" }),
+      el("a", { class: "btn", href: backHref || "#/", text: backLabel || "返回" }),
+    ]));
+    return () => {};
+  }
+
+  const chapter = meta.chapters.find((c) => String(c.id) === chapterId);
   const go = (nextIndex) => {
-    if (nextIndex < 0 || nextIndex >= list.length) return;
-    // 错题答对后会退出范围，重排后的数组下标已变化；用目标 ID 保证不跳过下一题。
-    location.hash = `#/practice/${encodeURIComponent(chapterId)}?scope=${encodeURIComponent(scope)}&i=${nextIndex}&qid=${encodeURIComponent(list[nextIndex].id)}`;
+    if (nextIndex < 0 || nextIndex >= ids.length) return;
+    onNavigate(nextIndex, ids[nextIndex].id);
+  };
+
+  const render = () => {
+    storage.setUI({ lastChapter: chapterId, lastQuestionId: question.id });
+    showChapterQuestionToc({
+      chapterId,
+      chapterTitle: chapter ? `第 ${chapterId} 章 · ${chapter.titleZh}` : `第 ${chapterId} 章`,
+      questions: chapterQuestions,
+      completed,
+      currentId: question.id,
+      currentQuestion: question,
+      topics,
+      meta,
+    });
+    main.innerHTML = "";
+
+    const calcSummary = () => {
+      const answered = ids.filter((item) => (storage.getAnswer(item.id)?.attempts || 0) > 0).length;
+      const correct = ids.filter((item) => storage.getAnswer(item.id)?.correct === true).length;
+      return `${subtitle ? `${subtitle} · ` : ""}队列 ${ids.length} 题 · 已答 ${answered} · 答对 ${correct}`;
+    };
+
+    const head = el("div", { class: "card practice-head-card" });
+    const headTop = el("div", { class: "practice-head-top" });
+    const titleBlock = el("div", { class: "practice-title-block" }, [
+      el("div", {
+        class: "crumbs",
+        html: `<a href="#/">首页</a> / <a href="${backHref || "#/"}">${backLabel || "返回"}</a> / 连续刷题`,
+      }),
+      el("h1", { class: "practice-title", text: title || "专项连续练习" }),
+    ]);
+    headTop.append(titleBlock, buildPracticeToggles());
+    head.appendChild(headTop);
+
+    const summary = el("p", { class: "sub practice-summary", text: calcSummary() });
+    head.appendChild(summary);
+    head.appendChild(buildPager("top", index, ids.length, go));
+    main.appendChild(head);
+
+    const questionCard = buildCard(withEffectiveTier(question, completed), {
+      topics,
+      meta,
+      questionNumber: questionNumber(chapterQuestions, question, completed),
+      onAutoNext: () => {
+        if (index + 1 < ids.length) go(index + 1);
+      },
+      onChange: () => {
+        summary.textContent = calcSummary();
+      },
+    });
+    questionCard.appendChild(buildPager("bottom", index, ids.length, go));
+    main.appendChild(questionCard);
+
+    const foot = el("div", { class: "practice-foot" });
+    const footLeft = el("div", { class: "actions", style: "margin-top:0" });
+    const reset = el("button", { type: "button", class: "btn ghost small q-redo-btn", text: "重做本题" });
+    reset.addEventListener("click", () => {
+      storage.resetQuestion(question.id);
+      render();
+    });
+    footLeft.append(
+      reset,
+      el("a", { class: "btn ghost small", href: backHref || "#/", text: backLabel || "返回列表" }),
+      el("a", { class: "btn ghost small", href: notesHash(chapterId), text: "阅读所属章笔记" }),
+    );
+    foot.append(
+      footLeft,
+      el("span", { class: "kbd-hint", text: "A–E 选项 · 右键排除 · Enter 提交/下题 · N 笔记 · F 收藏 · ← → 切题" }),
+    );
+    main.appendChild(foot);
+    setQuestionProgress(index, ids.length);
+    main.focus({ preventScroll: true });
   };
 
   render();
 
-  return bindQuestionKeys(main, () => go(index - 1), () => go(index + 1), true);
+  const unbindKeys = bindQuestionKeys(main, () => go(index - 1), () => go(index + 1), true);
+  return () => {
+    unbindKeys();
+    setSelectionPopoverQuestion(null);
+  };
 }
 
 export function bindQuestionKeys(main, previous, next, answerKeys = false) {
   const keyHandler = (event) => {
     if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (document.querySelector("dialog[open]")) return;
+    if (document.querySelector("#cmdPaletteBackdrop:not([hidden])")) return;
     const target = event.target;
     if (target && (/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) || target.isContentEditable)) return;
-    // 只认当前可见的这张卡，防止把按键作用到已移除的旧卡上
+
     const card = main.querySelector(".qcard");
     if (!card || !card.isConnected) return;
-    if (event.key === "ArrowRight") { event.preventDefault(); next(); return; }
-    if (event.key === "ArrowLeft") { event.preventDefault(); previous(); return; }
+    const lower = event.key.toLowerCase();
+
+    if (event.key === "ArrowRight" || lower === "j") {
+      event.preventDefault();
+      card._qActions?.cancelAutoNext?.();
+      next();
+      return;
+    }
+    if (event.key === "ArrowLeft" || lower === "k") {
+      event.preventDefault();
+      card._qActions?.cancelAutoNext?.();
+      previous();
+      return;
+    }
+    if (lower === "n") {
+      event.preventDefault();
+      card._qActions?.openNotes?.();
+      return;
+    }
+    if (lower === "f") {
+      event.preventDefault();
+      card._qActions?.toggleFavorite?.();
+      return;
+    }
+    if (lower === "r") {
+      const redoBtn = main.querySelector(".q-redo-btn");
+      if (redoBtn) {
+        event.preventDefault();
+        redoBtn.click();
+      }
+      return;
+    }
+
     if (!answerKeys) return;
+
     const key = event.key.toUpperCase();
     const keys = ["A", "B", "C", "D", "E"];
-    const picked = keys.includes(key) ? key : (["1", "2", "3", "4", "5"].includes(event.key) ? keys[Number(event.key) - 1] : null);
+    const picked = keys.includes(key)
+      ? key
+      : (["1", "2", "3", "4", "5"].includes(event.key) ? keys[Number(event.key) - 1] : null);
     if (picked) {
       const btn = card.querySelector(`.options .opt:nth-child(${keys.indexOf(picked) + 1})`);
-      if (btn && !btn.disabled) { event.preventDefault(); btn.click(); }
+      if (btn && !btn.disabled) {
+        event.preventDefault();
+        btn.click();
+        return;
+      }
     }
+
+    if (lower === "e") {
+      event.preventDefault();
+      card._qActions?.reveal?.();
+      return;
+    }
+
     if (event.key === "Enter" && !event.shiftKey && !target?.closest("button,a")) {
-      const submitBtn = card.querySelector(".actions .btn.primary");
-      if (submitBtn && !submitBtn.disabled) { event.preventDefault(); submitBtn.click(); }
+      const submitBtn = card.querySelector(".q-primary-actions .btn.primary");
+      if (submitBtn && !submitBtn.disabled) {
+        event.preventDefault();
+        submitBtn.click();
+      } else if (card._qActions?.isSubmitted?.()) {
+        event.preventDefault();
+        card._qActions?.cancelAutoNext?.();
+        next();
+      }
     }
   };
   document.addEventListener("keydown", keyHandler);

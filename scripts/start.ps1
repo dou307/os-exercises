@@ -33,6 +33,7 @@ if (-not $NoBuild) {
 $bind = if ($Lan) { '0.0.0.0' } else { '127.0.0.1' }
 Write-Host "服务地址：http://127.0.0.1:$Port/"
 Write-Host 'AI 讲解代理：/api/ai/chat/completions -> http://127.0.0.1:3425/v1（默认模型 auto/gpt-6-luna）'
+Write-Host 'Obsidian 本地笔记只读接口：/api/notes/*（自动探测本地 OS 笔记目录与配图）'
 
 if ($Lan) {
     Write-Host '局域网地址（同一 Wi-Fi 下的手机/平板可用）：'

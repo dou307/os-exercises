@@ -1,10 +1,10 @@
 /** 模拟考试 / 随机组卷（#/exam）：设置、答题与计时、交卷与成绩分析。 */
 
 import * as storage from "./storage.js";
-import { getChapterQuestions } from "./questions.js";
+import { getChapterQuestions, getQuestion } from "./questions.js";
 import { renderMath } from "./math.js";
 import { setQuestionProgress, showToast } from "./practice.js";
-import { questionHash } from "./router.js";
+import { questionHash, queueHash } from "./router.js";
 import { completedChapters } from "./tiers.js";
 
 const ACTIVE_KEY = "os-exercises:exam-active";
@@ -17,13 +17,89 @@ function el(tag, attrs, children) {
     Object.entries(attrs).forEach(([key, value]) => {
       if (value === undefined || value === null || value === false) return;
       if (key === "class") node.className = value;
-      else if (key === "html") node.innerHTML = value;
+      else if (key === "html") appendQuestionHtml(node, value);
       else if (key === "text") node.textContent = value;
       else node.setAttribute(key, value);
     });
   }
   (children || []).forEach((child) => node.appendChild(child));
   return node;
+}
+
+// 题库有代码、公式、插图和表格。仅重建安全排版节点，不转移事件或外站资源。
+function appendQuestionHtml(target, html) {
+  const template = document.createElement("template");
+  template.innerHTML = html;
+  const ALLOWED_TAGS = /^(P|BR|STRONG|EM|B|I|PRE|CODE|SUP|SUB|TABLE|THEAD|TBODY|TR|TH|TD|CAPTION|UL|OL|LI|SPAN|DIV|IMG)$/;
+  const ALLOWED_CLASSES = new Set(["mono", "callout", "callout-title"]);
+  function copy(parent, source) {
+    for (const child of source.childNodes) {
+      if (child.nodeType === Node.TEXT_NODE) {
+        parent.append(child.data);
+      } else if (child.nodeType === Node.ELEMENT_NODE && ALLOWED_TAGS.test(child.tagName)) {
+        const node = document.createElement(child.localName);
+        if (child.tagName === "IMG") {
+          const src = (child.getAttribute("src") || "").trim();
+          if (!src || /^(?:javascript|data):/i.test(src)) continue;
+          node.setAttribute("src", src);
+          if (child.hasAttribute("alt")) node.setAttribute("alt", child.getAttribute("alt"));
+          node.setAttribute("loading", "lazy");
+          parent.appendChild(node);
+          continue;
+        }
+        const safeClasses = [...child.classList].filter((c) => ALLOWED_CLASSES.has(c));
+        if (safeClasses.length) node.className = safeClasses.join(" ");
+        if (child.tagName === "TD" || child.tagName === "TH") {
+          const cs = child.getAttribute("colspan");
+          const rs = child.getAttribute("rowspan");
+          if (cs && /^\d+$/.test(cs)) node.setAttribute("colspan", cs);
+          if (rs && /^\d+$/.test(rs)) node.setAttribute("rowspan", rs);
+        }
+        copy(node, child);
+        parent.appendChild(node);
+      }
+    }
+  }
+  copy(target, template.content);
+}
+
+function renderSolution(q, item) {
+  const content = el("div", { class: "exam-solution exam-inline-detail", style: "overflow:auto" });
+  const options = el("div", { class: "options" });
+  for (const opt of q.options || []) {
+    const right = opt.key === q.originalAnswer;
+    const selected = opt.key === item.sel;
+    const row = el("div", { class: `opt${right ? " is-right" : selected ? " is-wrong" : ""}`, style: "cursor:default" }, [
+      el("span", { class: "key", text: opt.key }),
+      el("span", { class: "opt-text", html: opt.html }),
+    ]);
+    if (selected || right) row.appendChild(el("span", {
+      class: `badge ${right ? "ok" : "bad"}`, text: selected ? (right ? "选对" : "错选") : "正确答案",
+    }));
+    options.appendChild(row);
+  }
+  content.append(el("div", { class: "stem", html: q.stemHtml }), options,
+    el("div", { class: "explain" }, [
+      el("strong", { class: "answer-line", text: `参考答案：${q.originalAnswer}` }),
+      el("h4", { text: "参考解析" }),
+      el("div", { class: "explain-body", html: q.originalExplanationHtml || "暂无解析" }),
+    ]));
+  if (q.answerReview?.conclusion) content.appendChild(el("p", { class: "qmeta", text: `审核意见：${q.answerReview.conclusion}` }));
+  if (q.errata?.length) {
+    const errata = el("div", { class: "errata" }, [el("h4", { text: "审核勘误" })]);
+    for (const entry of q.errata) {
+      errata.appendChild(el("p", { text: [entry.issue, entry.detail].filter(Boolean).join(" ") }));
+      if (entry.suggestedCorrection) errata.appendChild(el("p", { text: `修正建议：${entry.suggestedCorrection}` }));
+      for (const source of entry.evidenceLinks || []) {
+        if (/^https:\/\//i.test(source.url)) errata.appendChild(el("a", {
+          href: source.url, target: "_blank", rel: "noopener noreferrer", text: `依据：${source.title} `,
+        }));
+      }
+    }
+    content.appendChild(errata);
+  }
+  renderMath(content);
+  return content;
 }
 
 function readJsonStore(store, key, fallback) {
@@ -75,10 +151,12 @@ function chapterShortName(chapter) {
 }
 
 export async function renderExam(main, { meta, index }, isCurrent = () => true) {
+  let view = 0;
   let timerId = null;
   let keyHandler = null;
 
   const cleanup = () => {
+    view++;
     if (timerId !== null) {
       clearInterval(timerId);
       timerId = null;
@@ -124,6 +202,8 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
       defaultSelected.add(String(ch1.id));
     }
 
+    const presets = el("div", { class: "exam-presets" });
+    card.appendChild(presets);
     const chSection = el("div", { class: "exam-section" });
     const chHead = el("div", { class: "exam-section-head" }, [
       el("strong", { text: "选择章节" }),
@@ -131,10 +211,11 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
     ]);
     const allBtn = el("button", { type: "button", class: "btn ghost small", text: "全选" });
     const clearBtn = el("button", { type: "button", class: "btn ghost small", text: "清空" });
-    chHead.querySelector(".exam-mini-actions").append(allBtn, clearBtn);
+    const learnedBtn = el("button", { type: "button", class: "btn ghost small", text: "仅选已学章节" });
+    chHead.querySelector(".exam-mini-actions").append(learnedBtn, allBtn, clearBtn);
     chSection.appendChild(chHead);
 
-    const chList = el("div", { class: "exam-chapters" });
+    const chList = el("div", { class: "exam-chapters", style: "grid-template-columns:repeat(auto-fill,minmax(min(188px,100%),1fr));gap:6px" });
     const boxes = [];
     chaptersWithPool.forEach((ch) => {
       const id = String(ch.id);
@@ -148,8 +229,6 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
       ]);
       chList.appendChild(label);
     });
-    allBtn.addEventListener("click", () => boxes.forEach((b) => { b.checked = true; }));
-    clearBtn.addEventListener("click", () => boxes.forEach((b) => { b.checked = false; }));
     chSection.appendChild(chList);
     card.appendChild(chSection);
 
@@ -189,37 +268,66 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
     card.appendChild(timedRow);
 
     const startBtn = el("button", { type: "button", class: "btn primary", text: "开始考试" });
-    startBtn.addEventListener("click", () => {
+    const hint = el("span", { class: "exam-pool-hint", role: "status" });
+    const selection = () => {
       const selectedChapters = boxes.filter((b) => b.checked).map((b) => b.value);
-      if (!selectedChapters.length) {
-        showToast("请至少选择一个章节");
-        return;
+      const count = Number(card.querySelector('input[name="examCount"]:checked').value);
+      const source = card.querySelector('input[name="examSource"]:checked').value;
+      const pool = selectedChapters.flatMap((ch) => eligibleByChapter.get(ch))
+        .filter((entry) => source !== "unanswered" || !storage.getAnswer(entry.id));
+      return { selectedChapters, count, source, pool };
+    };
+    function updatePool(selectedPreset = null) {
+      const { pool, count } = selection();
+      const size = Math.min(pool.length, count);
+      startBtn.disabled = !size;
+      hint.textContent = `当前题池可用：${pool.length} 题 · ` + (size
+        ? `本卷 ${size} 题 · ${timedInput.checked ? `限时 ${size * 1.5} 分钟` : "不限时"}`
+        : "请调整章节或题源");
+      for (const btn of presets.children) {
+        btn.setAttribute("aria-pressed", String(btn === selectedPreset));
+        btn.classList.toggle("is-active", btn === selectedPreset);
       }
-      const count = Number(card.querySelector('input[name="examCount"]:checked')?.value || 20);
-      const source = card.querySelector('input[name="examSource"]:checked')?.value || "all";
-      const timed = timedInput.checked;
-
-      let pool = [];
-      selectedChapters.forEach((ch) => {
-        pool = pool.concat(eligibleByChapter.get(ch) || []);
+    }
+    function selectChapters(ids) {
+      boxes.forEach((b) => { b.checked = ids.has(b.value); });
+    }
+    const all = new Set(boxes.map((b) => b.value));
+    const last = String(storage.getUI().lastChapter);
+    const single = new Set([all.has(last) ? last : [...defaultSelected].at(-1)]);
+    for (const [name, detail, ids, count, timed, source] of [
+      ["快速热身", "已学章节 · 10 题 · 不限时", completed, 10, false, "all"],
+      ["单章精练", "最近章节 · 20 题 · 不限时", single, 20, false, "all"],
+      ["408 仿真模拟", "全库 · 40 题 · 限时 60 分钟", all, 40, true, "all"],
+      ["错题攻坚卷", "全库 · 20 题 · 优先错题与收藏", all, 20, false, "wrong_fav"],
+    ]) {
+      const btn = el("button", { type: "button", class: "btn exam-preset", style: "display:block;white-space:normal" }, [
+        el("strong", { text: name }), el("span", { text: detail }),
+      ]);
+      btn.addEventListener("click", () => {
+        selectChapters(ids);
+        card.querySelector(`input[name="examCount"][value="${count}"]`).checked = true;
+        card.querySelector(`input[name="examSource"][value="${source}"]`).checked = true;
+        timedInput.checked = timed;
+        updatePool(btn);
       });
+      presets.appendChild(btn);
+    }
+    for (const [btn, ids] of [[learnedBtn, completed], [allBtn, all], [clearBtn, new Set()]]) {
+      btn.addEventListener("click", () => { selectChapters(ids); updatePool(); });
+    }
+    card.addEventListener("change", () => updatePool());
+    updatePool();
 
-      if (source === "unanswered") {
-        pool = shuffle(pool.filter((entry) => !storage.getAnswer(entry.id)));
-      } else if (source === "wrong_fav") {
-        const prio = [];
-        const rest = [];
-        pool.forEach((entry) => {
-          const rec = storage.getAnswer(entry.id);
-          if ((rec && rec.correct === false) || storage.isFavorite(entry.id)) prio.push(entry);
-          else rest.push(entry);
-        });
-        pool = shuffle(prio).concat(shuffle(rest));
-      } else {
-        pool = shuffle(pool);
+    startBtn.addEventListener("click", () => {
+      const { selectedChapters, count, source, pool } = selection();
+      const timed = timedInput.checked;
+      const picked = shuffle(pool);
+      if (source === "wrong_fav") {
+        const priority = (entry) => Number(storage.getAnswer(entry.id)?.correct === false || storage.isFavorite(entry.id));
+        picked.sort((a, b) => priority(b) - priority(a));
       }
-
-      const picked = pool.slice(0, count);
+      picked.splice(count);
       if (!picked.length) {
         showToast("所选范围和题源下暂无可用题目");
         return;
@@ -229,6 +337,7 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
         v: 1,
         ids: picked.map((e) => e.id),
         answers: {},
+        flagged: {},
         current: 0,
         startedAt: new Date().toISOString(),
         deadline: timed ? Date.now() + picked.length * 90000 : null,
@@ -239,7 +348,7 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
       renderActive(active);
     });
 
-    card.appendChild(el("div", { class: "actions" }, [startBtn]));
+    card.appendChild(el("div", { class: "actions" }, [startBtn, hint]));
     main.appendChild(card);
   };
 
@@ -250,23 +359,32 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
     main.innerHTML = "";
 
     const pct = result.total ? Math.round((result.correct / result.total) * 100) : 0;
-    const summaryCard = el("div", { class: "card" });
-    summaryCard.appendChild(el("h1", { text: "考试结果" }));
-    summaryCard.appendChild(el("div", { class: "exam-score", text: `答对 ${result.correct} / ${result.total}（${pct}%）` }));
-    summaryCard.appendChild(el("p", {
-      class: "sub",
-      text: `已答 ${result.answered} 题 · 未答 ${result.unanswered} 题 · 用时 ${formatDuration(result.durationSec)}`,
-    }));
-
-    const actions = el("div", { class: "actions" }, [
-      el("a", { class: "btn primary", href: "#/review", text: "错题回顾" }),
+    const resultView = view;
+    const isWrong = (item) => Boolean(item.sel) && item.correct === false;
+    const wrongIds = result.items.filter(isWrong).map((item) => item.id);
+    const summaryCard = el("div", { class: "card exam-result-hero" }, [
+      el("h1", { text: "考试结果" }),
+      el("div", { class: "exam-score" }, [
+        el("span", { text: `${pct}% ` }),
+        el("span", { style: "font-size:0.6em;color:var(--ok)", text: `答对 ${result.correct} / ${result.total}` }),
+      ]),
+      el("div", { class: "badges" }, [
+        el("span", { class: "badge bad", text: `答错 ${wrongIds.length} 题` }),
+        el("span", { class: "badge", text: `未答 ${result.unanswered} 题` }),
+        el("span", { class: "badge", text: `用时 ${formatDuration(result.durationSec)}` }),
+      ]),
     ]);
+    const actions = el("div", { class: "actions" });
+    if (wrongIds.length) actions.appendChild(el("a", {
+      class: "btn primary", text: `重刷本卷错题（${wrongIds.length} 题）`,
+      href: queueHash({ mode: "ids", ids: wrongIds.join(","), title: "模拟考错题重刷" }),
+    }));
     const retryBtn = el("button", { type: "button", class: "btn", text: "再来一套" });
     retryBtn.addEventListener("click", () => {
       writeJsonStore(sessionStorage, LAST_KEY, null);
       renderSetup();
     });
-    actions.appendChild(retryBtn);
+    actions.append(retryBtn, el("a", { class: "btn ghost", href: "#/review", text: "错题回顾" }));
     actions.appendChild(el("a", { class: "btn ghost", href: "#/stats", text: "学习统计" }));
     summaryCard.appendChild(actions);
     main.appendChild(summaryCard);
@@ -291,7 +409,10 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
         el("td", { text: chapterShortName(chapterById.get(ch)) }),
         el("td", { text: String(row.total) }),
         el("td", { text: String(row.correct) }),
-        el("td", { text: rate }),
+        el("td", { text: rate }, [el("progress", {
+          class: "exam-rate-bar", max: row.total, value: row.correct, "aria-label": "章节正确率",
+          style: "width:72px;height:10px;margin-left:8px;accent-color:var(--ok)",
+        })]),
       ]);
       tbody.appendChild(tr);
     });
@@ -301,36 +422,105 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
     // 逐题列表
     const listCard = el("div", { class: "card" });
     listCard.appendChild(el("h2", { text: "逐题明细" }));
+    const filters = el("div", { class: "exam-filters actions" });
     const list = el("ul", { class: "qlist" });
-    (result.items || []).forEach((item, idx) => {
+    const empty = el("p", { class: "sub", hidden: true, text: "没有符合条件的题目。" });
+    const rows = result.items.map((item, idx) => {
       const entry = entryById.get(item.id);
-      const stemText = entry ? entry.stem : item.id;
-      const statusBadge = item.sel
-        ? (item.correct ? el("span", { class: "badge ok", text: "✓ 正确" }) : el("span", { class: "badge bad", text: "✗ 错误" }))
-        : el("span", { class: "badge", text: "未答" });
-      const answerInfo = el("span", { class: "badge", text: `你选 ${item.sel || "—"} · 答案 ${item.ans || "—"}` });
-      const link = el("a", { class: "qitem", href: questionHash(item.id) }, [
-        el("span", { class: "no", text: String(idx + 1) }),
-        el("span", { class: "txt", text: stemText }),
-        el("span", { class: "meta" }, [statusBadge, answerInfo]),
+      const status = !item.sel ? ["", "未答"] : item.correct ? ["ok", "✓ 正确"] : ["bad", "✗ 错误"];
+      const expand = el("button", { type: "button", class: "btn small exam-expand", text: "展开解析", "aria-expanded": "false" });
+      const badges = el("span", { class: "meta", style: "flex-wrap:wrap" }, [
+        el("span", { class: `badge ${status[0]}`, text: status[1] }),
+        el("span", { class: "badge", text: `你选 ${item.sel || "—"} · 答案 ${item.ans || "—"}` }),
       ]);
-      list.appendChild(el("li", {}, [link]));
+      if (item.flagged) badges.appendChild(el("span", { class: "badge", text: "⚑ 存疑", style: "color:var(--warn)" }));
+      badges.append(el("a", { class: "btn ghost small", href: questionHash(item.id), text: "去单题页" }), expand);
+      const li = el("li", {}, [el("div", { class: "qitem" }, [
+        el("span", { class: "no", text: String(idx + 1) }),
+        el("span", { class: "txt", text: entry?.stem || item.id }),
+        badges,
+      ])]);
+      let detail;
+      expand.addEventListener("click", async () => {
+        if (!detail) {
+          expand.disabled = true;
+          expand.textContent = "加载中…";
+          try {
+            const q = await getQuestion(item.id);
+            if (!isCurrent() || view !== resultView) return;
+            if (!q) throw new Error("缺少题目");
+            detail = renderSolution(q, item);
+            li.appendChild(detail);
+          } catch {
+            if (view === resultView && isCurrent()) showToast("解析加载失败，请重试");
+          } finally {
+            expand.disabled = false;
+          }
+        } else {
+          detail.hidden = !detail.hidden;
+        }
+        const open = Boolean(detail && !detail.hidden);
+        expand.setAttribute("aria-expanded", String(open));
+        expand.textContent = open ? "收起解析" : "展开解析";
+      });
+      return { li, item };
     });
-    listCard.appendChild(list);
+    const choices = [
+      ["全部", () => true], ["只看错题", isWrong], ["未答", (item) => !item.sel], ["标记存疑", (item) => item.flagged],
+    ];
+    for (const [label, match] of choices) {
+      const btn = el("button", { type: "button", class: "btn small exam-filter", text: label });
+      btn.addEventListener("click", () => {
+        for (const chip of filters.children) {
+          chip.setAttribute("aria-pressed", String(chip === btn));
+          chip.classList.toggle("primary", chip === btn);
+        }
+        const selected = rows.filter(({ item }) => match(item));
+        list.replaceChildren(...selected.map(({ li }) => li));
+        empty.hidden = selected.length > 0;
+      });
+      filters.appendChild(btn);
+    }
+    filters.firstElementChild.click();
+    listCard.append(filters, list, empty);
     main.appendChild(listCard);
   };
 
   const renderActive = async (active) => {
     cleanup();
+    const activeView = view;
+    active.flagged ??= {};
+    active.answers ??= {};
     main.innerHTML = '<p class="loading">正在加载考试题目…</p>';
     const neededChapters = [...new Set(active.ids.map((id) => entryById.get(id)?.ch).filter(Boolean).map(String))];
-    const lists = await Promise.all(neededChapters.map((ch) => getChapterQuestions(ch)));
-    if (!isCurrent()) return;
-
     const qMap = new Map();
-    lists.flat().forEach((q) => qMap.set(q.id, q));
+    try {
+      const lists = await Promise.all(neededChapters.map((ch) => getChapterQuestions(ch)));
+      if (!isCurrent() || view !== activeView) return;
+      lists.flat().forEach((q) => qMap.set(q.id, q));
+      if (active.ids.some((id) => !qMap.has(id) || !isEligible(entryById.get(id)))) throw new Error("题目不可用");
+    } catch {
+      if (!isCurrent() || view !== activeView) return;
+      const retry = el("button", { type: "button", class: "btn", text: "重试" });
+      retry.onclick = () => renderActive(active);
+      main.replaceChildren(el("div", { class: "card" }, [
+        el("p", { text: "考试题目加载失败，进度已保留。请检查网络或重新组卷。" }), retry, abandonButton(),
+      ]));
+      return;
+    }
+
+    function abandonButton() {
+      const btn = el("button", { type: "button", class: "btn ghost small", text: "放弃本次考试" });
+      btn.addEventListener("click", () => {
+        if (!window.confirm("确定放弃本次考试？本次作答和标记将清除，不计入学习记录。")) return;
+        writeJsonStore(sessionStorage, ACTIVE_KEY, null);
+        renderSetup();
+      });
+      return btn;
+    }
 
     const finishExam = (skipConfirm = false) => {
+      if (!isCurrent() || view !== activeView) return;
       const answeredCount = active.ids.filter((id) => Boolean(active.answers[id])).length;
       const unansweredCount = active.ids.length - answeredCount;
       if (!skipConfirm && unansweredCount > 0) {
@@ -342,20 +532,20 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
       const items = active.ids.map((id) => {
         const q = qMap.get(id);
         const sel = active.answers[id] || "";
-        const ch = q ? String(q.primaryChapterId) : String(entryById.get(id)?.ch || "");
-        const ans = q ? q.originalAnswer : "";
+        const ch = String(q.primaryChapterId);
+        const ans = q.originalAnswer;
         let correct = null;
-        if (sel && q) {
+        if (sel) {
           correct = sel === ans;
           storage.recordAnswer(id, sel, correct, q.scoring);
           if (correct) correctCount += 1;
           else wrongCount += 1;
         }
-        return { id, ch, sel, ans, correct };
+        return { id, ch, sel, ans, correct, flagged: Boolean(active.flagged[id]) };
       });
 
       const startedMs = Date.parse(active.startedAt);
-      const durationSec = Number.isFinite(startedMs) ? Math.max(0, Math.round((Date.now() - startedMs) / 1000)) : 0;
+      const durationSec = Number.isFinite(startedMs) ? Math.max(0, Math.round((Math.min(Date.now(), active.deadline || Infinity) - startedMs) / 1000)) : 0;
       const result = {
         at: new Date().toISOString(),
         total: active.ids.length,
@@ -385,13 +575,23 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
       renderResult(result);
     };
 
-    if (active.deadline && Date.now() >= active.deadline) {
-      finishExam(true);
-      return;
-    }
+    const timerEl = el("span", { class: "exam-timer", id: "examTimer", role: "timer" });
+    const started = Date.parse(active.startedAt);
+    const expired = () => active.deadline && Date.now() >= active.deadline;
+    const tick = () => {
+      if (!isCurrent() || view !== activeView) return;
+      if (expired()) return finishExam(true);
+      const sec = active.deadline ? Math.ceil((active.deadline - Date.now()) / 1000)
+        : Math.max(0, Math.floor((Date.now() - started) / 1000));
+      timerEl.textContent = `${active.deadline ? "剩余" : "用时"} ${formatTimer(sec)}`;
+      timerEl.classList.toggle("is-urgent", Boolean(active.deadline) && sec < 60);
+    };
+    if (expired()) return finishExam(true);
+    tick();
+    timerId = setInterval(tick, 1000);
 
     const paintQuestion = () => {
-      if (!isCurrent()) return;
+      if (!isCurrent() || view !== activeView) return;
       const n = active.ids.length;
       const idx = Math.min(Math.max(0, active.current || 0), n - 1);
       active.current = idx;
@@ -400,7 +600,6 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
 
       const qid = active.ids[idx];
       const q = qMap.get(qid);
-      const answeredCount = active.ids.filter((id) => Boolean(active.answers[id])).length;
 
       main.innerHTML = "";
       window.scrollTo(0, 0);
@@ -408,27 +607,31 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
       const head = el("div", { class: "card" });
       const topRow = el("div", { class: "exam-head-row" });
       topRow.appendChild(el("h1", { text: `模拟考试 · 第 ${idx + 1} / ${n} 题` }));
-      if (active.deadline) {
-        const rem = Math.max(0, Math.ceil((active.deadline - Date.now()) / 1000));
-        const timerEl = el("span", {
-          class: `exam-timer${rem < 60 ? " is-urgent" : ""}`,
-          id: "examTimer",
-          text: formatTimer(rem),
-        });
-        topRow.appendChild(timerEl);
+      topRow.append(timerEl, abandonButton());
+      const statusText = el("p", { class: "sub", id: "examAnsweredStatus", role: "status" });
+      function updateStatus() {
+        const answered = active.ids.filter((id) => active.answers[id]).length;
+        const flagged = active.ids.filter((id) => active.flagged[id]).length;
+        statusText.textContent = `已答 ${answered} / ${n} · 存疑 ${flagged}`;
       }
-      head.appendChild(topRow);
-      const statusText = el("p", { class: "sub", id: "examAnsweredStatus", text: `已答 ${answeredCount} / ${n}` });
-      head.appendChild(statusText);
+      updateStatus();
+      head.append(topRow, el("progress", { class: "exam-progress", max: n, value: idx + 1,
+        "aria-label": "当前题目进度", style: "width:100%;height:10px;accent-color:var(--accent)" }), statusText);
 
       const grid = el("div", { class: "exam-grid", role: "navigation", "aria-label": "题目序号" });
       const gridBtns = [];
+      function paintFlag(btn, id) {
+        const flagged = Boolean(active.flagged[id]);
+        btn.classList.toggle("is-flagged", flagged);
+        btn.title = flagged ? "已标记存疑" : "";
+      }
       active.ids.forEach((id, i) => {
         const btn = el("button", {
           type: "button",
           class: `exam-grid-btn${active.answers[id] ? " is-answered" : ""}`,
           text: String(i + 1),
         });
+        paintFlag(btn, id);
         if (i === idx) btn.setAttribute("aria-current", "true");
         btn.addEventListener("click", () => {
           active.current = i;
@@ -441,35 +644,50 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
       main.appendChild(head);
 
       const card = el("article", { class: "card exam-card", "data-qid": qid });
-      if (q) {
-        card.appendChild(el("div", { class: "stem", html: q.stemHtml }));
-        const optList = el("ul", { class: "options" });
-        const optNodes = new Map();
-        (q.options || []).forEach((opt) => {
-          const btn = el("button", {
-            type: "button",
-            class: "opt",
-            "aria-pressed": String(active.answers[qid] === opt.key),
-          }, [
-            el("span", { class: "key", text: opt.key }),
-            el("span", { class: "opt-text", html: opt.html }),
-          ]);
-          btn.addEventListener("click", () => {
-            active.answers[qid] = opt.key;
-            writeJsonStore(sessionStorage, ACTIVE_KEY, active);
-            optNodes.forEach((node, k) => node.setAttribute("aria-pressed", String(k === opt.key)));
-            gridBtns[idx].classList.add("is-answered");
-            const nowAnswered = active.ids.filter((id) => Boolean(active.answers[id])).length;
-            statusText.textContent = `已答 ${nowAnswered} / ${n}`;
-          });
-          optNodes.set(opt.key, btn);
-          optList.appendChild(btn);
-        });
-        card.appendChild(optList);
-        renderMath(card);
-      } else {
-        card.appendChild(el("p", { class: "notice bad", text: "未能加载该题目数据。" }));
+      const flag = el("button", { type: "button", class: "btn small exam-flag exam-flag-btn", "aria-keyshortcuts": "M" });
+      function updateFlag() {
+        const marked = Boolean(active.flagged[qid]);
+        flag.setAttribute("aria-pressed", String(marked));
+        flag.textContent = marked ? "⚑ 取消存疑" : "⚑ 标记存疑";
+        flag.classList.toggle("is-flagged", marked);
       }
+      flag.addEventListener("click", () => {
+        if (active.flagged[qid]) delete active.flagged[qid];
+        else active.flagged[qid] = true;
+        writeJsonStore(sessionStorage, ACTIVE_KEY, active);
+        updateFlag();
+        paintFlag(gridBtns[idx], qid);
+        updateStatus();
+      });
+      updateFlag();
+      card.appendChild(el("div", { class: "exam-section-head" }, [
+        el("strong", { text: `第 ${idx + 1} 题 · 单选` }), flag,
+      ]));
+      card.appendChild(el("div", { class: "stem", html: q.stemHtml }));
+      const optList = el("ul", { class: "options" });
+      const optNodes = new Map();
+      (q.options || []).forEach((opt) => {
+        const btn = el("button", {
+          type: "button",
+          class: "opt",
+          "aria-pressed": String(active.answers[qid] === opt.key),
+        }, [
+          el("span", { class: "key", text: opt.key }),
+          el("span", { class: "opt-text", html: opt.html }),
+        ]);
+        btn.addEventListener("click", () => {
+          if (expired()) return finishExam(true);
+          active.answers[qid] = opt.key;
+          writeJsonStore(sessionStorage, ACTIVE_KEY, active);
+          optNodes.forEach((node, k) => node.setAttribute("aria-pressed", String(k === opt.key)));
+          gridBtns[idx].classList.add("is-answered");
+          updateStatus();
+        });
+        optNodes.set(opt.key, btn);
+        optList.appendChild(btn);
+      });
+      card.appendChild(optList);
+      renderMath(card);
 
       const controls = el("div", { class: "pager-bar" });
       const prevBtn = el("button", { type: "button", class: "btn", text: "← 上一题", disabled: idx === 0 });
@@ -484,7 +702,7 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
       submitBtn.addEventListener("click", () => finishExam(false));
       controls.append(el("div", { class: "pager-buttons" }, [prevBtn, nextBtn]), submitBtn);
       card.appendChild(controls);
-      card.appendChild(el("p", { class: "kbd-hint", text: "键盘：A–E 选选项 · ← → 切题" }));
+      card.appendChild(el("p", { class: "kbd-hint", text: "键盘：A–E 选择选项 · ← → 切题 · M 标记存疑" }));
       main.appendChild(card);
     };
 
@@ -496,6 +714,11 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
       const card = main.querySelector(".exam-card");
       if (!card || !card.isConnected) return;
 
+      if (event.key.toUpperCase() === "M") {
+        event.preventDefault();
+        if (!event.repeat) card.querySelector(".exam-flag").click();
+        return;
+      }
       if (event.key === "ArrowLeft") {
         if (active.current > 0) {
           event.preventDefault();
@@ -527,18 +750,6 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
       }
     };
     document.addEventListener("keydown", keyHandler);
-
-    if (active.deadline) {
-      timerId = setInterval(() => {
-        const rem = Math.max(0, Math.ceil((active.deadline - Date.now()) / 1000));
-        const timerEl = document.getElementById("examTimer");
-        if (timerEl) {
-          timerEl.textContent = formatTimer(rem);
-          timerEl.classList.toggle("is-urgent", rem < 60);
-        }
-        if (rem <= 0) finishExam(true);
-      }, 1000);
-    }
 
     paintQuestion();
   };
