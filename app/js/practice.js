@@ -18,13 +18,14 @@
 
 import * as storage from "./storage.js";
 import { getMeta, getTopics, getChapterQuestions, topicTitle } from "./questions.js";
-import { completedChapters, filterByScope, SCOPE_TEXT, withEffectiveTier } from "./tiers.js";
+import { completedChapters, filterByScope, SCOPE_TEXT, withEffectiveTier, toggleChapterCompleted } from "./tiers.js";
 import { renderMath } from "./math.js";
 import { questionNumber } from "./numbering.js";
 import { noteLink, getPrefs, saveSettings } from "./settings.js";
 import { showChapterQuestionToc, openRightPanel } from "./question-toc.js";
-import { notesHash } from "./router.js";
+import { notesHash, navigate } from "./router.js";
 import { headingSlug } from "./markdown.js";
+import { recordReviewOutcome } from "./study-plan.js";
 import { showToast } from "./toast.js";
 export { showToast };
 
@@ -231,7 +232,15 @@ export function buildCard(q, ctx = {}) {
   if (q.reviewStatus === "disputed") head.appendChild(badge("待核对 · 不计分", "disputed"));
 
   const historyRec = storage.getAnswer(q.id);
-  if (historyRec && historyRec.attempts > 0) {
+  const blindActive = Boolean(
+    ctx.blindReview
+    && historyRec
+    && (historyRec.attempts || 0) > 0
+  );
+  if (blindActive) {
+    head.appendChild(badge("🧠 盲答复查", "core"));
+    if (ctx.dueReason) head.appendChild(badge(ctx.dueReason, "disputed"));
+  } else if (historyRec && historyRec.attempts > 0) {
     const attemptsText = historyRec.attempts > 1 ? `做过 ${historyRec.attempts} 次` : "已作答";
     const tone = historyRec.correct === true || historyRec.selfAssessment === "got"
       ? "ok"
@@ -292,8 +301,8 @@ export function buildCard(q, ctx = {}) {
   const stem = el("div", { class: "stem", html: q.stemHtml });
   card.appendChild(stem);
 
-  const recorded = storage.isRetrying(q.id) ? null : storage.getAnswer(q.id);
-  const pending = storage.getPending(q.id);
+  const recorded = (storage.isRetrying(q.id) || blindActive) ? null : storage.getAnswer(q.id);
+  const pending = blindActive ? "" : storage.getPending(q.id);
   let selected = recorded && recorded.selected ? recorded.selected : (pending || "");
   let submitted = Boolean(
     recorded
@@ -372,12 +381,30 @@ export function buildCard(q, ctx = {}) {
   } else {
     const box = el("div", { class: "self-answer" });
     const id = `draft-${q.id}`;
-    box.appendChild(el("label", { for: id, text: "自答草稿（自动保存本机）" }));
-    const area = el("textarea", { id, placeholder: "写下思路、甘特图、页表地址拆分或关键结论…" });
-    area.value = storage.getDraft(q.id);
-    area.addEventListener("input", () => storage.saveDraft(q.id, area.value));
+    const existingDraft = storage.getDraft(q.id);
+    box.appendChild(el("label", {
+      for: id,
+      text: blindActive ? "盲答草稿（先独立作答，写入后将覆盖本机草稿）" : "自答草稿（自动保存本机）",
+    }));
+    const area = el("textarea", {
+      id,
+      placeholder: blindActive
+        ? "盲答模式：先独立写下思路、甘特图或关键结论（上次草稿已折叠防剧透）…"
+        : "写下思路、甘特图、页表地址拆分或关键结论…",
+    });
+    area.value = blindActive ? "" : existingDraft;
+    area.addEventListener("input", () => {
+      if (!blindActive || area.value.length > 0) storage.saveDraft(q.id, area.value);
+    });
     area.addEventListener("keydown", (event) => event.stopPropagation());
     box.appendChild(area);
+    if (blindActive && existingDraft) {
+      const oldBox = el("details", { class: "blind-old-box" }, [
+        el("summary", { text: "👁 展开上次自答草稿" }),
+        el("pre", { class: "blind-old-draft", text: existingDraft }),
+      ]);
+      box.appendChild(oldBox);
+    }
     card.appendChild(box);
   }
 
@@ -386,28 +413,68 @@ export function buildCard(q, ctx = {}) {
   const submitBtn = el("button", { type: "button", class: "btn primary", text: "提交答案" });
   const revealBtn = el("button", { type: "button", class: "btn ghost", text: "查看解析" });
   actions.append(submitBtn, revealBtn);
+  let peekHistoryBtn = null;
+  if (blindActive && historyRec) {
+    peekHistoryBtn = el("button", {
+      type: "button",
+      class: "btn ghost small",
+      text: "👁 看上次结果",
+      title: "不清除历史，仅提示上一次作答情况",
+    });
+    peekHistoryBtn.addEventListener("click", () => {
+      const prevSummary = historyRec.correct === true
+        ? `上次答对（选 ${historyRec.selected}，共做 ${historyRec.attempts} 次）`
+        : (historyRec.correct === false
+          ? `上次答错（选 ${historyRec.selected}，共做 ${historyRec.attempts} 次）`
+          : (historyRec.selfAssessment === "got"
+            ? `上次自评「会做」（共做 ${historyRec.attempts} 次）`
+            : `上次自评「还需复习」（共做 ${historyRec.attempts} 次）`));
+      showToast(prevSummary);
+    });
+    actions.appendChild(peekHistoryBtn);
+  }
+  if (q.topicIds && q.topicIds.length) {
+    const hintNoteBtn = el("button", {
+      type: "button",
+      class: "btn ghost small obsidian-ghost q-concept-hint-btn",
+      text: "💡 先看概念笔记",
+      title: "不剧透答案，先在右侧打开本题对应 Obsidian 笔记理解概念（快捷键 N）",
+    });
+    hintNoteBtn.addEventListener("click", () => openRightPanel("notes", { topicId: q.topicIds[0] }));
+    actions.appendChild(hintNoteBtn);
+  }
 
-  // 非综合题也提供可折叠演草纸（做调度/内存/寻道计算题超顺手）
+  // 非综合题也提供可折叠演草纸（做调度/内存/寻道计算题超顺手；盲答时默认收起并折叠旧演算防剧透）
   let scratchWrap = null;
   if (q.type !== "constructed_response") {
-    const hasDraft = Boolean(storage.getDraft(q.id));
+    const existingDraft = storage.getDraft(q.id);
+    const hasDraft = Boolean(existingDraft);
+    const autoOpenScratch = hasDraft && !blindActive;
     const scratchToggle = el("button", {
       type: "button",
-      class: `btn ghost small${hasDraft ? " is-active" : ""}`,
-      text: hasDraft ? "✎ 演草纸（有内容）" : "✎ 演草纸",
+      class: `btn ghost small${autoOpenScratch ? " is-active" : ""}`,
+      text: autoOpenScratch ? "✎ 演草纸（有内容）" : "✎ 演草纸",
     });
-    scratchWrap = el("div", { class: "scratchpad", hidden: !hasDraft });
+    scratchWrap = el("div", { class: "scratchpad", hidden: !autoOpenScratch });
     const area = el("textarea", {
       class: "scratchpad-input",
-      placeholder: "随手演算：时间片、缺页序列、地址位宽、PV 信号量…（自动随本题保存）",
+      placeholder: blindActive
+        ? "盲答演草纸（上次演算记录已折叠防剧透）…"
+        : "随手演算：时间片、缺页序列、地址位宽、PV 信号量…（自动随本题保存）",
     });
-    area.value = storage.getDraft(q.id);
+    area.value = blindActive ? "" : existingDraft;
     area.addEventListener("input", () => {
-      storage.saveDraft(q.id, area.value);
+      if (!blindActive || area.value.length > 0) storage.saveDraft(q.id, area.value);
       scratchToggle.textContent = area.value.trim() ? "✎ 演草纸（有内容）" : "✎ 演草纸";
     });
     area.addEventListener("keydown", (event) => event.stopPropagation());
     scratchWrap.appendChild(area);
+    if (blindActive && existingDraft) {
+      scratchWrap.appendChild(el("details", { class: "blind-old-box" }, [
+        el("summary", { text: "👁 展开上次演算记录" }),
+        el("pre", { class: "blind-old-draft", text: existingDraft }),
+      ]));
+    }
     scratchToggle.addEventListener("click", () => {
       scratchWrap.hidden = !scratchWrap.hidden;
       scratchToggle.classList.toggle("is-active", !scratchWrap.hidden);
@@ -426,6 +493,7 @@ export function buildCard(q, ctx = {}) {
 
   const savedNotesBox = el("div", { class: "saved-notes", hidden: true });
   card.appendChild(savedNotesBox);
+  let revealSavedNotesInBlind = !blindActive;
 
   const renderSavedNotes = () => {
     const items = storage.getQuestionNotes(q.id);
@@ -435,6 +503,19 @@ export function buildCard(q, ctx = {}) {
       return;
     }
     savedNotesBox.hidden = false;
+    if (blindActive && !revealSavedNotesInBlind) {
+      const revealNotesBtn = el("button", {
+        type: "button",
+        class: "btn ghost small blind-notes-reveal-btn",
+        text: `👁 已收藏 ${items.length} 条本题笔记（盲答防剧透已折叠，点此查看）`,
+      });
+      revealNotesBtn.addEventListener("click", () => {
+        revealSavedNotesInBlind = true;
+        renderSavedNotes();
+      });
+      savedNotesBox.appendChild(revealNotesBtn);
+      return;
+    }
     savedNotesBox.appendChild(el("div", { class: "saved-notes-title", text: `已收藏的知识点（${items.length}）` }));
     const ul = el("ul", { class: "saved-notes-list" });
     items.forEach((item) => {
@@ -525,6 +606,7 @@ export function buildCard(q, ctx = {}) {
     });
     submitBtn.disabled = true;
     submitBtn.textContent = "已提交";
+    if (peekHistoryBtn) peekHistoryBtn.hidden = true;
   }
 
   function showResult(kind, text) {
@@ -541,9 +623,13 @@ export function buildCard(q, ctx = {}) {
     explainBox.hidden = false;
     revealBtn.disabled = true;
     revealBtn.textContent = "解析已展开";
+    if (!revealSavedNotesInBlind) {
+      revealSavedNotesInBlind = true;
+      renderSavedNotes();
+    }
   }
 
-  const selfAssess = buildSelfAssess(q, card, explainBox, showResult, ctx);
+  const selfAssess = buildSelfAssess(q, card, explainBox, showResult, { ...ctx, blindActive, getSelected: () => selected });
 
   if (submitted) {
     paintSubmitted(recorded);
@@ -566,6 +652,13 @@ export function buildCard(q, ctx = {}) {
     if (submitted) return;
     if (q.reviewStatus === "disputed") {
       showResult("neutral", `本题为待核对题，不计分。参考答案：${q.originalAnswer}`);
+      if (blindActive) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "请点击下方自评";
+        reveal();
+        selfAssess.show();
+        return;
+      }
       storage.recordAnswer(q.id, selected, null, "excluded");
       storage.clearPending(q.id);
       paintSubmitted({ selected });
@@ -580,7 +673,8 @@ export function buildCard(q, ctx = {}) {
         return;
       }
       const correct = selected === q.originalAnswer;
-      storage.recordAnswer(q.id, selected, correct, q.scoring);
+      const savedRec = storage.recordAnswer(q.id, selected, correct, q.scoring);
+      recordReviewOutcome(q.id, correct, { attemptCount: savedRec?.attempts });
       storage.clearPending(q.id);
       paintSubmitted({ selected });
       showResult(
@@ -590,6 +684,7 @@ export function buildCard(q, ctx = {}) {
           : `回答错误，你选了 ${selected}，参考答案 ${q.originalAnswer}，已加入收藏`
       );
       reveal();
+      if (typeof ctx.onRoundResult === "function") ctx.onRoundResult(q.id, correct);
       onChange();
       if (correct && getPrefs().autoNext && typeof ctx.onAutoNext === "function") {
         cancelAutoNext();
@@ -601,6 +696,14 @@ export function buildCard(q, ctx = {}) {
       return;
     }
     reveal();
+    if (blindActive) {
+      // 盲答非自动判分题：先展开参考答案与自评按钮，不提前覆写原记录，防止未点自评就离开导致“还需复习”丢失
+      submitBtn.disabled = true;
+      submitBtn.textContent = "请点击下方自评";
+      showResult("neutral", "盲答复查：请对照参考答案点击下方「自评：会做」或「自评：还需复习」记录本次结果（未点前保留原复习状态）。");
+      selfAssess.show();
+      return;
+    }
     storage.recordAnswer(q.id, "", null, "excluded");
     paintSubmitted({ selected: "" });
     submitBtn.textContent = "已查看答案";
@@ -642,19 +745,30 @@ export function buildCard(q, ctx = {}) {
 
 function buildSelfAssess(q, card, explainBox, showResult, ctx) {
   let box = null;
+  let blindAttemptCommitted = false;
   const show = () => {
     if (box) return;
     box = el("div", { class: "actions self-assess" });
     const ok = el("button", { type: "button", class: "btn ok-soft-btn", text: "自评：会做" });
     const no = el("button", { type: "button", class: "btn bad-soft-btn", text: "自评：还需复习" });
     const mark = (value, text, kind) => {
+      if (ctx.blindActive && !blindAttemptCommitted) {
+        const scoring = q.reviewStatus === "disputed" ? "excluded" : "self_assess";
+        const sel = q.reviewStatus === "disputed" && typeof ctx.getSelected === "function" ? ctx.getSelected() : "";
+        storage.recordAnswer(q.id, sel, null, scoring);
+        storage.clearPending(q.id);
+        blindAttemptCommitted = true;
+      }
       storage.recordSelfAssessment(q.id, value);
+      const rec = storage.getAnswer(q.id);
+      recordReviewOutcome(q.id, value === "got", { attemptCount: rec?.attempts });
       const submit = card.querySelector(".q-primary-actions .btn.primary");
       if (submit) {
         submit.disabled = true;
         submit.textContent = "已自评";
       }
       showResult(kind, text);
+      if (typeof ctx.onRoundResult === "function") ctx.onRoundResult(q.id, value === "got");
       if (ctx.onChange) ctx.onChange(q.id);
     };
     ok.addEventListener("click", () => mark("got", "已记为“会做”。", "ok"));
@@ -773,7 +887,25 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
   const [topics, meta] = await Promise.all([getTopics(), getMeta()]);
   const completed = completedChapters(meta);
   const chapterQuestions = await getChapterQuestions(chapterId);
-  const list = filterByScope(chapterQuestions, scope, completed);
+  let effectiveScope = scope;
+  let list = filterByScope(chapterQuestions, scope, completed);
+  let fellBackToLater = false;
+  let fellBackToCore = false;
+  if (!list.length && scope === "core") {
+    const laterList = filterByScope(chapterQuestions, "later", completed);
+    if (laterList.length) {
+      list = laterList;
+      effectiveScope = "later";
+      fellBackToLater = true;
+    }
+  } else if (!list.length && scope === "later") {
+    const coreList = filterByScope(chapterQuestions, "core", completed);
+    if (coreList.length) {
+      list = coreList;
+      effectiveScope = "core";
+      fellBackToCore = true;
+    }
+  }
   if (!isCurrent()) return () => {};
   if (!list.length) {
     main.innerHTML = "";
@@ -796,11 +928,13 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
   const chapterTitle = chapter
     ? (chapter.kind === "supplement" ? `补充 · ${chapter.titleZh}` : `第 ${chapterId} 章`)
     : `第 ${chapterId} 章`;
-  const scopeText = SCOPE_TEXT[scope] || scope;
+  const scopeText = fellBackToLater
+    ? "本章主线题（未标记学完，已自动展开）"
+    : (fellBackToCore ? "本章核心题（已标记学完，已自动切回）" : (SCOPE_TEXT[effectiveScope] || effectiveScope));
 
   const go = (nextIndex) => {
     if (nextIndex < 0 || nextIndex >= list.length) return;
-    location.hash = `#/practice/${encodeURIComponent(chapterId)}?scope=${encodeURIComponent(scope)}&i=${nextIndex}&qid=${encodeURIComponent(list[nextIndex].id)}`;
+    location.hash = `#/practice/${encodeURIComponent(chapterId)}?scope=${encodeURIComponent(effectiveScope)}&i=${nextIndex}&qid=${encodeURIComponent(list[nextIndex].id)}`;
   };
 
   const render = () => {
@@ -829,11 +963,15 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
 
     const head = el("div", { class: "card practice-head-card" });
     const headTop = el("div", { class: "practice-head-top" });
+    const crumbs = el("div", { class: "crumbs" });
+    crumbs.append(
+      el("a", { href: "#/", text: "首页" }),
+      document.createTextNode(" / "),
+      el("a", { href: `#/ch/${encodeURIComponent(chapterId)}`, text: chapterTitle }),
+      document.createTextNode(` / ${scopeText}`)
+    );
     const titleBlock = el("div", { class: "practice-title-block" }, [
-      el("div", {
-        class: "crumbs",
-        html: `<a href="#/">首页</a> / <a href="#/ch/${encodeURIComponent(chapterId)}">${chapterTitle}</a> / ${scopeText}`,
-      }),
+      crumbs,
       el("h1", { class: "practice-title", text: `${chapterTitle} · ${scopeText}` }),
     ]);
     headTop.append(titleBlock, buildPracticeToggles());
@@ -841,6 +979,28 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
 
     const summary = el("p", { class: "sub practice-summary", text: calcSummary() });
     head.appendChild(summary);
+    const showUncompletedNotice = effectiveScope === "later" && !completed.has(String(chapterId));
+    if (showUncompletedNotice) {
+      const noticeText = fellBackToLater
+        ? `提示：${chapterTitle}尚未标记“已学完”，已自动为你展开本章全部 ${list.length} 道主线题（不含争议/补充题）。`
+        : `当前为${chapterTitle}主线题（学完笔记后可点右侧按钮归入“已学核心”）。`;
+      const noticeRow = el("div", { class: "notice fallback-scope-notice" }, [
+        el("span", { text: noticeText }),
+      ]);
+      const markBtn = el("button", { type: "button", class: "btn small ok-soft-btn", text: "标记本章已学完" });
+      markBtn.addEventListener("click", () => {
+        toggleChapterCompleted(meta, chapterId);
+        showToast(`已标记${chapterTitle}学完`);
+        navigate(`#/practice/${encodeURIComponent(chapterId)}?scope=core&i=${index}&qid=${encodeURIComponent(q.id)}`);
+      });
+      noticeRow.appendChild(markBtn);
+      head.appendChild(noticeRow);
+    } else if (fellBackToCore) {
+      head.appendChild(el("div", {
+        class: "notice fallback-scope-notice",
+        text: `提示：${chapterTitle}已标记为“已学完”，已为你自动切回本章 ${list.length} 道核心练习题。`,
+      }));
+    }
     head.appendChild(buildPager("top", index, list.length, go));
     main.appendChild(head);
 
@@ -892,7 +1052,26 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
 /**
  * 通用自定义队列连续刷题（支持错题攻坚、收藏连刷、知识点专项、薄弱点突击、筛选题单、模拟考错题重刷）。
  */
-export async function renderQueuePlayer(main, { title, subtitle, backHref, backLabel, ids, currentIndex = 0, currentQid = "", onNavigate }, isCurrent = () => true) {
+export async function renderQueuePlayer(
+  main,
+  {
+    title,
+    subtitle,
+    backHref,
+    backLabel,
+    ids,
+    currentIndex = 0,
+    currentQid = "",
+    onNavigate,
+    blindReview = false,
+    reasonById = null,
+    roundState = null,
+    onRoundRecord = null,
+    onRestartFresh = null,
+    refreshLabel = "🔄 完成本轮并刷新剩余队列",
+  },
+  isCurrent = () => true
+) {
   const [topics, meta] = await Promise.all([getTopics(), getMeta()]);
   if (!isCurrent()) return () => {};
   const completed = completedChapters(meta);
@@ -952,6 +1131,9 @@ export async function renderQueuePlayer(main, { title, subtitle, backHref, backL
     main.innerHTML = "";
 
     const calcSummary = () => {
+      if (roundState) {
+        return `${subtitle ? `${subtitle} · ` : ""}队列 ${ids.length} 题 · 本轮已答 ${roundState.answered.size} · 本轮答对 ${roundState.correct.size}`;
+      }
       const answered = ids.filter((item) => (storage.getAnswer(item.id)?.attempts || 0) > 0).length;
       const correct = ids.filter((item) => storage.getAnswer(item.id)?.correct === true).length;
       return `${subtitle ? `${subtitle} · ` : ""}队列 ${ids.length} 题 · 已答 ${answered} · 答对 ${correct}`;
@@ -959,11 +1141,16 @@ export async function renderQueuePlayer(main, { title, subtitle, backHref, backL
 
     const head = el("div", { class: "card practice-head-card" });
     const headTop = el("div", { class: "practice-head-top" });
+    const safeBackHref = typeof backHref === "string" && backHref.startsWith("#/") ? backHref : "#/";
+    const qCrumbs = el("div", { class: "crumbs" });
+    qCrumbs.append(
+      el("a", { href: "#/", text: "首页" }),
+      document.createTextNode(" / "),
+      el("a", { href: safeBackHref, text: backLabel || "返回" }),
+      document.createTextNode(" / 连续刷题")
+    );
     const titleBlock = el("div", { class: "practice-title-block" }, [
-      el("div", {
-        class: "crumbs",
-        html: `<a href="#/">首页</a> / <a href="${backHref || "#/"}">${backLabel || "返回"}</a> / 连续刷题`,
-      }),
+      qCrumbs,
       el("h1", { class: "practice-title", text: title || "专项连续练习" }),
     ]);
     headTop.append(titleBlock, buildPracticeToggles());
@@ -974,10 +1161,22 @@ export async function renderQueuePlayer(main, { title, subtitle, backHref, backL
     head.appendChild(buildPager("top", index, ids.length, go));
     main.appendChild(head);
 
+    const dueReason = reasonById && typeof reasonById.get === "function" ? reasonById.get(question.id) : "";
+    const effectiveBlind = Boolean(blindReview && !(roundState && roundState.answered.has(question.id)));
     const questionCard = buildCard(withEffectiveTier(question, completed), {
       topics,
       meta,
       questionNumber: questionNumber(chapterQuestions, question, completed),
+      blindReview: effectiveBlind,
+      dueReason,
+      onRoundResult: (qid, isCorrect) => {
+        if (roundState) {
+          roundState.answered.add(qid);
+          if (isCorrect) roundState.correct.add(qid);
+          else roundState.correct.delete(qid);
+        }
+        if (typeof onRoundRecord === "function") onRoundRecord(qid, isCorrect);
+      },
       onAutoNext: () => {
         if (index + 1 < ids.length) go(index + 1);
       },
@@ -988,10 +1187,33 @@ export async function renderQueuePlayer(main, { title, subtitle, backHref, backL
     questionCard.appendChild(buildPager("bottom", index, ids.length, go));
     main.appendChild(questionCard);
 
+    if (index === ids.length - 1) {
+      const endBar = el("div", { class: "card queue-end-bar" }, [
+        el("div", { class: "queue-end-info" }, [
+          el("strong", { text: "🎯 已到达本轮固定队列最后一题" }),
+          el("span", { class: "sub", style: "margin:0", text: "做完本题后，可一键刷新剩余未掌握题目继续巩固，或回到冲刺路线图。" }),
+        ]),
+      ]);
+      const endActs = el("div", { class: "actions", style: "margin-top:0" });
+      if (typeof onRestartFresh === "function") {
+        const refreshBtn = el("button", { type: "button", class: "btn small primary", text: refreshLabel });
+        refreshBtn.addEventListener("click", () => onRestartFresh());
+        endActs.appendChild(refreshBtn);
+      }
+      endActs.appendChild(el("a", { class: "btn small ghost", href: "#/plan", text: "返回冲刺路线图" }));
+      endBar.appendChild(endActs);
+      main.appendChild(endBar);
+    }
+
     const foot = el("div", { class: "practice-foot" });
     const footLeft = el("div", { class: "actions", style: "margin-top:0" });
     const reset = el("button", { type: "button", class: "btn ghost small q-redo-btn", text: "重做本题" });
     reset.addEventListener("click", () => {
+      if (roundState && blindReview) {
+        roundState.answered.delete(question.id);
+        roundState.correct.delete(question.id);
+        if (typeof onRoundRecord === "function") onRoundRecord(question.id, false);
+      }
       storage.resetQuestion(question.id);
       render();
     });

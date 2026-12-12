@@ -381,6 +381,7 @@ a:hover { text-decoration: underline; }
 }
 .nav-item .count.is-warn-pill { background: var(--bad-soft); color: var(--bad); font-weight: 600; }
 .nav-item .count.is-notes-online { background: var(--obsidian-soft); color: var(--obsidian); font-weight: 600; }
+.nav-item .count.is-plan-pill { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 .nav-item.is-empty { opacity: .55; }
 
 /* ---------- 右侧智慧工作台（目录 + AI + 本地笔记） ---------- */
@@ -668,9 +669,150 @@ h3 { font-size: 15.5px; font-weight: 650; margin: 0 0 8px; }
 }
 .chapter-card.is-empty { opacity: .8; }
 .chapter-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chapter-card-pills { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .chapter-no-pill {
   font: 700 11.5px/1 var(--mono); padding: 4px 8px; border-radius: 7px;
   background: var(--surface-2); color: var(--text-dim);
+}
+.chapter-no-pill.is-ok-pill { background: var(--ok-soft); color: var(--ok); }
+.chapter-weight-tag {
+  font-size: 11px; font-weight: 650; padding: 2px 7px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.chapter-weight-tag.is-hot { background: var(--bad-soft); color: var(--bad); }
+
+/* ---------- 24 天零基础冲刺横幅 & 路线图（#/plan） ---------- */
+.sprint-banner {
+  margin-top: 16px;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface) 55%, var(--obsidian-soft) 100%);
+  border-color: var(--accent-ring);
+}
+.sprint-banner-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  flex-wrap: wrap; margin-bottom: 14px;
+}
+.sprint-banner-title-wrap { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.sprint-banner-title { margin: 0; font-size: 17px; }
+.sprint-countdowns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sprint-pill {
+  display: inline-flex; align-items: center;
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text-dim);
+}
+.sprint-pill.is-accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.sprint-pill.is-obsidian { background: var(--obsidian-soft); color: var(--obsidian); border-color: transparent; }
+.sprint-pill.is-warn { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.sprint-lag-alert { margin: 0 0 12px; font-size: 13px; line-height: 1.55; }
+
+.sprint-today-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+.sprint-task-box {
+  padding: 13px 14px; border-radius: 11px;
+  background: var(--surface); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 5px;
+  box-shadow: var(--shadow-sm);
+}
+.sprint-task-box.is-done { border-color: rgba(22, 163, 74, .32); background: linear-gradient(180deg, var(--surface) 0%, var(--ok-soft) 100%); }
+.sprint-task-step { font-size: 11px; font-weight: 750; letter-spacing: .04em; color: var(--text-dim); text-transform: uppercase; }
+.sprint-task-name { font-size: 15px; font-weight: 700; color: var(--text); }
+.sprint-task-sub { font-size: 12.5px; color: var(--text-dim); line-height: 1.45; }
+.sprint-task-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+
+/* 章节页零基础学习引导卡 */
+.chapter-guide-card {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface) 65%, var(--obsidian-soft) 100%);
+}
+.chapter-guide-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.chapter-guide-tip { margin: 10px 0 0; font-size: 14px; color: var(--text); line-height: 1.65; }
+.chapter-abstract-box {
+  margin-top: 12px; border: 1px solid var(--obsidian-border); border-radius: 10px;
+  background: var(--surface); overflow: hidden;
+}
+.chapter-abstract-box > summary {
+  padding: 9px 13px; cursor: pointer; font-size: 13.5px; font-weight: 650;
+  color: var(--obsidian); background: var(--obsidian-soft); user-select: none;
+}
+.chapter-abstract-body { padding: 12px 15px; font-size: 14px; }
+
+/* 练习页未学章自动展开提示 */
+.fallback-scope-notice {
+  margin-top: 10px; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; background: var(--accent-soft); color: var(--accent); border-color: var(--accent-ring);
+}
+
+/* 队列完成栏 & 考试冲突确认卡 */
+.queue-end-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%);
+  border-color: var(--accent-ring);
+}
+.queue-end-info { display: flex; flex-direction: column; gap: 3px; }
+.exam-conflict-card { border-color: var(--warn); }
+.exam-toggle-row { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.blind-old-box {
+  margin-top: 8px; border: 1px dashed var(--border); border-radius: 8px;
+  background: var(--surface-2); padding: 6px 10px;
+}
+.blind-old-box > summary { cursor: pointer; font-size: 12.5px; color: var(--text-dim); font-weight: 600; user-select: none; }
+.blind-old-draft {
+  margin: 8px 0 2px; white-space: pre-wrap; word-break: break-word;
+  font: 13px/1.55 var(--mono); color: var(--text);
+}
+.blind-notes-reveal-btn { width: 100%; justify-content: center; border-style: dashed; }
+
+/* 完整路线图页（#/plan） */
+.plan-date-form {
+  margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px;
+}
+.plan-date-field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 170px; min-width: 150px; }
+.plan-date-field span { font-size: 12.5px; color: var(--text-dim); font-weight: 600; }
+.plan-kpi-grid {
+  margin-top: 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+}
+.plan-kpi {
+  padding: 13px 14px; border-radius: 11px;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.plan-kpi b { display: block; font-size: 22px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.plan-kpi span { font-size: 12px; color: var(--text-dim); }
+.plan-kpi.is-accent b { color: var(--accent); }
+.plan-kpi.is-obsidian b { color: var(--obsidian); }
+.plan-kpi.is-ok b { color: var(--ok); }
+.plan-kpi.is-warn b { color: var(--bad); }
+
+.plan-overall-prog { margin-top: 14px; display: grid; gap: 6px; }
+.plan-overall-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13.5px; }
+
+.plan-chapters-list { margin-top: 14px; display: grid; gap: 12px; }
+.plan-chapter-item {
+  padding: 14px 16px; border-radius: 11px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  transition: border-color .15s;
+}
+.plan-chapter-item.is-current { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); background: var(--surface); }
+.plan-chapter-item.is-passed { border-color: rgba(22, 163, 74, .32); }
+.plan-ch-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.plan-ch-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.plan-ch-name { font-size: 15.5px; font-weight: 700; color: var(--text); }
+.plan-ch-name:hover { color: var(--accent); }
+.plan-ch-tip { margin: 8px 0 10px; font-size: 13.5px; color: var(--text-dim); line-height: 1.6; }
+.plan-ch-prog { display: grid; grid-template-columns: minmax(120px, 1fr) auto; gap: 12px; align-items: center; }
+.plan-ch-stats { font-size: 12.5px; color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@media (max-width: 980px) {
+  .sprint-today-grid { grid-template-columns: 1fr; }
+  .plan-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .plan-ch-prog { grid-template-columns: 1fr; gap: 5px; }
+  .plan-ch-stats { white-space: normal; }
 }
 .chapter-card.is-completed .chapter-no-pill { background: var(--ok-soft); color: var(--ok); }
 .chapter-done-btn {

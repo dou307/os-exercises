@@ -6,6 +6,7 @@ import { renderMath } from "./math.js";
 import { setQuestionProgress, showToast } from "./practice.js";
 import { questionHash, queueHash } from "./router.js";
 import { completedChapters } from "./tiers.js";
+import { recordReviewOutcome } from "./study-plan.js";
 
 const ACTIVE_KEY = "os-exercises:exam-active";
 const LAST_KEY = "os-exercises:exam-last";
@@ -150,7 +151,7 @@ function chapterShortName(chapter) {
   return chapter.kind === "supplement" ? `补充 · ${chapter.titleZh}` : `第 ${chapter.id} 章 · ${chapter.titleZh}`;
 }
 
-export async function renderExam(main, { meta, index }, isCurrent = () => true) {
+export async function renderExam(main, { meta, index, params = {} }, isCurrent = () => true) {
   let view = 0;
   let timerId = null;
   let keyHandler = null;
@@ -194,13 +195,26 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
     }));
 
     const completed = completedChapters(meta);
-    const defaultSelected = new Set(
-      chaptersWithPool.filter((ch) => completed.has(String(ch.id))).map((ch) => String(ch.id))
-    );
+    const isMock40Preset = params && params.preset === "mock40";
+    const paramCh = params && params.ch ? String(params.ch) : "";
+    const hasParamCh = Boolean(paramCh && (eligibleByChapter.get(paramCh) || []).length > 0);
+    const defaultSelected = isMock40Preset
+      ? new Set(chaptersWithPool.map((ch) => String(ch.id)))
+      : (hasParamCh
+        ? new Set([paramCh])
+        : new Set(chaptersWithPool.filter((ch) => completed.has(String(ch.id))).map((ch) => String(ch.id))));
     if (!defaultSelected.size && chaptersWithPool.length) {
       const ch1 = chaptersWithPool.find((ch) => String(ch.id) === "1") || chaptersWithPool[0];
       defaultSelected.add(String(ch1.id));
     }
+    const rawParamCount = Number.parseInt(params && params.count, 10);
+    const hasCustomCount = Number.isFinite(rawParamCount) && rawParamCount >= 1 && rawParamCount <= 40;
+    const countChoices = [10, 15, 20, 40];
+    if (hasCustomCount && !countChoices.includes(rawParamCount)) {
+      countChoices.push(rawParamCount);
+      countChoices.sort((a, b) => a - b);
+    }
+    const defaultCount = isMock40Preset ? 40 : (hasCustomCount ? rawParamCount : 20);
 
     const presets = el("div", { class: "exam-presets" });
     card.appendChild(presets);
@@ -235,9 +249,9 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
     const countSection = el("div", { class: "exam-section" });
     countSection.appendChild(el("strong", { text: "题量" }));
     const countRow = el("div", { class: "exam-radios" });
-    [10, 20, 40].forEach((n) => {
+    countChoices.forEach((n) => {
       const input = el("input", { type: "radio", name: "examCount", value: String(n) });
-      if (n === 20) input.checked = true;
+      if (n === defaultCount) input.checked = true;
       countRow.appendChild(el("label", { class: "exam-radio" }, [input, el("span", { text: `${n} 题` })]));
     });
     countSection.appendChild(countRow);
@@ -259,10 +273,17 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
     card.appendChild(sourceSection);
 
     const timedInput = el("input", { type: "checkbox", id: "examTimed" });
-    const timedRow = el("div", { class: "exam-section" }, [
+    timedInput.checked = isMock40Preset;
+    const coreOnlyInput = el("input", { type: "checkbox", id: "examCoreOnly" });
+    coreOnlyInput.checked = hasParamCh;
+    const timedRow = el("div", { class: "exam-section exam-toggle-row" }, [
       el("label", { class: "exam-check", for: "examTimed" }, [
         timedInput,
         el("span", { text: "限时（每题 1.5 分钟）" }),
+      ]),
+      el("label", { class: "exam-check", for: "examCoreOnly" }, [
+        coreOnlyInput,
+        el("span", { text: "仅限主线核心题（排除课外补充题）" }),
       ]),
     ]);
     card.appendChild(timedRow);
@@ -273,7 +294,9 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
       const selectedChapters = boxes.filter((b) => b.checked).map((b) => b.value);
       const count = Number(card.querySelector('input[name="examCount"]:checked').value);
       const source = card.querySelector('input[name="examSource"]:checked').value;
-      const pool = selectedChapters.flatMap((ch) => eligibleByChapter.get(ch))
+      const coreOnly = coreOnlyInput.checked;
+      const pool = selectedChapters.flatMap((ch) => eligibleByChapter.get(ch) || [])
+        .filter((entry) => (!coreOnly || entry.tier !== "supplement"))
         .filter((entry) => source !== "unanswered" || !storage.getAnswer(entry.id));
       return { selectedChapters, count, source, pool };
     };
@@ -369,6 +392,7 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
         el("span", { style: "font-size:0.6em;color:var(--ok)", text: `答对 ${result.correct} / ${result.total}` }),
       ]),
       el("div", { class: "badges" }, [
+        el("span", { class: `badge ${pct >= 75 ? "ok" : "disputed"}`, text: pct >= 75 ? "🎉 达到 75% 过关线" : "建议复盘错题后二刷" }),
         el("span", { class: "badge bad", text: `答错 ${wrongIds.length} 题` }),
         el("span", { class: "badge", text: `未答 ${result.unanswered} 题` }),
         el("span", { class: "badge", text: `用时 ${formatDuration(result.durationSec)}` }),
@@ -384,7 +408,8 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
       writeJsonStore(sessionStorage, LAST_KEY, null);
       renderSetup();
     });
-    actions.append(retryBtn, el("a", { class: "btn ghost", href: "#/review", text: "错题回顾" }));
+    actions.append(retryBtn, el("a", { class: "btn ghost", href: "#/plan", text: "返回冲刺路线图" }));
+    actions.append(el("a", { class: "btn ghost", href: "#/review", text: "错题回顾" }));
     actions.appendChild(el("a", { class: "btn ghost", href: "#/stats", text: "学习统计" }));
     summaryCard.appendChild(actions);
     main.appendChild(summaryCard);
@@ -537,7 +562,8 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
         let correct = null;
         if (sel) {
           correct = sel === ans;
-          storage.recordAnswer(id, sel, correct, q.scoring);
+          const savedRec = storage.recordAnswer(id, sel, correct, q.scoring);
+          recordReviewOutcome(id, correct, { attemptCount: savedRec?.attempts });
           if (correct) correctCount += 1;
           else wrongCount += 1;
         }
@@ -756,12 +782,59 @@ export async function renderExam(main, { meta, index }, isCurrent = () => true) 
 
   const active = readJsonStore(sessionStorage, ACTIVE_KEY, null);
   if (active && active.v === 1 && Array.isArray(active.ids) && active.ids.length) {
+    const reqCh = params && params.ch ? String(params.ch) : "";
+    const reqPreset = params && params.preset ? String(params.preset) : "";
+    const sameChapterQuiz = reqCh
+      && Array.isArray(active.chapters)
+      && active.chapters.length === 1
+      && String(active.chapters[0]) === reqCh;
+    const isExpired = Boolean(active.deadline && Date.now() >= active.deadline);
+    // 显式通过 mock40 预设进入，或与当前单章不同（含已超时旧卷），一律先弹出确认卡，绝不静默覆盖或自动交卷
+    const hasConflict = reqPreset === "mock40" || (reqCh && (!sameChapterQuiz || isExpired));
+    if (hasConflict) {
+      cleanup();
+      setQuestionProgress();
+      window.scrollTo(0, 0);
+      main.innerHTML = "";
+      const answeredCount = Object.keys(active.answers || {}).length;
+      const targetChapter = reqCh ? chapterById.get(reqCh) : null;
+      const targetLabel = reqCh
+        ? (targetChapter ? chapterShortName(targetChapter) : `第 ${reqCh} 章`) + "过关小测"
+        : "40 题 408 仿真模拟考";
+      const conflictCard = el("section", { class: "card exam-conflict-card" }, [
+        el("div", { class: "badges" }, [
+          el("span", { class: "badge disputed", text: "检测到未完成的模拟卷" }),
+          ...(isExpired ? [el("span", { class: "badge bad", text: "原试卷计时已到" })] : []),
+        ]),
+        el("h1", { style: "margin-top:10px", text: "是否先处理未完成的考试？" }),
+        el("p", {
+          class: "sub",
+          text: `当前有一套进行中的模拟考（共 ${active.ids.length} 题，已答 ${answeredCount} 题）。为防止误丢答题进度或自动交卷，请选择继续原卷，或放弃原卷后开始${targetLabel}。`,
+        }),
+      ]);
+      const resumeBtn = el("button", { type: "button", class: "btn primary", text: "继续原考试" });
+      resumeBtn.addEventListener("click", () => { renderActive(active); });
+      const switchBtn = el("button", {
+        type: "button",
+        class: "btn bad-soft-btn",
+        text: reqCh ? `放弃旧卷，改做第 ${reqCh} 章小测` : "放弃旧卷，改做 40 题仿真模拟",
+      });
+      switchBtn.addEventListener("click", () => {
+        writeJsonStore(sessionStorage, ACTIVE_KEY, null);
+        renderSetup();
+      });
+      const backBtn = el("a", { class: "btn ghost", href: "#/plan", text: "返回冲刺路线图" });
+      conflictCard.appendChild(el("div", { class: "actions" }, [resumeBtn, switchBtn, backBtn]));
+      main.appendChild(conflictCard);
+      return cleanup;
+    }
     await renderActive(active);
     return cleanup;
   }
 
+  // 若 URL 明确指定了某章过关测验或 40 题仿真预设，优先直达预填好的组卷页，而不是停留在上次旧成绩单
   const last = readJsonStore(sessionStorage, LAST_KEY, null);
-  if (last && Array.isArray(last.items)) {
+  if (!params?.ch && !params?.preset && last && Array.isArray(last.items)) {
     renderResult(last);
     return cleanup;
   }

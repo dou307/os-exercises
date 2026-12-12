@@ -75,6 +75,8 @@ export function parseHash(hash) {
         title: query.get("title") || "",
         i: query.get("i") || "0",
         qid: query.get("qid") || "",
+        fresh: query.get("fresh") || "",
+        run: query.get("run") || "",
       },
     };
   }
@@ -88,7 +90,18 @@ export function parseHash(hash) {
       },
     };
   }
-  if (head === "exam") return { name: "exam", params: {} };
+  if (head === "plan") return { name: "plan", params: {} };
+  if (head === "exam") {
+    return {
+      name: "exam",
+      params: {
+        ch: query.get("ch") || "",
+        count: query.get("count") || "",
+        auto: query.get("auto") || "",
+        preset: query.get("preset") || "",
+      },
+    };
+  }
   if (head === "stats") return { name: "stats", params: {} };
   if (head === "search") {
     return {
@@ -155,5 +168,20 @@ export function queueHash(params = {}) {
     title: params.title || "",
     i: params.i !== undefined ? String(params.i) : "",
     qid: params.qid || "",
+    fresh: params.fresh || "",
+    run: params.run || "",
+  });
+}
+
+export function planHash() {
+  return "#/plan";
+}
+
+export function examHash(params = {}) {
+  return buildHash("#/exam", {
+    ch: params.ch || "",
+    count: params.count || "",
+    auto: params.auto || "",
+    preset: params.preset || "",
   });
 }

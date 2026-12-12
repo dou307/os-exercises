@@ -21,6 +21,21 @@ export function isChapterCompleted(meta, chapterId) {
 }
 
 /**
+ * 为指定章节选择最合理的默认刷题范围：
+ * 已学完（或本身含 core/bridge 题）的章默认进入 core，
+ * 尚未标记已学但有主线题（later）的章默认进入 later，避免点进去遇到空范围。
+ */
+export function defaultPracticeScope(chapter, completed) {
+  if (!chapter) return "core";
+  const cid = String(chapter.id);
+  const counts = chapter.counts || {};
+  if (completed && completed.has(cid) && (counts.core || counts.bridge || counts.later)) return "core";
+  if ((counts.core || 0) + (counts.bridge || 0) > 0) return "core";
+  if ((counts.later || 0) > 0) return "later";
+  return "all";
+}
+
+/**
  * 当前学习进度下，一道题实际落在哪个练习范围。
  *
  * 验收脚本会在页面里 import 本模块直接断言，所以这里不依赖任何 DOM。

@@ -29,7 +29,7 @@ import {
 } from "./router.js";
 import { matchesListFilters, questionGroup, questionNumber, questionNumbers } from "./numbering.js";
 import { renderSearch, searchVisibleQuestions } from "./search.js";
-import { completedChapters, toggleChapterCompleted, withEffectiveTier, SCOPE_TEXT } from "./tiers.js";
+import { completedChapters, toggleChapterCompleted, withEffectiveTier, SCOPE_TEXT, defaultPracticeScope } from "./tiers.js";
 import {
   loadSettings,
   getSettings,
@@ -50,6 +50,16 @@ import { checkNotesHealth } from "./notes-client.js";
 import { renderNotesPage } from "./notes-view.js";
 import { initCommandPalette } from "./command-palette.js";
 import { headingSlug } from "./markdown.js";
+import {
+  buildHomeSprintBanner,
+  buildChapterLearnCard,
+  computeSprintSummary,
+  getSprintCountdown,
+  getChapterGuide,
+  getDueReviewItems,
+  getBeginnerChapterQueue,
+  renderPlanPage,
+} from "./study-plan.js";
 
 const COURSE_PARTS = [
   { id: "p1", label: "Part 1 · 概述与系统结构", chapters: ["1", "2"] },
@@ -267,9 +277,14 @@ function renderNav(activeChapterId) {
   const notesOnline = getDetectedNotesConfig().available;
   const completed = completedChapters(state.meta);
 
+  const sprintCd = getSprintCountdown();
   const mainGroup = el("div", { class: "nav-group" });
   mainGroup.appendChild(el("div", { class: "nav-label", text: "学习工作台" }));
   mainGroup.appendChild(navLink("#/", "概览工作台", null, activeChapterId === "home", { icon: "⌂" }));
+  mainGroup.appendChild(navLink("#/plan", "24 天冲刺计划", sprintCd.navBadge, activeChapterId === "plan", {
+    icon: "🎯",
+    badgeClass: "is-plan-pill",
+  }));
   mainGroup.appendChild(navLink("#/notes", "Obsidian 笔记", notesOnline ? "在线" : null, activeChapterId === "notes", {
     icon: "📓",
     badgeClass: notesOnline ? "is-notes-online" : "",
@@ -402,6 +417,11 @@ async function renderHome() {
     }));
   }
   primaryActions.appendChild(el("a", {
+    class: "btn",
+    href: "#/plan",
+    text: "🎯 24 天冲刺计划",
+  }));
+  primaryActions.appendChild(el("a", {
     class: "btn obsidian-btn",
     href: "#/notes",
     text: "📓 本地笔记库",
@@ -418,8 +438,16 @@ async function renderHome() {
   }));
   heroMain.appendChild(primaryActions);
 
-  // 右侧：今日目标进度环 + 4 项精炼数据
-  const goalPct = Math.min(100, Math.round((todayCount / prefs.dailyGoal) * 100));
+  // 右侧：今日目标进度环（与冲刺条统一口径：今日起算有未覆盖主线题时按去重新覆盖计，全覆盖后切入保温口径） + 4 项精炼数据
+  const sprint = computeSprintSummary(meta, state.index);
+  const inNewCoverageMode = sprint.startOfDayCoreRemaining > 0;
+  const ringGoal = sprint.effectiveDailyGoal;
+  const ringValue = inNewCoverageMode ? sprint.todayNewCount : todayCount;
+  const ringDone = inNewCoverageMode
+    ? (sprint.coreRemaining === 0 || sprint.todayNewCount >= ringGoal)
+    : todayCount >= ringGoal;
+  const ringTitle = inNewCoverageMode ? "今日新增覆盖目标" : "今日保温刷题目标";
+  const goalPct = ringDone ? 100 : Math.min(100, Math.round((ringValue / Math.max(1, ringGoal)) * 100));
   const r = 36;
   const circ = 2 * Math.PI * r;
   const dashOffset = circ * (1 - goalPct / 100);
@@ -433,13 +461,13 @@ async function renderHome() {
         <circle class="goal-ring-fill" cx="44" cy="44" r="${r}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}" />
       </svg>
       <div class="goal-ring-center">
-        <b>${todayCount}</b>
-        <span>/ ${prefs.dailyGoal}</span>
+        <b>${ringValue}</b>
+        <span>/ ${ringGoal}</span>
       </div>
     </div>
     <div class="goal-ring-meta">
-      <div class="goal-ring-title">今日刷题目标</div>
-      <div class="goal-ring-sub">${todayCount >= prefs.dailyGoal ? "🎉 今日目标已达成！" : `还差 ${prefs.dailyGoal - todayCount} 题达成`}</div>
+      <div class="goal-ring-title">${ringTitle}</div>
+      <div class="goal-ring-sub">${ringDone ? "🎉 今日目标已达成！" : `还差 ${Math.max(0, ringGoal - ringValue)} 题达成${inNewCoverageMode && todayCount > ringValue ? `（今日总作答 ${todayCount} 次）` : ""}`}</div>
       <div class="goal-ring-tags">
         <span class="badge ok">连续 ${streak} 天</span>
         <span class="badge">正确率 ${accuracy}</span>
@@ -458,6 +486,9 @@ async function renderHome() {
 
   hero.append(heroMain, heroSide);
   container.appendChild(hero);
+
+  // 1.5 今日冲刺 3 件事（零基础 24 天通关入口，复用同一份 sprint 统计避免重复计算与口径偏差）
+  container.appendChild(buildHomeSprintBanner(meta, state.index, { sprint }));
 
   // 2. 课程 6 大模块章节卡片网格
   const chaptersById = new Map(meta.chapters.map((c) => [String(c.id), c]));
@@ -483,7 +514,12 @@ async function renderHome() {
       const card = el("article", { class: `card chapter-card${!st.total ? " is-empty" : ""}${isDone ? " is-completed" : ""}` });
 
       const top = el("div", { class: "chapter-card-top" });
-      top.appendChild(el("span", { class: "chapter-no-pill", text: chapter.kind === "supplement" ? "补充 2.1" : `Ch ${chapter.id}` }));
+      const guide = getChapterGuide(chapter.id);
+      const topLeft = el("div", { class: "chapter-card-pills" }, [
+        el("span", { class: "chapter-no-pill", text: chapter.kind === "supplement" ? "补充 2.1" : `Ch ${chapter.id}` }),
+        ...(guide.weight >= 4 ? [el("span", { class: `chapter-weight-tag${guide.weight >= 5 ? " is-hot" : ""}`, text: guide.weight >= 5 ? "必考大头" : "高频" })] : []),
+      ]);
+      top.appendChild(topLeft);
 
       const statusBtn = el("button", {
         type: "button",
@@ -527,9 +563,10 @@ async function renderHome() {
 
       const foot = el("div", { class: "chapter-card-actions" });
       if (st.total > 0) {
+        const scope = defaultPracticeScope(chapter, completed);
         foot.appendChild(el("a", {
           class: "btn small primary",
-          href: `#/practice/${encodeURIComponent(chapter.id)}?scope=core&i=0`,
+          href: `#/practice/${encodeURIComponent(chapter.id)}?scope=${encodeURIComponent(scope)}&i=0`,
           text: st.answered > 0 ? "继续刷题" : "开始刷题",
         }));
         foot.appendChild(el("a", {
@@ -726,8 +763,13 @@ async function renderChapter(chapterId, params = {}) {
   ]));
 
   const actions = el("div", { class: "actions" });
-  if (counts.core || counts.bridge) {
-    actions.appendChild(el("a", { class: "btn primary", href: `#/practice/${encodeURIComponent(chapterId)}?scope=core&i=0`, text: "开始练习" }));
+  const primaryScope = defaultPracticeScope(chapter, completed);
+  if (counts.core || counts.bridge || counts.later) {
+    actions.appendChild(el("a", {
+      class: "btn primary",
+      href: `#/practice/${encodeURIComponent(chapterId)}?scope=${encodeURIComponent(primaryScope)}&i=0`,
+      text: "开始练习",
+    }));
   }
   if (todoCount > 0 && todoCount < st.total) {
     actions.appendChild(el("a", {
@@ -750,6 +792,8 @@ async function renderChapter(chapterId, params = {}) {
   actions.appendChild(el("a", { class: "btn ghost", href: `#/practice/${encodeURIComponent(chapterId)}?scope=all&i=0`, text: "全部题目" }));
   head.appendChild(actions);
   container.appendChild(head);
+  const learnCard = buildChapterLearnCard(chapter, state.meta, state.index);
+  container.appendChild(learnCard.element);
 
   const groups = [
     { title: SCOPE_TEXT.core, filter: (q) => q.effectiveTier === "core" || q.effectiveTier === "bridge" },
@@ -983,6 +1027,7 @@ async function renderChapter(chapterId, params = {}) {
     card.appendChild(wrap);
     container.appendChild(card);
   }
+  return () => learnCard.dispose();
 }
 
 function buildUncoveredTopics({ chapters, topics, entries }) {
@@ -1193,57 +1238,206 @@ async function renderTopicPractice(params, isCurrent) {
   }, isCurrent);
 }
 
+const QUEUE_SESSIONS_KEY = "os-exercises:queue-sessions:v1";
+const MAX_QUEUE_SESSIONS = 16;
+
+function readAllQueueSessions() {
+  try {
+    const raw = sessionStorage.getItem(QUEUE_SESSIONS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function readQueueSnapshot(runId, sig) {
+  const all = readAllQueueSessions();
+  if (runId && all[runId] && all[runId].sig === sig && Array.isArray(all[runId].ids)) {
+    return { runId, snap: all[runId] };
+  }
+  // 无 runId 的旧历史链接，按最新匹配 sig 回退查找
+  const candidates = Object.entries(all)
+    .filter(([, item]) => item && item.sig === sig && Array.isArray(item.ids))
+    .sort((a, b) => (b[1].updatedAt || b[1].createdAt || 0) - (a[1].updatedAt || a[1].createdAt || 0));
+  if (candidates.length) return { runId: candidates[0][0], snap: candidates[0][1] };
+  return null;
+}
+
+function saveQueueSnapshot(runId, sig, entries, reasonsObj = null, roundAnswered = [], roundCorrect = []) {
+  try {
+    const all = readAllQueueSessions();
+    const now = Date.now();
+    all[runId] = {
+      sig,
+      ids: entries.map((e) => e.id),
+      reasons: reasonsObj || null,
+      roundAnswered: [...roundAnswered],
+      roundCorrect: [...roundCorrect],
+      createdAt: all[runId]?.createdAt || now,
+      updatedAt: now,
+    };
+    const keys = Object.keys(all);
+    if (keys.length > MAX_QUEUE_SESSIONS) {
+      keys
+        .sort((a, b) => (all[a]?.updatedAt || 0) - (all[b]?.updatedAt || 0))
+        .slice(0, keys.length - MAX_QUEUE_SESSIONS)
+        .forEach((k) => { delete all[k]; });
+    }
+    sessionStorage.setItem(QUEUE_SESSIONS_KEY, JSON.stringify(all));
+  } catch {}
+}
+
+function makeQueueRunId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
 async function renderQueueRoute(params, isCurrent) {
   const mode = params.mode || "wrong";
-  let ids = [];
+  let resolvedCh = params.ch || "";
+  if (mode === "beginner" && !resolvedCh) {
+    const sprint = computeSprintSummary(state.meta, state.index);
+    resolvedCh = sprint.recommendedChapter ? sprint.recommendedChapter.id : "1";
+  }
+
   let title = params.title || "连续刷题";
   let subtitle = "";
   let backHref = "#/";
   let backLabel = "首页";
+  const blindReview = mode === "due" || mode === "wrong";
+
+  const sig = [mode, resolvedCh, params.type || "", params.status || "", params.ids || ""].join("|");
+  const isMidSession = Boolean(params.run || params.qid || Number.parseInt(params.i, 10) > 0);
+  const wantFresh = params.fresh === "1" || params.fresh === "unmastered" || !isMidSession;
+
+  let activeRunId = params.run || "";
+  let ids = [];
+  let reasonsObj = null;
+  let reasonById = null;
+  let roundState = { answered: new Set(), correct: new Set() };
+  let effectiveIndex = params.i;
+  let effectiveQid = params.qid;
+
+  const computeFresh = () => {
+    let freshIds = [];
+    let freshReasons = null;
+    if (mode === "wrong") {
+      const review = reviewQuestions(resolvedCh);
+      freshIds = review.map((item) => indexEntry(item.id)).filter(Boolean);
+      freshReasons = Object.fromEntries(review.map((item) => [
+        item.id,
+        item.record.correct === false ? "错题重刷" : "自评需复习",
+      ]));
+    } else if (mode === "favorites") {
+      freshIds = favoriteQuestions(resolvedCh);
+    } else if (mode === "weak") {
+      const seen = new Set();
+      storage.reviewEntries().forEach((item) => {
+        const entry = indexEntry(item.id);
+        if (entry && !seen.has(entry.id)) { seen.add(entry.id); freshIds.push(entry); }
+      });
+      storage.favoriteIds().forEach((id) => {
+        const entry = indexEntry(id);
+        if (entry && !seen.has(entry.id)) { seen.add(entry.id); freshIds.push(entry); }
+      });
+    } else if (mode === "chapter" && resolvedCh) {
+      const completed = completedChapters(state.meta);
+      const list = state.index.questions
+        .filter((entry) => String(entry.ch) === String(resolvedCh))
+        .map(indexAsQuestion)
+        .map((q) => withEffectiveTier(q, completed))
+        .filter((q) => matchesListFilters(q, { status: params.status || "all", type: params.type || "all" }));
+      freshIds = list.map((q) => indexEntry(q.id)).filter(Boolean);
+    } else if (mode === "due") {
+      const due = getDueReviewItems(state.index);
+      freshIds = due.all.map((item) => item.entry).filter(Boolean);
+      freshReasons = Object.fromEntries(due.all.map((item) => [item.entry.id, item.reason]));
+      subtitle = `紧急错题 ${due.urgent.length} · 间隔巩固 ${due.consolidation.length}（盲答模式）`;
+    } else if (mode === "beginner" && resolvedCh) {
+      freshIds = getBeginnerChapterQueue(state.index, resolvedCh, { unmasteredOnly: params.fresh === "unmastered" });
+    } else if (mode === "ids" && params.ids) {
+      const rawIds = params.ids.split(",").map((s) => s.trim()).filter(Boolean);
+      freshIds = rawIds.map((id) => indexEntry(id)).filter(Boolean);
+    }
+    return { freshIds, freshReasons };
+  };
 
   if (mode === "wrong") {
-    const review = reviewQuestions(params.ch);
-    ids = review.map((item) => indexEntry(item.id)).filter(Boolean);
-    title = params.ch ? `${chapterTitleOf(params.ch)} · 错题连续攻坚` : "全库错题连续攻坚";
-    backHref = buildHash("#/review", { ch: params.ch });
+    title = resolvedCh ? `${chapterTitleOf(resolvedCh)} · 错题连续攻坚` : "全库错题连续攻坚";
+    subtitle = "盲答模式 · 提交前隐藏旧答案与解析";
+    backHref = buildHash("#/review", { ch: resolvedCh });
     backLabel = "错题回顾";
   } else if (mode === "favorites") {
-    ids = favoriteQuestions(params.ch);
-    title = params.ch ? `${chapterTitleOf(params.ch)} · 收藏连续刷题` : "我的收藏连续刷题";
-    backHref = buildHash("#/favorites", { ch: params.ch });
+    title = resolvedCh ? `${chapterTitleOf(resolvedCh)} · 收藏连续刷题` : "我的收藏连续刷题";
+    backHref = buildHash("#/favorites", { ch: resolvedCh });
     backLabel = "我的收藏";
   } else if (mode === "weak") {
-    // 聚合错题 + 自评需复习 + 收藏中有笔记的题
-    const seen = new Set();
-    storage.reviewEntries().forEach((item) => {
-      const entry = indexEntry(item.id);
-      if (entry && !seen.has(entry.id)) { seen.add(entry.id); ids.push(entry); }
-    });
-    storage.favoriteIds().forEach((id) => {
-      const entry = indexEntry(id);
-      if (entry && !seen.has(entry.id)) { seen.add(entry.id); ids.push(entry); }
-    });
     title = "薄弱点与错题突击";
     backHref = "#/stats";
     backLabel = "学习统计";
-  } else if (mode === "chapter" && params.ch) {
-    const completed = completedChapters(state.meta);
-    const list = state.index.questions
-      .filter((entry) => String(entry.ch) === String(params.ch))
-      .map(indexAsQuestion)
-      .map((q) => withEffectiveTier(q, completed))
-      .filter((q) => matchesListFilters(q, { status: params.status || "all", type: params.type || "all" }));
-    ids = list.map((q) => indexEntry(q.id)).filter(Boolean);
-    title = params.title || `${chapterTitleOf(params.ch)} · 筛选连续练习`;
-    backHref = `#/ch/${encodeURIComponent(params.ch)}`;
+  } else if (mode === "chapter" && resolvedCh) {
+    title = params.title || `${chapterTitleOf(resolvedCh)} · 筛选连续练习`;
+    backHref = `#/ch/${encodeURIComponent(resolvedCh)}`;
     backLabel = "章节题单";
+  } else if (mode === "due") {
+    title = "艾宾浩斯今日到期防遗忘复习";
+    subtitle = "固定本轮复习顺序 · 盲答模式防剧透";
+    backHref = "#/plan";
+    backLabel = "冲刺路线图";
+  } else if (mode === "beginner" && resolvedCh) {
+    title = params.title || `${chapterTitleOf(resolvedCh)} · 零基础核心顺序刷`;
+    subtitle = "先单选后大题 · 固定本轮顺序 · 已排除争议与补充";
+    backHref = `#/ch/${encodeURIComponent(resolvedCh)}`;
+    backLabel = "章节页";
   } else if (mode === "ids" && params.ids) {
-    const rawIds = params.ids.split(",").map((s) => s.trim()).filter(Boolean);
-    ids = rawIds.map((id) => indexEntry(id)).filter(Boolean);
     title = params.title || "错题专项重刷";
     backHref = "#/exam";
     backLabel = "模拟考试";
   }
+
+  // 按独立 run 标识冻结多轮队列快照（LRU 保留最近 16 轮），并用 replaceState 消费 fresh 并固定 run / qid / ch，
+  // 确保同队列内刷新、前进、后退，以及切换其他队列后按浏览器后退返回原队列，均严格复用原快照与本轮进度。
+  const found = wantFresh ? null : readQueueSnapshot(activeRunId, sig);
+  if (found && found.snap.ids.length) {
+    activeRunId = found.runId;
+    ids = found.snap.ids.map((id) => indexEntry(id)).filter(Boolean);
+    reasonsObj = found.snap.reasons || null;
+    if (reasonsObj) reasonById = new Map(Object.entries(reasonsObj));
+    roundState = {
+      answered: new Set(Array.isArray(found.snap.roundAnswered) ? found.snap.roundAnswered : []),
+      correct: new Set(Array.isArray(found.snap.roundCorrect) ? found.snap.roundCorrect : []),
+    };
+  }
+  if (!ids.length) {
+    const { freshIds, freshReasons } = computeFresh();
+    ids = freshIds;
+    reasonsObj = freshReasons || null;
+    if (reasonsObj) reasonById = new Map(Object.entries(reasonsObj));
+    roundState = { answered: new Set(), correct: new Set() };
+    activeRunId = makeQueueRunId();
+    saveQueueSnapshot(activeRunId, sig, ids, reasonsObj, [], []);
+    if (ids.length) {
+      effectiveIndex = 0;
+      effectiveQid = ids[0].id;
+      const canonicalHash = queueHash({
+        mode,
+        ch: resolvedCh,
+        type: params.type,
+        status: params.status,
+        ids: params.ids,
+        title: params.title,
+        i: 0,
+        qid: ids[0].id,
+        run: activeRunId,
+      });
+      if (window.location.hash !== canonicalHash) {
+        try { history.replaceState(null, "", canonicalHash); } catch {}
+      }
+    }
+  }
+
+  const refreshLabel = mode === "beginner" ? "🔄 完成本轮并刷新剩余未掌握题" : "🔄 完成本轮并刷新剩余队列";
 
   return renderQueuePlayer(main(), {
     title,
@@ -1251,18 +1445,38 @@ async function renderQueueRoute(params, isCurrent) {
     backHref,
     backLabel,
     ids,
-    currentIndex: params.i,
-    currentQid: params.qid,
+    currentIndex: effectiveIndex,
+    currentQid: effectiveQid,
+    blindReview,
+    reasonById,
+    roundState,
+    refreshLabel,
+    onRoundRecord: () => {
+      saveQueueSnapshot(activeRunId, sig, ids, reasonsObj, roundState.answered, roundState.correct);
+    },
+    onRestartFresh: () => {
+      navigate(queueHash({
+        mode,
+        ch: resolvedCh,
+        type: params.type,
+        status: params.status,
+        ids: params.ids,
+        title: params.title,
+        i: 0,
+        fresh: mode === "beginner" ? "unmastered" : "1",
+      }));
+    },
     onNavigate: (nextIdx, nextQid) => {
       location.hash = queueHash({
         mode,
-        ch: params.ch,
+        ch: resolvedCh,
         type: params.type,
         status: params.status,
         ids: params.ids,
         title: params.title,
         i: nextIdx,
         qid: nextQid,
+        run: activeRunId,
       });
     },
   }, isCurrent);
@@ -1822,7 +2036,13 @@ async function route() {
   try {
     ({ name, params } = parseHash());
     if (name === "home") { currentActiveNav = "home"; renderNav("home"); await renderHome(); }
-    else if (name === "chapter") { currentActiveNav = params.chapterId; renderNav(params.chapterId); await renderChapter(params.chapterId, params); }
+    else if (name === "chapter") {
+      currentActiveNav = params.chapterId;
+      renderNav(params.chapterId);
+      const dispose = await renderChapter(params.chapterId, params);
+      if (!isCurrent()) { if (dispose) dispose(); return; }
+      state.dispose = dispose;
+    }
     else if (name === "practice") {
       currentActiveNav = params.chapterId;
       renderNav(params.chapterId);
@@ -1842,7 +2062,11 @@ async function route() {
       state.dispose = dispose;
     }
     else if (name === "queue") {
-      const navKey = params.mode === "favorites" ? "favorites" : (params.mode === "wrong" ? "review" : (params.ch || "home"));
+      const navKey = params.mode === "favorites"
+        ? "favorites"
+        : (params.mode === "wrong"
+          ? "review"
+          : (params.mode === "due" ? "plan" : (params.ch || "home")));
       currentActiveNav = navKey;
       renderNav(navKey);
       container.innerHTML = "";
@@ -1866,10 +2090,20 @@ async function route() {
     }
     else if (name === "review") { currentActiveNav = "review"; renderNav("review"); await renderReview(params); }
     else if (name === "favorites") { currentActiveNav = "favorites"; renderNav("favorites"); renderFavorites(params); }
+    else if (name === "plan") {
+      currentActiveNav = "plan";
+      renderNav("plan");
+      renderPlanPage(container, {
+        meta: state.meta,
+        index: state.index,
+        topics: state.topics,
+        onUpdate: () => renderNav("plan"),
+      });
+    }
     else if (name === "exam") {
       currentActiveNav = "exam";
       renderNav("exam");
-      const dispose = await renderExam(container, { meta: state.meta, index: state.index }, isCurrent);
+      const dispose = await renderExam(container, { meta: state.meta, index: state.index, params }, isCurrent);
       if (!isCurrent()) { if (dispose) dispose(); return; }
       state.dispose = dispose;
     }
@@ -2053,7 +2287,7 @@ async function boot() {
   });
   window.addEventListener("os-exercises:synced", () => {
     const current = parseHash().name;
-    if (["home", "chapter", "favorites", "review", "stats"].includes(current)) route();
+    if (["home", "plan", "chapter", "favorites", "review", "stats"].includes(current)) route();
   });
 
   initTheme();

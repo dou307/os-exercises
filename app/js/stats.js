@@ -4,6 +4,7 @@ import { getPrefs } from "./settings.js";
 import { getTopics } from "./questions.js";
 import { notesHash, topicHash } from "./router.js";
 import { headingSlug } from "./markdown.js";
+import { completedChapters, defaultPracticeScope } from "./tiers.js";
 import * as storage from "./storage.js";
 
 const HISTORY_KEY = "os-exercises:exam-history:v1";
@@ -203,7 +204,7 @@ function buildHeatmapPanel(dayCounts) {
       el("span", { class: "heatmap-kpi", text: `活跃 ${activeDays} 天` }),
       el("span", {
         class: `heatmap-kpi${todayCount >= dailyGoal ? " is-active" : ""}`,
-        text: `今日 ${todayCount}/${dailyGoal} 题${todayCount >= dailyGoal ? " ✓" : ""}`,
+        text: `今日作答 ${todayCount} 次（目标 ${dailyGoal}）${todayCount >= dailyGoal ? " ✓" : ""}`,
       }),
       el("span", { class: "heatmap-kpi", text: `最长连续 ${longestStreak} 天` }),
     ]),
@@ -450,6 +451,7 @@ export async function renderStats(main, { meta, index, topics } = {}) {
   chCard.appendChild(el("h2", { text: "章节进度" }));
   const chList = el("div", { class: "stat-chapters" });
 
+  const completed = completedChapters(meta);
   meta.chapters.forEach((chapter) => {
     const ids = byChapter.get(String(chapter.id)) || [];
     if (!ids.length) return;
@@ -488,9 +490,10 @@ export async function renderStats(main, { meta, index, topics } = {}) {
         text: `错题 ${wrong}`,
       }));
     }
+    const practiceScope = defaultPracticeScope(chapter, completed);
     metaSpan.style.flexWrap = "wrap";
     metaSpan.append(
-      el("a", { class: "btn ghost small", href: `#/practice/${encodeURIComponent(chapter.id)}?scope=core&i=0`, text: "练" }),
+      el("a", { class: "btn ghost small", href: `#/practice/${encodeURIComponent(chapter.id)}?scope=${encodeURIComponent(practiceScope)}&i=0`, text: "练" }),
       el("a", { class: "btn ghost small", href: notesHash(chapter.id), text: "笔记" }),
     );
     item.appendChild(metaSpan);

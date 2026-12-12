@@ -15,6 +15,8 @@ function commands() {
   const wrong = storage.wrongIds().length;
   const review = storage.reviewEntries().length;
   const shortcuts = [
+    { title: "24 天零基础期末冲刺路线图", detail: "每日任务、14 关通关蓝图与倒计时", href: "#/plan" },
+    { title: "艾宾浩斯今日到期防遗忘复习", detail: "按遗忘曲线自动捞回错题与巩固题", href: queueHash({ mode: "due" }) },
     { title: "连续刷全部错题", detail: `${wrong} 道错题` + (review > wrong ? ` · 另有 ${review - wrong} 道自评待复习` : ""),
       href: queueHash({ mode: "wrong" }) },
     { title: "进入 Obsidian 笔记库", href: notesHash() },

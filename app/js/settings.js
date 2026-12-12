@@ -54,16 +54,36 @@ export function saveSettings(patch) {
   }
 }
 
+const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+export function isValidIsoDate(val) {
+  if (typeof val !== "string") return false;
+  const m = DATE_RE.exec(val);
+  if (!m) return false;
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  const dt = new Date(y, mo - 1, d);
+  return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d;
+}
+
+function validDateOr(val, fallback) {
+  return isValidIsoDate(val) ? val : fallback;
+}
+
 export function getPrefs() {
   const goal = Number.parseInt(current.dailyGoal, 10);
   return {
     instantSubmit: Boolean(current.instantSubmit),
     autoNext: Boolean(current.autoNext),
-    dailyGoal: Number.isFinite(goal) && goal >= 1 && goal <= 300 ? goal : 20,
+    dailyGoal: Number.isFinite(goal) && goal >= 1 && goal <= 300 ? goal : 28,
     aiUseNotes: current.aiUseNotes !== false,
     focusMode: Boolean(current.focusMode),
     sidebarCollapsed: Boolean(current.sidebarCollapsed),
     notesFontSize: ["sm", "md", "lg"].includes(current.notesFontSize) ? current.notesFontSize : "md",
+    targetFinishDate: validDateOr(current.targetFinishDate, "2027-01-05"),
+    finalsStartDate: validDateOr(current.finalsStartDate, "2027-01-08"),
+    examDate: validDateOr(current.examDate, "2027-01-15"),
   };
 }
 
