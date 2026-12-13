@@ -124,7 +124,7 @@ function overview(container, params, { meta, index }, health, signal, retry) {
   results.setAttribute("aria-live", "polite");
   const header = el("div", "notes-hero-head");
   header.append(el("h1", "", "Obsidian 本地笔记库"), el("span", "badge notes-status " + (health.available ? "online" : "offline"),
-    health.available ? `已实时直连 Obsidian · ${health.fileCount} 篇笔记` : "本机笔记服务未连接，可使用 Obsidian 协议跳转"));
+    health.available ? `已实时直连 Obsidian · ${health.fileCount} 篇` : "本地服务未连接"));
   hero.append(header, bar, results);
   if (!health.available) {
     const reconnect = button("重新连接");

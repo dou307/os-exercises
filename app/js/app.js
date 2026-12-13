@@ -113,14 +113,6 @@ function shortLabel(chapter) {
   return chapter.kind === "supplement" ? `补充 · ${chapter.titleZh}` : `第 ${chapter.id} 章`;
 }
 
-function statusText(chapter) {
-  const completed = completedChapters(state.meta);
-  if (completed.has(String(chapter.id))) {
-    return state.meta.studyDefaults.chapterStatus[chapter.id] === "completed" ? "已确认学完" : "已学完";
-  }
-  return "进行中 / 待学";
-}
-
 function indexEntry(id) {
   if (!state.byId) {
     state.byId = new Map(state.index.questions.map((q) => [q.id, q]));
@@ -255,13 +247,6 @@ function paintNotesStatusIndicator() {
   pill.title = info.available
     ? `已直连本地 Obsidian 笔记库（${info.vault || "本地目录"} · ${info.fileCount} 篇），点击浏览`
     : "打开笔记库（启动本机服务可内嵌阅读本地 Obsidian 笔记）";
-  const homeBadge = document.getElementById("homeNotesBadge");
-  if (homeBadge) {
-    homeBadge.classList.toggle("is-obsidian", info.available);
-    homeBadge.textContent = info.available
-      ? `📓 Obsidian 实时直连（${info.fileCount} 篇）`
-      : "📓 支持 Obsidian 笔记联动";
-  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -369,25 +354,23 @@ async function renderHome() {
   const container = main();
   container.innerHTML = "";
 
-  // 1. 学习驾驶舱 Hero
+  // 1. 学习驾驶舱 Hero（精简无冗余介绍与重复侧栏入口）
+  const sprint = computeSprintSummary(meta, state.index);
   const hero = el("section", { class: "card home-hero" });
   const heroMain = el("div", { class: "home-hero-main" });
 
-  const notesInfo = getDetectedNotesConfig();
+  const examTag = sprint.rawDaysToExam < 0
+    ? "考试已结束"
+    : (sprint.rawDaysToExam === 0 ? "今日考试" : `距考 ${sprint.daysToExam} 天`);
   heroMain.appendChild(el("div", { class: "home-eyebrow" }, [
     el("span", { class: "badge core", text: `全库 ${totalQuestions} 题逐题复核` }),
-    el("span", {
-      id: "homeNotesBadge",
-      class: `badge${notesInfo.available ? " is-obsidian" : ""}`,
-      text: notesInfo.available ? `📓 Obsidian 实时直连（${notesInfo.fileCount} 篇）` : "📓 支持 Obsidian 笔记联动",
-    }),
+    el("span", { class: "badge is-obsidian", text: examTag }),
+    ...(sprint.rawDaysToFinish >= 0
+      ? [el("span", { class: "badge", text: `目标学完剩 ${sprint.daysToFinish} 天` })]
+      : []),
   ]));
 
   heroMain.appendChild(el("h1", { text: "OS 练习室" }));
-  heroMain.appendChild(el("p", {
-    class: "sub",
-    text: "按 Operating System Concepts 笔记章节编排，支持秒刷模式、选项排除、Obsidian 笔记实时对照与 AI 结合笔记讲解。",
-  }));
 
   const ui = storage.getUI();
   const last = ui.lastQuestionId;
@@ -395,51 +378,34 @@ async function renderHome() {
   const numbersMap = questionNumbers(state.index.questions, completed);
 
   const primaryActions = el("div", { class: "actions home-actions" });
+  primaryActions.appendChild(el("a", {
+    class: "btn primary",
+    href: sprint.oneClickHref,
+    text: sprint.oneClickText,
+  }));
   if (lastEntry) {
     const num = numbersMap.get(lastEntry.id);
     primaryActions.appendChild(el("a", {
-      class: "btn primary",
+      class: "btn",
       href: `#/q/${encodeURIComponent(lastEntry.id)}`,
-      text: `▶ 继续上次（${chapterTitleOf(lastEntry.ch)} · 第${num}题）`,
-    }));
-  } else {
-    primaryActions.appendChild(el("a", {
-      class: "btn primary",
-      href: "#/practice/1?scope=core&i=0",
-      text: "▶ 开始第一章练习",
+      text: `继续上次（${chapterTitleOf(lastEntry.ch)} · 第${num}题）`,
     }));
   }
-  if (wrongEntries.length > 0) {
+  if (wrongEntries.length > 0 && sprint.due.all.length === 0) {
     primaryActions.appendChild(el("a", {
       class: "btn bad-soft-btn",
-      href: queueHash({ mode: "wrong" }),
+      href: queueHash({ mode: "wrong", fresh: "1" }),
       text: `⚑ 错题攻坚（${wrongEntries.length}）`,
     }));
   }
   primaryActions.appendChild(el("a", {
-    class: "btn",
-    href: "#/plan",
-    text: "🎯 24 天冲刺计划",
-  }));
-  primaryActions.appendChild(el("a", {
-    class: "btn obsidian-btn",
-    href: "#/notes",
-    text: "📓 本地笔记库",
-  }));
-  primaryActions.appendChild(el("a", {
-    class: "btn",
-    href: "#/exam",
-    text: "⏱ 模拟考试",
-  }));
-  primaryActions.appendChild(el("a", {
     class: "btn ghost",
-    href: "#/stats",
-    text: "◔ 薄弱点统计",
+    href: "#/plan",
+    text: "冲刺路线图 →",
   }));
   heroMain.appendChild(primaryActions);
 
-  // 右侧：今日目标进度环（与冲刺条统一口径：今日起算有未覆盖主线题时按去重新覆盖计，全覆盖后切入保温口径） + 4 项精炼数据
-  const sprint = computeSprintSummary(meta, state.index);
+  // 右侧：今日目标进度环 + 4 项精炼数据
   const inNewCoverageMode = sprint.startOfDayCoreRemaining > 0;
   const ringGoal = sprint.effectiveDailyGoal;
   const ringValue = inNewCoverageMode ? sprint.todayNewCount : todayCount;
@@ -614,11 +580,11 @@ function buildRecordsCard() {
   const card = el("div", { class: "card records-bar-card" });
   const stats = storage.stats();
   const left = el("div", { class: "records-bar-info" }, [
-    el("strong", { text: "数据备份与跨端同步" }),
+    el("strong", { text: "备份与同步" }),
     el("span", {
       class: "sub",
       style: "margin:0",
-      text: `本机已记录 ${stats.answered} 题（答对 ${stats.correct}、答错 ${stats.wrong}、自评 ${stats.selfAssessed}） · 同步状态：${syncStatus()}`,
+      text: `已记录 ${stats.answered} 题 · ${syncStatus()}`,
     }),
   ]);
 
@@ -694,7 +660,7 @@ async function renderChapter(chapterId, params = {}) {
       el("p", {
         class: "sub",
         style: "margin-bottom:0",
-        text: `${chapter.title} · ${chapter.file || "无笔记文件"} · ${statusText(chapter)}`,
+        text: `${chapter.title}${chapter.file ? ` · ${chapter.file}` : ""}`,
       }),
     ]),
   ]);
@@ -771,6 +737,12 @@ async function renderChapter(chapterId, params = {}) {
       text: "开始练习",
     }));
   }
+  if (chapter.file) {
+    actions.appendChild(el("a", { class: "btn obsidian-btn", href: notesHash(chapter.id), text: "📓 读笔记" }));
+  }
+  if (wrongCount) {
+    actions.appendChild(el("a", { class: "btn bad-soft-btn", href: `#/practice/${encodeURIComponent(chapterId)}?scope=wrong&i=0`, text: `错题（${wrongCount}）` }));
+  }
   if (todoCount > 0 && todoCount < st.total) {
     actions.appendChild(el("a", {
       class: "btn",
@@ -778,19 +750,26 @@ async function renderChapter(chapterId, params = {}) {
       text: `只刷未做（${todoCount}）`,
     }));
   }
-  if (wrongCount) {
-    actions.appendChild(el("a", { class: "btn bad-soft-btn", href: `#/practice/${encodeURIComponent(chapterId)}?scope=wrong&i=0`, text: `只练本章错题（${wrongCount}）` }));
-  }
-  if (chapter.file) {
-    actions.appendChild(el("a", { class: "btn obsidian-btn", href: notesHash(chapter.id), text: "📓 阅读本章笔记" }));
-    const uri = noteLink(chapter.file, state.meta);
-    if (uri) actions.appendChild(el("a", { class: "btn ghost", href: uri, text: "在 Obsidian 打开" }));
-  }
-  if (counts.later) actions.appendChild(el("a", { class: "btn ghost", href: `#/practice/${encodeURIComponent(chapterId)}?scope=later&i=0`, text: SCOPE_TEXT.later }));
-  if (counts.supplement) actions.appendChild(el("a", { class: "btn ghost", href: `#/practice/${encodeURIComponent(chapterId)}?scope=supplement&i=0`, text: "补充题" }));
-  if (counts.disputed) actions.appendChild(el("a", { class: "btn ghost", href: `#/practice/${encodeURIComponent(chapterId)}?scope=disputed&i=0`, text: "待核对题（不计分）" }));
-  actions.appendChild(el("a", { class: "btn ghost", href: `#/practice/${encodeURIComponent(chapterId)}?scope=all&i=0`, text: "全部题目" }));
   head.appendChild(actions);
+
+  // 次要范围入口收拢为一行轻量文字链接，避免与上方「开始练习」重复同一范围
+  const subLinks = [];
+  if (counts.later && primaryScope !== "later") subLinks.push(el("a", { href: `#/practice/${encodeURIComponent(chapterId)}?scope=later&i=0`, text: SCOPE_TEXT.later }));
+  if (counts.supplement) subLinks.push(el("a", { href: `#/practice/${encodeURIComponent(chapterId)}?scope=supplement&i=0`, text: `补充题（${counts.supplement}）` }));
+  if (counts.disputed) subLinks.push(el("a", { href: `#/practice/${encodeURIComponent(chapterId)}?scope=disputed&i=0`, text: `待核对（${counts.disputed}）` }));
+  subLinks.push(el("a", { href: `#/practice/${encodeURIComponent(chapterId)}?scope=all&i=0`, text: `全部（${st.total}）` }));
+  if (chapter.file) {
+    const uri = noteLink(chapter.file, state.meta);
+    if (uri) subLinks.push(el("a", { href: uri, text: "↗ Obsidian" }));
+  }
+  if (subLinks.length) {
+    const subRow = el("div", { class: "chapter-sub-links" });
+    subLinks.forEach((node, i) => {
+      if (i > 0) subRow.appendChild(document.createTextNode(" · "));
+      subRow.appendChild(node);
+    });
+    head.appendChild(subRow);
+  }
   container.appendChild(head);
   const learnCard = buildChapterLearnCard(chapter, state.meta, state.index);
   container.appendChild(learnCard.element);
@@ -1203,10 +1182,7 @@ async function renderQuestion(id, isCurrent = () => true, filters = {}) {
   const foot = el("div", { class: "practice-foot" });
   const redo = el("button", { type: "button", class: "btn ghost small q-redo-btn", text: "重做本题" });
   redo.addEventListener("click", () => { storage.resetQuestion(question.id); route(); });
-  foot.append(
-    el("div", { class: "actions", style: "margin-top:0" }, [redo]),
-    el("span", { class: "kbd-hint", text: "A–E 选项 · 右键排除 · Enter 提交/下题 · N 笔记 · F 收藏 · ← → 切题" }),
-  );
+  foot.appendChild(el("div", { class: "actions", style: "margin-top:0" }, [redo]));
   container.appendChild(foot);
   setQuestionProgress(index, sequence.entries.length);
 
@@ -1353,7 +1329,6 @@ async function renderQueueRoute(params, isCurrent) {
       const due = getDueReviewItems(state.index);
       freshIds = due.all.map((item) => item.entry).filter(Boolean);
       freshReasons = Object.fromEntries(due.all.map((item) => [item.entry.id, item.reason]));
-      subtitle = `紧急错题 ${due.urgent.length} · 间隔巩固 ${due.consolidation.length}（盲答模式）`;
     } else if (mode === "beginner" && resolvedCh) {
       freshIds = getBeginnerChapterQueue(state.index, resolvedCh, { unmasteredOnly: params.fresh === "unmastered" });
     } else if (mode === "ids" && params.ids) {
@@ -1364,34 +1339,31 @@ async function renderQueueRoute(params, isCurrent) {
   };
 
   if (mode === "wrong") {
-    title = resolvedCh ? `${chapterTitleOf(resolvedCh)} · 错题连续攻坚` : "全库错题连续攻坚";
-    subtitle = "盲答模式 · 提交前隐藏旧答案与解析";
+    title = resolvedCh ? `${chapterTitleOf(resolvedCh)} · 错题攻坚` : "全库错题攻坚";
     backHref = buildHash("#/review", { ch: resolvedCh });
     backLabel = "错题回顾";
   } else if (mode === "favorites") {
-    title = resolvedCh ? `${chapterTitleOf(resolvedCh)} · 收藏连续刷题` : "我的收藏连续刷题";
+    title = resolvedCh ? `${chapterTitleOf(resolvedCh)} · 收藏练习` : "收藏练习";
     backHref = buildHash("#/favorites", { ch: resolvedCh });
     backLabel = "我的收藏";
   } else if (mode === "weak") {
-    title = "薄弱点与错题突击";
+    title = "薄弱点突击";
     backHref = "#/stats";
     backLabel = "学习统计";
   } else if (mode === "chapter" && resolvedCh) {
-    title = params.title || `${chapterTitleOf(resolvedCh)} · 筛选连续练习`;
+    title = params.title || `${chapterTitleOf(resolvedCh)} · 筛选练习`;
     backHref = `#/ch/${encodeURIComponent(resolvedCh)}`;
     backLabel = "章节题单";
   } else if (mode === "due") {
-    title = "艾宾浩斯今日到期防遗忘复习";
-    subtitle = "固定本轮复习顺序 · 盲答模式防剧透";
+    title = "到期防遗忘复习";
     backHref = "#/plan";
-    backLabel = "冲刺路线图";
+    backLabel = "冲刺计划";
   } else if (mode === "beginner" && resolvedCh) {
-    title = params.title || `${chapterTitleOf(resolvedCh)} · 零基础核心顺序刷`;
-    subtitle = "先单选后大题 · 固定本轮顺序 · 已排除争议与补充";
+    title = params.title || `${chapterTitleOf(resolvedCh)} · 核心顺序刷`;
     backHref = `#/ch/${encodeURIComponent(resolvedCh)}`;
     backLabel = "章节页";
   } else if (mode === "ids" && params.ids) {
-    title = params.title || "错题专项重刷";
+    title = params.title || "错题重刷";
     backHref = "#/exam";
     backLabel = "模拟考试";
   }

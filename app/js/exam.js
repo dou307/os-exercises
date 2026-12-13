@@ -191,7 +191,7 @@ export async function renderExam(main, { meta, index, params = {} }, isCurrent =
     card.appendChild(el("h1", { text: "模拟考试" }));
     card.appendChild(el("p", {
       class: "sub",
-      text: "从可自动判分的单选题中随机组卷；交卷后计入学习记录，答错题自动收藏。待核对题与综合题不参与。",
+      text: "单选题随机组卷 · 交卷计入学习记录，错题自动收藏。",
     }));
 
     const completed = completedChapters(meta);
@@ -728,7 +728,7 @@ export async function renderExam(main, { meta, index, params = {} }, isCurrent =
       submitBtn.addEventListener("click", () => finishExam(false));
       controls.append(el("div", { class: "pager-buttons" }, [prevBtn, nextBtn]), submitBtn);
       card.appendChild(controls);
-      card.appendChild(el("p", { class: "kbd-hint", text: "键盘：A–E 选择选项 · ← → 切题 · M 标记存疑" }));
+      card.appendChild(el("p", { class: "kbd-hint", text: "A–E 选择 · ← → 切题 · M 存疑" }));
       main.appendChild(card);
     };
 

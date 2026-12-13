@@ -300,7 +300,7 @@ export function mountAiPanel(host, { question, topics, meta } = {}) {
   const points = el("div", { class: "ai-points" });
   const body = el("div", { class: "ai-body" }, [output, status, points]);
   const input = el("textarea", { class: "ai-input", rows: "1", "aria-label": "继续追问",
-    placeholder: "继续追问，如：为什么 C 不对？Enter 发送" });
+    placeholder: "继续追问… (Enter 发送)" });
   const send = button("发送", "primary ai-send");
   const composer = el("div", { class: "ai-composer" }, [input, send]);
   host.append(head, actions, body, composer);
@@ -372,7 +372,7 @@ export function mountAiPanel(host, { question, topics, meta } = {}) {
   function restore() {
     output.replaceChildren();
     messages.forEach(appendMessage);
-    setStatus(messages.length ? "" : "选择上方讲解方式，或在下方直接提问。");
+    setStatus(messages.length ? "" : "选模式或直接追问");
     updateButtons();
     renderPoints();
     body.scrollTop = body.scrollHeight;

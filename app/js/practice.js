@@ -384,13 +384,13 @@ export function buildCard(q, ctx = {}) {
     const existingDraft = storage.getDraft(q.id);
     box.appendChild(el("label", {
       for: id,
-      text: blindActive ? "盲答草稿（先独立作答，写入后将覆盖本机草稿）" : "自答草稿（自动保存本机）",
+      text: blindActive
+        ? (existingDraft ? "盲答草稿（输入将覆盖旧草稿）" : "盲答草稿")
+        : "自答草稿",
     }));
     const area = el("textarea", {
       id,
-      placeholder: blindActive
-        ? "盲答模式：先独立写下思路、甘特图或关键结论（上次草稿已折叠防剧透）…"
-        : "写下思路、甘特图、页表地址拆分或关键结论…",
+      placeholder: blindActive ? "先独立写下思路…" : "写下思路或关键结论…",
     });
     area.value = blindActive ? "" : existingDraft;
     area.addEventListener("input", () => {
@@ -418,8 +418,8 @@ export function buildCard(q, ctx = {}) {
     peekHistoryBtn = el("button", {
       type: "button",
       class: "btn ghost small",
-      text: "👁 看上次结果",
-      title: "不清除历史，仅提示上一次作答情况",
+      text: "👁 上次结果",
+      title: "提示上一次作答情况",
     });
     peekHistoryBtn.addEventListener("click", () => {
       const prevSummary = historyRec.correct === true
@@ -432,16 +432,6 @@ export function buildCard(q, ctx = {}) {
       showToast(prevSummary);
     });
     actions.appendChild(peekHistoryBtn);
-  }
-  if (q.topicIds && q.topicIds.length) {
-    const hintNoteBtn = el("button", {
-      type: "button",
-      class: "btn ghost small obsidian-ghost q-concept-hint-btn",
-      text: "💡 先看概念笔记",
-      title: "不剧透答案，先在右侧打开本题对应 Obsidian 笔记理解概念（快捷键 N）",
-    });
-    hintNoteBtn.addEventListener("click", () => openRightPanel("notes", { topicId: q.topicIds[0] }));
-    actions.appendChild(hintNoteBtn);
   }
 
   // 非综合题也提供可折叠演草纸（做调度/内存/寻道计算题超顺手；盲答时默认收起并折叠旧演算防剧透）
@@ -458,9 +448,7 @@ export function buildCard(q, ctx = {}) {
     scratchWrap = el("div", { class: "scratchpad", hidden: !autoOpenScratch });
     const area = el("textarea", {
       class: "scratchpad-input",
-      placeholder: blindActive
-        ? "盲答演草纸（上次演算记录已折叠防剧透）…"
-        : "随手演算：时间片、缺页序列、地址位宽、PV 信号量…（自动随本题保存）",
+      placeholder: blindActive && existingDraft ? "输入将覆盖旧演草记录…" : "随手演算…",
     });
     area.value = blindActive ? "" : existingDraft;
     area.addEventListener("input", () => {
@@ -507,7 +495,7 @@ export function buildCard(q, ctx = {}) {
       const revealNotesBtn = el("button", {
         type: "button",
         class: "btn ghost small blind-notes-reveal-btn",
-        text: `👁 已收藏 ${items.length} 条本题笔记（盲答防剧透已折叠，点此查看）`,
+        text: `👁 已收藏 ${items.length} 条笔记（点此查看）`,
       });
       revealNotesBtn.addEventListener("click", () => {
         revealSavedNotesInBlind = true;
@@ -550,10 +538,9 @@ export function buildCard(q, ctx = {}) {
   };
   window.addEventListener("os-exercises:changed", onNotesChanged);
 
-  // ---- 知识点交互胶囊 + Obsidian 直达 ----
+  // ---- 知识点胶囊（单行紧凑；保留唯一 Obsidian 直达链接）----
   if (q.topicIds?.length) {
     const topicSection = el("div", { class: "q-topics-bar" });
-    topicSection.appendChild(el("span", { class: "q-topics-label", text: "关联笔记知识点" }));
     const pillRow = el("div", { class: "q-topics-pills" });
     q.topicIds.forEach((tid) => {
       const topic = topics.get(tid);
@@ -561,7 +548,7 @@ export function buildCard(q, ctx = {}) {
         type: "button",
         class: "topic-pill",
         text: topic ? topic.title : tid,
-        title: topic ? `在右侧面板中查看《${topic.noteFile}》的「${topic.title}」小节` : tid,
+        title: topic ? `在右侧查看《${topic.noteFile}》· ${topic.title}` : tid,
       });
       pill.addEventListener("click", () => {
         if (!openRightPanel("notes", { topicId: tid }) && topic) {
@@ -570,26 +557,19 @@ export function buildCard(q, ctx = {}) {
       });
       pillRow.appendChild(pill);
     });
-    topicSection.appendChild(pillRow);
-
     const firstTopic = topics.get(q.topicIds[0]) || null;
     if (firstTopic) {
-      const noteActions = el("div", { class: "q-note-links" });
-      noteActions.appendChild(el("a", {
-        class: "btn ghost small",
-        href: notesHash(firstTopic.chapterId, { section: headingSlug(firstTopic.title), line: firstTopic.noteLine }),
-        text: "全屏阅读本节笔记",
-      }));
       const uri = noteLink(firstTopic.noteFile, ctx.meta || {}, firstTopic.title);
       if (uri) {
-        noteActions.appendChild(el("a", {
-          class: "btn ghost small",
+        pillRow.appendChild(el("a", {
+          class: "topic-obsidian-link",
           href: uri,
-          text: `在 Obsidian 打开 ${firstTopic.noteFile}`,
+          text: "↗ Obsidian",
+          title: `在 Obsidian 打开 ${firstTopic.noteFile}`,
         }));
       }
-      topicSection.appendChild(noteActions);
     }
+    topicSection.appendChild(pillRow);
     card.appendChild(topicSection);
   }
 
@@ -929,8 +909,8 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
     ? (chapter.kind === "supplement" ? `补充 · ${chapter.titleZh}` : `第 ${chapterId} 章`)
     : `第 ${chapterId} 章`;
   const scopeText = fellBackToLater
-    ? "本章主线题（未标记学完，已自动展开）"
-    : (fellBackToCore ? "本章核心题（已标记学完，已自动切回）" : (SCOPE_TEXT[effectiveScope] || effectiveScope));
+    ? "主线练习"
+    : (fellBackToCore ? "核心练习" : (SCOPE_TEXT[effectiveScope] || effectiveScope));
 
   const go = (nextIndex) => {
     if (nextIndex < 0 || nextIndex >= list.length) return;
@@ -982,8 +962,8 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
     const showUncompletedNotice = effectiveScope === "later" && !completed.has(String(chapterId));
     if (showUncompletedNotice) {
       const noticeText = fellBackToLater
-        ? `提示：${chapterTitle}尚未标记“已学完”，已自动为你展开本章全部 ${list.length} 道主线题（不含争议/补充题）。`
-        : `当前为${chapterTitle}主线题（学完笔记后可点右侧按钮归入“已学核心”）。`;
+        ? `${chapterTitle}尚未标记学完，已自动展开 ${list.length} 道主线题`
+        : `${chapterTitle}尚未标记学完`;
       const noticeRow = el("div", { class: "notice fallback-scope-notice" }, [
         el("span", { text: noticeText }),
       ]);
@@ -998,7 +978,7 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
     } else if (fellBackToCore) {
       head.appendChild(el("div", {
         class: "notice fallback-scope-notice",
-        text: `提示：${chapterTitle}已标记为“已学完”，已为你自动切回本章 ${list.length} 道核心练习题。`,
+        text: `${chapterTitle}已标记为“已学完”，已切回核心练习`,
       }));
     }
     head.appendChild(buildPager("top", index, list.length, go));
@@ -1029,12 +1009,8 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
     footLeft.append(
       reset,
       el("a", { class: "btn ghost small", href: `#/ch/${encodeURIComponent(chapterId)}`, text: "回到章节题单" }),
-      el("a", { class: "btn ghost small", href: notesHash(chapterId), text: "阅读本章笔记" }),
     );
-    foot.append(
-      footLeft,
-      el("span", { class: "kbd-hint", text: "A–E 选项 · 右键排除 · Enter 提交/下题 · N 笔记 · F 收藏 · ← → 切题" }),
-    );
+    foot.appendChild(footLeft);
     main.appendChild(foot);
     setQuestionProgress(index, list.length);
     main.focus({ preventScroll: true });
@@ -1189,10 +1165,7 @@ export async function renderQueuePlayer(
 
     if (index === ids.length - 1) {
       const endBar = el("div", { class: "card queue-end-bar" }, [
-        el("div", { class: "queue-end-info" }, [
-          el("strong", { text: "🎯 已到达本轮固定队列最后一题" }),
-          el("span", { class: "sub", style: "margin:0", text: "做完本题后，可一键刷新剩余未掌握题目继续巩固，或回到冲刺路线图。" }),
-        ]),
+        el("strong", { text: "已到本轮最后一题" }),
       ]);
       const endActs = el("div", { class: "actions", style: "margin-top:0" });
       if (typeof onRestartFresh === "function") {
@@ -1200,7 +1173,9 @@ export async function renderQueuePlayer(
         refreshBtn.addEventListener("click", () => onRestartFresh());
         endActs.appendChild(refreshBtn);
       }
-      endActs.appendChild(el("a", { class: "btn small ghost", href: "#/plan", text: "返回冲刺路线图" }));
+      if (safeBackHref !== "#/plan") {
+        endActs.appendChild(el("a", { class: "btn small ghost", href: "#/plan", text: "冲刺路线图" }));
+      }
       endBar.appendChild(endActs);
       main.appendChild(endBar);
     }
@@ -1219,13 +1194,9 @@ export async function renderQueuePlayer(
     });
     footLeft.append(
       reset,
-      el("a", { class: "btn ghost small", href: backHref || "#/", text: backLabel || "返回列表" }),
-      el("a", { class: "btn ghost small", href: notesHash(chapterId), text: "阅读所属章笔记" }),
+      el("a", { class: "btn ghost small", href: backHref || "#/", text: backLabel || "返回" }),
     );
-    foot.append(
-      footLeft,
-      el("span", { class: "kbd-hint", text: "A–E 选项 · 右键排除 · Enter 提交/下题 · N 笔记 · F 收藏 · ← → 切题" }),
-    );
+    foot.appendChild(footLeft);
     main.appendChild(foot);
     setQuestionProgress(index, ids.length);
     main.focus({ preventScroll: true });

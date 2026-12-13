@@ -47,7 +47,7 @@ const ENGINE = process.env.BROWSER || "chrome";
     await page.locator(".fallback-scope-notice").waitFor({ state: "visible" });
     assert.ok(!(await page.locator("#main").innerText()).includes("这个范围暂时没有题目"), "不应再报空范围错误");
     assert.ok((await page.locator(".pager-top .pos").innerText()).includes("第 1 / 57 题"));
-    const hintBtn = page.locator(".q-concept-hint-btn");
+    const hintBtn = page.locator(".q-note-btn");
     await hintBtn.waitFor({ state: "visible" });
     await hintBtn.click();
     await page.locator(".notes-pane").waitFor({ state: "visible" });
@@ -119,6 +119,9 @@ const ENGINE = process.env.BROWSER || "chrome";
     const maintTitle = await maintBox.locator(".sprint-task-name").innerText();
     assert.ok(!maintClass.includes("is-done"), "全覆盖保温期今日 0 题不应误标 is-done");
     assert.ok(!maintTitle.includes("✓") && maintTitle.includes("0 /"), `保温期今日 0 题不应显示 ✓，实际：${maintTitle}`);
+    await page.goto(BASE + "#/plan", { waitUntil: "networkidle" });
+    const planMaintMeta = await page.locator(".plan-overall-meta").innerText();
+    assert.ok(planMaintMeta.includes("今日保温 0/"), `计划页全覆盖保温期应切换为今日保温口径，实际：${planMaintMeta}`);
     console.log("PASS 2: 今日目标稳定性、去重新覆盖防刷与全覆盖保温期口径统一");
 
     // 3. 章节零基础引导卡 + Obsidian 离线后重新展开强制重试 + 第 7 章 9 题真抽卷核验
@@ -136,7 +139,7 @@ const ENGINE = process.env.BROWSER || "chrome";
     await page.goto(BASE + "#/ch/3", { waitUntil: "networkidle" });
     await page.reload({ waitUntil: "networkidle" });
     await page.locator(".chapter-guide-card").waitFor({ state: "visible" });
-    assert.equal(await page.locator(".chapter-guide-card a", { hasText: "本章 15 题过关小测" }).count(), 1);
+    assert.equal(await page.locator(".chapter-guide-card a", { hasText: "本章 15 题小测" }).count(), 1);
     // 第一次展开命中离线缓存 -> 显示离线提示并记录失败
     await page.locator(".chapter-abstract-box > summary").click();
     await page.waitForFunction(() => document.querySelector(".chapter-abstract-body")?.textContent?.includes("未连上本机笔记服务"));
@@ -165,7 +168,7 @@ const ENGINE = process.env.BROWSER || "chrome";
 
     // 第 7 章动态 9 题验收：实际点击开始考试并逐题核验抽出的 9 道题全为第 7 章非争议非补充核心单选
     await page.goto(BASE + "#/ch/7", { waitUntil: "networkidle" });
-    const ch7QuizLink = page.locator(".chapter-guide-card a", { hasText: "本章 9 题过关小测" });
+    const ch7QuizLink = page.locator(".chapter-guide-card a", { hasText: "本章 9 题小测" });
     await ch7QuizLink.waitFor({ state: "visible" });
     await ch7QuizLink.click();
     await page.locator('input[name="examCount"][value="9"]:checked').waitFor({ state: "attached" });
@@ -303,6 +306,7 @@ const ENGINE = process.env.BROWSER || "chrome";
     await page.goto(BASE + "#/queue?mode=due&fresh=1", { waitUntil: "networkidle" });
     await page.locator(`.qcard[data-qid="${crId}"]`).waitFor({ state: "visible" });
     assert.equal(await page.locator(".self-answer textarea").inputValue(), "", "盲答综合题文本框必须为空防剧透");
+    assert.ok((await page.locator(".self-answer label").innerText()).includes("输入将覆盖旧草稿"), "存在旧草稿时盲答标签应提示覆盖风险");
     assert.equal(await page.locator(".blind-old-box").count(), 1, "历史草稿应折叠在 details 中");
     assert.equal(await page.locator(".blind-notes-reveal-btn").count(), 1, "已收藏笔记提交前应折叠防剧透");
 
