@@ -17,7 +17,7 @@ let onFailure = null;
 let questionPolicies = new Map();
 
 const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
-const validId = (id) => /^c\d+-s\d+-\d+-q\d+(?:-\d+)?$/.test(id);
+const validId = (id) => /^(?:c\d+-s\d+-\d+-q\d+(?:-\d+)?|zju-[a-z0-9-]+)$/.test(id);
 const validDate = (value) => typeof value === "string" && Number.isFinite(Date.parse(value));
 const validFavorite = (value) => isObject(value) && typeof value.saved === "boolean" && validDate(value.updatedAt);
 const validNoteItem = (item) => isObject(item)

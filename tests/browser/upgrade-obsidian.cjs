@@ -135,6 +135,7 @@ const SSE_FOLLOWUP = [
     await page.locator('.work-tab[data-work-tab="ai"]').click();
     await page.locator(".ai-actions button", { hasText: "快捷讲解" }).click();
     await page.locator(".ai-rag-badge").waitFor({ state: "visible" });
+    await page.locator(".ai-output .katex").first().waitFor({ state: "visible" });
     assert.ok(aiRequests.length >= 1);
     const firstPrompt = aiRequests[0].messages[aiRequests[0].messages.length - 1].content;
     assert.ok(firstPrompt.includes("本地课程笔记参考"), "开启结合本地笔记时，AI 请求应注入真实 Obsidian 小节内容");

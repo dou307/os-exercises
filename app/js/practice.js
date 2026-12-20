@@ -17,7 +17,7 @@
  */
 
 import * as storage from "./storage.js";
-import { getMeta, getTopics, getChapterQuestions, topicTitle } from "./questions.js";
+import { getMeta, getTopics, getChapterQuestions, getZjuQuestion, getZjuSetQuestions, getZjuExams, isZjuQuestionId, topicTitle } from "./questions.js";
 import { completedChapters, filterByScope, SCOPE_TEXT, withEffectiveTier, toggleChapterCompleted } from "./tiers.js";
 import { renderMath } from "./math.js";
 import { questionNumber } from "./numbering.js";
@@ -228,6 +228,7 @@ export function buildCard(q, ctx = {}) {
 
   const head = el("div", { class: "qhead" });
   if (ctx.questionNumber > 0) head.appendChild(badge("第" + ctx.questionNumber + "题", "question-number"));
+  if (q.source?.bank === "zju" || isZjuQuestionId(q.id)) head.appendChild(badge("浙大真题", "is-zju"));
   if (TYPE_TEXT[q.type]) head.appendChild(badge(TYPE_TEXT[q.type]));
   if (q.reviewStatus === "disputed") head.appendChild(badge("待核对 · 不计分", "disputed"));
 
@@ -283,7 +284,15 @@ export function buildCard(q, ctx = {}) {
   head.appendChild(headRight);
   card.appendChild(head);
 
-  const sourceLine = `${q.source.sectionTitle}${q.source.subsectionTitle ? ` / ${q.source.subsectionTitle}` : ""}${q.source.title ? ` · ${q.source.title}` : ""}`;
+  const isZju = q.source?.bank === "zju" || isZjuQuestionId(q.id);
+  const sourceLine = isZju
+    ? [
+      q.source?.sectionTitle || q.source?.setTitle || "浙大校内题库",
+      q.source?.originalLabel,
+      q.source?.teacher,
+      q.source?.year,
+    ].filter(Boolean).join(" · ")
+    : `${q.source.sectionTitle}${q.source.subsectionTitle ? ` / ${q.source.subsectionTitle}` : ""}${q.source.title ? ` · ${q.source.title}` : ""}`;
   card.appendChild(el("p", { class: "qmeta", text: sourceLine }));
 
   const needed = (q.prerequisiteTopicIds || []).filter((id) => {
@@ -969,6 +978,7 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
       ]);
       const markBtn = el("button", { type: "button", class: "btn small ok-soft-btn", text: "标记本章已学完" });
       markBtn.addEventListener("click", () => {
+        noticeRow.remove();
         toggleChapterCompleted(meta, chapterId);
         showToast(`已标记${chapterTitle}学完`);
         navigate(`#/practice/${encodeURIComponent(chapterId)}?scope=core&i=${index}&qid=${encodeURIComponent(q.id)}`);
@@ -1073,10 +1083,26 @@ export async function renderQueuePlayer(
   if (index >= ids.length) index = ids.length - 1;
 
   const targetEntry = ids[index];
-  const chapterId = String(targetEntry.ch);
-  const chapterQuestions = await getChapterQuestions(chapterId);
-  if (!isCurrent()) return () => {};
-  const question = chapterQuestions.find((q) => q.id === targetEntry.id);
+  const isZjuTarget = isZjuQuestionId(targetEntry.id);
+  let chapterId = String(targetEntry.ch);
+  let chapterQuestions = [];
+  let question = null;
+  let zjuSetTitle = "";
+  if (isZjuTarget) {
+    question = await getZjuQuestion(targetEntry.id);
+    if (!isCurrent()) return () => {};
+    if (question) {
+      chapterId = String(question.primaryChapterId || targetEntry.ch || "1");
+      chapterQuestions = await getZjuSetQuestions(question.setId);
+      const zjuDoc = await getZjuExams();
+      if (!isCurrent()) return () => {};
+      zjuSetTitle = (zjuDoc.sets || []).find((s) => s.id === question.setId)?.title || question.setId;
+    }
+  } else {
+    chapterQuestions = await getChapterQuestions(chapterId);
+    if (!isCurrent()) return () => {};
+    question = chapterQuestions.find((q) => q.id === targetEntry.id);
+  }
   if (!question) {
     main.innerHTML = "";
     main.appendChild(el("div", { class: "card" }, [
@@ -1096,13 +1122,18 @@ export async function renderQueuePlayer(
     storage.setUI({ lastChapter: chapterId, lastQuestionId: question.id });
     showChapterQuestionToc({
       chapterId,
-      chapterTitle: chapter ? `第 ${chapterId} 章 · ${chapter.titleZh}` : `第 ${chapterId} 章`,
+      chapterTitle: isZjuTarget
+        ? zjuSetTitle
+        : (chapter ? `第 ${chapterId} 章 · ${chapter.titleZh}` : `第 ${chapterId} 章`),
       questions: chapterQuestions,
       completed,
       currentId: question.id,
       currentQuestion: question,
       topics,
       meta,
+      sequential: isZjuTarget,
+      tocTitle: isZjuTarget ? "套卷题目目录" : "",
+      linkParams: isZjuTarget ? { from: "zju", set: question.setId } : {},
     });
     main.innerHTML = "";
 
@@ -1139,10 +1170,13 @@ export async function renderQueuePlayer(
 
     const dueReason = reasonById && typeof reasonById.get === "function" ? reasonById.get(question.id) : "";
     const effectiveBlind = Boolean(blindReview && !(roundState && roundState.answered.has(question.id)));
+    const qNum = isZjuTarget
+      ? (chapterQuestions.findIndex((item) => item.id === question.id) + 1)
+      : questionNumber(chapterQuestions, question, completed);
     const questionCard = buildCard(withEffectiveTier(question, completed), {
       topics,
       meta,
-      questionNumber: questionNumber(chapterQuestions, question, completed),
+      questionNumber: qNum,
       blindReview: effectiveBlind,
       dueReason,
       onRoundResult: (qid, isCorrect) => {

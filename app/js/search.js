@@ -1,6 +1,6 @@
 /** 全库搜索：题干、章节、原题号和知识点。 */
 
-import { getIndex, getTopics, getMeta, topicTitle } from "./questions.js";
+import { getIndex, getTopics, getMeta, getZjuIndexEntries, isZjuQuestionId, topicTitle } from "./questions.js";
 import { completedChapters, effectiveTier } from "./tiers.js";
 import { navigate, buildHash, questionHash } from "./router.js";
 import { questionNumbers } from "./numbering.js";
@@ -15,6 +15,12 @@ export const TYPE_FILTERS = [
 const STATUS_FILTERS = [
   { key: "", label: "全部题目" },
   { key: "disputed", label: "待核对" },
+];
+
+const BANK_FILTERS = [
+  { key: "", label: "408 基准" },
+  { key: "zju", label: "浙大真题" },
+  { key: "all", label: "全部题库" },
 ];
 
 const MAX_RESULTS = 100;
@@ -39,13 +45,13 @@ export function searchTerms(rawQuery) {
 export function searchQuestions(index, topics, rawQuery, filters) {
   const f = filters || {};
   const terms = searchTerms(rawQuery);
-  if (!terms.length && !f.ch && !f.type && !f.tier) return { items: [], total: 0, truncated: false };
+  if (!terms.length && !f.ch && !f.type && !f.tier && !f.bank) return { items: [], total: 0, truncated: false };
   const results = [];
   index.questions.forEach((entry) => {
     if (f.ch && String(entry.ch) !== String(f.ch)) return;
     if (f.type && entry.type !== f.type) return;
     if (f.tier && entry.tier !== f.tier) return;
-    const topicText = entry.topics.map((id) => `${id} ${topicTitle(topics, id)}`).join(" ");
+    const topicText = (entry.topics || []).map((id) => `${id} ${topicTitle(topics, id)}`).join(" ");
     const haystack = [
       entry.stem,
       entry.sec || "",
@@ -53,6 +59,9 @@ export function searchQuestions(index, topics, rawQuery, filters) {
       entry.label || "",
       entry.id,
       entry.chapterText || "",
+      entry.setTitle || "",
+      entry.teacher || "",
+      entry.year || "",
       topicText,
     ].join(" ").toLowerCase();
     let score = 0;
@@ -130,11 +139,12 @@ function segGroup(options, current, onPick) {
 }
 
 export async function renderSearch(main, params, isCurrent = () => true) {
-  const [rawIndex, topics, meta] = await Promise.all([getIndex(), getTopics(), getMeta()]);
+  const [rawIndex, topics, meta, zjuEntries] = await Promise.all([getIndex(), getTopics(), getMeta(), getZjuIndexEntries()]);
   if (!isCurrent()) return;
   const completed = completedChapters(meta);
   const query = params.q || "";
-  const filters = { ch: params.ch || "", type: params.type || "", tier: params.tier || "" };
+  const bank = params.bank === "zju" || params.bank === "all" ? params.bank : "";
+  const filters = { ch: params.ch || "", type: params.type || "", tier: params.tier || "", bank };
   main.innerHTML = "";
 
   const card = document.createElement("div");
@@ -170,11 +180,14 @@ export async function renderSearch(main, params, isCurrent = () => true) {
   chapterSelect.value = filters.ch;
   chapterSelect.addEventListener("change", () => goto({ ch: chapterSelect.value }));
   filterBar.appendChild(chapterSelect);
+  if (zjuEntries.length > 0) {
+    filterBar.appendChild(segGroup(BANK_FILTERS, filters.bank, (key) => goto({ bank: key })));
+  }
   filterBar.appendChild(segGroup(TYPE_FILTERS, filters.type, (key) => goto({ type: key })));
   filterBar.appendChild(segGroup(STATUS_FILTERS, filters.tier, (key) => goto({ tier: key })));
   card.appendChild(filterBar);
 
-  if (!query && !filters.ch && !filters.type && !filters.tier) {
+  if (!query && !filters.ch && !filters.type && !filters.tier && !filters.bank) {
     const hint = document.createElement("p");
     hint.className = "sub";
     hint.textContent = "输入题干关键词、知识点或章节名，也可以直接使用筛选。";
@@ -183,14 +196,18 @@ export async function renderSearch(main, params, isCurrent = () => true) {
     return;
   }
 
-  const { items, total, truncated } = searchVisibleQuestions(rawIndex, topics, query, filters, completed);
+  const corpusQuestions = filters.bank === "zju"
+    ? zjuEntries
+    : (filters.bank === "all" ? [...rawIndex.questions, ...zjuEntries] : rawIndex.questions);
+  const { items, total, truncated } = searchVisibleQuestions({ questions: corpusQuestions }, topics, query, filters, completed);
   const terms = searchTerms(query);
   const sub = document.createElement("p");
   sub.className = "sub";
   sub.setAttribute("role", "status");
   sub.setAttribute("aria-live", "polite");
   const status = filters.tier === "disputed" ? "待核对" : (filters.tier ? "限定练习范围" : "");
-  const filterText = [filters.ch ? `第 ${filters.ch} 章` : "", typeLabel(filters.type), status]
+  const bankText = filters.bank === "zju" ? "浙大真题" : (filters.bank === "all" ? "全部题库" : "");
+  const filterText = [bankText, filters.ch ? `第 ${filters.ch} 章` : "", typeLabel(filters.type), status]
     .filter(Boolean).join(" · ");
   const shownText = truncated ? `命中 ${total} 道，按相关度显示前 ${items.length} 道` : `命中 ${total} 道`;
   sub.textContent = `${shownText}${filterText ? `（筛选：${filterText}）` : ""}。点击任意结果直达题目。`;
@@ -209,18 +226,20 @@ export async function renderSearch(main, params, isCurrent = () => true) {
   list.className = "qlist";
   const numbers = questionNumbers(rawIndex.questions, completed);
   items.forEach((entry) => {
+    const isZju = entry.bank === "zju" || isZjuQuestionId(entry.id);
     const li = document.createElement("li");
     const link = document.createElement("a");
     link.className = "qitem";
     link.href = questionHash(entry.id, { from: "search", q: query, ...filters });
     const no = document.createElement("span");
     no.className = "no";
-    no.textContent = "第" + numbers.get(entry.id) + "题";
+    no.textContent = isZju ? (entry.label || "真题") : ("第" + numbers.get(entry.id) + "题");
     const txt = document.createElement("span");
     txt.className = "txt";
     highlightInto(txt, entry.stem, terms);
     const meta = document.createElement("span");
     meta.className = "meta";
+    if (isZju) meta.appendChild(badge("浙大真题", "is-zju"));
     meta.appendChild(badge(`第 ${entry.ch} 章`, ""));
     if (entry.type !== "single_choice") {
       meta.appendChild(badge(entry.type === "multi_blank" ? "多空" : "综合", ""));

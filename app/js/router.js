@@ -1,4 +1,4 @@
-/** 极简 hash 路由：#/ 、#/ch/1 、#/practice/1 、#/q/<id> 、#/notes 、#/topic/<id> 、#/queue 、#/exam 、#/stats 、#/review 、#/favorites 、#/search 、#/source 、#/settings */
+/** 极简 hash 路由：#/ 、#/ch/1 、#/practice/1 、#/zju 、#/zju/<setId> 、#/zju-practice/<setId> 、#/q/<id> 、#/notes 、#/topic/<id> 、#/queue 、#/exam 、#/stats 、#/review 、#/favorites 、#/search 、#/source 、#/settings */
 
 export function parseHash(hash) {
   const raw = (hash || window.location.hash || "#/").replace(/^#/, "");
@@ -28,6 +28,28 @@ export function parseHash(hash) {
       },
     };
   }
+  if (head === "zju") {
+    return {
+      name: "zju",
+      params: {
+        setId: rest[0] ? decodeURIComponent(rest[0]) : "",
+        type: query.get("type") || "",
+        status: query.get("status") || "",
+      },
+    };
+  }
+  if (head === "zju-practice" && rest[0]) {
+    return {
+      name: "zju-practice",
+      params: {
+        setId: decodeURIComponent(rest[0]),
+        filter: query.get("filter") || "all",
+        type: query.get("type") || "",
+        i: query.get("i") || "0",
+        qid: query.get("qid") || "",
+      },
+    };
+  }
   if (head === "q" && rest[0]) {
     return {
       name: "question",
@@ -37,6 +59,8 @@ export function parseHash(hash) {
         status: query.get("status") || "",
         from: query.get("from") || "",
         ch: query.get("ch") || "",
+        set: query.get("set") || "",
+        bank: query.get("bank") || "",
         q: query.get("q") || "",
         tier: query.get("tier") || "",
       },
@@ -111,6 +135,7 @@ export function parseHash(hash) {
         ch: query.get("ch") || "",
         type: query.get("type") || "",
         tier: query.get("tier") || "",
+        bank: query.get("bank") || "",
       },
     };
   }
@@ -138,8 +163,25 @@ export function buildHash(path, params) {
 }
 
 export function questionHash(id, params = {}) {
-  const { from, ch, q, type, status, tier } = params;
-  return buildHash("#/q/" + encodeURIComponent(id), { from, ch, q, type, status, tier });
+  const { from, ch, set, bank, q, type, status, tier } = params;
+  return buildHash("#/q/" + encodeURIComponent(id), { from, ch, set, bank, q, type, status, tier });
+}
+
+export function zjuHash(setId = "", params = {}) {
+  const base = setId ? `#/zju/${encodeURIComponent(String(setId))}` : "#/zju";
+  return buildHash(base, {
+    type: params.type || "",
+    status: params.status || "",
+  });
+}
+
+export function zjuPracticeHash(setId, params = {}) {
+  return buildHash(`#/zju-practice/${encodeURIComponent(String(setId))}`, {
+    filter: params.filter && params.filter !== "all" ? params.filter : "",
+    type: params.type || "",
+    i: params.i !== undefined ? String(params.i) : "",
+    qid: params.qid || "",
+  });
 }
 
 export function notesHash(chapterId = "", params = {}) {

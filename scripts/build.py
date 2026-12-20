@@ -190,6 +190,45 @@ def main() -> int:
     local_config = load_local_config()
     vault = (local_config.get("obsidianVault") or "").strip()
     notes_root = (local_config.get("notesRoot") or "").strip()
+
+    # ---- 可选：浙大本校期末真题 / 作业 / 小测题库（独立数据层，不影响 408 760 题基准） ----
+    zju_path = DATA / "zju-exams.json"
+    zju_assets_src = DATA / "zju-assets"
+    zju_meta = None
+    if zju_path.exists():
+        zju_doc = json.loads(zju_path.read_text(encoding="utf-8"))
+        zju_questions = zju_doc.get("questions", [])
+        zju_by_set: dict[str, list[dict]] = {}
+        for zq in zju_questions:
+            zju_by_set.setdefault(zq["setId"], []).append(zq)
+        zju_sets_meta = []
+        for s in zju_doc.get("sets", []):
+            s_items = zju_by_set.get(s["id"], [])
+            zju_sets_meta.append(
+                {
+                    **s,
+                    "counts": {
+                        "total": len(s_items),
+                        "singleChoice": sum(1 for item in s_items if item["type"] == "single_choice"),
+                        "constructed": sum(1 for item in s_items if item["type"] != "single_choice"),
+                        "scored": sum(1 for item in s_items if item.get("scoring") == "auto"),
+                    },
+                }
+            )
+        zju_meta = {
+            "datasetVersion": zju_doc.get("datasetVersion", ""),
+            "total": len(zju_questions),
+            "singleChoice": sum(1 for item in zju_questions if item["type"] == "single_choice"),
+            "constructed": sum(1 for item in zju_questions if item["type"] != "single_choice"),
+            "sets": zju_sets_meta,
+        }
+        (DIST / "data" / "zju-exams.json").write_text(
+            json.dumps(zju_doc, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+        )
+        if zju_assets_src.exists() and any(zju_assets_src.iterdir()):
+            shutil.copytree(zju_assets_src, DIST / "assets" / "zju")
+
     meta = {
         "schemaVersion": 1,
         "datasetVersion": questions_doc["datasetVersion"],
@@ -199,6 +238,7 @@ def main() -> int:
         "studyDefaults": study,
         "chapters": chapter_meta,
         "tierLabels": TIER_LABELS,
+        "zjuExams": zju_meta,
         "notes": {
             "configured": bool(vault),
             "vault": vault,

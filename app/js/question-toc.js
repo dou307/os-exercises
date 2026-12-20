@@ -102,9 +102,9 @@ export function hideChapterQuestionToc() {
 }
 
 /**
- * @param {{chapterId: string, chapterTitle: string, questions: object[], completed: Set<string>, currentId: string, currentQuestion?: object, topics?: Map, meta?: object}} options
+ * @param {{chapterId: string, chapterTitle: string, questions: object[], completed: Set<string>, currentId: string, currentQuestion?: object, topics?: Map, meta?: object, sequential?: boolean, tocTitle?: string, linkParams?: object}} options
  */
-export function showChapterQuestionToc({ chapterId, chapterTitle, questions, completed, currentId, currentQuestion, topics, meta }) {
+export function showChapterQuestionToc({ chapterId, chapterTitle, questions, completed, currentId, currentQuestion, topics, meta, sequential = false, tocTitle = "", linkParams = {} }) {
   const host = document.getElementById("questionToc");
   if (!host) return;
   if (host._dispose) {
@@ -157,10 +157,13 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
   window.addEventListener("pointerup", onPointerUp);
   host.appendChild(resizer);
 
-  const numbers = questionNumbers(questions, completed);
-  const grouped = new Map(GROUPS.map((group) => [group.key, []]));
+  const numbers = sequential
+    ? new Map(questions.map((question, idx) => [question.id, idx + 1]))
+    : questionNumbers(questions, completed);
+  const activeGroups = sequential ? [{ key: "all", label: "本套试卷" }] : GROUPS;
+  const grouped = new Map(activeGroups.map((group) => [group.key, []]));
   questions.forEach((question) => {
-    const group = questionGroup(question, completed);
+    const group = sequential ? "all" : questionGroup(question, completed);
     if (grouped.has(group)) grouped.get(group).push(question);
   });
 
@@ -219,10 +222,11 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
   host.appendChild(tabs);
 
   // 上方：可折叠/可筛选题目目录
-  const tocPane = el("section", { class: "toc-pane", "aria-label": "本章题目目录" });
+  const headingText = tocTitle || "本章题目目录";
+  const tocPane = el("section", { class: "toc-pane", "aria-label": headingText });
   const head = el("header", { class: "question-toc-head" });
   const titleRow = el("div", { class: "question-toc-title-row" });
-  titleRow.appendChild(el("h2", { text: "本章题目目录" }));
+  titleRow.appendChild(el("h2", { text: headingText }));
   const collapseBtn = el("button", {
     type: "button",
     class: "btn ghost small toc-collapse-btn",
@@ -264,7 +268,7 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
   const body = el("div", { class: "question-toc-body" });
   const links = [];
   const groupSections = [];
-  GROUPS.forEach((group) => {
+  activeGroups.forEach((group) => {
     const items = grouped.get(group.key);
     if (!items.length) return;
     const section = el("section", { class: "question-toc-group" });
@@ -278,7 +282,7 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
     items.forEach((question) => {
       const link = el("a", {
         class: "question-toc-link",
-        href: questionHash(question.id),
+        href: questionHash(question.id, linkParams),
         "data-qid": question.id,
         "aria-current": question.id === currentId ? "page" : null,
       });

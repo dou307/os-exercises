@@ -16,6 +16,7 @@ function commands() {
   const review = storage.reviewEntries().length;
   const shortcuts = [
     { title: "24 天零基础期末冲刺路线图", detail: "每日任务、14 关通关蓝图与倒计时", href: "#/plan" },
+    { title: "浙大 OS 期末真题与作业", detail: "历年回忆卷、伍赛作业、寿黎但与季江民小测", href: "#/zju" },
     { title: "艾宾浩斯今日到期防遗忘复习", detail: "按遗忘曲线自动捞回错题与巩固题", href: queueHash({ mode: "due" }) },
     { title: "连续刷全部错题", detail: `${wrong} 道错题` + (review > wrong ? ` · 另有 ${review - wrong} 道自评待复习` : ""),
       href: queueHash({ mode: "wrong" }) },
@@ -33,7 +34,7 @@ function commands() {
   return { shortcuts, actions };
 }
 
-function findGroups({ meta, index, topics }, q, terms) {
+function findGroups({ meta, index, topics, zjuEntries = [] }, q, terms) {
   const { shortcuts, actions } = commands();
   if (!q) return [["快捷直达", shortcuts], ["常用命令", actions]];
   function matches(...parts) {
@@ -60,22 +61,24 @@ function findGroups({ meta, index, topics }, q, terms) {
 
   const numbers = questionNumbers(index.questions, completedChapters(meta));
   const questions = [];
-  for (const entry of index.questions) {
+  for (const entry of [...index.questions, ...zjuEntries]) {
+    const isZju = entry.bank === "zju";
     const number = numbers.get(entry.id);
-    const topicText = entry.topics.map(id => topicTitle(topics, id)).join(" ");
+    const topicText = (entry.topics || []).map(id => topicTitle(topics, id)).join(" ");
     const chapter = `第${entry.ch}章 ${entry.chapterText || ""}`;
-    const label = `第${number}题`;
-    if (!matches(entry.id, entry.stem, entry.label, entry.sec, entry.sub, label, chapter, topicText, entry.topics)) continue;
+    const label = isZju ? (entry.label || "浙大真题") : `第${number}题`;
+    if (!matches(entry.id, entry.stem, entry.label, entry.sec, entry.sub, entry.setTitle, entry.teacher, entry.year, label, chapter, topicText, entry.topics)) continue;
     const record = storage.getAnswer(entry.id);
     const status = !record ? "未答" : record.correct === true ? "答对" : record.correct === false
       ? "答错" : record.selfAssessment === "got" ? "已掌握" : "待复习";
     questions.push({
-      title: entry.stem || entry.label || entry.id, detail: `${chapter} · ${label} · ${status}`,
+      title: entry.stem || entry.label || entry.id,
+      detail: `${isZju ? `浙大真题 · ${entry.setTitle || ""}` : chapter} · ${label} · ${status}`,
       href: questionHash(entry.id),
     });
     if (questions.length === 8) break;
   }
-  questions.push({ title: "在搜索页查看全部匹配 →", href: buildHash("#/search", { q }), more: true });
+  questions.push({ title: "在搜索页查看全部匹配 →", href: buildHash("#/search", { q, bank: zjuEntries.length ? "all" : "" }), more: true });
   return [
     ["章节与知识点", sections.slice(0, 6)],
     ["本地 Obsidian 笔记", []],

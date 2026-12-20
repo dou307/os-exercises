@@ -1779,6 +1779,95 @@ details.md-callout[open] > summary.md-callout-title::after { transform: rotate(9
   background: var(--surface-2); border: 1px solid var(--border-strong);
 }
 
+/* ---------- 浙大真题专区 ---------- */
+.badge.is-zju {
+  background: color-mix(in srgb, #7c3aed 12%, var(--surface));
+  color: #6d28d9;
+  border-color: color-mix(in srgb, #7c3aed 28%, transparent);
+  text-decoration: none;
+}
+:root[data-theme="dark"] .badge.is-zju {
+  background: rgba(139, 92, 246, .18);
+  color: #c4b5fd;
+  border-color: rgba(167, 139, 250, .3);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .badge.is-zju {
+    background: rgba(139, 92, 246, .18);
+    color: #c4b5fd;
+    border-color: rgba(167, 139, 250, .3);
+  }
+}
+.nav-item .count.is-zju-pill {
+  background: color-mix(in srgb, #7c3aed 14%, transparent);
+  color: #6d28d9;
+}
+:root[data-theme="dark"] .nav-item .count.is-zju-pill {
+  background: rgba(139, 92, 246, .22);
+  color: #c4b5fd;
+}
+.zju-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.zju-set-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+.zju-set-card .chapter-card-prog {
+  margin-top: auto;
+}
+.opt-text > p:first-child { margin-top: 0; }
+.opt-text > p:last-child { margin-bottom: 0; }
+.zju-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.zju-set-title-link {
+  text-decoration: none;
+  color: inherit;
+}
+.zju-set-title-link:hover .zju-set-title {
+  color: var(--accent);
+}
+.zju-set-title {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.38;
+}
+.zju-set-desc {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+.zju-source-details {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.zju-source-details summary {
+  cursor: pointer;
+  font-weight: 550;
+  color: var(--text);
+}
+.stem img, .explain-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin: 8px 0;
+  display: block;
+}
+
 .toast {
   position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
   background: #18202c; color: #f8fafc; padding: 10px 18px; border-radius: 10px;
