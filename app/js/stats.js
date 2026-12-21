@@ -1,7 +1,7 @@
 /** 学习统计面板（#/stats）：顶部总览指标 + 24 周作答热力图、章节进度、考试记录。 */
 
 import { getPrefs } from "./settings.js";
-import { getTopics, getZjuIndexEntries } from "./questions.js";
+import { getTopics } from "./questions.js";
 import { notesHash, topicHash } from "./router.js";
 import { headingSlug } from "./markdown.js";
 import { completedChapters, defaultPracticeScope } from "./tiers.js";
@@ -405,13 +405,14 @@ async function renderWeakTopics(card, questions, topics) {
 export async function renderStats(main, { meta, index, topics } = {}) {
   window.scrollTo(0, 0);
   main.innerHTML = "";
-  const zjuEntries = await getZjuIndexEntries();
   const stats = storage.stats();
   const dayCounts = buildDayCounts();
   const streak = calcStreak(dayCounts);
   const scoredTotal = stats.correct + stats.wrong;
   const accuracy = scoredTotal > 0 ? `${Math.round((stats.correct / scoredTotal) * 100)}%` : "—";
-  const totalPool = (meta.counts.total || 0) + zjuEntries.length;
+  const totalPool = meta.counts.total || index.questions.length || 1;
+  const zjuTotal = meta.counts.zjuTotal || 0;
+  const baseTotal = meta.counts.baseTotal || (totalPool - zjuTotal);
 
   // 1. 顶部总览与作答热力图（左：2×3 指标；右：近 24 周热力图）
   const hero = el("div", { class: "card stats-hero" });
@@ -419,14 +420,14 @@ export async function renderStats(main, { meta, index, topics } = {}) {
     el("h1", { text: "学习统计" }),
     el("p", {
       class: "sub",
-      text: zjuEntries.length
-        ? `基于本机保存的作答记录汇总（408 基准 ${meta.counts.total} 题 + 浙大真题 ${zjuEntries.length} 题）。`
-        : `基于本机保存的 ${meta.counts.total} 道题作答记录汇总。`,
+      text: zjuTotal
+        ? `基于本机保存的 ${totalPool} 道题作答记录汇总（408 基准 ${baseTotal} 题 + 浙大真题 ${zjuTotal} 题，已按章融合）。`
+        : `基于本机保存的 ${totalPool} 道题作答记录汇总。`,
     }),
   ]));
 
   const metricsGrid = el("div", { class: "stats-metrics-grid" }, [
-    statBox(stats.answered, `已作答 · 覆盖率 ${Math.round(stats.answered * 100 / (totalPool || 1))}%`),
+    statBox(stats.answered, `已作答 · 覆盖率 ${Math.round(stats.answered * 100 / totalPool)}%`),
     statBox(stats.correct, "答对", { tone: "ok" }),
     statBox(stats.wrong, "答错", { tone: stats.wrong > 0 ? "bad" : "" }),
     statBox(accuracy, "自动判分正确率", { tone: "accent" }),
@@ -541,5 +542,5 @@ export async function renderStats(main, { meta, index, topics } = {}) {
     historyCard.appendChild(el("div", { class: "table-wrap" }, [table]));
   }
   main.appendChild(historyCard);
-  await renderWeakTopics(weakCard, [...index.questions, ...zjuEntries], topics);
+  await renderWeakTopics(weakCard, index.questions, topics);
 }

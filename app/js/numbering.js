@@ -13,6 +13,10 @@ export function questionGroup(question, completed) {
 
 export function matchesListFilters(question, filters = {}) {
   if (filters.type && filters.type !== "all" && question.type !== filters.type) return false;
+  if (filters.bank && filters.bank !== "all") {
+    const qBank = question.bank || question.source?.bank || (String(question.id || "").startsWith("zju-") ? "zju" : "408");
+    if (qBank !== filters.bank) return false;
+  }
   const record = storage.getAnswer(question.id);
   if (filters.status === "todo") return !record || !(record.attempts > 0);
   if (filters.status === "wrong") return Boolean(record && record.correct === false);

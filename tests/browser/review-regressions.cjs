@@ -32,9 +32,10 @@ const check = (name, value, detail = "") => {
     };
     await goto("");
     check("首页展示全库760题与学习工作台", (await page.locator("main").innerText()).includes("760") && await page.locator(".chapter-card").count() >= 15);
+    const metaCh1 = await page.evaluate(() => window.__osExercises.meta.chapters.find((c) => String(c.id) === "1"));
     await goto("#/ch/1");
     const listed = await page.locator('.chapter-lists a.qitem').evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href")));
-    check("第一章 56 道全部且仅出现一次，包含 3 道待核对", listed.length === 56 && new Set(listed).size === 56
+    check(`第一章 ${metaCh1.counts.total} 道全部且仅出现一次，包含 3 道待核对`, listed.length === metaCh1.counts.total && new Set(listed).size === metaCh1.counts.total
       && listed.includes("#/q/c1-s2-0-q009") && listed.includes("#/q/c1-s3-0-q011"));
     await page.screenshot({ path: path.join(OUT, `${ENGINE}-chapter.png`), fullPage: true });
 
@@ -98,14 +99,16 @@ const check = (name, value, detail = "") => {
     await goto("#/search?ch=1&tier=disputed");
     check("待核对搜索仅显示三题", await page.locator(".qlist li").count() === 3);
     await goto("#/search?q=Threads%20and%20Concurrency");
-    check("章节名称可搜索", await page.locator(".qlist li").count() === reviewIndex.filter((q) => q.ch === "4").length);
-    const questions = JSON.parse(fs.readFileSync(path.join(ROOT, "data/questions.json"), "utf8")).questions;
-    const long = questions.find((q) => q.stemText.length > 400 && q.type === "constructed_response");
-    const tail = long.stemText.slice(-28).trim();
+    const ch4Ids = reviewIndex.filter((q) => q.ch === "4").map((q) => q.id);
+    check("章节名称可搜索", await page.locator(".qlist li").count() >= ch4Ids.length
+      && await page.locator(`a.qitem[href^="#/q/${ch4Ids[0]}?from=search&"]`).count() === 1);
+    const long = reviewIndex.find((q) => q.stem.length > 400 && q.type === "constructed_response");
+    const tail = long.stem.slice(-28).trim();
     await goto(`#/search?q=${encodeURIComponent(tail)}`);
     check("可搜索长题干末尾，不受旧 180 字截断限制", await page.locator(`a.qitem[href^="#/q/${long.id}?from=search&"]`).count() === 1);
     await goto("#/search?type=single_choice");
-    check("搜索准确显示总命中量与前 100 条限制", (await page.locator("main .sub").first().innerText()).includes("命中 645 道")
+    const expectedScTotal = reviewIndex.filter((q) => q.type === "single_choice").length;
+    check("搜索准确显示总命中量与前 100 条限制", (await page.locator("main .sub").first().innerText()).includes(`命中 ${expectedScTotal} 道`)
       && await page.locator(".qlist li").count() === 100);
 
     // 验证导入先完整校验，再原子合并；正常旧版导出没有 completedChapters 也应可读。
@@ -129,10 +132,15 @@ const check = (name, value, detail = "") => {
     check("损坏/空记录/错误日期/争议题自动分数均拒绝，且无部分导入", !imports.a.ok && !imports.b.ok && !imports.c.ok && !imports.d.ok && imports.unchanged);
     check("导出导入保留本机已学章节，并兼容旧备份", imports.e.ok && imports.f.ok && imports.completed.includes("3") && imports.completed.includes("4"));
 
-    // 深层路由与无题章节均不得造成资源错误。
+    // 深层路由与补充/扩展章节均不得造成资源错误（合入浙大题后 2.1 与 15 章可直接练习，无题章显示明确提示）。
     for (const id of ["2.1", "15"]) {
       await goto(`#/practice/${id}?scope=core&i=0`);
-      check(`无题章节 ${id} 有明确说明`, (await page.locator("main").innerText()).includes("暂无") || (await page.locator("main").innerText()).includes("没有覆盖"));
+      const chInfo = await page.evaluate((cid) => window.__osExercises.meta.chapters.find((c) => String(c.id) === cid), id);
+      if (chInfo && chInfo.counts.total > 0) {
+        check(`章节 ${id} 合入题目后可直接进入练习`, await page.locator(".qcard").count() === 1);
+      } else {
+        check(`无题章节 ${id} 有明确说明`, (await page.locator("main").innerText()).includes("暂无") || (await page.locator("main").innerText()).includes("没有覆盖"));
+      }
     }
     await goto("#/q/%E0%A4");
     check("畸形路由有可恢复的错误页", (await page.locator("main h1").innerText()) === "加载失败");

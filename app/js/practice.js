@@ -1055,6 +1055,7 @@ export async function renderQueuePlayer(
     onRoundRecord = null,
     onRestartFresh = null,
     refreshLabel = "🔄 完成本轮并刷新剩余队列",
+    tocMode = "chapter",
   },
   isCurrent = () => true
 ) {
@@ -1083,12 +1084,12 @@ export async function renderQueuePlayer(
   if (index >= ids.length) index = ids.length - 1;
 
   const targetEntry = ids[index];
-  const isZjuTarget = isZjuQuestionId(targetEntry.id);
+  const useSetToc = tocMode === "set" && isZjuQuestionId(targetEntry.id);
   let chapterId = String(targetEntry.ch);
   let chapterQuestions = [];
   let question = null;
   let zjuSetTitle = "";
-  if (isZjuTarget) {
+  if (useSetToc) {
     question = await getZjuQuestion(targetEntry.id);
     if (!isCurrent()) return () => {};
     if (question) {
@@ -1122,7 +1123,7 @@ export async function renderQueuePlayer(
     storage.setUI({ lastChapter: chapterId, lastQuestionId: question.id });
     showChapterQuestionToc({
       chapterId,
-      chapterTitle: isZjuTarget
+      chapterTitle: useSetToc
         ? zjuSetTitle
         : (chapter ? `第 ${chapterId} 章 · ${chapter.titleZh}` : `第 ${chapterId} 章`),
       questions: chapterQuestions,
@@ -1131,9 +1132,9 @@ export async function renderQueuePlayer(
       currentQuestion: question,
       topics,
       meta,
-      sequential: isZjuTarget,
-      tocTitle: isZjuTarget ? "套卷题目目录" : "",
-      linkParams: isZjuTarget ? { from: "zju", set: question.setId } : {},
+      sequential: useSetToc,
+      tocTitle: useSetToc ? "套卷题目目录" : "",
+      linkParams: useSetToc ? { from: "zju", set: question.setId } : {},
     });
     main.innerHTML = "";
 
@@ -1170,7 +1171,7 @@ export async function renderQueuePlayer(
 
     const dueReason = reasonById && typeof reasonById.get === "function" ? reasonById.get(question.id) : "";
     const effectiveBlind = Boolean(blindReview && !(roundState && roundState.answered.has(question.id)));
-    const qNum = isZjuTarget
+    const qNum = useSetToc
       ? (chapterQuestions.findIndex((item) => item.id === question.id) + 1)
       : questionNumber(chapterQuestions, question, completed);
     const questionCard = buildCard(withEffectiveTier(question, completed), {

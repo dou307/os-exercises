@@ -153,8 +153,8 @@
         "year": "2024-2025",
         "teacher": "申文博"
       },
-      "stemHtml": "<p>UNIX is a ( ) operating system.</p>",
-      "stemText": "UNIX is a ( ) operating system.",
+      "stemHtml": "<p>UNIX is a () operating system.</p>",
+      "stemText": "UNIX is a () operating system.",
       "options": [
         {
           "key": "A",
@@ -223,8 +223,8 @@
         "year": "2024-2025",
         "teacher": "申文博"
       },
-      "stemHtml": "<p>When ( ), the process may change from waiting state to ready state.</p>",
-      "stemText": "When ( ), the process may change from waiting state to ready state.",
+      "stemHtml": "<p>When (), the process may change from waiting state to ready state.</p>",
+      "stemText": "When (), the process may change from waiting state to ready state.",
       "options": [
         {
           "key": "A",
@@ -288,8 +288,8 @@
         "year": "2024-2025",
         "teacher": "申文博"
       },
-      "stemHtml": "<p>The process scheduling is actually ( ) scheduling.</p>",
-      "stemText": "The process scheduling is actually ( ) scheduling.",
+      "stemHtml": "<p>The process scheduling is actually () scheduling.</p>",
+      "stemText": "The process scheduling is actually () scheduling.",
       "options": [
         {
           "key": "A",
@@ -678,8 +678,8 @@
         "year": "2024-2025",
         "teacher": "申文博"
       },
-      "stemHtml": "<p>A system call is ( ).</p>",
-      "stemText": "A system call is ( ).",
+      "stemHtml": "<p>A system call is ().</p>",
+      "stemText": "A system call is ().",
       "options": [
         {
           "key": "A",
@@ -719,10 +719,10 @@
       "setId": "zju-2024-final",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "3",
+      "primaryChapterId": "1",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t1-2-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -938,8 +938,8 @@
         "year": "2024-2025",
         "teacher": "申文博"
       },
-      "stemHtml": "<p>Which of the following operation system uses Banker’s Algorithm to perform deadlock avoidance?</p>",
-      "stemText": "Which of the following operation system uses Banker’s Algorithm to perform deadlock avoidance?",
+      "stemHtml": "<p>Which of the following operation system uses Banker's Algorithm to perform deadlock avoidance?</p>",
+      "stemText": "Which of the following operation system uses Banker's Algorithm to perform deadlock avoidance?",
       "options": [
         {
           "key": "A",
@@ -979,10 +979,10 @@
       "setId": "zju-2024-final",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "10",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t10-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -1003,8 +1003,8 @@
         "year": "2024-2025",
         "teacher": "申文博"
       },
-      "stemHtml": "<p>Which of the following measures speed up the address translation? I. To increase the capacity of TLB. II. To keep page table in memory permanently. III. To increase the capacity of the swap. A only I B only I and II C only II and III D only I and III</p>",
-      "stemText": "Which of the following measures speed up the address translation? I. To increase the capacity of TLB. II. To keep page table in memory permanently. III. To increase the capacity of the swap. A only I B only I and II C only II and III D only I and III",
+      "stemHtml": "<p>Which of the following measures speed up the address translation?</p><p>I. To increase the capacity of TLB.<br>II. To keep page table in memory permanently.<br>III. To increase the capacity of the swap.</p>",
+      "stemText": "Which of the following measures speed up the address translation? I. To increase the capacity of TLB. II. To keep page table in memory permanently. III. To increase the capacity of the swap.",
       "options": [
         {
           "key": "A",
@@ -1044,10 +1044,10 @@
       "setId": "zju-2024-final",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "10",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t10-1"
+        "t9-1-2"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -1198,8 +1198,8 @@
         "year": "2024-2025",
         "teacher": "申文博"
       },
-      "stemHtml": "<p>A logical address is ( ).</p>",
-      "stemText": "A logical address is ( ).",
+      "stemHtml": "<p>A logical address is ().</p>",
+      "stemText": "A logical address is ().",
       "options": [
         {
           "key": "A",
@@ -1263,8 +1263,8 @@
         "year": "2024-2025",
         "teacher": "申文博"
       },
-      "stemHtml": "<p>( ) has no internal fragmentation.</p>",
-      "stemText": "( ) has no internal fragmentation.",
+      "stemHtml": "<p>() has no internal fragmentation.</p>",
+      "stemText": "() has no internal fragmentation.",
       "options": [
         {
           "key": "A",
@@ -1458,8 +1458,8 @@
         "year": "2024-2025",
         "teacher": "申文博"
       },
-      "stemHtml": "<p>In the following file storage structures, ( ) is not good for dynamic growth of the files.</p>",
-      "stemText": "In the following file storage structures, ( ) is not good for dynamic growth of the files.",
+      "stemHtml": "<p>In the following file storage structures, () is not good for dynamic growth of the files.</p>",
+      "stemText": "In the following file storage structures, () is not good for dynamic growth of the files.",
       "options": [
         {
           "key": "A",
@@ -1499,10 +1499,10 @@
       "setId": "zju-2024-final",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "14",
+      "primaryChapterId": "13",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t14-1"
+        "t13-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -1588,8 +1588,8 @@
         "year": "2024-2025",
         "teacher": "申文博"
       },
-      "stemHtml": "<p>The buffer for hard diskes is usually implemented in ( ).</p>",
-      "stemText": "The buffer for hard diskes is usually implemented in ( ).",
+      "stemHtml": "<p>The buffer for hard diskes is usually implemented in ().</p>",
+      "stemText": "The buffer for hard diskes is usually implemented in ().",
       "options": [
         {
           "key": "A",
@@ -1653,8 +1653,8 @@
         "year": "2024-2025",
         "teacher": "申文博"
       },
-      "stemHtml": "<p>The time of accessing disk consists of ( ), rotational latency, and read-write time.</p>",
-      "stemText": "The time of accessing disk consists of ( ), rotational latency, and read-write time.",
+      "stemHtml": "<p>The time of accessing disk consists of (), rotational latency, and read-write time.</p>",
+      "stemText": "The time of accessing disk consists of (), rotational latency, and read-write time.",
       "options": [
         {
           "key": "A",
@@ -1738,10 +1738,10 @@
       "setId": "zju-2024-final",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "5",
+      "primaryChapterId": "6",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t5-1"
+        "t6-3"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -1803,10 +1803,10 @@
       "setId": "zju-2024-final",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "5",
+      "primaryChapterId": "10",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t5-1"
+        "t10-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -1933,10 +1933,10 @@
       "setId": "zju-2024-final",
       "type": "constructed_response",
       "scoring": "self_assess",
-      "primaryChapterId": "3",
+      "primaryChapterId": "4",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t4-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -1977,10 +1977,10 @@
       "setId": "zju-2024-final",
       "type": "constructed_response",
       "scoring": "self_assess",
-      "primaryChapterId": "3",
+      "primaryChapterId": "4",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t4-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -2065,10 +2065,10 @@
       "setId": "zju-2024-final",
       "type": "constructed_response",
       "scoring": "self_assess",
-      "primaryChapterId": "3",
+      "primaryChapterId": "13",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t13-1-2"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -2153,10 +2153,10 @@
       "setId": "zju-2024-final",
       "type": "constructed_response",
       "scoring": "self_assess",
-      "primaryChapterId": "6",
+      "primaryChapterId": "7",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t6-1"
+        "t7-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -2503,10 +2503,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "constructed_response",
       "scoring": "self_assess",
-      "primaryChapterId": "4",
+      "primaryChapterId": "3",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t4-1"
+        "t3-1-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -2680,8 +2680,8 @@
         "year": "2024-2025",
         "teacher": "伍赛"
       },
-      "stemHtml": "<p>The program shown below uses the <code>pthreads</code> API. What would be output from the program at LINE C and LINE P?</p><pre><code>#include &lt;pthread.h&gt;\n#include &lt;stdio.h&gt;\nint value = 0;\nvoid *runner(void *param); /* the thread */\nint main(int argc, char *argv[]) {\n    int pid;\n    pthread_t tid;\n    pthread_attr_t attr;\n    pid = fork();\n    if (pid == 0) { /* child process */\n        pthread_attr_init(&amp;attr);\n        pthread_create(&amp;tid, &amp;attr, runner, NULL);\n        pthread_join(tid, NULL);\n        printf(\"CHILD: value = %d\", value); /* LINE C */\n    } else if (pid &gt; 0) { /* parent process */\n        wait(NULL);\n        printf(\"PARENT: value = %d\", value); /* LINE P */\n    }\n}\nvoid *runner(void *param) {\n    value = 10;\n    pthread_exit(0);\n}</code></pre><p>Output at Line C: ____________<br>Output at Line P: ____________</p>",
-      "stemText": "The program shown below uses the `pthreads` API. What would be output from the program at LINE C and LINE P? ```c #include <pthread.h> #include <stdio.h> int value=0; void *runner(void *param); /* the thread */ int main(int argc, char *argv[]) { int pid; pthread_t tid; pthread_attr_t attr; pid = fork(); if (pid == 0) {/* child process */ pthread_attr_init(&attr); pthread_create(&tid, &attr, runner, NULL); pthread_join(tid, NULL); printf(“CHILD: value = %d”, value); /* LINE C*/ } else if (pid > 0) {/* parent process */ wait(NULL); printf(“PARENT: value = %d”, value); /* LINE P */ } } void *runner(void *param) { value=10; pthread_exit(0); } ``` Output at Line C ____________ Output at Line P ____________",
+      "stemHtml": "<p>The program shown below uses the <code>pthreads</code> API. What would be output from the program at LINE C and LINE P?</p><pre><code>#include &lt;pthread.h&gt;\n#include &lt;stdio.h&gt;\nint value = 0;\nvoid *runner(void *param); /* the thread */\nint main(int argc, char *argv[]) {\n int pid;\n pthread_t tid;\n pthread_attr_t attr;\n pid = fork();\n if (pid == 0) { /* child process */\n pthread_attr_init(&amp;attr);\n pthread_create(&amp;tid, &amp;attr, runner, NULL);\n pthread_join(tid, NULL);\n printf(\"CHILD: value = %d\", value); /* LINE C */\n } else if (pid &gt; 0) { /* parent process */\n wait(NULL);\n printf(\"PARENT: value = %d\", value); /* LINE P */\n }\n}\nvoid *runner(void *param) {\n value = 10;\n pthread_exit(0);\n}</code></pre><p>Output at Line C: ____________<br>Output at Line P: ____________</p>",
+      "stemText": "The program shown below uses the `pthreads` API. What would be output from the program at LINE C and LINE P? ```c #include <pthread.h> #include <stdio.h> int value=0; void *runner(void *param); /* the thread */ int main(int argc, char *argv[]) { int pid; pthread_t tid; pthread_attr_t attr; pid = fork(); if (pid == 0) {/* child process */ pthread_attr_init(&attr); pthread_create(&tid, &attr, runner, NULL); pthread_join(tid, NULL); printf(\"CHILD: value = %d\", value); /* LINE C*/ } else if (pid > 0) {/* parent process */ wait(NULL); printf(\"PARENT: value = %d\", value); /* LINE P */ } } void *runner(void *param) { value=10; pthread_exit(0); } ``` Output at Line C ____________ Output at Line P ____________",
       "options": [],
       "optionBlocks": [],
       "originalAnswer": "10, 0",
@@ -2700,10 +2700,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "3",
+      "primaryChapterId": "5",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t5-1-2"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -3090,10 +3090,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "constructed_response",
       "scoring": "self_assess",
-      "primaryChapterId": "3",
+      "primaryChapterId": "5",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t5-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -3114,8 +3114,8 @@
         "year": "2024-2025",
         "teacher": "伍赛"
       },
-      "stemHtml": "<p>Consider the set of 4 processes whose arrival time and burst time are given below： | Process | Arrival Time | Burst Time | | ------- | ------------ | ---------- | | P1 | 0 | 7 | | P2 | 2 | 4 | | P3 | 4 | 2 | | P4 | 7 | 1 | If the CPU scheduling policy is Shortest Job First (with preemption), calculate the average waiting time ____________ and average response time ____________.</p>",
-      "stemText": "Consider the set of 4 processes whose arrival time and burst time are given below： | Process | Arrival Time | Burst Time | | ------- | ------------ | ---------- | | P1 | 0 | 7 | | P2 | 2 | 4 | | P3 | 4 | 2 | | P4 | 7 | 1 | If the CPU scheduling policy is Shortest Job First (with preemption), calculate the average waiting time ____________ and average response time ____________.",
+      "stemHtml": "<p>Consider the set of 4 processes whose arrival time and burst time are given below: | Process | Arrival Time | Burst Time | | ------- | ------------ | ---------- | | P1 | 0 | 7 | | P2 | 2 | 4 | | P3 | 4 | 2 | | P4 | 7 | 1 | If the CPU scheduling policy is Shortest Job First (with preemption), calculate the average waiting time ____________ and average response time ____________.</p>",
+      "stemText": "Consider the set of 4 processes whose arrival time and burst time are given below: | Process | Arrival Time | Burst Time | | ------- | ------------ | ---------- | | P1 | 0 | 7 | | P2 | 2 | 4 | | P3 | 4 | 2 | | P4 | 7 | 1 | If the CPU scheduling policy is Shortest Job First (with preemption), calculate the average waiting time ____________ and average response time ____________.",
       "options": [],
       "optionBlocks": [],
       "originalAnswer": "2.5, 0.75",
@@ -3267,8 +3267,8 @@
         "year": "2024-2025",
         "teacher": "伍赛"
       },
-      "stemHtml": "<p>Consider the following three threads in a concurrent program that uses semaphores Sem1, Sem2, and Sem3. What are the initial values that can be given to the semaphores so that the threads cooperate to print a string that begins with 162162162162162? | Thread 1 L1: | Thread 2 L2: | Thread 3 L3: | | ------------------- | ------------------- | ------------------- | | sema_down(Sem1); | sema_down(Sem2); | sema_down(Sem3); | | print(**“**6**&quot;**); | print(**“**2**&quot;**); | print(**“**1**&quot;**); | | sema_up(Sem2); | sema_up(Sem3); | sema_up(Sem1); | | goto L1; | goto L2; | goto L3; |</p>",
-      "stemText": "Consider the following three threads in a concurrent program that uses semaphores Sem1, Sem2, and Sem3. What are the initial values that can be given to the semaphores so that the threads cooperate to print a string that begins with 162162162162162? | Thread 1 L1: | Thread 2 L2: | Thread 3 L3: | | ------------------- | ------------------- | ------------------- | | sema_down(Sem1); | sema_down(Sem2); | sema_down(Sem3); | | print(**“**6**\"**); | print(**“**2**\"**); | print(**“**1**\"**); | | sema_up(Sem2); | sema_up(Sem3); | sema_up(Sem1); | | goto L1; | goto L2; | goto L3; |",
+      "stemHtml": "<p>Consider the following three threads in a concurrent program that uses semaphores Sem1, Sem2, and Sem3. What are the initial values that can be given to the semaphores so that the threads cooperate to print a string that begins with 162162162162162? | Thread 1 L1: | Thread 2 L2: | Thread 3 L3: | | ------------------- | ------------------- | ------------------- | | sema_down(Sem1); | sema_down(Sem2); | sema_down(Sem3); | | print(**\"**6**&quot;**); | print(**\"**2**&quot;**); | print(**\"**1**&quot;**); | | sema_up(Sem2); | sema_up(Sem3); | sema_up(Sem1); | | goto L1; | goto L2; | goto L3; |</p>",
+      "stemText": "Consider the following three threads in a concurrent program that uses semaphores Sem1, Sem2, and Sem3. What are the initial values that can be given to the semaphores so that the threads cooperate to print a string that begins with 162162162162162? | Thread 1 L1: | Thread 2 L2: | Thread 3 L3: | | ------------------- | ------------------- | ------------------- | | sema_down(Sem1); | sema_down(Sem2); | sema_down(Sem3); | | print(**\"**6**\"**); | print(**\"**2**\"**); | print(**\"**1**\"**); | | sema_up(Sem2); | sema_up(Sem3); | sema_up(Sem1); | | goto L1; | goto L2; | goto L3; |",
       "options": [
         {
           "key": "A",
@@ -3373,10 +3373,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "constructed_response",
       "scoring": "self_assess",
-      "primaryChapterId": "6",
+      "primaryChapterId": "7",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t6-1"
+        "t7-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -3484,10 +3484,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "constructed_response",
       "scoring": "self_assess",
-      "primaryChapterId": "10",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t10-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -3528,10 +3528,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "10",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t10-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -3658,10 +3658,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "14",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t14-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -3723,10 +3723,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2.1",
+      "primaryChapterId": "10",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2.1-1"
+        "t10-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -3788,10 +3788,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "constructed_response",
       "scoring": "self_assess",
-      "primaryChapterId": "10",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t10-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -3832,10 +3832,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "constructed_response",
       "scoring": "self_assess",
-      "primaryChapterId": "10",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t10-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -3876,10 +3876,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2.1",
+      "primaryChapterId": "13",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2.1-1"
+        "t13-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -3941,10 +3941,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2.1",
+      "primaryChapterId": "12",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2.1-1"
+        "t12-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -4006,10 +4006,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2.1",
+      "primaryChapterId": "11",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2.1-1"
+        "t11-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -4071,10 +4071,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2.1",
+      "primaryChapterId": "14",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2.1-1"
+        "t14-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -4136,10 +4136,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "11",
+      "primaryChapterId": "14",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t11-1"
+        "t14-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -4201,10 +4201,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "11",
+      "primaryChapterId": "14",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t11-1"
+        "t14-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -4266,10 +4266,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "13",
+      "primaryChapterId": "14",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t13-1"
+        "t14-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -4331,10 +4331,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "14",
+      "primaryChapterId": "15",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t14-1"
+        "t15-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -4461,10 +4461,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "11",
+      "primaryChapterId": "14",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t11-1"
+        "t14-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -4526,10 +4526,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "constructed_response",
       "scoring": "self_assess",
-      "primaryChapterId": "5",
+      "primaryChapterId": "11",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t5-1"
+        "t11-1-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -4614,10 +4614,10 @@
       "setId": "zju-2024-ws-hw",
       "type": "constructed_response",
       "scoring": "self_assess",
-      "primaryChapterId": "14",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t14-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -4746,10 +4746,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2",
+      "primaryChapterId": "1",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2-3"
+        "t1-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -4866,10 +4866,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "3",
+      "primaryChapterId": "1",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t1-2-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -5105,10 +5105,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "4",
+      "primaryChapterId": "1",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t4-1"
+        "t1-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -5170,10 +5170,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2",
+      "primaryChapterId": "1",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2-3"
+        "t1-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -5235,10 +5235,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2",
+      "primaryChapterId": "1",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2-3"
+        "t1-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -5365,10 +5365,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2",
+      "primaryChapterId": "1",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2-3"
+        "t1-2-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -5625,10 +5625,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "13",
+      "primaryChapterId": "2",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t13-1"
+        "t2-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -5690,10 +5690,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "14",
+      "primaryChapterId": "2",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t14-1"
+        "t2-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -5755,10 +5755,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "4",
+      "primaryChapterId": "2",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t4-1"
+        "t2-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -5885,10 +5885,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "3",
+      "primaryChapterId": "2",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t2-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -6369,8 +6369,8 @@
       "options": [
         {
           "key": "A",
-          "html": "<p>Error checking for the success of system calls like mmap() or shm_open() .</p>",
-          "text": "Error checking for the success of system calls like mmap() or shm_open() ."
+          "html": "<p>Error checking for the success of system calls like mmap() or shm_open().</p>",
+          "text": "Error checking for the success of system calls like mmap() or shm_open()."
         },
         {
           "key": "B",
@@ -6405,10 +6405,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "12",
+      "primaryChapterId": "3",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t12-1"
+        "t3-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -6919,10 +6919,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "4",
+      "primaryChapterId": "5",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t4-1"
+        "t5-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -7114,10 +7114,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2.1",
+      "primaryChapterId": "4",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2.1-1"
+        "t4-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -7244,10 +7244,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "3",
+      "primaryChapterId": "5",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t5-1-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -7309,10 +7309,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "3",
+      "primaryChapterId": "5",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t5-1-2"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -7509,10 +7509,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "3",
+      "primaryChapterId": "5",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t5-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -7709,10 +7709,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "4",
+      "primaryChapterId": "5",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t4-1"
+        "t5-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -7839,10 +7839,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "5",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t5-1"
+        "t9-1-2"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -7904,10 +7904,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "3",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -7993,8 +7993,8 @@
         "year": "2025-2026",
         "teacher": "寿黎但"
       },
-      "stemHtml": "<p>51. A logical address is ____ .</p>",
-      "stemText": "51. A logical address is ____ .",
+      "stemHtml": "<p>51. A logical address is ____.</p>",
+      "stemText": "51. A logical address is ____.",
       "options": [
         {
           "key": "A",
@@ -8034,10 +8034,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "4",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t4-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -8099,10 +8099,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "10",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t10-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -8169,10 +8169,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "10",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t10-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -8299,10 +8299,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "10",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t10-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -8369,10 +8369,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "10",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t10-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -8439,10 +8439,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "10",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t10-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -9354,10 +9354,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "14",
+      "primaryChapterId": "10",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t14-1"
+        "t10-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -9578,8 +9578,8 @@
         "year": "2025-2026",
         "teacher": "寿黎但"
       },
-      "stemHtml": "<p>75. The critical resource for process synchronization is .</p>",
-      "stemText": "75. The critical resource for process synchronization is .",
+      "stemHtml": "<p>75. The critical resource for process synchronization is.</p>",
+      "stemText": "75. The critical resource for process synchronization is.",
       "options": [
         {
           "key": "A",
@@ -9684,10 +9684,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "4",
+      "primaryChapterId": "6",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t4-1"
+        "t6-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -9708,8 +9708,8 @@
         "year": "2025-2026",
         "teacher": "寿黎但"
       },
-      "stemHtml": "<p>77. Thread A is executing “c=c+1” and thread B is executing concurrently and independently “c=c-1”, where c is a variable shared by A and B. If the value of c was 10 before their execution, the possible value(s) after both threads finish their statement are _ .</p>",
-      "stemText": "77. Thread A is executing “c=c+1” and thread B is executing concurrently and independently “c=c-1”, where c is a variable shared by A and B. If the value of c was 10 before their execution, the possible value(s) after both threads finish their statement are _ .",
+      "stemHtml": "<p>77. Thread A is executing \"c=c+1\" and thread B is executing concurrently and independently \"c=c-1\", where c is a variable shared by A and B. If the value of c was 10 before their execution, the possible value(s) after both threads finish their statement are _.</p>",
+      "stemText": "77. Thread A is executing \"c=c+1\" and thread B is executing concurrently and independently \"c=c-1\", where c is a variable shared by A and B. If the value of c was 10 before their execution, the possible value(s) after both threads finish their statement are _.",
       "options": [
         {
           "key": "A",
@@ -9749,10 +9749,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "4",
+      "primaryChapterId": "6",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t4-1"
+        "t6-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -9908,8 +9908,8 @@
       "options": [
         {
           "key": "A",
-          "html": "<p>Banker’s algorithm</p>",
-          "text": "Banker’s algorithm"
+          "html": "<p>Banker's algorithm</p>",
+          "text": "Banker's algorithm"
         },
         {
           "key": "B",
@@ -10274,10 +10274,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "14",
+      "primaryChapterId": "8",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t14-1"
+        "t8-3"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -10693,8 +10693,8 @@
         "year": "2025-2026",
         "teacher": "寿黎但"
       },
-      "stemHtml": "<p>92. If a system uses the banker’s algorithm to avoid deadlock, which of the following statement is correct?</p>",
-      "stemText": "92. If a system uses the banker’s algorithm to avoid deadlock, which of the following statement is correct?",
+      "stemHtml": "<p>92. If a system uses the banker's algorithm to avoid deadlock, which of the following statement is correct?</p>",
+      "stemText": "92. If a system uses the banker's algorithm to avoid deadlock, which of the following statement is correct?",
       "options": [
         {
           "key": "A",
@@ -10799,10 +10799,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "14",
+      "primaryChapterId": "8",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t14-1"
+        "t8-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -11028,8 +11028,8 @@
         },
         {
           "key": "B",
-          "html": "<p>It stores the file’s data blocks in a contiguous manner.</p>",
-          "text": "It stores the file’s data blocks in a contiguous manner."
+          "html": "<p>It stores the file's data blocks in a contiguous manner.</p>",
+          "text": "It stores the file's data blocks in a contiguous manner."
         },
         {
           "key": "C",
@@ -11059,10 +11059,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "14",
+      "primaryChapterId": "13",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t14-1"
+        "t13-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -11148,8 +11148,8 @@
         "year": "2025-2026",
         "teacher": "寿黎但"
       },
-      "stemHtml": "<p>99. In a file system, the basic operation in an “Open” system call is to _____.</p>",
-      "stemText": "99. In a file system, the basic operation in an “Open” system call is to _____.",
+      "stemHtml": "<p>99. In a file system, the basic operation in an \"Open\" system call is to _____.</p>",
+      "stemText": "99. In a file system, the basic operation in an \"Open\" system call is to _____.",
       "options": [
         {
           "key": "A",
@@ -11163,8 +11163,8 @@
         },
         {
           "key": "C",
-          "html": "<p>read file’s FAT table from outer storage into memory</p>",
-          "text": "read file’s FAT table from outer storage into memory"
+          "html": "<p>read file's FAT table from outer storage into memory</p>",
+          "text": "read file's FAT table from outer storage into memory"
         },
         {
           "key": "D",
@@ -11254,10 +11254,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "14",
+      "primaryChapterId": "13",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t14-1"
+        "t13-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -11384,10 +11384,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2.1",
+      "primaryChapterId": "14",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2.1-1"
+        "t14-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -11449,10 +11449,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2",
+      "primaryChapterId": "1",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2-3"
+        "t1-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -11644,10 +11644,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "3",
+      "primaryChapterId": "2",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t2-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -11668,13 +11668,13 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>Which of the following statement is incorrect?D. Virtual machines improve OS development and testing process</p>",
-      "stemText": "Which of the following statement is incorrect?D. Virtual machines improve OS development and testing process",
+      "stemHtml": "<p>Which of the following statement is incorrect?</p>",
+      "stemText": "Which of the following statement is incorrect?",
       "options": [
         {
           "key": "A",
-          "html": "<p>Monolithic OS is usually difﬁcult to modify</p>",
-          "text": "Monolithic OS is usually difﬁcult to modify"
+          "html": "<p>Monolithic OS is usually difficult to modify</p>",
+          "text": "Monolithic OS is usually difficult to modify"
         },
         {
           "key": "B",
@@ -11683,8 +11683,8 @@
         },
         {
           "key": "C",
-          "html": "<p>Layered OS is more efﬁcient than monolithic OS</p>",
-          "text": "Layered OS is more efﬁcient than monolithic OS"
+          "html": "<p>Layered OS is more efficient than monolithic OS</p>",
+          "text": "Layered OS is more efficient than monolithic OS"
         },
         {
           "key": "D",
@@ -11696,7 +11696,7 @@
       "originalAnswer": "C",
       "originalAnswerHtml": "<p>答案：C</p>",
       "answerFormat": "single_letter",
-      "originalExplanationHtml": "<p>解析：正确选项是 C。Layered OS is more efﬁcient than monolithic OS与题干给出的进程、同步、内存或文件系统条件相符。</p>",
+      "originalExplanationHtml": "<p>解析：正确选项是 C。Layered OS is more efficient than monolithic OS与题干给出的进程、同步、内存或文件系统条件相符。</p>",
       "assets": {
         "images": [],
         "tables": 0,
@@ -11774,10 +11774,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "3",
+      "primaryChapterId": "1",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t1-2-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -11839,10 +11839,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "14",
+      "primaryChapterId": "3",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t14-1"
+        "t3-1-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -11969,10 +11969,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "14",
+      "primaryChapterId": "3",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t14-1"
+        "t3-1-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -11993,8 +11993,8 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>若一个用户进程通过read系统调用读取一个磁盘文件中的数据，则下列关于此过程的叙述中，正确的是___。 Ⅰ. 若该文件的数据不在内存，则该进程进入等待状态 Ⅱ.请求read系统调用会导致CPU从用户态切换到核心态 Ⅲ. read系统调用的参数应包含文件的名称 回答错误</p>",
-      "stemText": "若一个用户进程通过read系统调用读取一个磁盘文件中的数据，则下列关于此过程的叙述中，正确的是___。 Ⅰ. 若该文件的数据不在内存，则该进程进入等待状态 Ⅱ.请求read系统调用会导致CPU从用户态切换到核心态 Ⅲ. read系统调用的参数应包含文件的名称 回答错误",
+      "stemHtml": "<p>若一个用户进程通过read系统调用读取一个磁盘文件中的数据，则下列关于此过程的叙述中，正确的是___。 Ⅰ. 若该文件的数据不在内存，则该进程进入等待状态 Ⅱ.请求read系统调用会导致CPU从用户态切换到核心态 Ⅲ. read系统调用的参数应包含文件的名称</p>",
+      "stemText": "若一个用户进程通过read系统调用读取一个磁盘文件中的数据，则下列关于此过程的叙述中，正确的是___。 Ⅰ. 若该文件的数据不在内存，则该进程进入等待状态 Ⅱ.请求read系统调用会导致CPU从用户态切换到核心态 Ⅲ. read系统调用的参数应包含文件的名称",
       "options": [
         {
           "key": "A",
@@ -12123,8 +12123,8 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>Using the program shown in Figure ,explain what the output will be at lines X and Y. #include &lt;sys/types.h&gt; #include &lt;stdio.h&gt; #include &lt;unistd.h&gt; #include &lt;wait.h&gt; #deﬁne SIZE 5 int nums[SIZE] = {0,1,2,3,4}; int main() { int i; pid_t pid; pid = fork(); if (pid == 0) { for(i = 0; i &lt; SIZE; i++) { nums[i] *= -i; printf(&quot;CHILD: %d &quot;,nums[i]); /* LINE X */ } printf(&quot;\\n&quot;); } else if (pid &gt; 0) { wait(NULL); for(i = 0; i &lt; SIZE; i++) printf(&quot;PARENT: %d &quot;,nums[i]); /* LINE Y */ printf(&quot;\\n&quot;); } return 0; } 运行上面程序后结果如下，请依次填写空格的值。 CHILD: ______ CHILD: ______ CHILD: ______ CHILD:______ CHILD: ______ PARENT: ______ PARENT: ______ PARENT: ______ PARENT: ______ PARENT: ______ 填空题 (20 分) 12 分 (请按题目中的空缺顺序依次填写答案) (1) 0 (2) -1 (3) -4 (4) -9 (5) -16 (6) 0 (7) -1 回答错误 (8) -4 回答错误 (9) -9 回答错误 (10) -16 回答错误</p>",
-      "stemText": "Using the program shown in Figure ,explain what the output will be at lines X and Y. #include <sys/types.h> #include <stdio.h> #include <unistd.h> #include <wait.h> #deﬁne SIZE 5 int nums[SIZE] = {0,1,2,3,4}; int main() { int i; pid_t pid; pid = fork(); if (pid == 0) { for(i = 0; i < SIZE; i++) { nums[i] *= -i; printf(\"CHILD: %d \",nums[i]); /* LINE X */ } printf(\"\\n\"); } else if (pid > 0) { wait(NULL); for(i = 0; i < SIZE; i++) printf(\"PARENT: %d \",nums[i]); /* LINE Y */ printf(\"\\n\"); } return 0; } 运行上面程序后结果如下，请依次填写空格的值。 CHILD: ______ CHILD: ______ CHILD: ______ CHILD:______ CHILD: ______ PARENT: ______ PARENT: ______ PARENT: ______ PARENT: ______ PARENT: ______ 填空题 (20 分) 12 分 (请按题目中的空缺顺序依次填写答案) (1) 0 (2) -1 (3) -4 (4) -9 (5) -16 (6) 0 (7) -1 回答错误 (8) -4 回答错误 (9) -9 回答错误 (10) -16 回答错误",
+      "stemHtml": "<p>Using the program shown below, explain what the output will be at lines X and Y:</p><pre><code>#include &lt;sys/types.h&gt;\n#include &lt;stdio.h&gt;\n#include &lt;unistd.h&gt;\n#include &lt;wait.h&gt;\n#define SIZE 5\nint nums[SIZE] = {0, 1, 2, 3, 4};\nint main() {\n    int i;\n    pid_t pid = fork();\n    if (pid == 0) {\n        for (i = 0; i &lt; SIZE; i++) {\n            nums[i] *= -i;\n            printf(\"CHILD: %d \", nums[i]); /* LINE X */\n        }\n        printf(\"\\n\");\n    } else if (pid &gt; 0) {\n        wait(NULL);\n        for (i = 0; i &lt; SIZE; i++)\n            printf(\"PARENT: %d \", nums[i]); /* LINE Y */\n        printf(\"\\n\");\n    }\n    return 0;\n}</code></pre><p>运行上面程序后结果如下，请依次填写 10 个空格的值（前 5 个为 CHILD，后 5 个为 PARENT）。</p>",
+      "stemText": "Using the program shown below, explain what the output will be at lines X (CHILD) and Y (PARENT) when fork() runs with nums[5] = {0,1,2,3,4}.",
       "options": [],
       "optionBlocks": [],
       "originalAnswer": "CHILD: 0, -1, -4, -9, -16; PARENT: 0, 1, 2, 3, 4",
@@ -12134,7 +12134,7 @@
       "assets": {
         "images": [],
         "tables": 0,
-        "codeBlocks": 0,
+        "codeBlocks": 1,
         "formulas": 0
       }
     },
@@ -12308,10 +12308,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "3",
+      "primaryChapterId": "6",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t6-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -12332,8 +12332,8 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>In order to implementmutual exclusion on a critical resource for competing processes, only oneprogram at a time should be allowed .</p>",
-      "stemText": "In order to implementmutual exclusion on a critical resource for competing processes, only oneprogram at a time should be allowed .",
+      "stemHtml": "<p>In order to implementmutual exclusion on a critical resource for competing processes, only oneprogram at a time should be allowed.</p>",
+      "stemText": "In order to implementmutual exclusion on a critical resource for competing processes, only oneprogram at a time should be allowed.",
       "options": [
         {
           "key": "A",
@@ -12462,13 +12462,13 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>Suppose a shared printer is printing my job currently.While the printer is in use, you seek to print your job. Under any of the modern OS’s which of the following events are likely to happen : 回答错误</p>",
-      "stemText": "Suppose a shared printer is printing my job currently.While the printer is in use, you seek to print your job. Under any of the modern OS’s which of the following events are likely to happen : 回答错误",
+      "stemHtml": "<p>Suppose a shared printer is printing my job currently.While the printer is in use, you seek to print your job. Under any of the modern OS's which of the following events are likely to happen :</p>",
+      "stemText": "Suppose a shared printer is printing my job currently.While the printer is in use, you seek to print your job. Under any of the modern OS's which of the following events are likely to happen :",
       "options": [
         {
           "key": "A",
-          "html": "<p>you will be notiﬁed that the printer is busy, print later</p>",
-          "text": "you will be notiﬁed that the printer is busy, print later"
+          "html": "<p>you will be notified that the printer is busy, print later</p>",
+          "text": "you will be notified that the printer is busy, print later"
         },
         {
           "key": "B",
@@ -12532,13 +12532,13 @@
       "options": [
         {
           "key": "A",
-          "html": "<p>First-come-ﬁrst-served scheduling</p>",
-          "text": "First-come-ﬁrst-served scheduling"
+          "html": "<p>First-come-first-served scheduling</p>",
+          "text": "First-come-first-served scheduling"
         },
         {
           "key": "B",
-          "html": "<p>Shortest-job-ﬁrst scheduling</p>",
-          "text": "Shortest-job-ﬁrst scheduling"
+          "html": "<p>Shortest-job-first scheduling</p>",
+          "text": "Shortest-job-first scheduling"
         },
         {
           "key": "C",
@@ -12657,8 +12657,8 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>有一个计数信号量S，若干个进程对S进行了28次P操作和18次V操作后，信号量S的值为0，然后又对信号量S进行了 3次V操作。请问此时有多少个进程等待在信号量S的队列中？ 回答错误</p>",
-      "stemText": "有一个计数信号量S，若干个进程对S进行了28次P操作和18次V操作后，信号量S的值为0，然后又对信号量S进行了 3次V操作。请问此时有多少个进程等待在信号量S的队列中？ 回答错误",
+      "stemHtml": "<p>有一个计数信号量S，若干个进程对S进行了28次P操作和18次V操作后，信号量S的值为0，然后又对信号量S进行了 3次V操作。请问此时有多少个进程等待在信号量S的队列中？</p>",
+      "stemText": "有一个计数信号量S，若干个进程对S进行了28次P操作和18次V操作后，信号量S的值为0，然后又对信号量S进行了 3次V操作。请问此时有多少个进程等待在信号量S的队列中？",
       "options": [
         {
           "key": "A",
@@ -12763,10 +12763,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "6",
+      "primaryChapterId": "7",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t6-1"
+        "t7-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -12828,10 +12828,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "6",
+      "primaryChapterId": "7",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t6-1"
+        "t7-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -12893,10 +12893,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "6",
+      "primaryChapterId": "7",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t6-1"
+        "t7-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -12958,10 +12958,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "6",
+      "primaryChapterId": "7",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t6-1"
+        "t7-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -13023,10 +13023,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "6",
+      "primaryChapterId": "7",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t6-1"
+        "t7-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -13088,10 +13088,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "6",
+      "primaryChapterId": "7",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t6-1"
+        "t7-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -13153,10 +13153,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "6",
+      "primaryChapterId": "7",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t6-1"
+        "t7-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -13218,10 +13218,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "6",
+      "primaryChapterId": "7",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t6-1"
+        "t7-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -13307,8 +13307,8 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>In a virtual memory system , ________.</p>",
-      "stemText": "In a virtual memory system , ________.",
+      "stemHtml": "<p>In a virtual memory system, ________.</p>",
+      "stemText": "In a virtual memory system, ________.",
       "options": [
         {
           "key": "A",
@@ -13327,8 +13327,8 @@
         },
         {
           "key": "D",
-          "html": "<p>when the system is ready to run a process,the system loads the process’s code and data from main memory into cache</p>",
-          "text": "when the system is ready to run a process,the system loads the process’s code and data from main memory into cache"
+          "html": "<p>when the system is ready to run a process,the system loads the process's code and data from main memory into cache</p>",
+          "text": "when the system is ready to run a process,the system loads the process's code and data from main memory into cache"
         }
       ],
       "optionBlocks": [],
@@ -13413,10 +13413,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "10",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t10-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -13437,8 +13437,8 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>In a paging memory management system, there is a pagetable as following: Page No. Frame No. 0 2 1 1 2 6 3 3 4 7 If the page size is 4KB, thenpaging address hardware will convert logical address 12388 into physicaladdress _____。</p>",
-      "stemText": "In a paging memory management system, there is a pagetable as following: Page No. Frame No. 0 2 1 1 2 6 3 3 4 7 If the page size is 4KB, thenpaging address hardware will convert logical address 12388 into physicaladdress _____。",
+      "stemHtml": "<p>In a paging memory management system, there is a pagetable as following: Page No. Frame No. 0 2 1 1 2 6 3 3 4 7 If the page size is 4KB, thenpaging address hardware will convert logical address 12388 into physicaladdress _____. </p>",
+      "stemText": "In a paging memory management system, there is a pagetable as following: Page No. Frame No. 0 2 1 1 2 6 3 3 4 7 If the page size is 4KB, thenpaging address hardware will convert logical address 12388 into physicaladdress _____.",
       "options": [
         {
           "key": "A",
@@ -13502,8 +13502,8 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>If a system use the banker’s algorithm to avoid deadlock, which of the following statement is correct?</p>",
-      "stemText": "If a system use the banker’s algorithm to avoid deadlock, which of the following statement is correct?",
+      "stemHtml": "<p>If a system use the banker's algorithm to avoid deadlock, which of the following statement is correct?</p>",
+      "stemText": "If a system use the banker's algorithm to avoid deadlock, which of the following statement is correct?",
       "options": [
         {
           "key": "A",
@@ -13567,8 +13567,8 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>In a demanding paging system, thesize of a page is 4KB. A process accessthe logical address 12345 (0x3039) will _____ if the page table is as thefollowing: Page # Frame # Validity 0 3 V 1 4 V 2 2 V 3 － I</p>",
-      "stemText": "In a demanding paging system, thesize of a page is 4KB. A process accessthe logical address 12345 (0x3039) will _____ if the page table is as thefollowing: Page # Frame # Validity 0 3 V 1 4 V 2 2 V 3 － I",
+      "stemHtml": "<p>In a demanding paging system, thesize of a page is 4KB. A process accessthe logical address 12345 (0x3039) will _____ if the page table is as thefollowing: Page # Frame # Validity 0 3 V 1 4 V 2 2 V 3 - I</p>",
+      "stemText": "In a demanding paging system, thesize of a page is 4KB. A process accessthe logical address 12345 (0x3039) will _____ if the page table is as thefollowing: Page # Frame # Validity 0 3 V 1 4 V 2 2 V 3 - I",
       "options": [
         {
           "key": "A",
@@ -13697,8 +13697,8 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>考虑页面置换算法，系统有m个页帧供调度，初始时全空；引用串长度为p，包含了n个不同的页面，无论用什么缺页算法，缺页次数 不会少于_______。D. min(m,n)</p>",
-      "stemText": "考虑页面置换算法，系统有m个页帧供调度，初始时全空；引用串长度为p，包含了n个不同的页面，无论用什么缺页算法，缺页次数 不会少于_______。D. min(m,n)",
+      "stemHtml": "<p>考虑页面置换算法，系统有 $m$ 个页帧供调度，初始时全空；引用串长度为 $p$，包含了 $n$ 个不同的页面，无论用什么页面置换算法，缺页次数不会少于_______。</p>",
+      "stemText": "考虑页面置换算法，系统有 m 个页帧供调度，初始时全空；引用串长度为 p，包含了 n 个不同的页面，无论用什么页面置换算法，缺页次数不会少于_______。",
       "options": [
         {
           "key": "A",
@@ -13762,8 +13762,8 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>设某计算机的逻辑地址空间和物理地址空间均为64KB，按字节编址。若某进程最多需要6页（Page）数据存储空 间，页的大小为1KB，操作系统采用固定分配局部置换策略为此进程分配4个页框（PageFrame）。在时刻260前的 该进程访问情况如下表所示（访问位即使用位）。 页号 页框号 装入时刻 访问位 0 7 130 1 1 4 230 1 2 2 200 1 3 9 160 1 当该进程执行到时刻260时，要访问逻辑地址为17CAH的数据。请回答下列问题： （1）该逻辑地址对应的页号是______？ （2）若采用先进先出（FIFO）置换算法，该逻辑地址对应的物理地址是______H（填写4位十六进制数，且字母为 大写A、B、C、D、E、F）？ （3）若采用时钟（CLOCK）置换算法，该逻辑地址对应的物理地址是______H？（填写4位十六进制数，且字母为 大写A、B、C、D、E、F）（设搜索下一页的指针沿顺时针方向移动，且当前指向2号页框，示意图如下。） 填空题 (30 分) 30 分 (请按题目中的空缺顺序依次填写答案) (1) 5 (2) 1FCA (3) 0BCA</p>",
-      "stemText": "设某计算机的逻辑地址空间和物理地址空间均为64KB，按字节编址。若某进程最多需要6页（Page）数据存储空 间，页的大小为1KB，操作系统采用固定分配局部置换策略为此进程分配4个页框（PageFrame）。在时刻260前的 该进程访问情况如下表所示（访问位即使用位）。 页号 页框号 装入时刻 访问位 0 7 130 1 1 4 230 1 2 2 200 1 3 9 160 1 当该进程执行到时刻260时，要访问逻辑地址为17CAH的数据。请回答下列问题： （1）该逻辑地址对应的页号是______？ （2）若采用先进先出（FIFO）置换算法，该逻辑地址对应的物理地址是______H（填写4位十六进制数，且字母为 大写A、B、C、D、E、F）？ （3）若采用时钟（CLOCK）置换算法，该逻辑地址对应的物理地址是______H？（填写4位十六进制数，且字母为 大写A、B、C、D、E、F）（设搜索下一页的指针沿顺时针方向移动，且当前指向2号页框，示意图如下。） 填空题 (30 分) 30 分 (请按题目中的空缺顺序依次填写答案) (1) 5 (2) 1FCA (3) 0BCA",
+      "stemHtml": "<p>设某计算机的逻辑地址空间和物理地址空间均为 64 KB，按字节编址。若某进程最多需要 6 页（Page）数据存储空间，页的大小为 1 KB，操作系统采用固定分配局部置换策略为此进程分配 4 个页框（Page Frame）。在时刻 260 前该进程的访问情况如下表所示（访问位即使用位）：</p><table><thead><tr><th>页号</th><th>页框号</th><th>装入时刻</th><th>访问位</th></tr></thead><tbody><tr><td>0</td><td>7</td><td>130</td><td>1</td></tr><tr><td>1</td><td>4</td><td>230</td><td>1</td></tr><tr><td>2</td><td>2</td><td>200</td><td>1</td></tr><tr><td>3</td><td>9</td><td>160</td><td>1</td></tr></tbody></table><p>当该进程执行到时刻 260 时，要访问逻辑地址为 <code>17CAH</code> 的数据。请回答下列问题：<br>（1）该逻辑地址对应的页号是 ______？<br>（2）若采用先进先出（FIFO）置换算法，该逻辑地址对应的物理地址是 ______H（填写 4 位十六进制数，且字母为大写 A-F）？<br>（3）若采用时钟（CLOCK）置换算法，该逻辑地址对应的物理地址是 ______H（填写 4 位十六进制数，且字母为大写 A-F；设搜索下一页的指针沿顺时针方向移动，循环队列顺序为页框 2 → 9 → 7 → 4，且当前指向 2 号页框）？</p>",
+      "stemText": "设某计算机的逻辑地址空间和物理地址空间均为 64 KB，按字节编址。若某进程最多需要 6 页数据存储空间，页的大小为 1 KB，操作系统采用固定分配局部置换策略为此进程分配 4 个页框。在时刻 260 前该进程的访问情况：页号 0 页框 7 装入时刻 130 访问位 1；页号 1 页框 4 装入时刻 230 访问位 1；页号 2 页框 2 装入时刻 200 访问位 1；页号 3 页框 9 装入时刻 160 访问位 1。在时刻 260 访问逻辑地址 17CAH，求（1）页号；（2）FIFO 置换后的 4 位十六进制物理地址；（3）CLOCK 置换（顺时针指针当前指向页框 2）后的 4 位十六进制物理地址。",
       "options": [],
       "optionBlocks": [],
       "originalAnswer": "5; 1FCA; 0BCA",
@@ -13772,7 +13772,7 @@
       "originalExplanationHtml": "<p>解析：逻辑地址 17CAH 的页号为 5。FIFO 替换 7 号页框得到 1FCAH，CLOCK 从指定指针按访问位清零并选择页框后得到 0BCAH。</p>",
       "assets": {
         "images": [],
-        "tables": 0,
+        "tables": 1,
         "codeBlocks": 0,
         "formulas": 0
       }
@@ -13816,8 +13816,8 @@
         },
         {
           "key": "B",
-          "html": "<p>Belady’s Anomaly</p>",
-          "text": "Belady’s Anomaly"
+          "html": "<p>Belady's Anomaly</p>",
+          "text": "Belady's Anomaly"
         },
         {
           "key": "C",
@@ -13912,10 +13912,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "11",
+      "primaryChapterId": "14",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t11-1"
+        "t14-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -13936,8 +13936,8 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>Considera ﬁle system on a disk that has both logical and physical block sizes of 512bytes. Assume that the information about each ﬁle is already in memory.Suppose we use indexed allocation and are currently at the 10th logical block.If we want to access the 3rd logical block, how many disk blocks should weaccess? 回答错误</p>",
-      "stemText": "Considera ﬁle system on a disk that has both logical and physical block sizes of 512bytes. Assume that the information about each ﬁle is already in memory.Suppose we use indexed allocation and are currently at the 10th logical block.If we want to access the 3rd logical block, how many disk blocks should weaccess? 回答错误",
+      "stemHtml": "<p>Considera file system on a disk that has both logical and physical block sizes of 512bytes. Assume that the information about each file is already in memory.Suppose we use indexed allocation and are currently at the 10th logical block.If we want to access the 3rd logical block, how many disk blocks should weaccess?</p>",
+      "stemText": "Considera file system on a disk that has both logical and physical block sizes of 512bytes. Assume that the information about each file is already in memory.Suppose we use indexed allocation and are currently at the 10th logical block.If we want to access the 3rd logical block, how many disk blocks should weaccess?",
       "options": [
         {
           "key": "A",
@@ -14001,18 +14001,18 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>Contiguous allocation of ﬁles is not good for ﬁles that change in size because:</p>",
-      "stemText": "Contiguous allocation of ﬁles is not good for ﬁles that change in size because:",
+      "stemHtml": "<p>Contiguous allocation of files is not good for files that change in size because:</p>",
+      "stemText": "Contiguous allocation of files is not good for files that change in size because:",
       "options": [
         {
           "key": "A",
-          "html": "<p>the ﬁles cannot be made smaller.</p>",
-          "text": "the ﬁles cannot be made smaller."
+          "html": "<p>the files cannot be made smaller.</p>",
+          "text": "the files cannot be made smaller."
         },
         {
           "key": "B",
-          "html": "<p>the ﬁles need to be moved around when they grow in size.</p>",
-          "text": "the ﬁles need to be moved around when they grow in size."
+          "html": "<p>the files need to be moved around when they grow in size.</p>",
+          "text": "the files need to be moved around when they grow in size."
         },
         {
           "key": "C",
@@ -14021,15 +14021,15 @@
         },
         {
           "key": "D",
-          "html": "<p>it is slow to move backwards in the ﬁle.</p>",
-          "text": "it is slow to move backwards in the ﬁle."
+          "html": "<p>it is slow to move backwards in the file.</p>",
+          "text": "it is slow to move backwards in the file."
         }
       ],
       "optionBlocks": [],
       "originalAnswer": "B",
       "originalAnswerHtml": "<p>答案：B</p>",
       "answerFormat": "single_letter",
-      "originalExplanationHtml": "<p>解析：正确选项是 B。the ﬁles need to be moved around when they grow in size.与题干给出的进程、同步、内存或文件系统条件相符。</p>",
+      "originalExplanationHtml": "<p>解析：正确选项是 B。the files need to be moved around when they grow in size.与题干给出的进程、同步、内存或文件系统条件相符。</p>",
       "assets": {
         "images": [],
         "tables": 0,
@@ -14042,10 +14042,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "14",
+      "primaryChapterId": "3",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t14-1"
+        "t3-1-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -14497,10 +14497,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2.1",
+      "primaryChapterId": "15",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2.1-1"
+        "t15-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -14757,10 +14757,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2.1",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2.1-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -14822,10 +14822,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2.1",
+      "primaryChapterId": "3",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2.1-1"
+        "t3-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -14887,10 +14887,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2.1",
+      "primaryChapterId": "14",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2.1-1"
+        "t14-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -14911,8 +14911,8 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>Which ofthe following allocation method is not ﬁt for the ﬁle’s dynamic increasing ?</p>",
-      "stemText": "Which ofthe following allocation method is not ﬁt for the ﬁle’s dynamic increasing ?",
+      "stemHtml": "<p>Which ofthe following allocation method is not fit for the file's dynamic increasing ?</p>",
+      "stemText": "Which ofthe following allocation method is not fit for the file's dynamic increasing ?",
       "options": [
         {
           "key": "A",
@@ -14952,10 +14952,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2.1",
+      "primaryChapterId": "14",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2.1-1"
+        "t14-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -14976,8 +14976,8 @@
         "year": "2021-2022",
         "teacher": "季江民"
       },
-      "stemHtml": "<p>The system design the structure File Control Block (FCB) to manage the ﬁles. Commonly, File control block is created ondisk when the _____ system call（i.e.,Linux/Unix） is invoked.</p>",
-      "stemText": "The system design the structure File Control Block (FCB) to manage the ﬁles. Commonly, File control block is created ondisk when the _____ system call（i.e.,Linux/Unix） is invoked.",
+      "stemHtml": "<p>The system design the structure File Control Block (FCB) to manage the files. Commonly, File control block is created ondisk when the _____ system call(i.e.,Linux/Unix) is invoked.</p>",
+      "stemText": "The system design the structure File Control Block (FCB) to manage the files. Commonly, File control block is created ondisk when the _____ system call(i.e.,Linux/Unix) is invoked.",
       "options": [
         {
           "key": "A",
@@ -15017,10 +15017,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "2.1",
+      "primaryChapterId": "3",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2.1-1"
+        "t3-1-2"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -15061,8 +15061,8 @@
         },
         {
           "key": "D",
-          "html": "<p>structﬁles_struct *ﬁles</p>",
-          "text": "structﬁles_struct *ﬁles"
+          "html": "<p>structfiles_struct *files</p>",
+          "text": "structfiles_struct *files"
         }
       ],
       "optionBlocks": [],
@@ -15170,10 +15170,10 @@
       "setId": "zju-past-constructed",
       "type": "constructed_response",
       "scoring": "self_assess",
-      "primaryChapterId": "10",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t10-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -15478,10 +15478,10 @@
       "setId": "zju-past-constructed",
       "type": "constructed_response",
       "scoring": "self_assess",
-      "primaryChapterId": "10",
+      "primaryChapterId": "9",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t10-1"
+        "t9-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],

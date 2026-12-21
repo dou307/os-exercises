@@ -105,8 +105,8 @@ export async function getZjuExams() {
 }
 
 export async function getZjuIndexEntries() {
-  await getZjuExams();
-  return cache.zjuEntries || [];
+  const index = await getIndex();
+  return (index.questions || []).filter((q) => q.bank === "zju");
 }
 
 export async function getZjuSetQuestions(setId) {
@@ -120,14 +120,17 @@ export async function getZjuQuestion(id) {
 }
 
 export async function getQuestion(id) {
+  const index = await getIndex();
+  const entry = index.questions.find((q) => q.id === id);
+  if (entry) {
+    const list = await getChapterQuestions(entry.ch);
+    const found = list.find((q) => q.id === id);
+    if (found) return found;
+  }
   if (isZjuQuestionId(id)) {
     return getZjuQuestion(id);
   }
-  const index = await getIndex();
-  const entry = index.questions.find((q) => q.id === id);
-  if (!entry) return null;
-  const list = await getChapterQuestions(entry.ch);
-  return list.find((q) => q.id === id) || null;
+  return null;
 }
 
 export function topicTitle(topics, id) {

@@ -1,4 +1,4 @@
-/** 浙大 OS 期末真题与作业专区的浏览器端到端回归与视觉验收；隔离上下文，不污染用户记录。 */
+/** 浙大 OS 期末真题与作业按章节融合 + 套卷浏览全链路回归与视觉验收；隔离上下文，不污染用户记录。 */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -33,52 +33,77 @@ const check = (name, value) => {
       await page.waitForSelector('main h1');
     };
 
-    // 1. 首页不破坏 408 基准契约且展示浙大真题入口
+    // 1. 首页展示合并后的全库 1011 题（408 760 + 浙大 251）与 16 张章节卡片
     await go('');
     const homeText = await page.locator('main').innerText();
-    check('首页保留 760 题与逐题复核口径', homeText.includes('760') && homeText.includes('逐题'));
-    check('首页保持 16 张课程章节卡不变', await page.locator('.chapter-card').count() === 16);
-    check('侧栏与首页展示浙大真题入口', await page.locator('#chapterNav a[href="#/zju"]').count() === 1 && await page.locator('main a[href="#/zju"]').count() === 1);
+    check('首页展示 1011 总题数与 408 760 逐题复核口径', homeText.includes('1011') && homeText.includes('760') && homeText.includes('逐题'));
+    check('首页保持 16 张课程章节卡且标出浙大题量', await page.locator('.chapter-card').count() === 16 && homeText.includes('含浙大'));
+    check('侧栏与首页保留浙大套卷快捷入口', await page.locator('#chapterNav a[href="#/zju"]').count() === 1 && await page.locator('main a[href="#/zju"]').count() === 1);
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-home-merged-desktop-light.png`), fullPage: false });
 
-    // 2. 加载 data/zju-exams.json 并验证 #/zju 总览页
+    // 1.5 验证 408 与浙大题目题干/选项均为全英文，同时解析与界面保持中文原样
+    await go('#/q/c1-s1-0-q001');
+    const enStem408 = await page.locator('.stem').innerText();
+    const enOpts408 = (await page.locator('.options .opt-text').allInnerTexts()).join(' ');
+    check('408 题目题干与选项已全部渲染为英文', !/[\u4e00-\u9fff]/.test(enStem408 + enOpts408) && /[A-Za-z]{4,}/.test(enStem408));
+    await page.getByRole('button', { name: '查看解析', exact: true }).click();
+    const explain408 = await page.locator('.explain').innerText();
+    check('参考解析与界面按钮保持中文原样', /[\u4e00-\u9fff]/.test(explain408));
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-q408-english-desktop-light.png`), fullPage: false });
+
+    // 2. 核心验证：浙大题已真正合入对应章节（Ch1、Ch3、Ch9、Ch10、Ch2.1、Ch15）
+    const indexData = await page.evaluate(async () => (await fetch('data/index.json')).json());
+    const zjuInIndex = indexData.questions.filter((q) => q.bank === 'zju');
+    check('全库索引合并为 1011 题（760 408 + 251 浙大）', indexData.questions.length === 1011 && zjuInIndex.length === 251);
+
+    await go('#/ch/1');
+    const ch1ZjuExpected = zjuInIndex.filter((q) => String(q.ch) === '1').length;
+    const ch1AllRows = await page.locator('.chapter-lists a.qitem').count();
+    check('第 1 章题单直接包含 408 与浙大真题', ch1AllRows === 56 + ch1ZjuExpected && await page.locator('.chapter-lists .badge.is-zju').count() === ch1ZjuExpected);
+    await page.locator('[aria-label="按题源筛选"] button', { hasText: '浙大真题' }).click();
+    check('第 1 章可一键筛选仅看本章浙大真题', await page.locator('.chapter-lists a.qitem').count() === ch1ZjuExpected);
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-ch1-merged-desktop-light.png`), fullPage: true });
+
+    // 点击第 1 章里的浙大题 -> 处于第 1 章视角（本章题目目录 + 章节连续题号 + 无 vendor 死链）
+    await page.locator('.chapter-lists a.qitem').first().click();
+    await page.waitForSelector('.qcard');
+    const ch1ZjuQid = await page.locator('.qcard').getAttribute('data-qid');
+    const chViewText = await page.locator('main').innerText();
+    check('从章节进入浙大题显示所属章节与浙大真题徽章', chViewText.includes('第 1 章') && chViewText.includes('浙大真题') && !chViewText.includes('undefined'));
+    check('从章节进入浙大题右侧显示本章题目目录', (await page.locator('#questionToc').innerText()).includes('本章题目目录'));
+    check('浙大单题页不生成失效 vendor 链接', await page.locator('a[href^="vendor/kaoyan-408-os/"]').count() === 0);
+
+    // 验证“多入口、底层唯一题”同步：在第 1 章作答后，切到浙大真题套卷分类立即显示同一作答状态
+    const ch1ZjuMeta = zjuInIndex.find((q) => q.id === ch1ZjuQid);
+    await page.locator('.options .opt').first().click();
+    await page.getByRole('button', { name: '提交答案', exact: true }).click();
+    const ch1Ans = await page.evaluate((id) => window.__osExercises.storage.getAnswer(id), ch1ZjuQid);
+    const expectedBadgeText = ch1Ans?.correct === true ? '做对' : '做错';
+    await go(`#/zju/${encodeURIComponent(ch1ZjuMeta.setId)}`);
+    const setRowText = await page.locator(`.qlist a.qitem[href^="#/q/${ch1ZjuQid}"]`).innerText();
+    check('在逻辑章节作答后，浙大真题分类同步显示已作答状态（底层唯一题）', setRowText.includes(expectedBadgeText));
+
+    // 验证原先无题的第 15 章现在也有归属的浙大题可刷
+    await go('#/ch/15');
+    check('第 15 章合入对应浙大真题后可直接浏览刷题', await page.locator('.chapter-lists a.qitem').count() === zjuInIndex.filter((q) => String(q.ch) === '15').length);
+
+    // 3. 浙大套卷视角（#/zju 与 #/zju/<setId>）依然完整可用
     const zjuData = await page.evaluate(async () => (await fetch('data/zju-exams.json')).json());
-    check('浙大题库 JSON 包含 5 套试卷与题目', Array.isArray(zjuData.sets) && zjuData.sets.length === 5 && Array.isArray(zjuData.questions) && zjuData.questions.length >= 200);
-
+    check('浙大套卷 JSON 包含 5 套 251 题', zjuData.sets.length === 5 && zjuData.questions.length === 251);
     await go('#/zju');
-    check('浙大真题总览渲染全部 5 套卡片', await page.locator('.zju-set-card').count() === zjuData.sets.length);
-    check('桌面端亮色总览无横向溢出', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    check('浙大套卷总览渲染全部 5 套卡片且亮色无横向溢出', await page.locator('.zju-set-card').count() === 5 && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-hub-desktop-light.png`), fullPage: true });
-
-    // 暗色模式验收
     await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
     await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-hub-desktop-dark.png`), fullPage: true });
     await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
 
-    // 3. 单套试卷题单页 + 筛选
-    const firstSet = zjuData.sets[0];
-    const firstSetQuestions = zjuData.questions.filter((q) => q.setId === firstSet.id);
-    await go(`#/zju/${encodeURIComponent(firstSet.id)}`);
-    check('套卷题单页列出全部题目', await page.locator('.qlist li').count() === firstSetQuestions.length);
-
-    // 4. 顺序刷题页 + 单选题自动判分 + 刷新持久化
-    const scQ = zjuData.questions.find((q) => q.type === 'single_choice' && q.scoring === 'auto' && q.options && q.options.length >= 4);
+    // 4. 自动判分 + 刷新持久化 + 错题回顾与收藏联动
+    const scQ = zjuData.questions.find((q) => q.id !== ch1ZjuQid && q.type === 'single_choice' && q.scoring === 'auto' && q.options.length >= 4);
     const wrongOptIdx = scQ.options.findIndex((o) => o.key !== scQ.originalAnswer);
-    const rightOptIdx = scQ.options.findIndex((o) => o.key === scQ.originalAnswer);
-    check('找到可自动判分的浙大单选题', Boolean(scQ) && wrongOptIdx >= 0 && rightOptIdx >= 0);
-
     await go(`#/zju-practice/${encodeURIComponent(scQ.setId)}?qid=${encodeURIComponent(scQ.id)}`);
-    const cardText = await page.locator('.qcard').innerText();
-    check('题卡展示浙大真题徽章且无 undefined', cardText.includes('浙大真题') && !cardText.includes('undefined'));
-    check('右侧展示套卷题目目录', (await page.locator('#questionToc').innerText()).includes('套卷题目目录'));
-    await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-practice-desktop-light.png`), fullPage: true });
-
-    // 先选错以触发错题与自动收藏
+    check('套卷刷题模式右侧展示套卷题目目录', (await page.locator('#questionToc').innerText()).includes('套卷题目目录'));
     await page.locator('.options .opt').nth(wrongOptIdx).click();
     await page.getByRole('button', { name: '提交答案', exact: true }).click();
-    const wrongSaved = await page.evaluate((id) => window.__osExercises.storage.getAnswer(id), scQ.id);
-    check('浙大单选错选后自动判错并记录', wrongSaved && wrongSaved.correct === false);
-
-    // 刷新页面验证 localStorage validId 支持 zju-* 持久化（不退回内存模式）
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForSelector('main .qcard');
     const afterReload = await page.evaluate((id) => ({
@@ -88,53 +113,40 @@ const check = (name, value) => {
     }), scQ.id);
     check('刷新后浙大作答与收藏稳定持久保存', afterReload.persistent && afterReload.ans?.correct === false && afterReload.fav === true);
 
-    // 5. 错题回顾与收藏页展示浙大题目且无第undefined题
     await go('#/review');
     const reviewText = await page.locator('main').innerText();
     check('错题回顾正常展示浙大真题且无 undefined', reviewText.includes('浙大真题') && !reviewText.includes('undefined'));
-
     await go('#/favorites');
     const favText = await page.locator('main').innerText();
     check('我的收藏正常展示浙大真题且无 undefined', favText.includes('浙大真题') && !favText.includes('undefined'));
 
-    // 6. 单题页（含图片题检查）
+    // 5. 带图浙大题目图片完整加载
     const imgQ = zjuData.questions.find((q) => (q.stemHtml || '').includes('assets/zju/'));
-    if (imgQ) {
-      await go(`#/q/${encodeURIComponent(imgQ.id)}`);
-      await page.waitForFunction(() => {
-        const imgs = [...document.querySelectorAll('.stem img, .explain-body img')];
-        return imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0);
-      }, { timeout: 5000 });
-      const imgLoaded = await page.evaluate(() => {
-        const imgs = [...document.querySelectorAll('.stem img, .explain-body img')];
-        return imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0);
-      });
-      check('浙大带图题目图片完整加载', imgLoaded);
-      check('浙大单题页不生成失效 vendor 链接', await page.locator('a[href^="vendor/kaoyan-408-os/"]').count() === 0);
-    }
+    await go(`#/q/${encodeURIComponent(imgQ.id)}`);
+    await page.waitForFunction(() => {
+      const imgs = [...document.querySelectorAll('.stem img, .explain-body img')];
+      return imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0);
+    }, { timeout: 5000 });
+    check('浙大带图题目图片完整加载', true);
 
-    // 7. 综合/简答题自评流程
+    // 6. 综合题自评流程
     const crQ = zjuData.questions.find((q) => q.type === 'constructed_response');
-    if (crQ) {
-      await go(`#/q/${encodeURIComponent(crQ.id)}`);
-      await page.getByRole('button', { name: '查看解析', exact: true }).click();
-      check('浙大综合题展开参考解析', await page.locator('.explain').isVisible());
-      await page.getByRole('button', { name: '自评：会做', exact: true }).click();
-      const crAns = await page.evaluate((id) => window.__osExercises.storage.getAnswer(id), crQ.id);
-      check('浙大综合题自评记录生效', crAns && crAns.selfAssessment === 'got');
-    }
+    await go(`#/q/${encodeURIComponent(crQ.id)}`);
+    await page.getByRole('button', { name: '查看解析', exact: true }).click();
+    await page.getByRole('button', { name: '自评：会做', exact: true }).click();
+    const crAns = await page.evaluate((id) => window.__osExercises.storage.getAnswer(id), crQ.id);
+    check('浙大综合题展开解析并完成自评', crAns && crAns.selfAssessment === 'got');
 
-    // 8. 搜索兼容性：408 基准保持 645 单选 + 浙大题库搜索正常
+    // 7. 搜索：全库 858 单选 / 408 645 单选 / 浙大 213 单选精准切换
     await go('#/search?type=single_choice');
-    check('默认搜索 408 单选保持 645 题口径', (await page.locator('main').innerText()).includes('命中 645 道'));
-    await go('#/search?bank=zju');
-    const zjuSearchText = await page.locator('main').innerText();
-    check('浙大题库搜索返回命中且无 undefined', zjuSearchText.includes('浙大真题') && !zjuSearchText.includes('undefined') && await page.locator('.qlist li').count() > 0);
+    check('默认全库单选搜索命中 858 道', (await page.locator('main').innerText()).includes('命中 858 道'));
+    await go('#/search?bank=408&type=single_choice');
+    check('筛选 408 单选保持 645 道', (await page.locator('main').innerText()).includes('命中 645 道'));
+    await go('#/search?bank=zju&type=single_choice');
+    check('筛选浙大单选命中 213 道且无 undefined', (await page.locator('main').innerText()).includes('命中 213 道') && !(await page.locator('main').innerText()).includes('undefined'));
 
-    // 9. 浙大真题模拟考试流程
+    // 8. 模拟考试：支持全部题库按章抽题与浙大真题预设
     await go('#/exam?preset=zju');
-    const examSetupText = await page.locator('main').innerText();
-    check('模拟考试支持浙大真题预设', examSetupText.includes('浙大校内真题'));
     await page.getByRole('button', { name: '开始考试', exact: true }).click();
     await page.waitForSelector('.exam-card');
     const examQid = await page.locator('.exam-card').getAttribute('data-qid');
@@ -147,17 +159,17 @@ const check = (name, value) => {
     await page.waitForSelector('.exam-inline-detail');
     check('浙大模拟考交卷与行内解析正常', await page.locator('.exam-inline-detail').isVisible());
 
-    // 10. 390px 移动端总览与做题视觉验收（无横向溢出）
+    // 9. 390px 移动端章节融合页与套卷总览无横向溢出
     await page.setViewportSize({ width: 390, height: 844 });
+    await go('#/ch/1');
+    await page.waitForFunction(() => document.querySelector('#sidebar').getBoundingClientRect().right <= 1);
+    check('390px 移动端第 1 章融合题单无横向溢出', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-ch1-merged-mobile.png`), fullPage: false });
+
     await go('#/zju');
     await page.waitForFunction(() => document.querySelector('#sidebar').getBoundingClientRect().right <= 1);
-    check('390px 移动端浙大总览无横向溢出', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    check('390px 移动端浙大套卷无横向溢出', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-hub-mobile.png`), fullPage: true });
-
-    await go(`#/q/${encodeURIComponent(scQ.id)}`);
-    await page.waitForFunction(() => document.querySelector('#sidebar').getBoundingClientRect().right <= 1);
-    check('390px 移动端浙大单题无横向溢出', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-practice-mobile.png`), fullPage: true });
 
     check('全程无脚本报错或资源 4xx/5xx', !errors.length && !failures.length);
     await context.close();

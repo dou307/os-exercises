@@ -45,8 +45,12 @@ const ENGINE = process.env.BROWSER || "chrome";
     await page.goto(BASE + "#/practice/3?scope=core&i=0", { waitUntil: "networkidle" });
     await page.locator(".qcard").waitFor({ state: "visible" });
     await page.locator(".fallback-scope-notice").waitFor({ state: "visible" });
+    const ch3MainTotal = await page.evaluate(async () => {
+      const idx = await fetch("data/index.json").then((r) => r.json());
+      return idx.questions.filter((q) => String(q.ch) === "3" && q.review !== "disputed" && q.tier === "later").length;
+    });
     assert.ok(!(await page.locator("#main").innerText()).includes("这个范围暂时没有题目"), "不应再报空范围错误");
-    assert.ok((await page.locator(".pager-top .pos").innerText()).includes("第 1 / 57 题"));
+    assert.ok((await page.locator(".pager-top .pos").innerText()).includes(`第 1 / ${ch3MainTotal} 题`));
     const hintBtn = page.locator(".q-note-btn");
     await hintBtn.waitFor({ state: "visible" });
     await hintBtn.click();
@@ -56,7 +60,7 @@ const ENGINE = process.env.BROWSER || "chrome";
     await page.screenshot({ path: path.join(OUT, "01-practice-ch3-fallback-1440.png"), fullPage: false });
 
     await page.locator(".pager-top button", { hasText: "下一题" }).click();
-    await page.waitForFunction(() => document.querySelector(".pager-top .pos")?.textContent?.includes("第 2 / 57 题"));
+    await page.waitForFunction((total) => document.querySelector(".pager-top .pos")?.textContent?.includes(`第 2 / ${total} 题`), ch3MainTotal);
     await page.locator(".fallback-scope-notice button", { hasText: "标记本章已学完" }).waitFor({ state: "visible" });
 
     await page.locator(".fallback-scope-notice button", { hasText: "标记本章已学完" }).click();
@@ -166,27 +170,34 @@ const ENGINE = process.env.BROWSER || "chrome";
     });
     assert.equal(abstractStopOk, true, "摘要提取必须在首个正文 ## 标题处停止并忽略围栏代码块");
 
-    // 第 7 章动态 9 题验收：实际点击开始考试并逐题核验抽出的 9 道题全为第 7 章非争议非补充核心单选
+    // 第 7 章动态小测验收：实际点击开始考试并逐题核验抽出的题全为第 7 章非争议非补充核心单选
     await page.goto(BASE + "#/ch/7", { waitUntil: "networkidle" });
-    const ch7QuizLink = page.locator(".chapter-guide-card a", { hasText: "本章 9 题小测" });
+    const expectedCh7QuizCount = await page.evaluate(async () => {
+      const idx = await fetch("data/index.json").then((r) => r.json());
+      const eligible = idx.questions.filter(
+        (q) => String(q.ch) === "7" && q.type === "single_choice" && q.scoring === "auto" && q.review !== "disputed" && q.tier !== "supplement"
+      );
+      return Math.min(15, eligible.length);
+    });
+    const ch7QuizLink = page.locator(".chapter-guide-card a", { hasText: `本章 ${expectedCh7QuizCount} 题小测` });
     await ch7QuizLink.waitFor({ state: "visible" });
     await ch7QuizLink.click();
-    await page.locator('input[name="examCount"][value="9"]:checked').waitFor({ state: "attached" });
+    await page.locator(`input[name="examCount"][value="${expectedCh7QuizCount}"]:checked`).waitFor({ state: "attached" });
     assert.equal(await page.locator("#examCoreOnly").isChecked(), true, "单章验收应默认勾选仅限主线核心题");
     await page.getByRole("button", { name: "开始考试", exact: true }).click();
     await page.locator(".exam-card").waitFor({ state: "visible" });
-    assert.equal(await page.locator(".exam-grid-btn").count(), 9, "第 7 章实际抽卷应恰好为 9 道核心单选");
-    const ch7Check = await page.evaluate(async () => {
+    assert.equal(await page.locator(".exam-grid-btn").count(), expectedCh7QuizCount, `第 7 章实际抽卷应恰好为 ${expectedCh7QuizCount} 道核心单选`);
+    const ch7Check = await page.evaluate(async (expectedN) => {
       const active = JSON.parse(sessionStorage.getItem("os-exercises:exam-active") || "{}");
       const idx = await fetch("data/index.json").then((r) => r.json());
       const byId = new Map(idx.questions.map((q) => [q.id, q]));
-      return active.ids.length === 9 && active.ids.every((id) => {
+      return active.ids.length === expectedN && active.ids.every((id) => {
         const q = byId.get(id);
         return q && String(q.ch) === "7" && q.type === "single_choice" && q.scoring === "auto" && q.review !== "disputed" && q.tier !== "supplement";
       });
-    });
-    assert.equal(ch7Check, true, "第 7 章抽出的 9 题必须逐题满足核心自动判分单选约束");
-    console.log("PASS 3: 章节导读离线强制重试、摘要截止规则与第 7 章真抽 9 题逐题核验");
+    }, expectedCh7QuizCount);
+    assert.equal(ch7Check, true, "第 7 章抽出的题必须逐题满足核心自动判分单选约束");
+    console.log(`PASS 3: 章节导读离线强制重试、摘要截止规则与第 7 章真抽 ${expectedCh7QuizCount} 题逐题核验`);
 
     // 4. 固定队列防重排（含真实答对、刷新首题、浏览器后退与前进）+ 本轮计数
     await resetClean();
@@ -429,16 +440,17 @@ const ENGINE = process.env.BROWSER || "chrome";
     await page.locator('input[name="examCount"][value="15"]:checked').waitFor({ state: "attached" });
     console.log("PASS 6: 模拟考试接入艾宾浩斯追踪、40 题全库预设与含过期 40 题旧卷的双入口冲突确认");
 
-    // 7. 第一章覆盖 >=75%（32/41 = 78%）但正确率 0% 绝不能过关 + 日期倒挂拦截 + 保存保持滚动 + 亮暗/移动截图
+    // 7. 第一章覆盖 >=75% 但正确率 0% 绝不能过关 + 日期倒挂拦截 + 保存保持滚动 + 亮暗/移动截图
     await resetClean();
     await page.evaluate(async () => {
       const s = window.__osExercises.storage;
       const idx = await fetch("data/index.json").then((r) => r.json());
-      const ch1Core = idx.questions.filter(
-        (q) => String(q.ch) === "1" && q.review !== "disputed" && q.tier !== "supplement" && q.type === "single_choice" && q.scoring === "auto"
+      const ch1AllCore = idx.questions.filter(
+        (q) => String(q.ch) === "1" && q.review !== "disputed" && q.tier !== "supplement"
       );
-      // 32 / 41 = 78.05%（超过 75% 覆盖门槛），但正确率 0%
-      ch1Core.slice(0, 32).forEach((q) => s.recordAnswer(q.id, "A", false, "auto"));
+      const ch1Auto = ch1AllCore.filter((q) => q.type === "single_choice" && q.scoring === "auto");
+      const target = Math.ceil(ch1AllCore.length * 0.78);
+      ch1Auto.slice(0, target).forEach((q) => s.recordAnswer(q.id, "A", false, "auto"));
     });
     await page.goto(BASE + "#/plan", { waitUntil: "networkidle" });
     await page.locator(".plan-hero").waitFor({ state: "visible" });

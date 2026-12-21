@@ -92,7 +92,6 @@ const state = {
   zjuEntries: [],
   chapterCache: new Map(),
   byId: null,
-  zjuById: null,
   dispose: null,
   routeVersion: 0,
   palette: null,
@@ -133,14 +132,7 @@ function indexEntry(id) {
   if (!state.byId) {
     state.byId = new Map(state.index.questions.map((q) => [q.id, q]));
   }
-  if (!state.zjuById) {
-    state.zjuById = new Map((state.zjuEntries || []).map((q) => [q.id, q]));
-  }
-  return state.byId.get(id) || state.zjuById.get(id) || null;
-}
-
-function allKnownEntries() {
-  return [...(state.index?.questions || []), ...(state.zjuEntries || [])];
+  return state.byId.get(id) || null;
 }
 
 function zjuSetMeta(setId) {
@@ -149,10 +141,8 @@ function zjuSetMeta(setId) {
 
 function entryNumberLabel(entry, numbers) {
   if (!entry) return "";
-  if (entry.bank === "zju" || isZjuQuestionId(entry.id)) {
-    return entry.label || "真题";
-  }
-  return "第" + numbers.get(entry.id) + "题";
+  const num = numbers.get(entry.id);
+  return num ? `第${num}题` : (entry.label || "真题");
 }
 
 function chapterTitleOf(chapterId) {
@@ -168,9 +158,12 @@ function indexAsQuestion(entry) {
     reviewStatus: entry.review,
     scoring: entry.scoring,
     type: entry.type,
+    bank: entry.bank || (isZjuQuestionId(entry.id) ? "zju" : "408"),
+    setId: entry.setId || "",
+    setTitle: entry.setTitle || "",
     stemText: entry.stem,
     topicIds: entry.topics || [],
-    source: { originalLabel: entry.label },
+    source: { originalLabel: entry.label, bank: entry.bank || "408", setTitle: entry.setTitle || "" },
   };
 }
 
@@ -392,8 +385,9 @@ async function renderHome() {
   const scored = stats.correct + stats.wrong;
   const accuracy = scored > 0 ? `${Math.round((stats.correct / scored) * 100)}%` : "—";
   const totalQuestions = meta.counts.total;
-  const coreStats = storage.chapterStats(state.index.questions.map((q) => q.id));
-  const overallPct = totalQuestions ? Math.round((coreStats.answered / totalQuestions) * 100) : 0;
+  const baseTotal = meta.counts.baseTotal || totalQuestions;
+  const zjuTotal = meta.counts.zjuTotal || 0;
+  const overallPct = totalQuestions ? Math.round((stats.answered / totalQuestions) * 100) : 0;
 
   const container = main();
   container.innerHTML = "";
@@ -407,9 +401,12 @@ async function renderHome() {
     ? "考试已结束"
     : (sprint.rawDaysToExam === 0 ? "今日考试" : `距考 ${sprint.daysToExam} 天`);
   heroMain.appendChild(el("div", { class: "home-eyebrow" }, [
-    el("span", { class: "badge core", text: `全库 ${totalQuestions} 题逐题复核` }),
-    ...(state.zjuEntries.length > 0
-      ? [el("a", { class: "badge is-zju", href: "#/zju", text: `浙大真题 ${state.zjuEntries.length} 题` })]
+    el("span", {
+      class: "badge core",
+      text: zjuTotal ? `全库 ${totalQuestions} 题（408 ${baseTotal} 逐题复核 + 浙大 ${zjuTotal}）` : `全库 ${totalQuestions} 题逐题复核`,
+    }),
+    ...(zjuTotal > 0
+      ? [el("a", { class: "badge is-zju", href: "#/zju", text: `浙大真题分类（${zjuTotal} 题）→` })]
       : []),
     el("span", { class: "badge is-obsidian", text: examTag }),
     ...(sprint.rawDaysToFinish >= 0
@@ -431,14 +428,10 @@ async function renderHome() {
     text: sprint.oneClickText,
   }));
   if (lastEntry) {
-    const isLastZju = lastEntry.bank === "zju" || isZjuQuestionId(lastEntry.id);
-    const lastLabel = isLastZju
-      ? `浙大真题 · ${lastEntry.label || "单题"}`
-      : `${chapterTitleOf(lastEntry.ch)} · 第${numbersMap.get(lastEntry.id)}题`;
     primaryActions.appendChild(el("a", {
       class: "btn",
       href: `#/q/${encodeURIComponent(lastEntry.id)}`,
-      text: `继续上次（${lastLabel}）`,
+      text: `继续上次（${chapterTitleOf(lastEntry.ch)} · ${entryNumberLabel(lastEntry, numbersMap)}）`,
     }));
   }
   if (wrongEntries.length > 0 && sprint.due.all.length === 0) {
@@ -493,7 +486,7 @@ async function renderHome() {
   heroSide.appendChild(ringCard);
 
   const miniStats = el("div", { class: "home-mini-stats" }, [
-    miniStatBox(`${coreStats.answered}/${totalQuestions}`, `408 覆盖 (${overallPct}%)`),
+    miniStatBox(`${stats.answered}/${totalQuestions}`, `总覆盖 (${overallPct}%)`),
     miniStatBox(String(stats.correct), "累计答对", "ok"),
     miniStatBox(String(wrongEntries.length), "待攻坚错题", wrongEntries.length ? "bad" : ""),
     miniStatBox(String(favCount), "收藏与笔记", "accent"),
@@ -567,8 +560,9 @@ async function renderHome() {
         el("i", { class: "bar-bad", style: `width:${badPct.toFixed(1)}%` }),
         el("i", { class: "bar-other", style: `width:${otherPct.toFixed(1)}%` }),
       ]);
+      const zjuInCh = chapter.counts?.zjuTotal || 0;
       const progMeta = el("div", { class: "chapter-card-meta" }, [
-        el("span", { text: st.total ? `${st.answered} / ${st.total} 题` : "仅笔记 · 暂无题" }),
+        el("span", { text: st.total ? `${st.answered} / ${st.total} 题${zjuInCh ? `（含浙大 ${zjuInCh}）` : ""}` : "仅笔记 · 暂无题" }),
         el("span", {
           class: st.accuracy !== null ? (st.accuracy >= 80 ? "is-ok" : (st.accuracy < 60 ? "is-bad" : "")) : "",
           text: st.accuracy !== null ? `正确率 ${st.accuracy}%` : (st.needReview ? `错题 ${st.needReview}` : ""),
@@ -659,7 +653,7 @@ function buildRecordsCard() {
     if (!file) return;
     let text;
     try { text = await file.text(); } catch { showToast("无法读取所选文件，请重新选择。"); fileInput.value = ""; return; }
-    const known = new Map(allKnownEntries().map((q) => [q.id, q]));
+    const known = new Map(state.index.questions.map((q) => [q.id, q]));
     const result = storage.importData(text, known);
     fileInput.value = "";
     if (!result.ok) {
@@ -832,8 +826,10 @@ async function renderChapter(chapterId, params = {}) {
   ];
 
   // ---- 筛选与视图切换（按分层 vs 按笔记小节）----
-  const listFilter = { status: "all", type: "all" };
+  const listFilter = { status: "all", type: "all", bank: "all" };
   let viewMode = params.view === "topics" ? "topics" : "tier";
+  const chapterHasZju = tagged.some((q) => q.bank === "zju");
+  const chapterHas408 = tagged.some((q) => q.bank !== "zju");
 
   const filterCard = el("div", { class: "card" });
   const filterHead = el("div", { class: "chapter-filter-head" }, [
@@ -896,6 +892,24 @@ async function renderChapter(chapterId, params = {}) {
   });
   filterBar.appendChild(typeSelect);
 
+  if (chapterHasZju && chapterHas408) {
+    const bankSeg = el("div", { class: "seg", role: "group", "aria-label": "按题源筛选" });
+    [
+      { key: "all", label: "全部来源" },
+      { key: "408", label: "408" },
+      { key: "zju", label: "浙大真题" },
+    ].forEach((opt) => {
+      const btn = el("button", { type: "button", text: opt.label, "aria-pressed": String(listFilter.bank === opt.key) });
+      btn.addEventListener("click", () => {
+        listFilter.bank = opt.key;
+        bankSeg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        paint();
+      });
+      bankSeg.appendChild(btn);
+    });
+    filterBar.appendChild(bankSeg);
+  }
+
   const launchFilteredBtn = el("a", { class: "btn small primary launch-filtered-btn", href: "#", text: "连续练习筛选结果" });
   filterBar.appendChild(launchFilteredBtn);
 
@@ -914,6 +928,7 @@ async function renderChapter(chapterId, params = {}) {
     a.appendChild(el("span", { class: "no", text: `第${displayNo}题` }));
     a.appendChild(el("span", { class: "txt", text: q.stemText.slice(0, 110) }));
     const metaBox = el("span", { class: "meta" });
+    if (q.bank === "zju" || isZjuQuestionId(q.id)) metaBox.appendChild(el("span", { class: "badge is-zju", text: "浙大真题" }));
     if (storage.isFavorite(q.id)) metaBox.appendChild(el("span", { class: "badge favorite", text: "★ 已收藏" }));
     if (q.type !== "single_choice") metaBox.appendChild(el("span", { class: "badge", text: q.type === "multi_blank" ? "多空" : "综合" }));
     if (record && record.correct === true) metaBox.appendChild(el("span", { class: "badge ok", text: "做对" }));
@@ -927,7 +942,7 @@ async function renderChapter(chapterId, params = {}) {
 
   function paint() {
     lists.innerHTML = "";
-    const filtering = listFilter.status !== "all" || listFilter.type !== "all";
+    const filtering = listFilter.status !== "all" || listFilter.type !== "all" || listFilter.bank !== "all";
     const matchedAll = tagged.filter((q) => matchesListFilters(q, listFilter));
     let shown = 0;
 
@@ -939,6 +954,7 @@ async function renderChapter(chapterId, params = {}) {
         ch: chapterId,
         status: listFilter.status === "all" ? "" : listFilter.status,
         type: listFilter.type === "all" ? "" : listFilter.type,
+        bank: listFilter.bank === "all" ? "" : listFilter.bank,
         title: `${shortLabel(chapter)}筛选练习`,
       });
     } else {
@@ -955,7 +971,11 @@ async function renderChapter(chapterId, params = {}) {
         card.appendChild(el("h2", { text: `${group.title}（${items.length === all.length ? all.length : `${items.length} / ${all.length}`}）` }));
         const ul = el("ul", { class: "qlist" });
         items.forEach((q, index) => {
-          const href = questionHash(q.id, filtering ? listFilter : {});
+          const href = questionHash(q.id, filtering ? {
+            ...(listFilter.type !== "all" ? { type: listFilter.type } : {}),
+            ...(listFilter.status !== "all" ? { status: listFilter.status } : {}),
+            ...(listFilter.bank !== "all" ? { bank: listFilter.bank } : {}),
+          } : {});
           ul.appendChild(renderQuestionRow(q, index + 1, href));
         });
         card.appendChild(ul);
@@ -1406,6 +1426,7 @@ async function renderZjuPractice(params, isCurrent) {
     currentIndex: params.i,
     currentQid: params.qid,
     blindReview: filter === "wrong",
+    tocMode: "set",
     onNavigate: (nextIdx, nextQid) => {
       location.hash = zjuPracticeHash(setId, { filter, type, i: nextIdx, qid: nextQid });
     },
@@ -1429,14 +1450,10 @@ function favoriteQuestions(chapterId) {
 
 function questionSequence(question, chapterQuestions, completed, params) {
   const { from, ch, set, bank, q, type, tier, status } = params;
-  const isZju = isZjuQuestionId(question.id);
   let entries, back, label;
   if (from === "search") {
     const filters = { ch, type, tier, bank };
-    const corpus = bank === "zju"
-      ? state.zjuEntries
-      : (bank === "all" ? allKnownEntries() : state.index.questions);
-    entries = searchVisibleQuestions({ questions: corpus }, state.topics, q, filters, completed).items;
+    entries = searchVisibleQuestions(state.index, state.topics, q, filters, completed).items;
     back = buildHash("#/search", { q, ...filters });
     label = "搜索结果";
   } else if (from === "favorites") {
@@ -1447,7 +1464,7 @@ function questionSequence(question, chapterQuestions, completed, params) {
     entries = reviewQuestions(ch);
     back = buildHash("#/review", { ch });
     label = "错题回顾";
-  } else if (from === "zju" || isZju) {
+  } else if (from === "zju") {
     const setId = set || question.setId;
     const setInfo = zjuSetMeta(setId);
     const listFilters = { type: type || "all", status: status || "all" };
@@ -1461,7 +1478,7 @@ function questionSequence(question, chapterQuestions, completed, params) {
 
   const group = questionGroup(question, completed);
   const groupEntries = chapterQuestions.filter((item) => questionGroup(item, completed) === group);
-  const filters = from ? {} : { type, status };
+  const filters = from ? {} : { type, status, bank };
   const filtered = groupEntries.filter((item) => matchesListFilters(item, filters));
   return {
     entries: filtered.some(({ id }) => id === question.id) ? filtered : groupEntries,
@@ -1476,12 +1493,13 @@ async function renderQuestion(id, isCurrent = () => true, filters = {}) {
   const container = main();
   container.innerHTML = "";
   const isZju = isZjuQuestionId(id);
+  const inSetView = isZju && filters.from === "zju";
   let question = null;
   let chapterQuestions = [];
   try {
     const entry = indexEntry(id);
     if (!entry) throw new Error("题目不存在");
-    if (isZju) {
+    if (inSetView) {
       question = await getZjuQuestion(id);
       if (!isCurrent()) return () => {};
       if (question) {
@@ -1526,7 +1544,7 @@ async function renderQuestion(id, isCurrent = () => true, filters = {}) {
   const head = el("div", { class: "card practice-head-card" });
   const headTop = el("div", { class: "practice-head-top" });
   const crumbsEl = el("div", { class: "crumbs" });
-  if (isZju) {
+  if (inSetView) {
     crumbsEl.append(
       el("a", { href: "#/", text: "首页" }),
       document.createTextNode(" / "),
@@ -1547,29 +1565,32 @@ async function renderQuestion(id, isCurrent = () => true, filters = {}) {
     crumbsEl,
     el("h1", {
       class: "practice-title",
-      text: isZju ? `${setInfo ? setInfo.title : "浙大真题"} · 单题练习` : `${shortLabel(chapter)} · 单题练习`,
+      text: inSetView ? `${setInfo ? setInfo.title : "浙大真题"} · 单题练习` : `${shortLabel(chapter)} · 单题练习`,
     }),
   ]);
   headTop.append(titleBlock, buildPracticeToggles());
   head.appendChild(headTop);
 
   const actions = el("div", { class: "actions", style: "margin-top:8px" });
-  if (sequence.back && (!isZju || (filters.from && filters.from !== "zju"))) {
+  if (sequence.back && !inSetView) {
     actions.appendChild(el("a", { class: "btn small", href: sequence.back, text: "← 返回" + (sequence.backLabel || sequence.label) }));
   }
-  if (isZju) {
-    actions.appendChild(el("a", {
-      class: "btn small",
-      href: zjuHash(question.setId),
-      text: "回到本套题单",
-    }));
+  if (inSetView) {
+    actions.appendChild(el("a", { class: "btn small", href: zjuHash(question.setId), text: "回到本套题单" }));
+    actions.appendChild(el("a", { class: "btn ghost small", href: `#/ch/${encodeURIComponent(question.primaryChapterId)}`, text: `所属章节：${shortLabel(chapter)}` }));
   } else {
     actions.appendChild(el("a", {
       class: "btn small",
       href: `#/ch/${encodeURIComponent(question.primaryChapterId)}`,
       text: "回到章节题单",
     }));
-    if (question.source.sectionId) {
+    if (isZju && question.setId) {
+      actions.appendChild(el("a", {
+        class: "btn ghost small",
+        href: zjuHash(question.setId),
+        text: `所属套卷：${setInfo ? setInfo.title : "浙大真题"}`,
+      }));
+    } else if (question.source.sectionId) {
       actions.appendChild(el("a", {
         class: "btn ghost small",
         href: `vendor/kaoyan-408-os/${question.source.path}#${question.source.sectionId}`,
@@ -1586,19 +1607,19 @@ async function renderQuestion(id, isCurrent = () => true, filters = {}) {
   storage.setUI({ lastChapter: question.primaryChapterId, lastQuestionId: question.id });
   showChapterQuestionToc({
     chapterId: String(question.primaryChapterId),
-    chapterTitle: isZju ? (setInfo ? setInfo.title : question.setId) : chapterLabel(chapter),
+    chapterTitle: inSetView ? (setInfo ? setInfo.title : question.setId) : chapterLabel(chapter),
     questions: chapterQuestions,
     completed,
     currentId: question.id,
     currentQuestion: question,
     topics: state.topics,
     meta: state.meta,
-    sequential: isZju,
-    tocTitle: isZju ? "套卷题目目录" : "",
-    linkParams: isZju ? { from: "zju", set: question.setId } : {},
+    sequential: inSetView,
+    tocTitle: inSetView ? "套卷题目目录" : "",
+    linkParams: inSetView ? { from: "zju", set: question.setId } : {},
   });
 
-  const qNum = isZju
+  const qNum = inSetView
     ? (chapterQuestions.findIndex((item) => item.id === question.id) + 1)
     : questionNumber(chapterQuestions, question, completed, sequence.params.from ? {} : sequence.params);
   const questionCard = buildCard(withEffectiveTier(question, completed), {
@@ -1717,7 +1738,7 @@ async function renderQueueRoute(params, isCurrent) {
   let backLabel = "首页";
   const blindReview = mode === "due" || mode === "wrong";
 
-  const sig = [mode, resolvedCh, params.type || "", params.status || "", params.ids || ""].join("|");
+  const sig = [mode, resolvedCh, params.type || "", params.status || "", params.bank || "", params.ids || ""].join("|");
   const isMidSession = Boolean(params.run || params.qid || Number.parseInt(params.i, 10) > 0);
   const wantFresh = params.fresh === "1" || params.fresh === "unmastered" || !isMidSession;
 
@@ -1757,7 +1778,7 @@ async function renderQueueRoute(params, isCurrent) {
         .filter((entry) => String(entry.ch) === String(resolvedCh))
         .map(indexAsQuestion)
         .map((q) => withEffectiveTier(q, completed))
-        .filter((q) => matchesListFilters(q, { status: params.status || "all", type: params.type || "all" }));
+        .filter((q) => matchesListFilters(q, { status: params.status || "all", type: params.type || "all", bank: params.bank || "all" }));
       freshIds = list.map((q) => indexEntry(q.id)).filter(Boolean);
     } else if (mode === "due") {
       const due = getDueReviewItems(state.index);
@@ -1831,6 +1852,7 @@ async function renderQueueRoute(params, isCurrent) {
         ch: resolvedCh,
         type: params.type,
         status: params.status,
+        bank: params.bank,
         ids: params.ids,
         title: params.title,
         i: 0,
@@ -1866,6 +1888,7 @@ async function renderQueueRoute(params, isCurrent) {
         ch: resolvedCh,
         type: params.type,
         status: params.status,
+        bank: params.bank,
         ids: params.ids,
         title: params.title,
         i: 0,
@@ -1878,6 +1901,7 @@ async function renderQueueRoute(params, isCurrent) {
         ch: resolvedCh,
         type: params.type,
         status: params.status,
+        bank: params.bank,
         ids: params.ids,
         title: params.title,
         i: nextIdx,
@@ -2597,9 +2621,8 @@ async function boot() {
 
   loadSettings();
   applyLayoutPrefs();
-  const knownEntries = allKnownEntries();
-  storage.init(state.meta.datasetVersion, showStorageWarning, knownEntries);
-  initSync(knownEntries, (text) => {
+  storage.init(state.meta.datasetVersion, showStorageWarning, state.index.questions);
+  initSync(state.index.questions, (text) => {
     const target = document.getElementById("syncStatus");
     if (target) target.textContent = text;
   });
@@ -2627,7 +2650,7 @@ async function boot() {
 
   // 全局命令面板
   state.palette = initCommandPalette({
-    getState: () => ({ meta: state.meta, index: state.index, topics: state.topics, zjuEntries: state.zjuEntries }),
+    getState: () => ({ meta: state.meta, index: state.index, topics: state.topics }),
     onAction: (actionId) => {
       if (actionId === "toggle-theme") {
         const label = cycleTheme();

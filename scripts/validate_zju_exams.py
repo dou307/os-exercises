@@ -134,8 +134,10 @@ def main() -> int:
 
         if any("\u2e80" <= ch <= "\u2eff" or "\u2f00" <= ch <= "\u2fdf" for ch in str(q.get("stemText", ""))):
             fail(errors, f"{prefix} stemText contains Kangxi radical characters")
-        if re.search(r"(?:单选题|多选题|判断题)\s*\(\d+\s*分\)", str(q.get("stemText", ""))):
-            fail(errors, f"{prefix} stemText contains PDF score-tag noise")
+        if re.search(r"[\ufb00-\ufb06]", str(q.get("stemText", "")) + " ".join(str(o.get("text", "")) for o in q.get("options", []))):
+            fail(errors, f"{prefix} contains PDF ligature characters")
+        if re.search(r"(?:单选题|多选题|判断题)\s*\(\d+\s*分\)|回答(?:错误|正确)", str(q.get("stemText", ""))):
+            fail(errors, f"{prefix} stemText contains PDF score-tag or answer-status noise")
 
         all_html = "\n".join(str(q.get(key, "")) for key in ("stemHtml", "originalAnswerHtml", "originalExplanationHtml"))
         if re.search(r"<script\b|<details\b|javascript:", all_html, flags=re.I):

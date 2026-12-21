@@ -34,7 +34,7 @@ function commands() {
   return { shortcuts, actions };
 }
 
-function findGroups({ meta, index, topics, zjuEntries = [] }, q, terms) {
+function findGroups({ meta, index, topics }, q, terms) {
   const { shortcuts, actions } = commands();
   if (!q) return [["快捷直达", shortcuts], ["常用命令", actions]];
   function matches(...parts) {
@@ -61,24 +61,24 @@ function findGroups({ meta, index, topics, zjuEntries = [] }, q, terms) {
 
   const numbers = questionNumbers(index.questions, completedChapters(meta));
   const questions = [];
-  for (const entry of [...index.questions, ...zjuEntries]) {
+  for (const entry of index.questions) {
     const isZju = entry.bank === "zju";
     const number = numbers.get(entry.id);
     const topicText = (entry.topics || []).map(id => topicTitle(topics, id)).join(" ");
     const chapter = `第${entry.ch}章 ${entry.chapterText || ""}`;
-    const label = isZju ? (entry.label || "浙大真题") : `第${number}题`;
+    const label = `第${number}题`;
     if (!matches(entry.id, entry.stem, entry.label, entry.sec, entry.sub, entry.setTitle, entry.teacher, entry.year, label, chapter, topicText, entry.topics)) continue;
     const record = storage.getAnswer(entry.id);
     const status = !record ? "未答" : record.correct === true ? "答对" : record.correct === false
       ? "答错" : record.selfAssessment === "got" ? "已掌握" : "待复习";
     questions.push({
       title: entry.stem || entry.label || entry.id,
-      detail: `${isZju ? `浙大真题 · ${entry.setTitle || ""}` : chapter} · ${label} · ${status}`,
+      detail: `${chapter}${isZju ? " · 浙大真题" : ""} · ${label} · ${status}`,
       href: questionHash(entry.id),
     });
     if (questions.length === 8) break;
   }
-  questions.push({ title: "在搜索页查看全部匹配 →", href: buildHash("#/search", { q, bank: zjuEntries.length ? "all" : "" }), more: true });
+  questions.push({ title: "在搜索页查看全部匹配 →", href: buildHash("#/search", { q }), more: true });
   return [
     ["章节与知识点", sections.slice(0, 6)],
     ["本地 Obsidian 笔记", []],

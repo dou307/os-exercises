@@ -32,11 +32,15 @@ const check = (name, ok) => {
   const state = () => page.evaluate(() => window.__osExercises.storage.exportData());
   try {
     await goto("#/ch/1");
+    const expectedCoreCount = await page.evaluate(async () => {
+      const idx = await fetch("data/index.json").then((r) => r.json());
+      return idx.questions.filter((q) => String(q.ch) === "1" && q.review !== "disputed" && (q.tier === "core" || q.tier === "bridge")).length;
+    });
     const core = page.locator(".chapter-lists .card").first();
     const rows = await core.locator(".qitem").evaluateAll(nodes => nodes.map(n => ({
       href: n.getAttribute("href"), number: n.querySelector(".no").textContent,
     })));
-    check("核心题单为1至41", rows.length === 41 && rows.every((x, i) => x.number === "第" + (i + 1) + "题"));
+    check(`核心题单为1至${expectedCoreCount}`, rows.length === expectedCoreCount && rows.every((x, i) => x.number === "第" + (i + 1) + "题"));
     for (const i of [5, 6, 40]) {
       await goto(rows[i].href);
       check("题单与单题编号一致：" + rows[i].number, await label() === rows[i].number);

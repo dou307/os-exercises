@@ -1,7 +1,7 @@
 /** 模拟考试 / 随机组卷（#/exam）：设置、答题与计时、交卷与成绩分析。 */
 
 import * as storage from "./storage.js";
-import { getChapterQuestions, getQuestion, getZjuExams, getZjuIndexEntries, isZjuQuestionId } from "./questions.js";
+import { getChapterQuestions, getQuestion } from "./questions.js";
 import { renderMath } from "./math.js";
 import { setQuestionProgress, showToast } from "./practice.js";
 import { questionHash, queueHash } from "./router.js";
@@ -168,21 +168,16 @@ export async function renderExam(main, { meta, index, params = {} }, isCurrent =
     }
   };
 
-  const zjuEntries = await getZjuIndexEntries();
-  if (!isCurrent()) return cleanup;
   const eligibleByChapter = new Map();
   const entryById = new Map();
+  const zjuEligible = [];
   index.questions.forEach((entry) => {
     entryById.set(entry.id, entry);
     if (!isEligible(entry)) return;
     const ch = String(entry.ch);
     if (!eligibleByChapter.has(ch)) eligibleByChapter.set(ch, []);
     eligibleByChapter.get(ch).push(entry);
-  });
-  const zjuEligible = [];
-  zjuEntries.forEach((entry) => {
-    entryById.set(entry.id, entry);
-    if (isEligible(entry)) zjuEligible.push(entry);
+    if (entry.bank === "zju") zjuEligible.push(entry);
   });
 
   const chaptersWithPool = meta.chapters.filter((ch) => (eligibleByChapter.get(String(ch.id)) || []).length > 0);
@@ -233,11 +228,12 @@ export async function renderExam(main, { meta, index, params = {} }, isCurrent =
       bankSection.appendChild(el("strong", { text: "题库" }));
       const bankRow = el("div", { class: "exam-radios" });
       [
-        { value: "408", label: "408 基准题库" },
-        { value: "zju", label: `浙大校内真题（${zjuEligible.length} 道单选）` },
+        { value: "all", label: "全部题库（408 + 浙大）" },
+        { value: "408", label: "仅 408 基准" },
+        { value: "zju", label: `仅浙大校内真题（${zjuEligible.length} 道单选）` },
       ].forEach((opt) => {
         const input = el("input", { type: "radio", name: "examBank", value: opt.value });
-        if ((isZjuPreset ? "zju" : "408") === opt.value) input.checked = true;
+        if ((isZjuPreset ? "zju" : "all") === opt.value) input.checked = true;
         bankRow.appendChild(el("label", { class: "exam-radio" }, [input, el("span", { text: opt.label })]));
       });
       bankSection.appendChild(bankRow);
@@ -317,24 +313,22 @@ export async function renderExam(main, { meta, index, params = {} }, isCurrent =
 
     const startBtn = el("button", { type: "button", class: "btn primary", text: "开始考试" });
     const hint = el("span", { class: "exam-pool-hint", role: "status" });
-    const currentBank = () => card.querySelector('input[name="examBank"]:checked')?.value || "408";
+    const currentBank = () => card.querySelector('input[name="examBank"]:checked')?.value || "all";
     const selection = () => {
       const bank = currentBank();
       const selectedChapters = boxes.filter((b) => b.checked).map((b) => b.value);
       const count = Number(card.querySelector('input[name="examCount"]:checked').value);
       const source = card.querySelector('input[name="examSource"]:checked').value;
       const coreOnly = coreOnlyInput.checked;
-      const rawPool = bank === "zju"
-        ? zjuEligible
-        : selectedChapters.flatMap((ch) => eligibleByChapter.get(ch) || [])
-          .filter((entry) => (!coreOnly || entry.tier !== "supplement"));
+      const rawPool = selectedChapters.flatMap((ch) => eligibleByChapter.get(ch) || [])
+        .filter((entry) => (bank === "all" || (entry.bank || "408") === bank))
+        .filter((entry) => (!coreOnly || entry.tier !== "supplement"));
       const pool = rawPool.filter((entry) => source !== "unanswered" || !storage.getAnswer(entry.id));
-      return { bank, selectedChapters: bank === "zju" ? ["zju"] : selectedChapters, count, source, pool };
+      return { bank, selectedChapters, count, source, pool };
     };
     function updatePool(selectedPreset = null) {
-      const isZju = currentBank() === "zju";
-      chSection.hidden = isZju;
-      coreOnlyLabel.hidden = isZju;
+      const bank = currentBank();
+      coreOnlyLabel.hidden = bank === "zju";
       const { pool, count } = selection();
       const size = Math.min(pool.length, count);
       startBtn.disabled = !size;
@@ -354,16 +348,17 @@ export async function renderExam(main, { meta, index, params = {} }, isCurrent =
       if (radio) radio.checked = true;
     }
     const all = new Set(boxes.map((b) => b.value));
+    if (isZjuPreset) selectChapters(all);
     const last = String(storage.getUI().lastChapter);
     const single = new Set([all.has(last) ? last : [...defaultSelected].at(-1)]);
     const presetDefs = [
-      ["快速热身", "已学章节 · 10 题 · 不限时", "408", completed, 10, false, "all"],
-      ["单章精练", "最近章节 · 20 题 · 不限时", "408", single, 20, false, "all"],
-      ["408 仿真模拟", "全库 · 40 题 · 限时 60 分钟", "408", all, 40, true, "all"],
-      ["错题攻坚卷", "全库 · 20 题 · 优先错题与收藏", "408", all, 20, false, "wrong_fav"],
+      ["快速热身", "已学章节 · 10 题 · 不限时", "all", completed, 10, false, "all"],
+      ["单章精练", "最近章节 · 20 题 · 不限时", "all", single, 20, false, "all"],
+      ["全库仿真模拟", "全库 · 40 题 · 限时 60 分钟", "all", all, 40, true, "all"],
+      ["错题攻坚卷", "全库 · 20 题 · 优先错题与收藏", "all", all, 20, false, "wrong_fav"],
     ];
     if (zjuEligible.length > 0) {
-      presetDefs.push(["浙大真题模拟", `浙大校内单选 · 20 题 · 限时 30 分钟`, "zju", all, 20, true, "all"]);
+      presetDefs.push(["浙大真题模拟", "浙大校内单选 · 20 题 · 限时 30 分钟", "zju", all, 20, true, "all"]);
     }
     for (const [name, detail, bank, ids, count, timed, source] of presetDefs) {
       const btn = el("button", { type: "button", class: "btn exam-preset", style: "display:block;white-space:normal" }, [
@@ -371,7 +366,7 @@ export async function renderExam(main, { meta, index, params = {} }, isCurrent =
       ]);
       btn.addEventListener("click", () => {
         setBank(bank);
-        if (bank === "408") selectChapters(ids);
+        selectChapters(ids);
         card.querySelector(`input[name="examCount"][value="${count}"]`).checked = true;
         card.querySelector(`input[name="examSource"][value="${source}"]`).checked = true;
         timedInput.checked = timed;
@@ -560,17 +555,12 @@ export async function renderExam(main, { meta, index, params = {} }, isCurrent =
     active.flagged ??= {};
     active.answers ??= {};
     main.innerHTML = '<p class="loading">正在加载考试题目…</p>';
-    const neededChapters = [...new Set(active.ids.filter((id) => !isZjuQuestionId(id)).map((id) => entryById.get(id)?.ch).filter(Boolean).map(String))];
-    const needsZju = active.ids.some((id) => isZjuQuestionId(id));
+    const neededChapters = [...new Set(active.ids.map((id) => entryById.get(id)?.ch).filter(Boolean).map(String))];
     const qMap = new Map();
     try {
-      const [lists, zjuDoc] = await Promise.all([
-        Promise.all(neededChapters.map((ch) => getChapterQuestions(ch))),
-        needsZju ? getZjuExams() : Promise.resolve(null),
-      ]);
+      const lists = await Promise.all(neededChapters.map((ch) => getChapterQuestions(ch)));
       if (!isCurrent() || view !== activeView) return;
       lists.flat().forEach((q) => qMap.set(q.id, q));
-      if (zjuDoc) (zjuDoc.questions || []).forEach((q) => qMap.set(q.id, q));
       if (active.ids.some((id) => !qMap.has(id) || !isEligible(entryById.get(id)))) throw new Error("题目不可用");
     } catch {
       if (!isCurrent() || view !== activeView) return;

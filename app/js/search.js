@@ -1,6 +1,6 @@
 /** 全库搜索：题干、章节、原题号和知识点。 */
 
-import { getIndex, getTopics, getMeta, getZjuIndexEntries, isZjuQuestionId, topicTitle } from "./questions.js";
+import { getIndex, getTopics, getMeta, isZjuQuestionId, topicTitle } from "./questions.js";
 import { completedChapters, effectiveTier } from "./tiers.js";
 import { navigate, buildHash, questionHash } from "./router.js";
 import { questionNumbers } from "./numbering.js";
@@ -18,9 +18,9 @@ const STATUS_FILTERS = [
 ];
 
 const BANK_FILTERS = [
-  { key: "", label: "408 基准" },
+  { key: "", label: "全部题库" },
+  { key: "408", label: "408 基准" },
   { key: "zju", label: "浙大真题" },
-  { key: "all", label: "全部题库" },
 ];
 
 const MAX_RESULTS = 100;
@@ -51,6 +51,10 @@ export function searchQuestions(index, topics, rawQuery, filters) {
     if (f.ch && String(entry.ch) !== String(f.ch)) return;
     if (f.type && entry.type !== f.type) return;
     if (f.tier && entry.tier !== f.tier) return;
+    if (f.bank && f.bank !== "all") {
+      const eBank = entry.bank || (isZjuQuestionId(entry.id) ? "zju" : "408");
+      if (eBank !== f.bank) return;
+    }
     const topicText = (entry.topics || []).map((id) => `${id} ${topicTitle(topics, id)}`).join(" ");
     const haystack = [
       entry.stem,
@@ -139,11 +143,12 @@ function segGroup(options, current, onPick) {
 }
 
 export async function renderSearch(main, params, isCurrent = () => true) {
-  const [rawIndex, topics, meta, zjuEntries] = await Promise.all([getIndex(), getTopics(), getMeta(), getZjuIndexEntries()]);
+  const [rawIndex, topics, meta] = await Promise.all([getIndex(), getTopics(), getMeta()]);
   if (!isCurrent()) return;
   const completed = completedChapters(meta);
   const query = params.q || "";
-  const bank = params.bank === "zju" || params.bank === "all" ? params.bank : "";
+  const bank = params.bank === "zju" || params.bank === "408" ? params.bank : "";
+  const hasZju = rawIndex.questions.some((q) => q.bank === "zju");
   const filters = { ch: params.ch || "", type: params.type || "", tier: params.tier || "", bank };
   main.innerHTML = "";
 
@@ -180,7 +185,7 @@ export async function renderSearch(main, params, isCurrent = () => true) {
   chapterSelect.value = filters.ch;
   chapterSelect.addEventListener("change", () => goto({ ch: chapterSelect.value }));
   filterBar.appendChild(chapterSelect);
-  if (zjuEntries.length > 0) {
+  if (hasZju) {
     filterBar.appendChild(segGroup(BANK_FILTERS, filters.bank, (key) => goto({ bank: key })));
   }
   filterBar.appendChild(segGroup(TYPE_FILTERS, filters.type, (key) => goto({ type: key })));
@@ -196,17 +201,14 @@ export async function renderSearch(main, params, isCurrent = () => true) {
     return;
   }
 
-  const corpusQuestions = filters.bank === "zju"
-    ? zjuEntries
-    : (filters.bank === "all" ? [...rawIndex.questions, ...zjuEntries] : rawIndex.questions);
-  const { items, total, truncated } = searchVisibleQuestions({ questions: corpusQuestions }, topics, query, filters, completed);
+  const { items, total, truncated } = searchVisibleQuestions(rawIndex, topics, query, filters, completed);
   const terms = searchTerms(query);
   const sub = document.createElement("p");
   sub.className = "sub";
   sub.setAttribute("role", "status");
   sub.setAttribute("aria-live", "polite");
   const status = filters.tier === "disputed" ? "待核对" : (filters.tier ? "限定练习范围" : "");
-  const bankText = filters.bank === "zju" ? "浙大真题" : (filters.bank === "all" ? "全部题库" : "");
+  const bankText = filters.bank === "zju" ? "浙大真题" : (filters.bank === "408" ? "408 基准" : "");
   const filterText = [bankText, filters.ch ? `第 ${filters.ch} 章` : "", typeLabel(filters.type), status]
     .filter(Boolean).join(" · ");
   const shownText = truncated ? `命中 ${total} 道，按相关度显示前 ${items.length} 道` : `命中 ${total} 道`;
@@ -233,7 +235,7 @@ export async function renderSearch(main, params, isCurrent = () => true) {
     link.href = questionHash(entry.id, { from: "search", q: query, ...filters });
     const no = document.createElement("span");
     no.className = "no";
-    no.textContent = isZju ? (entry.label || "真题") : ("第" + numbers.get(entry.id) + "题");
+    no.textContent = "第" + numbers.get(entry.id) + "题";
     const txt = document.createElement("span");
     txt.className = "txt";
     highlightInto(txt, entry.stem, terms);

@@ -140,67 +140,29 @@ def main() -> int:
     shutil.copytree(VENDOR, DIST / "vendor" / "kaoyan-408-os")
     localized = localize_vendor_pages(DIST / "vendor" / "kaoyan-408-os")
 
-    # ---- 数据 ----
-    by_chapter: dict[str, list[dict]] = {}
-    for q in questions:
-        by_chapter.setdefault(q["primaryChapterId"] or "unmapped", []).append(q)
-
-    for chapter_id, items in by_chapter.items():
-        payload = {
-            "chapterId": chapter_id,
-            "datasetVersion": questions_doc["datasetVersion"],
-            "questions": items,
-        }
-        (DIST / "data" / "questions" / f"{chapter_id}.json").write_text(
-            json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
-        )
-
-    chapter_meta = []
-    for chapter in chapters_doc["chapters"]:
-        items = by_chapter.get(chapter["id"], [])
-        tiers = Counter(q["readinessTier"] for q in items)
-        statuses = Counter(q["reviewStatus"] for q in items)
-        chapter_meta.append(
-            {
-                "id": chapter["id"],
-                "order": chapter["order"],
-                "kind": chapter["kind"],
-                "title": chapter["title"],
-                "titleZh": chapter["titleZh"],
-                "file": chapter["file"],
-                "topicIds": chapter["topicIds"],
-                "counts": {
-                    "total": len(items),
-                    "core": tiers.get("core", 0),
-                    "bridge": tiers.get("bridge", 0),
-                    "later": tiers.get("later", 0),
-                    "supplement": tiers.get("supplement", 0),
-                    "disputed": statuses.get("disputed", 0),
-                    "systematic": statuses.get("systematic", 0),
-                    "unreviewed": statuses.get("unreviewed", 0) + statuses.get("systematic", 0),
-                    "scored": sum(1 for q in items if q["scoring"] == "auto"),
-                    "coreScored": sum(1 for q in items if q["scoring"] == "auto" and q["readinessTier"] == "core"),
-                    "coreSelfAssess": sum(
-                        1 for q in items if q["scoring"] == "self_assess" and q["readinessTier"] == "core"
-                    ),
-                },
-            }
-        )
-
-    local_config = load_local_config()
-    vault = (local_config.get("obsidianVault") or "").strip()
-    notes_root = (local_config.get("notesRoot") or "").strip()
-
-    # ---- 可选：浙大本校期末真题 / 作业 / 小测题库（独立数据层，不影响 408 760 题基准） ----
+    # ---- 可选：浙大本校期末真题 / 作业 / 小测题库（按所属章节合入各章，同时保留套卷索引） ----
+    confirmed_chapters = {str(c) for c in study.get("confirmedCompletedChapters", [])}
     zju_path = DATA / "zju-exams.json"
     zju_assets_src = DATA / "zju-assets"
     zju_meta = None
+    zju_merged_questions: list[dict] = []
     if zju_path.exists():
         zju_doc = json.loads(zju_path.read_text(encoding="utf-8"))
         zju_questions = zju_doc.get("questions", [])
+        set_title_map = {s["id"]: s.get("title", s["id"]) for s in zju_doc.get("sets", [])}
         zju_by_set: dict[str, list[dict]] = {}
         for zq in zju_questions:
             zju_by_set.setdefault(zq["setId"], []).append(zq)
+            merged_zq = OrderedDict(zq)
+            ch_id = str(zq.get("primaryChapterId") or "1")
+            merged_zq["primaryChapterId"] = ch_id
+            # 按与 408 相同的课程进度规则设置初始分层：已学章归 core，未学章归 later，确保同章内 408 与浙大题平权融合
+            merged_zq["readinessTier"] = "core" if ch_id in confirmed_chapters else "later"
+            src = dict(zq.get("source") or {})
+            src["bank"] = "zju"
+            src["setTitle"] = set_title_map.get(zq["setId"], zq["setId"])
+            merged_zq["source"] = src
+            zju_merged_questions.append(merged_zq)
         zju_sets_meta = []
         for s in zju_doc.get("sets", []):
             s_items = zju_by_set.get(s["id"], [])
@@ -223,18 +185,118 @@ def main() -> int:
             "sets": zju_sets_meta,
         }
         (DIST / "data" / "zju-exams.json").write_text(
-            json.dumps(zju_doc, ensure_ascii=False, separators=(",", ":")) + "\n",
+            json.dumps({**zju_doc, "questions": zju_merged_questions}, ensure_ascii=False, separators=(",", ":")) + "\n",
             encoding="utf-8",
         )
         if zju_assets_src.exists() and any(zju_assets_src.iterdir()):
             shutil.copytree(zju_assets_src, DIST / "assets" / "zju")
+
+    all_questions = questions + zju_merged_questions
+
+    # ---- 可选：全站题干与选项英文覆盖层（仅替换题干/选项，解析/答案/UI 保持原样） ----
+    en_stems_path = DATA / "overrides" / "en-stems.json"
+    en_applied = 0
+    if en_stems_path.exists():
+        en_doc = json.loads(en_stems_path.read_text(encoding="utf-8"))
+        en_map = en_doc.get("byQuestion", {})
+        for q in all_questions:
+            ov = en_map.get(q["id"])
+            if not ov:
+                continue
+            q["stemHtml"] = ov["stemHtml"]
+            q["stemText"] = ov["stemText"]
+            if "options" in ov and isinstance(ov["options"], list):
+                q["options"] = ov["options"]
+            if "optionBlocks" in ov and isinstance(ov["optionBlocks"], list):
+                q["optionBlocks"] = ov["optionBlocks"]
+            en_applied += 1
+        if zju_path.exists() and en_applied:
+            # 同步把英文题干/选项写入 dist/data/zju-exams.json，确保套卷模式与章节模式一致
+            zju_out_doc = json.loads((DIST / "data" / "zju-exams.json").read_text(encoding="utf-8"))
+            for zq in zju_out_doc.get("questions", []):
+                ov = en_map.get(zq["id"])
+                if not ov:
+                    continue
+                zq["stemHtml"] = ov["stemHtml"]
+                zq["stemText"] = ov["stemText"]
+                if "options" in ov and isinstance(ov["options"], list):
+                    zq["options"] = ov["options"]
+                if "optionBlocks" in ov and isinstance(ov["optionBlocks"], list):
+                    zq["optionBlocks"] = ov["optionBlocks"]
+            (DIST / "data" / "zju-exams.json").write_text(
+                json.dumps(zju_out_doc, ensure_ascii=False, separators=(",", ":")) + "\n",
+                encoding="utf-8",
+            )
+
+    # ---- 按章节写入合并后的题目文件 ----
+    by_chapter: dict[str, list[dict]] = {}
+    for q in all_questions:
+        by_chapter.setdefault(q["primaryChapterId"] or "unmapped", []).append(q)
+
+    for chapter_id, items in by_chapter.items():
+        payload = {
+            "chapterId": chapter_id,
+            "datasetVersion": questions_doc["datasetVersion"],
+            "questions": items,
+        }
+        (DIST / "data" / "questions" / f"{chapter_id}.json").write_text(
+            json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
+        )
+
+    chapter_meta = []
+    for chapter in chapters_doc["chapters"]:
+        items = by_chapter.get(chapter["id"], [])
+        tiers = Counter(q["readinessTier"] for q in items)
+        statuses = Counter(q["reviewStatus"] for q in items)
+        zju_count = sum(1 for q in items if (q.get("source") or {}).get("bank") == "zju")
+        chapter_meta.append(
+            {
+                "id": chapter["id"],
+                "order": chapter["order"],
+                "kind": chapter["kind"],
+                "title": chapter["title"],
+                "titleZh": chapter["titleZh"],
+                "file": chapter["file"],
+                "topicIds": chapter["topicIds"],
+                "counts": {
+                    "total": len(items),
+                    "baseTotal": len(items) - zju_count,
+                    "zjuTotal": zju_count,
+                    "core": tiers.get("core", 0),
+                    "bridge": tiers.get("bridge", 0),
+                    "later": tiers.get("later", 0),
+                    "supplement": tiers.get("supplement", 0),
+                    "disputed": statuses.get("disputed", 0),
+                    "systematic": statuses.get("systematic", 0),
+                    "unreviewed": statuses.get("unreviewed", 0) + statuses.get("systematic", 0),
+                    "scored": sum(1 for q in items if q["scoring"] == "auto"),
+                    "coreScored": sum(1 for q in items if q["scoring"] == "auto" and q["readinessTier"] == "core"),
+                    "coreSelfAssess": sum(
+                        1 for q in items if q["scoring"] == "self_assess" and q["readinessTier"] == "core"
+                    ),
+                },
+            }
+        )
+
+    local_config = load_local_config()
+    vault = (local_config.get("obsidianVault") or "").strip()
+    notes_root = (local_config.get("notesRoot") or "").strip()
+
+    type_totals = Counter(q["type"] for q in all_questions)
+    merged_counts = {
+        **questions_doc["counts"],
+        "total": len(all_questions),
+        "baseTotal": len(questions),
+        "zjuTotal": len(zju_merged_questions),
+        "byType": dict(type_totals),
+    }
 
     meta = {
         "schemaVersion": 1,
         "datasetVersion": questions_doc["datasetVersion"],
         "generatedAt": date.today().isoformat(),
         "upstream": questions_doc["upstream"],
-        "counts": questions_doc["counts"],
+        "counts": merged_counts,
         "studyDefaults": study,
         "chapters": chapter_meta,
         "tierLabels": TIER_LABELS,
@@ -249,31 +311,39 @@ def main() -> int:
         json.dumps(meta, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
     )
 
+    chapter_text_map = {c["id"]: f"{c['titleZh']} {c['title']}" for c in chapter_meta}
     index_items = []
-    for q in questions:
-        index_items.append(
-            {
-                "id": q["id"],
-                "ch": q["primaryChapterId"],
-                "chapterText": next((f"{c['titleZh']} {c['title']}" for c in chapter_meta if c["id"] == q["primaryChapterId"]), ""),
-                "sec": q["source"]["sectionTitle"],
-                "sub": q["source"]["subsectionTitle"],
-                "label": q["source"]["originalLabel"],
-                "type": q["type"],
-                "tier": q["readinessTier"],
-                "status": q["mappingStatus"],
-                "review": q["reviewStatus"],
-                "scoring": q["scoring"],
-                # 只允许本次新增争议的旧单选自动记录作为历史事实迁入，不恢复其计分。
-                "legacyAutoAllowed": q["chapter"] in ("ch2", "ch3", "ch4", "ch5") and q["type"] == "single_choice" and q["reviewStatus"] == "disputed",
-                # 题干保留全文：索引同时承担搜索语料，截断会让长题干的题搜不到关键词。
-                # 题单里只显示前 90 字，靠 CSS 省略，不需要在数据层裁剪。
-                "stem": q["stemText"],
-                "topics": q["topicIds"],
-                "errata": len(q["errata"]),
-                "answer": q["originalAnswer"],
-            }
-        )
+    for q in all_questions:
+        src = q.get("source") or {}
+        is_zju = src.get("bank") == "zju"
+        entry = {
+            "id": q["id"],
+            "ch": q["primaryChapterId"],
+            "chapterText": chapter_text_map.get(q["primaryChapterId"], ""),
+            "sec": src.get("sectionTitle", ""),
+            "sub": src.get("subsectionTitle"),
+            "label": src.get("originalLabel", ""),
+            "type": q["type"],
+            "tier": q["readinessTier"],
+            "status": q["mappingStatus"],
+            "review": q["reviewStatus"],
+            "scoring": q["scoring"],
+            "bank": "zju" if is_zju else "408",
+            # 只允许本次新增争议的旧单选自动记录作为历史事实迁入，不恢复其计分。
+            "legacyAutoAllowed": (not is_zju) and q.get("chapter") in ("ch2", "ch3", "ch4", "ch5") and q["type"] == "single_choice" and q["reviewStatus"] == "disputed",
+            # 题干保留全文：索引同时承担搜索语料，截断会让长题干的题搜不到关键词。
+            # 题单里只显示前 90 字，靠 CSS 省略，不需要在数据层裁剪。
+            "stem": q["stemText"],
+            "topics": q["topicIds"],
+            "errata": len(q.get("errata", [])),
+            "answer": q["originalAnswer"],
+        }
+        if is_zju:
+            entry["setId"] = q["setId"]
+            entry["setTitle"] = src.get("setTitle", q["setId"])
+            entry["year"] = src.get("year", "")
+            entry["teacher"] = src.get("teacher", "")
+        index_items.append(entry)
     (DIST / "data" / "index.json").write_text(
         json.dumps({"datasetVersion": questions_doc["datasetVersion"], "questions": index_items}, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
@@ -283,7 +353,7 @@ def main() -> int:
     shutil.copy2(DATA / "overrides" / "errata.json", DIST / "data" / "errata.json")
 
     total_bytes = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file())
-    print(f"构建完成：dist/（{len(questions)} 道题，{len(by_chapter)} 个章节文件，{total_bytes / 1024 / 1024:.1f} MB）")
+    print(f"构建完成：dist/（共 {len(all_questions)} 道题：408 基准 {len(questions)} + 浙大真题 {len(zju_merged_questions)}，{len(by_chapter)} 个章节文件，{total_bytes / 1024 / 1024:.1f} MB）")
     print(f"  上游页面公式资源本地化：{localized} 个 HTML 文件")
     print(f"  笔记链接：{'已配置 ' + vault if vault else '未配置（config.local.json 缺失或未填 obsidianVault）'}")
     ch1 = next((c for c in chapter_meta if c["id"] == "1"), None)
