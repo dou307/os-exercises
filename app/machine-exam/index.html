@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浙大 OS 上机考 · 循序渐进训练营</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f6b73'/><text x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' text-anchor='middle' fill='white'>OS</text></svg>">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('os-exercises:theme') || localStorage.getItem('os-machine-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=20261225-3">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile topbar (hidden on desktop) -->
+    <header class="mobile-bar">
+      <button type="button" class="icon-btn" id="mobileMenuBtn" aria-label="打开导航菜单">☰</button>
+      <span class="mobile-title" id="mobileTitle">OS 上机考训练营</span>
+      <button type="button" class="icon-btn" id="mobileThemeBtn" aria-label="切换主题">◐</button>
+    </header>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="学习路线导航">
+      <div class="sidebar-head">
+        <a class="back-home-link" href="../">← 返回 OS 练习室</a>
+        <div class="brand-title">OS 上机考训练营</div>
+        <div class="brand-sub">12-26 10:00–11:30 · 90 分钟</div>
+        <div class="overall-progress">
+          <div class="overall-progress-meta">
+            <span>通关进度</span>
+            <strong id="sidebarProgressText">0 / 6 关</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebarProgressBar" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <!-- Populated by app.js -->
+      </nav>
+
+      <div class="sidebar-foot">
+        <span class="gcc-pill" id="gccStatus" title="本机 GCC 评测服务状态">
+          <span class="dot"></span>
+          <span class="gcc-text">检测 GCC…</span>
+        </span>
+        <button type="button" class="ghost-btn" id="themeToggleBtn">切换暗色</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-view" id="mainView">
+      <div class="content-wrap" id="appRoot">
+        <div class="loading-box">正在载入课程与题库…</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./widgets.js?v=20261225-3"></script>
+  <script src="./app.js?v=20261225-3"></script>
+</body>
+</html>

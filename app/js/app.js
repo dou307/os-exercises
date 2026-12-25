@@ -298,6 +298,10 @@ function renderNav(activeChapterId) {
     icon: "🎯",
     badgeClass: "is-plan-pill",
   }));
+  mainGroup.appendChild(navLink("machine-exam/", "上机考训练营", "6 关", false, {
+    icon: "💻",
+    badgeClass: "is-plan-pill",
+  }));
   if (state.zjuEntries.length > 0) {
     const zjuSt = storage.chapterStats(state.zjuEntries.map((q) => q.id));
     const zjuBadge = zjuSt.answered > 0 ? `${zjuSt.answered}/${zjuSt.total}` : String(zjuSt.total);

@@ -1,4 +1,4 @@
-"""本地静态服务 + 同源流式 AI 代理 + 本地 Obsidian 笔记只读接口。"""
+"""本地静态服务 + 同源流式 AI 代理 + 本地 Obsidian 笔记只读接口 + 上机考 GCC 评测。"""
 
 from __future__ import annotations
 
@@ -11,14 +11,31 @@ import mimetypes
 import os
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
+import threading
 import urllib.error
 import urllib.parse
 import urllib.request
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPT_DIR.parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+import machine_exam_harnesses  # noqa: E402
+
 DEFAULT_UPSTREAM = "http://127.0.0.1:3425/v1/chat/completions"
 DEFAULT_MODEL = "auto/gpt-6-luna"
 MAX_BODY_BYTES = 256 * 1024
+MAX_MACHINE_RUN_BYTES = 64 * 1024
+MAX_MACHINE_PROGRESS_BYTES = 256 * 1024
+DEFAULT_MACHINE_PROGRESS_PATH = Path(
+    os.environ.get("OS_MACHINE_PROGRESS_FILE")
+    or (REPO_ROOT / "personal" / "progress" / "machine-exam-progress.json")
+)
+MACHINE_PROGRESS_LOCK = threading.Lock()
 ALLOWED_ORIGIN_RE = re.compile(
     r"^(?:https://dou307\.github\.io|https?://(?:127\.0\.0\.1|localhost)(?::\d+)?)$"
 )
@@ -390,11 +407,135 @@ def search_notes(notes_dir: Path, query: str, limit: int = 30) -> list[dict]:
     return hits[: max(1, min(limit, 80))]
 
 
+MACHINE_PROGRESS_ALLOWED_KEYS = {
+    "stage1Done",
+    "practiceAnswers",
+    "mockAnswers",
+    "codingDrafts",
+    "codingPassed",
+    "stepFillPassed",
+    "trapsChecked",
+    "mockBestScore",
+}
+
+
+def _is_strict_int(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _validate_machine_progress(payload: dict) -> tuple[dict | None, str | None]:
+    if not isinstance(payload, dict):
+        return None, "进度数据必须是 JSON 对象"
+    unknown = set(payload.keys()) - MACHINE_PROGRESS_ALLOWED_KEYS
+    if unknown:
+        return None, f"包含未允许的字段：{sorted(unknown)}"
+
+    cleaned: dict = {}
+    if "stage1Done" in payload:
+        if not isinstance(payload["stage1Done"], bool):
+            return None, "stage1Done 必须是布尔值"
+        cleaned["stage1Done"] = payload["stage1Done"]
+
+    if "mockBestScore" in payload:
+        score = payload["mockBestScore"]
+        if score is not None and (not _is_strict_int(score) or score < 0 or score > 100):
+            return None, "mockBestScore 必须是 null 或 0~100 的整数"
+        cleaned["mockBestScore"] = score
+
+    if "practiceAnswers" in payload:
+        pa = payload["practiceAnswers"]
+        if not isinstance(pa, dict):
+            return None, "practiceAnswers 必须是对象"
+        out_pa = {}
+        for k, v in pa.items():
+            if not isinstance(k, str) or not k or len(k) > 128:
+                return None, "practiceAnswers 键非法"
+            if not isinstance(v, dict) or set(v.keys()) != {"value", "correct"}:
+                return None, f"practiceAnswers[{k}] 必须仅包含 value 与 correct"
+            if not isinstance(v["correct"], bool):
+                return None, f"practiceAnswers[{k}].correct 必须是布尔值"
+            val = v["value"]
+            valid_val = (
+                (isinstance(val, str) and len(val) <= 512)
+                or _is_strict_int(val)
+                or (isinstance(val, list) and len(val) <= 32 and all(_is_strict_int(x) for x in val))
+            )
+            if not valid_val:
+                return None, f"practiceAnswers[{k}].value 类型非法"
+            out_pa[k] = {"value": val, "correct": v["correct"]}
+        cleaned["practiceAnswers"] = out_pa
+
+    if "mockAnswers" in payload:
+        ma = payload["mockAnswers"]
+        if not isinstance(ma, dict):
+            return None, "mockAnswers 必须是对象"
+        out_ma = {}
+        for k, v in ma.items():
+            if not isinstance(k, str) or not k or len(k) > 128:
+                return None, "mockAnswers 键非法"
+            if not (_is_strict_int(v) or (isinstance(v, str) and len(v) <= 512)):
+                return None, f"mockAnswers[{k}] 必须是整数或字符串"
+            out_ma[k] = v
+        cleaned["mockAnswers"] = out_ma
+
+    if "codingDrafts" in payload:
+        cd = payload["codingDrafts"]
+        if not isinstance(cd, dict):
+            return None, "codingDrafts 必须是对象"
+        out_cd = {}
+        for k, v in cd.items():
+            if not isinstance(k, str) or not k or len(k) > 128:
+                return None, "codingDrafts 键非法"
+            if not isinstance(v, str) or len(v.encode("utf-8")) > machine_exam_harnesses.MAX_CODE_BYTES:
+                return None, f"codingDrafts[{k}] 必须是不超过 32 KiB 的字符串"
+            out_cd[k] = v
+        cleaned["codingDrafts"] = out_cd
+
+    for map_key in ("codingPassed", "stepFillPassed", "trapsChecked"):
+        if map_key in payload:
+            m = payload[map_key]
+            if not isinstance(m, dict):
+                return None, f"{map_key} 必须是对象"
+            out_m = {}
+            for k, v in m.items():
+                if not isinstance(k, str) or not k or len(k) > 128:
+                    return None, f"{map_key} 键非法"
+                if not isinstance(v, bool):
+                    return None, f"{map_key}[{k}] 必须是布尔值"
+                out_m[k] = v
+            cleaned[map_key] = out_m
+
+    return cleaned, None
+
+
+def _machine_exam_gcc_status() -> tuple[bool, str]:
+    gcc_path = shutil.which("gcc")
+    if not gcc_path:
+        return False, "未在 PATH 中找到 gcc"
+    try:
+        out = subprocess.run(
+            [gcc_path, "--version"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=5,
+        )
+        if out.returncode == 0:
+            first_line = (out.stdout or out.stderr or "").splitlines()
+            return True, (first_line[0].strip() if first_line else gcc_path)
+        err_line = (out.stderr or out.stdout or "").splitlines()
+        return False, (err_line[0].strip() if err_line else f"gcc --version 退出码 {out.returncode}")
+    except Exception as exc:
+        return False, f"gcc 检测异常：{exc}"
+
+
 class ExerciseHandler(SimpleHTTPRequestHandler):
     ai_upstream = DEFAULT_UPSTREAM
     notes_dir: Path | None = None
     notes_vault: str = ""
     notes_prefix: str = ""
+    machine_exam_progress_path: Path = DEFAULT_MACHINE_PROGRESS_PATH
     quiet = False
 
     def log_message(self, format: str, *args) -> None:
@@ -416,13 +557,58 @@ class ExerciseHandler(SimpleHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.send_header("Access-Control-Allow-Private-Network", "true")
 
-    def _send_json(self, status: int, payload: dict) -> None:
+    def _is_matching_local_url(self, raw_url: str, *, exact_origin: bool = False) -> bool:
+        if not raw_url:
+            return False
+        try:
+            parsed = urllib.parse.urlsplit(raw_url)
+        except ValueError:
+            return False
+        server_port = getattr(self.server, "server_port", None)
+        if parsed.scheme != "http":
+            return False
+        if parsed.netloc.lower() not in {f"127.0.0.1:{server_port}", f"localhost:{server_port}"}:
+            return False
+        if exact_origin and (parsed.path or parsed.query or parsed.fragment):
+            return False
+        return True
+
+    def _is_local_same_origin(self, *, require_origin: bool = False) -> bool:
+        """严格 Fail-Closed 同源校验：缺失来源证明或非本机同端口一律拒绝（403）。"""
+        server_port = getattr(self.server, "server_port", None)
+        host = (self.headers.get("Host") or "").strip().lower()
+        if host not in {f"127.0.0.1:{server_port}", f"localhost:{server_port}"}:
+            return False
+
+        if (self.headers.get("X-Machine-Exam-Client") or "").strip() != "1":
+            return False
+
+        sec_fetch = (self.headers.get("Sec-Fetch-Site") or "").strip().lower()
+        if sec_fetch and sec_fetch != "same-origin":
+            return False
+
+        origin = (self.headers.get("Origin") or "").strip()
+        referer = (self.headers.get("Referer") or "").strip()
+
+        if origin and not self._is_matching_local_url(origin, exact_origin=True):
+            return False
+        if referer and not self._is_matching_local_url(referer, exact_origin=False):
+            return False
+
+        if require_origin:
+            return bool(origin)
+
+        # GET 请求也必须至少具备一项显式同源证明（Origin / Referer / Sec-Fetch-Site: same-origin）
+        return bool(origin or referer or sec_fetch == "same-origin")
+
+    def _send_json(self, status: int, payload: dict, *, cors: bool = True) -> None:
         raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(raw)))
         self.send_header("Cache-Control", "no-store")
-        self._send_cors_headers()
+        if cors:
+            self._send_cors_headers()
         self.end_headers()
         self.wfile.write(raw)
 
@@ -589,8 +775,173 @@ class ExerciseHandler(SimpleHTTPRequestHandler):
 
         self._send_json(404, {"error": "Not found"})
 
+    def _read_json_body(self, max_bytes: int) -> tuple[dict | None, int | None, str | None]:
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            return None, 400, "Invalid Content-Length"
+        if length <= 0:
+            return None, 400, "请求体不能为空"
+        if length > max_bytes:
+            return None, 413, "请求体过大"
+        raw = self.rfile.read(length)
+        try:
+            data = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            return None, 400, f"JSON 格式错误：{exc}"
+        if not isinstance(data, dict):
+            return None, 400, "请求体必须是 JSON 对象"
+        return data, None, None
+
+    def _handle_machine_exam_get(self, path: str) -> None:
+        if not self._is_local_same_origin(require_origin=False):
+            self._send_json(403, {"ok": False, "error": "仅允许本机同源访问上机考接口"}, cors=False)
+            return
+
+        if path == "/api/machine-exam/health":
+            gcc_ok, gcc_info = _machine_exam_gcc_status()
+            self._send_json(
+                200,
+                {
+                    "ok": gcc_ok,
+                    "gcc": gcc_info,
+                    "problemCount": machine_exam_harnesses.PROBLEM_COUNT,
+                },
+                cors=False,
+            )
+            return
+
+        if path == "/api/machine-exam/progress":
+            target = self.machine_exam_progress_path
+            with MACHINE_PROGRESS_LOCK:
+                if target.is_file():
+                    try:
+                        data = json.loads(target.read_text(encoding="utf-8"))
+                        cleaned, err = _validate_machine_progress(data)
+                        if err is None and cleaned is not None:
+                            self._send_json(200, cleaned, cors=False)
+                            return
+                    except Exception:
+                        pass
+            self._send_json(200, {}, cors=False)
+            return
+
+        self._send_json(404, {"error": "Not found"}, cors=False)
+
+    def _handle_machine_exam_post(self, path: str) -> None:
+        if not self._is_local_same_origin(require_origin=True):
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if 0 < length <= 4096:
+                    self.rfile.read(length)
+            except (ValueError, OSError):
+                pass
+            self._send_json(403, {"ok": False, "error": "仅允许本机同源访问上机考接口"}, cors=False)
+            return
+
+        if path == "/api/machine-exam/progress":
+            payload, err_status, err_msg = self._read_json_body(MAX_MACHINE_PROGRESS_BYTES)
+            if err_status is not None or payload is None:
+                self._send_json(err_status or 400, {"ok": False, "error": err_msg or "请求无效"}, cors=False)
+                return
+            cleaned, val_err = _validate_machine_progress(payload)
+            if val_err is not None or cleaned is None:
+                self._send_json(400, {"ok": False, "error": val_err or "进度字段校验失败"}, cors=False)
+                return
+            target = self.machine_exam_progress_path
+            tmp_path: Path | None = None
+            try:
+                with MACHINE_PROGRESS_LOCK:
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    with tempfile.NamedTemporaryFile(
+                        mode="w",
+                        encoding="utf-8",
+                        dir=target.parent,
+                        prefix="machine-exam-progress-",
+                        suffix=".tmp",
+                        delete=False,
+                    ) as tf:
+                        tmp_path = Path(tf.name)
+                        json.dump(cleaned, tf, ensure_ascii=False, indent=2)
+                    os.replace(tmp_path, target)
+                    tmp_path = None
+                self._send_json(200, {"ok": True}, cors=False)
+            except OSError as exc:
+                self._send_json(500, {"ok": False, "error": f"保存进度失败：{exc}"}, cors=False)
+            finally:
+                if tmp_path is not None:
+                    try:
+                        tmp_path.unlink(missing_ok=True)
+                    except OSError:
+                        pass
+            return
+
+        if path == "/api/machine-exam/run-c":
+            payload, err_status, err_msg = self._read_json_body(MAX_MACHINE_RUN_BYTES)
+            if err_status is not None or payload is None:
+                self._send_json(
+                    err_status or 400,
+                    {"ok": False, "passedAll": False, "error": err_msg or "请求无效"},
+                    cors=False,
+                )
+                return
+            problem_id = payload.get("problemId")
+            step_index = payload.get("stepIndex", 0)
+            code = payload.get("code")
+            if (
+                not isinstance(problem_id, str)
+                or not problem_id.strip()
+                or isinstance(step_index, bool)
+                or not isinstance(step_index, int)
+                or not isinstance(code, str)
+            ):
+                self._send_json(
+                    400,
+                    {
+                        "ok": False,
+                        "passedAll": False,
+                        "stage": "compile",
+                        "compilerOutput": "参数错误：需要 problemId(str)、stepIndex(int)、code(str)",
+                    },
+                    cors=False,
+                )
+                return
+            try:
+                result = machine_exam_harnesses.run_c_submission(problem_id.strip(), step_index, code)
+            except KeyError as exc:
+                self._send_json(
+                    400,
+                    {
+                        "ok": False,
+                        "passedAll": False,
+                        "stage": "compile",
+                        "compilerOutput": f"未知题目或步骤：{exc}",
+                    },
+                    cors=False,
+                )
+                return
+            except Exception as exc:
+                self._send_json(
+                    500,
+                    {
+                        "ok": False,
+                        "passedAll": False,
+                        "stage": "runtime",
+                        "runtimeError": str(exc),
+                    },
+                    cors=False,
+                )
+                return
+            self._send_json(200 if result.get("ok") else 400, result, cors=False)
+            return
+
+        self._send_json(404, {"error": "Not found"}, cors=False)
+
     def do_OPTIONS(self) -> None:
         path = urllib.parse.urlsplit(self.path).path
+        if path.startswith("/api/machine-exam/"):
+            self._send_json(403, {"ok": False, "error": "上机考接口不支持跨源预检"}, cors=False)
+            return
         if path in {"/api/ai/chat/completions", "/api/ai/health"} or path.startswith("/api/notes/"):
             self.send_response(204)
             self._send_cors_headers()
@@ -608,10 +959,16 @@ class ExerciseHandler(SimpleHTTPRequestHandler):
         if path.startswith("/api/notes/"):
             self._handle_notes_get(path, parsed.query)
             return
+        if path.startswith("/api/machine-exam/"):
+            self._handle_machine_exam_get(path)
+            return
         super().do_GET()
 
     def do_POST(self) -> None:
         path = urllib.parse.urlsplit(self.path).path
+        if path.startswith("/api/machine-exam/"):
+            self._handle_machine_exam_post(path)
+            return
         if path != "/api/ai/chat/completions":
             self._send_json(404, {"error": "Not found"})
             return

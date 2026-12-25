@@ -137,6 +137,8 @@ def main() -> int:
         shutil.copy2(APP / name, DIST / name)
     shutil.copytree(APP / "js", DIST / "js")
     shutil.copytree(APP / "vendor", DIST / "vendor")
+    if (APP / "machine-exam").is_dir():
+        shutil.copytree(APP / "machine-exam", DIST / "machine-exam")
     shutil.copytree(VENDOR, DIST / "vendor" / "kaoyan-408-os")
     localized = localize_vendor_pages(DIST / "vendor" / "kaoyan-408-os")
 
