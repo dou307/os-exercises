@@ -223,7 +223,7 @@ function errataBlock(q) {
 /**
  * 构建题目卡。
  * @param {object} q 题目
- * @param {{onChange?: Function, onAutoNext?: Function, topics?: Map, meta?: object, questionNumber?: number}} ctx
+ * @param {{onChange?: Function, onAutoNext?: Function, topics?: Map, meta?: object, questionNumber?: number, sourceContext?: "chapter"|"set"}} ctx
  */
 export function buildCard(q, ctx = {}) {
   const topics = ctx.topics || new Map();
@@ -291,13 +291,21 @@ export function buildCard(q, ctx = {}) {
   card.appendChild(head);
 
   const isZju = q.source?.bank === "zju" || isZjuQuestionId(q.id);
+  const zjuSetLabel = q.source?.setTitle || q.setTitle || "浙大校内题库";
   const sourceLine = isZju
-    ? [
-      q.source?.sectionTitle || q.source?.setTitle || "浙大校内题库",
-      q.source?.originalLabel,
-      q.source?.teacher,
-      q.source?.year,
-    ].filter(Boolean).join(" · ")
+    ? (ctx.sourceContext === "chapter"
+      ? [
+        `浙大题库 · ${zjuSetLabel}`,
+        q.source?.originalLabel,
+        q.source?.teacher,
+        q.source?.year,
+      ].filter(Boolean).join(" · ")
+      : [
+        q.source?.sectionTitle || zjuSetLabel,
+        q.source?.originalLabel,
+        q.source?.teacher,
+        q.source?.year,
+      ].filter(Boolean).join(" · "))
     : `${q.source.sectionTitle}${q.source.subsectionTitle ? ` / ${q.source.subsectionTitle}` : ""}${q.source.title ? ` · ${q.source.title}` : ""}`;
   card.appendChild(el("p", { class: "qmeta", text: sourceLine }));
 
@@ -1004,6 +1012,7 @@ export async function renderPlayer(main, params, isCurrent = () => true) {
       topics,
       meta,
       questionNumber: questionNumber(chapterQuestions, q, completed),
+      sourceContext: "chapter",
       onAutoNext: () => {
         if (index + 1 < list.length) go(index + 1);
       },
@@ -1184,6 +1193,7 @@ export async function renderQueuePlayer(
       topics,
       meta,
       questionNumber: qNum,
+      sourceContext: useSetToc ? "set" : "chapter",
       blindReview: effectiveBlind,
       dueReason,
       onRoundResult: (qid, isCorrect) => {

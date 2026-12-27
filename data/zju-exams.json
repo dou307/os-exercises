@@ -4020,7 +4020,7 @@
       "primaryChapterId": "11",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t11-1"
+        "t11-5-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -5961,10 +5961,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "1",
+      "primaryChapterId": "2",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t1-1"
+        "t2-9-2"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -6029,7 +6029,7 @@
       "primaryChapterId": "2",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t2-3"
+        "t2-9-2"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -6416,10 +6416,10 @@
       "setId": "zju-2025-sld-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "3",
+      "primaryChapterId": "7",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t3-1"
+        "t7-1-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -12449,10 +12449,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "8",
+      "primaryChapterId": "12",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t8-1"
+        "t12-n1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -14768,10 +14768,10 @@
       "setId": "zju-2021-jjm-quiz",
       "type": "single_choice",
       "scoring": "auto",
-      "primaryChapterId": "9",
+      "primaryChapterId": "10",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t9-1"
+        "t10-8-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -15445,10 +15445,10 @@
       "setId": "zju-past-constructed",
       "type": "constructed_response",
       "scoring": "self_assess",
-      "primaryChapterId": "9",
+      "primaryChapterId": "10",
       "secondaryChapterIds": [],
       "topicIds": [
-        "t9-1"
+        "t10-8-1"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -15846,8 +15846,7 @@
       "topicIds": [
         "t11-1-1",
         "t11-2-4",
-        "t11-3",
-        "t14-5-1"
+        "t11-3"
       ],
       "prerequisiteTopicIds": [],
       "prerequisiteGaps": [],
@@ -16475,7 +16474,7 @@
       "source": {
         "bank": "zju",
         "setId": "zju-2026-focus-drill",
-        "sectionTitle": "26-27 复习课件精选 · Ch6-9 同步与内存例题",
+        "sectionTitle": "26-27 复习课件精选 · 虚拟内存与页面置换",
         "subsectionTitle": null,
         "originalLabel": "复习课件 Q19（初始空帧 FIFO/OPT/LRU 缺页数）",
         "originalNumber": null,
@@ -16540,7 +16539,7 @@
       "source": {
         "bank": "zju",
         "setId": "zju-2026-focus-drill",
-        "sectionTitle": "26-27 复习课件精选 · Ch6-9 同步与内存例题",
+        "sectionTitle": "26-27 复习课件精选 · 虚拟内存与页面置换",
         "subsectionTitle": null,
         "originalLabel": "复习课件 Q20（Clock 时钟置换与指针落点）",
         "originalNumber": null,

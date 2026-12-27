@@ -145,7 +145,11 @@ def main() -> int:
             fail(errors, f"{prefix} contains forbidden HTML or javascript URL")
         if re.search(r"\bon\w+\s*=", all_html, flags=re.I):
             fail(errors, f"{prefix} contains an event attribute")
-        if re.search(r"https?://|(?:[A-Z]:\\|[A-Z]:/|\\\\|/Users/|/home/|douyuhao)", all_html, flags=re.I):
+        if re.search(
+            r"https?://|(?:[A-Z]:[\\/]|\\\\|/(?:Users|home)/[^\\/\s]+)",
+            all_html,
+            flags=re.I,
+        ):
             fail(errors, f"{prefix} contains external URL or local absolute path")
 
         parser = HTMLReferenceParser()

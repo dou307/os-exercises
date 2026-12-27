@@ -23,7 +23,11 @@ DIST = ROOT / "dist"
 EN_PATH = DATA / "overrides" / "en-stems.json"
 
 ZH_RE = re.compile(r"[\u4e00-\u9fff]")
-FORBIDDEN_RE = re.compile(r"<script\b|javascript:|\bon\w+\s*=|(?:[A-Z]:\\|[A-Z]:/|/Users/|/home/|douyuhao)", re.I)
+FORBIDDEN_RE = re.compile(
+    r"<script\b|javascript:|\bon\w+\s*=|"
+    r"(?:[A-Z]:[\\/]|/(?:Users|home)/[^\\/\s]+)",
+    re.I,
+)
 
 
 class StructParser(HTMLParser):

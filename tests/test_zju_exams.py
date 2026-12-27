@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -10,6 +11,64 @@ import validate_en_stems
 
 
 class ZjuExamsDatasetTest(unittest.TestCase):
+    def test_repository_text_has_no_private_absolute_paths(self):
+        """源码、测试、数据和构建产物不得携带本机绝对路径或当前用户目录名。"""
+        roots = (
+            ROOT / "app",
+            ROOT / "tests",
+            ROOT / "scripts",
+            ROOT / "data",
+            ROOT / "archive",
+            ROOT / "dist",
+        )
+        absolute_path = re.compile(
+            r"(?i)(?:(?<![a-z0-9+.-])[a-z]:(?:\\\\|/(?!/)|\\(?![rnftb\"'\\]))[^ \t\r\n\"']+|"
+            r"/(?:Users|home)/[^ \t\r\n\"']+)"
+        )
+        # 动态拼接合成样本，验证单/双反斜杠、正斜杠与 Unix 家目录均能命中，且不误报转义换行或 URL
+        bs = chr(92)
+        samples = (
+            "X" + ":" + bs + bs + "dir" + bs + bs + "file.txt",
+            "X" + ":" + bs + "dir" + bs + "file.txt",
+            "X" + ":" + "/dir/file.txt",
+            "/" + "Users/sample/file.txt",
+            "/" + "home/sample/file.txt",
+        )
+        for sample in samples:
+            self.assertIsNotNone(absolute_path.search(sample), f"隐私正则漏检样本：{sample}")
+        for benign in ("A:" + bs + "n", "https://example.com/a/b", "C:" + bs + "r" + bs + "n"):
+            self.assertIsNone(absolute_path.search(benign), f"隐私正则误报样本：{benign}")
+        current_user = Path.home().name.strip()
+        personal_name = (
+            re.compile(rf"(?<![\w-]){re.escape(current_user)}(?![\w-])", re.I)
+            if current_user
+            else None
+        )
+        ignored_parts = {"vendor", "__pycache__", ".git"}
+        scanned = 0
+        for root in roots:
+            if not root.is_dir():
+                continue
+            for path in root.rglob("*"):
+                if not path.is_file() or ignored_parts.intersection(path.parts):
+                    continue
+                raw = path.read_bytes()
+                if b"\x00" in raw:
+                    continue
+                text = raw.decode("utf-8", errors="replace")
+                scanned += 1
+                relative = path.relative_to(ROOT)
+                self.assertIsNone(
+                    absolute_path.search(text),
+                    f"发现本机绝对路径：{relative}",
+                )
+                if personal_name:
+                    self.assertIsNone(
+                        personal_name.search(text),
+                        f"发现当前用户目录名：{relative}",
+                    )
+        self.assertGreater(scanned, 0)
+
     def test_validate_zju_exams_passes(self):
         self.assertEqual(validate_zju_exams.main(), 0)
 

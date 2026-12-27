@@ -85,6 +85,17 @@ const check = (name, value) => {
     check('从章节进入浙大题右侧显示本章题目目录', (await page.locator('#questionToc').innerText()).includes('本章题目目录'));
     check('浙大单题页不生成失效 vendor 链接', await page.locator('a[href^="vendor/kaoyan-408-os/"]').count() === 0);
 
+    // Ch10 章节视角隐藏旧版 Ch6-9 小节名，套卷视角保留修正后的原套卷小节信息
+    await go('#/practice/10?scope=all&i=0&qid=zju-26-drill-q007');
+    const ch10SourceLine = await page.locator('.qcard .qmeta').innerText();
+    check('Ch10 刷 zju-26-drill-q007 不显示跨章 Ch6-9 标题', ch10SourceLine.includes('浙大题库') && !ch10SourceLine.includes('Ch6-9'));
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-ch10-clean-source.png`), fullPage: false });
+    await go('#/zju-practice/zju-2026-focus-drill?qid=zju-26-drill-q007');
+    const setSourceLine = await page.locator('.qcard .qmeta').innerText();
+    check('浙大套卷视角保留修正后的原套卷小节信息', setSourceLine.includes('虚拟内存与页面置换') && setSourceLine.includes('复习课件 Q19'));
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-set-source.png`), fullPage: false });
+    await go(`#/q/${encodeURIComponent(ch1ZjuQid)}`);
+
     // 验证“多入口、底层唯一题”同步：在第 1 章作答后，切到浙大真题套卷分类立即显示同一作答状态
     const ch1ZjuMeta = zjuInIndex.find((q) => q.id === ch1ZjuQid);
     await page.locator('.options .opt').first().click();

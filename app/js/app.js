@@ -1630,6 +1630,7 @@ async function renderQuestion(id, isCurrent = () => true, filters = {}) {
     topics: state.topics,
     meta: state.meta,
     questionNumber: qNum,
+    sourceContext: inSetView ? "set" : "chapter",
     onAutoNext: () => {
       if (index + 1 < sequence.entries.length) go(index + 1);
     },

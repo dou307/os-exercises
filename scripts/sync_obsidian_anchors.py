@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUTLINE_PATH = ROOT / "docs" / "audit" / "notes-outline.json"
-DEFAULT_OBS_DIR = Path(r"D:\desk\Obsidian\1大三秋冬\OS")
+LOCAL_CONFIG_PATH = ROOT / "config.local.json"
 
 # 已从精简版笔记中移除的旧 topicId -> 最近的现存有效 topicId
 REMOVED_TOPIC_REMAP = {
@@ -74,8 +74,39 @@ def remap_list(items: list[str]) -> list[str]:
     return seen
 
 
+def resolve_notes_root(cli_value: Path | None) -> Path | None:
+    if cli_value is not None:
+        return cli_value.expanduser()
+    if not LOCAL_CONFIG_PATH.is_file():
+        return None
+    try:
+        config = json.loads(LOCAL_CONFIG_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"config.local.json 无法解析：{exc}") from exc
+    raw = config.get("notesRoot")
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    return Path(raw).expanduser()
+
+
 def main() -> int:
-    obs_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_OBS_DIR
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--notes-root", type=Path, help="Obsidian OS 笔记根目录")
+    args = parser.parse_args()
+    try:
+        obs_dir = resolve_notes_root(args.notes_root)
+    except ValueError as exc:
+        print(f"错误：{exc}", file=sys.stderr)
+        return 2
+    if obs_dir is None:
+        print(
+            "错误：未找到笔记根目录。请传入 --notes-root <目录>，"
+            "或在 gitignored 的 config.local.json 中设置 notesRoot。",
+            file=sys.stderr,
+        )
+        return 2
     if not obs_dir.is_dir():
         print(f"错误：找不到 Obsidian 笔记目录 {obs_dir}", file=sys.stderr)
         return 1

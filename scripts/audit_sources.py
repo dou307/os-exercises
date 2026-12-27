@@ -1,6 +1,6 @@
 """只读审计上游快照和笔记目录，调查结果写到本项目 docs/audit。
 
-python scripts/audit_sources.py --notes-root "D:\\desk\\Obsidian\\1大三秋冬\\OS"
+python scripts/audit_sources.py --notes-root "<notes-root>"
 依赖：beautifulsoup4。此脚本不是正式题目转换器，也不会修改笔记或上游文件。
 """
 import argparse
