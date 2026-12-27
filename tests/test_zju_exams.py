@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import sys
 import unittest
@@ -39,9 +40,13 @@ class ZjuExamsDatasetTest(unittest.TestCase):
         for benign in ("A:" + bs + "n", "https://example.com/a/b", "C:" + bs + "r" + bs + "n"):
             self.assertIsNone(absolute_path.search(benign), f"隐私正则误报样本：{benign}")
         current_user = Path.home().name.strip()
+        generic_ci_users = {
+            "runner", "root", "user", "admin", "ubuntu", "github",
+            "vscode", "codespace", "actions", "build", "ci", "default",
+        }
         personal_name = (
             re.compile(rf"(?<![\w-]){re.escape(current_user)}(?![\w-])", re.I)
-            if current_user
+            if current_user and not os.environ.get("CI") and current_user.lower() not in generic_ci_users
             else None
         )
         ignored_parts = {"vendor", "__pycache__", ".git"}
