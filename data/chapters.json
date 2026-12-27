@@ -9,7 +9,7 @@
    "file": "1-Introduction.md",
    "title": "Introduction",
    "titleZh": "导论",
-   "noteSha256": "4f9e42ffe851ef9f8d44dde69c104868c494a435c9118f38a0aee4ee563bffd2",
+   "noteSha256": "eda42b34080bee821f3ca291f8048fffdfe03cedf1b6b95c437d6a265ed78ab6",
    "topicIds": [
     "t1-1",
     "t1-2",
@@ -23,9 +23,7 @@
     "t1-4-1",
     "t1-4-2",
     "t1-4-3",
-    "t1-5",
-    "t1-6",
-    "t1-7"
+    "t1-5"
    ]
   },
   {
@@ -35,22 +33,19 @@
    "file": "2-Operating-System Structures.md",
    "title": "Operating-System Structures",
    "titleZh": "操作系统结构",
-   "noteSha256": "9e096e1c263b3677edaeeadc827ee52e01254a1b52cde84cf53513c16a1302e9",
+   "noteSha256": "db08125c88e14c0bddfe6da875c7a0a9a3e756a9746f905d4ce44b21695519c6",
    "topicIds": [
     "t2-1",
     "t2-2",
     "t2-2-1",
-    "t2-2-2",
-    "t2-2-3",
-    "t2-2-4",
+    "t2-n1",
     "t2-3",
     "t2-3-1",
     "t2-3-2",
-    "t2-4",
+    "t2-n2",
     "t2-5",
     "t2-6",
     "t2-7",
-    "t2-7-1",
     "t2-7-2",
     "t2-7-3",
     "t2-8",
@@ -59,12 +54,7 @@
     "t2-8-3",
     "t2-8-4",
     "t2-8-5",
-    "t2-9",
-    "t2-9-1",
-    "t2-9-2",
-    "t2-10",
-    "t2-10-1",
-    "t2-10-2"
+    "t2-9-2"
    ]
   },
   {
@@ -74,10 +64,9 @@
    "file": "2.1-Rebuilding the Linux Kernel.md",
    "title": "Rebuilding the Linux Kernel",
    "titleZh": "重建 Linux 内核（补充章）",
-   "noteSha256": "b61db34029acd1fd0c0e2e32715d00f9a6fcdbefdd4ef8382aae10c4c9f2a924",
+   "noteSha256": "1e49607c826c3444e0044d8428be0283415d879583843d5cf1a2cf7f10c46077",
    "topicIds": [
     "t2.1-1",
-    "t2.1-1-1",
     "t2.1-1-2",
     "t2.1-1-3",
     "t2.1-1-4",
@@ -86,20 +75,14 @@
     "t2.1-2-2",
     "t2.1-2-3",
     "t2.1-3",
-    "t2.1-3-1",
-    "t2.1-3-2",
-    "t2.1-3-3",
-    "t2.1-3-4",
-    "t2.1-3-5",
+    "t2.1-n1",
+    "t2.1-n2",
     "t2.1-4",
     "t2.1-4-1",
-    "t2.1-4-2",
-    "t2.1-4-3",
-    "t2.1-4-4",
-    "t2.1-4-5",
-    "t2.1-4-6",
-    "t2.1-4-7",
-    "t2.1-5"
+    "t2.1-n3",
+    "t2.1-n4",
+    "t2.1-n5",
+    "t2.1-n6"
    ]
   },
   {
@@ -109,7 +92,7 @@
    "file": "3-Processes.md",
    "title": "Processes",
    "titleZh": "进程",
-   "noteSha256": "59a7fbec749b2d27b45004f95b229847503b75afa3e43162aa2bc472a7c808be",
+   "noteSha256": "043f2093ff9573ebe0432f6a3cce6c70ffc108acf7708a0e4cc1c6ecfb260da6",
    "topicIds": [
     "t3-1",
     "t3-1-1",
@@ -122,10 +105,6 @@
     "t3-3",
     "t3-3-1",
     "t3-3-2",
-    "t3-4",
-    "t3-4-1",
-    "t3-4-2",
-    "t3-4-3",
     "t3-5",
     "t3-5-1",
     "t3-5-2",
@@ -141,7 +120,7 @@
    "file": "4-Threads and Concurrency.md",
    "title": "Threads and Concurrency",
    "titleZh": "线程与并发",
-   "noteSha256": "4591185ead4217340b103c8123a1f86926e09cb5e910a9030dfc037766af9420",
+   "noteSha256": "5d78cad673067f241fc3b525ce2e773b3bb912b6aee9b757f01962f68fb33dd3",
    "topicIds": [
     "t4-1",
     "t4-1-1",
@@ -173,7 +152,7 @@
    "file": "5-CPU Scheduling.md",
    "title": "CPU Scheduling",
    "titleZh": "CPU 调度",
-   "noteSha256": "6e45fcde5f9bd96e9cad0e515889b7f5bdd007c29a834e2b9d23c1bc15eafa39",
+   "noteSha256": "6bf30496c1ce5c90a69154827469a05e719662ec38d436c847e96d02409a8d55",
    "topicIds": [
     "t5-1",
     "t5-1-1",
@@ -188,6 +167,7 @@
     "t5-3-4",
     "t5-3-5",
     "t5-3-6",
+    "t5-n1",
     "t5-4",
     "t5-4-1",
     "t5-4-2",
@@ -195,8 +175,6 @@
     "t5-5-1",
     "t5-5-2",
     "t5-5-3",
-    "t5-5-4",
-    "t5-5-5",
     "t5-5-6",
     "t5-5-7",
     "t5-6",
@@ -204,14 +182,9 @@
     "t5-6-2",
     "t5-6-3",
     "t5-6-4",
-    "t5-6-5",
     "t5-6-6",
     "t5-7",
-    "t5-8",
-    "t5-8-1",
-    "t5-8-2",
-    "t5-8-3",
-    "t5-8-4"
+    "t5-8"
    ]
   },
   {
@@ -221,7 +194,7 @@
    "file": "6-Synchronization Tools.md",
    "title": "Synchronization Tools",
    "titleZh": "同步工具",
-   "noteSha256": "d8e146440fb1d666385b493d0744f02a17001bf700639d562b5fa1bba5d325ac",
+   "noteSha256": "f61e6dc0278fbcf6a2708e3de5e68e77fa1e110a83c3f50af6090bb84e56a785",
    "topicIds": [
     "t6-1",
     "t6-2",
@@ -233,14 +206,10 @@
     "t6-5",
     "t6-5-1",
     "t6-5-2",
-    "t6-6",
-    "t6-6-1",
-    "t6-6-2",
-    "t6-6-3",
+    "t6-n1",
     "t6-7",
     "t6-7-1",
-    "t6-7-2",
-    "t6-8"
+    "t6-7-2"
    ]
   },
   {
@@ -250,21 +219,15 @@
    "file": "7-Synchronization Examples.md",
    "title": "Synchronization Examples",
    "titleZh": "同步实例",
-   "noteSha256": "410f7bfa6fbb4c0b030a3ce0d03db59e211ae3d16a52c56171d251f5fd649fa0",
+   "noteSha256": "91e27fc7e9445fa354a6a54fb02f674e121818a4d5cabc16c347482d893c7572",
    "topicIds": [
     "t7-1",
     "t7-1-1",
     "t7-1-2",
     "t7-1-3",
-    "t7-2",
-    "t7-3",
-    "t7-3-1",
-    "t7-3-2",
-    "t7-3-3",
-    "t7-4",
-    "t7-4-1",
-    "t7-4-2",
-    "t7-4-3"
+    "t7-n1",
+    "t7-n2",
+    "t7-3"
    ]
   },
   {
@@ -274,7 +237,7 @@
    "file": "8-Deadlocks.md",
    "title": "Deadlocks",
    "titleZh": "死锁",
-   "noteSha256": "8bebdee89c0a56178912c859d0ad0f6b78e562f2ea45d5874be76c1972c56ca6",
+   "noteSha256": "94530d6431c2232b3fe7981609d8c84e7686f6807abbc9e34ae2a9dc4616793e",
    "topicIds": [
     "t8-1",
     "t8-2",
@@ -307,7 +270,7 @@
    "file": "9-Main Memory.md",
    "title": "Main Memory",
    "titleZh": "主存",
-   "noteSha256": "11777d19305bf9bc791e7c1c38b82c5150790e01604894d7f1a8738cd7882810",
+   "noteSha256": "657caaca8138dd3c5bc8adbaad1f0d919f387a8d6df34eedb67cfcc69661e4ed",
    "topicIds": [
     "t9-1",
     "t9-1-1",
@@ -319,6 +282,7 @@
     "t9-2-1",
     "t9-2-2",
     "t9-2-3",
+    "t9-n1",
     "t9-3",
     "t9-3-1",
     "t9-3-2",
@@ -326,11 +290,11 @@
     "t9-3-4",
     "t9-4",
     "t9-4-1",
+    "t9-n2",
     "t9-4-2",
     "t9-4-3",
     "t9-5",
-    "t9-5-1",
-    "t9-5-2"
+    "t9-n3"
    ]
   },
   {
@@ -340,7 +304,7 @@
    "file": "10-Virtual Memory.md",
    "title": "Virtual Memory",
    "titleZh": "虚拟内存",
-   "noteSha256": "28c5b903ef3020e2e2470a36018cee4dd77ad76edb3687ab36b6d77b6c9eebb4",
+   "noteSha256": "ac9242ce4aa90da91155575dc0f05b848fb6690c434540eb465fdda6768fce14",
    "topicIds": [
     "t10-1",
     "t10-2",
@@ -354,9 +318,7 @@
     "t10-4-3",
     "t10-4-4",
     "t10-4-5",
-    "t10-4-6",
-    "t10-4-7",
-    "t10-4-8",
+    "t10-n1",
     "t10-5",
     "t10-5-1",
     "t10-5-2",
@@ -366,7 +328,6 @@
     "t10-6-1",
     "t10-6-2",
     "t10-6-3",
-    "t10-7",
     "t10-8",
     "t10-8-1",
     "t10-8-2",
@@ -386,13 +347,11 @@
    "file": "11-Mass-Storage Structure.md",
    "title": "Mass-Storage Structure",
    "titleZh": "大容量存储结构",
-   "noteSha256": "3bd8d9cdecefa576a7620f289d11b4c2994aa33caa56dfb98bb61482ede559e7",
+   "noteSha256": "f14cce2e21bc7e5a2895013c9d0fe8b22ae8091c461709aed024dcb8ef17c7a6",
    "topicIds": [
     "t11-1",
     "t11-1-1",
     "t11-1-2",
-    "t11-1-3",
-    "t11-1-4",
     "t11-1-5",
     "t11-2",
     "t11-2-1",
@@ -401,7 +360,6 @@
     "t11-2-4",
     "t11-2-5",
     "t11-3",
-    "t11-4",
     "t11-5",
     "t11-5-1",
     "t11-5-2",
@@ -410,16 +368,11 @@
     "t11-6-1",
     "t11-6-2",
     "t11-7",
-    "t11-7-1",
-    "t11-7-2",
-    "t11-7-3",
-    "t11-7-4",
     "t11-8",
     "t11-8-1",
     "t11-8-2",
     "t11-8-3",
-    "t11-8-4",
-    "t11-8-5"
+    "t11-n1"
    ]
   },
   {
@@ -429,7 +382,7 @@
    "file": "12-I／O Systems.md",
    "title": "I/O Systems",
    "titleZh": "I/O 系统",
-   "noteSha256": "8f6ec34ab66e8af85860d09bcf1acdd5843f1e3e0c1528b2a29fad624925cb07",
+   "noteSha256": "d57524a024a4faa774e51af085f0a705eacaaf2656380d77b04bc9a506d22f9b",
    "topicIds": [
     "t12-1",
     "t12-1-1",
@@ -442,16 +395,14 @@
     "t12-2-3",
     "t12-2-4",
     "t12-2-5",
+    "t12-n1",
     "t12-2-6",
     "t12-2-7",
     "t12-2-8",
     "t12-2-9",
     "t12-2-10",
     "t12-2-11",
-    "t12-2-12",
-    "t12-2-13",
     "t12-3",
-    "t12-4",
     "t12-5"
    ]
   },
@@ -462,7 +413,7 @@
    "file": "13-File-System Interface.md",
    "title": "File-System Interface",
    "titleZh": "文件系统接口",
-   "noteSha256": "a87b84b45baeb4ffbf6a002c3eb016079a7b4161b28f4034b5b3ce55ccc76f87",
+   "noteSha256": "abec59abbf315b0149799a49bf108d8c1a0e7eae3bf29f871c886c4f33c23d2d",
    "topicIds": [
     "t13-1",
     "t13-1-1",
@@ -483,7 +434,6 @@
     "t13-4",
     "t13-4-1",
     "t13-4-2",
-    "t13-4-3",
     "t13-5"
    ]
   },
@@ -494,7 +444,7 @@
    "file": "14-File-System Implementation.md",
    "title": "File-System Implementation",
    "titleZh": "文件系统实现",
-   "noteSha256": "f80cef83284e189aaf85d63334a537df6ba64caab1d7583fffde0ceb48ccd737",
+   "noteSha256": "7ff1012df00d4a201594f80c45c4af4a266f00bb99c093ed4006363a0ff1a110",
    "topicIds": [
     "t14-1",
     "t14-2",
@@ -515,8 +465,7 @@
     "t14-6-2",
     "t14-7",
     "t14-7-1",
-    "t14-7-2",
-    "t14-7-3"
+    "t14-7-2"
    ]
   },
   {
@@ -526,25 +475,13 @@
    "file": "15-File-System Internals.md",
    "title": "File-System Internals",
    "titleZh": "文件系统内部结构",
-   "noteSha256": "92bdb71b45fe5a6d9275fe51f8dba81a40e360aeadec491de412c20051951fef",
+   "noteSha256": "72d181a536c54cf4001ea5bb040952dd028575cb840f84db948e69c3cafa668f",
    "topicIds": [
     "t15-1",
     "t15-2",
     "t15-3",
     "t15-4",
-    "t15-5",
-    "t15-5-1",
-    "t15-5-2",
-    "t15-5-3",
-    "t15-6",
-    "t15-6-1",
-    "t15-6-2",
-    "t15-6-3",
-    "t15-7",
-    "t15-7-1",
-    "t15-7-2",
-    "t15-7-3",
-    "t15-7-4"
+    "t15-n1"
    ]
   }
  ]

@@ -31,7 +31,7 @@ const check = (name, value, detail = "") => {
       await page.waitForSelector("main h1");
     };
     await goto("");
-    check("首页展示全库760题与学习工作台", (await page.locator("main").innerText()).includes("760") && await page.locator(".chapter-card").count() >= 15);
+    check("首页展示全库755题与学习工作台", (await page.locator("main").innerText()).includes("755") && await page.locator(".chapter-card").count() >= 15);
     const metaCh1 = await page.evaluate(() => window.__osExercises.meta.chapters.find((c) => String(c.id) === "1"));
     await goto("#/ch/1");
     const listed = await page.locator('.chapter-lists a.qitem').evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href")));

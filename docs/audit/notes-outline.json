@@ -4,7 +4,7 @@
     {
       "chapter_key": "1",
       "file": "1-Introduction.md",
-      "sha256": "4f9e42ffe851ef9f8d44dde69c104868c494a435c9118f38a0aee4ee563bffd2",
+      "sha256": "eda42b34080bee821f3ca291f8048fffdfe03cedf1b6b95c437d6a265ed78ab6",
       "headings": [
         {
           "level": 1,
@@ -14,84 +14,100 @@
         {
           "level": 2,
           "text": "What Operating System Do",
-          "line": 20
+          "line": 19,
+          "topicId": "t1-1",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Computer-System Organization",
-          "line": 65
+          "line": 52,
+          "topicId": "t1-2",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Interrupts",
-          "line": 74
+          "line": 60,
+          "topicId": "t1-2-1",
+          "parentId": "t1-2"
         },
         {
           "level": 3,
           "text": "Storage Structure",
-          "line": 121
+          "line": 99,
+          "topicId": "t1-2-2",
+          "parentId": "t1-2"
         },
         {
           "level": 3,
           "text": "I/O Structure",
-          "line": 130
+          "line": 109,
+          "topicId": "t1-2-3",
+          "parentId": "t1-2"
         },
         {
           "level": 2,
           "text": "Computer-System Architecture",
-          "line": 153
+          "line": 130,
+          "topicId": "t1-3",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Single-Processor Systems",
-          "line": 167
+          "line": 142,
+          "topicId": "t1-3-1",
+          "parentId": "t1-3"
         },
         {
           "level": 3,
           "text": "Multiprocessor Systems",
-          "line": 172
+          "line": 146,
+          "topicId": "t1-3-2",
+          "parentId": "t1-3"
         },
         {
           "level": 2,
           "text": "Operating-System Operations",
-          "line": 193
+          "line": 168,
+          "topicId": "t1-4",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Multiprogramming and Multitasking",
-          "line": 198
+          "line": 172,
+          "topicId": "t1-4-1",
+          "parentId": "t1-4"
         },
         {
           "level": 3,
           "text": "Dual-Mode and Multimode Operation",
-          "line": 213
+          "line": 190,
+          "topicId": "t1-4-2",
+          "parentId": "t1-4"
         },
         {
           "level": 3,
           "text": "Timer",
-          "line": 243
+          "line": 223,
+          "topicId": "t1-4-3",
+          "parentId": "t1-4"
         },
         {
           "level": 2,
           "text": "Resource Management",
-          "line": 250
-        },
-        {
-          "level": 2,
-          "text": "Three Conceptual Pieces",
-          "line": 325
-        },
-        {
-          "level": 2,
-          "text": "Design Goals",
-          "line": 342
+          "line": 229,
+          "topicId": "t1-5",
+          "parentId": null
         }
       ]
     },
     {
       "chapter_key": "2",
       "file": "2-Operating-System Structures.md",
-      "sha256": "9e096e1c263b3677edaeeadc827ee52e01254a1b52cde84cf53513c16a1302e9",
+      "sha256": "db08125c88e14c0bddfe6da875c7a0a9a3e756a9746f905d4ce44b21695519c6",
       "headings": [
         {
           "level": 1,
@@ -101,149 +117,149 @@
         {
           "level": 2,
           "text": "Operating-System Services",
-          "line": 18
+          "line": 17,
+          "topicId": "t2-1",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "User and Operating-System Interface",
-          "line": 52
+          "line": 35,
+          "topicId": "t2-2",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Command Interpreters",
-          "line": 57
+          "line": 39,
+          "topicId": "t2-2-1",
+          "parentId": "t2-2"
         },
         {
           "level": 3,
-          "text": "Graphic User Interface",
-          "line": 67
-        },
-        {
-          "level": 3,
-          "text": "Touch-Screen Interface",
-          "line": 74
-        },
-        {
-          "level": 3,
-          "text": "Choice of Interface",
-          "line": 79
+          "text": "GUI, Touch-Screen and Choice of Interface",
+          "line": 68,
+          "topicId": "t2-n1",
+          "parentId": "t2-2"
         },
         {
           "level": 2,
           "text": "System Calls",
-          "line": 90
+          "line": 74,
+          "topicId": "t2-3",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Application Programming Interface",
-          "line": 95
+          "line": 82,
+          "topicId": "t2-3-1",
+          "parentId": "t2-3"
         },
         {
           "level": 3,
           "text": "Types of System Calls",
-          "line": 135
+          "line": 133,
+          "topicId": "t2-3-2",
+          "parentId": "t2-3"
         },
         {
           "level": 2,
-          "text": "System Services",
-          "line": 181
+          "text": "System Services/Programs",
+          "line": 146,
+          "topicId": "t2-n2",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Linkers and Loaders",
-          "line": 203
+          "line": 150,
+          "topicId": "t2-5",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Why Applications Are Operating-System Specific",
-          "line": 231
+          "line": 167,
+          "topicId": "t2-6",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Operating-System Design and Implementation",
-          "line": 255
-        },
-        {
-          "level": 3,
-          "text": "Design Goals",
-          "line": 257
+          "line": 177,
+          "topicId": "t2-7",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Mechanisms and Policies",
-          "line": 261
+          "line": 179,
+          "topicId": "t2-7-2",
+          "parentId": "t2-7"
         },
         {
           "level": 3,
           "text": "Implementation",
-          "line": 271
+          "line": 187,
+          "topicId": "t2-7-3",
+          "parentId": "t2-7"
         },
         {
           "level": 2,
           "text": "Operating-System Structure",
-          "line": 285
+          "line": 191,
+          "topicId": "t2-8",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Monolithic Structure",
-          "line": 290
+          "line": 203,
+          "topicId": "t2-8-1",
+          "parentId": "t2-8"
         },
         {
           "level": 3,
           "text": "Layered Approach",
-          "line": 307
+          "line": 215,
+          "topicId": "t2-8-2",
+          "parentId": "t2-8"
         },
         {
           "level": 3,
           "text": "Microkernels",
-          "line": 325
+          "line": 227,
+          "topicId": "t2-8-3",
+          "parentId": "t2-8"
         },
         {
           "level": 3,
           "text": "Modules",
-          "line": 341
+          "line": 246,
+          "topicId": "t2-8-4",
+          "parentId": "t2-8"
         },
         {
           "level": 3,
           "text": "Hybrid Systems",
-          "line": 353
+          "line": 256,
+          "topicId": "t2-8-5",
+          "parentId": "t2-8"
         },
         {
           "level": 2,
-          "text": "Building and Booting an Operating System",
-          "line": 361
-        },
-        {
-          "level": 3,
-          "text": "Operating-System Generation",
-          "line": 363
-        },
-        {
-          "level": 3,
           "text": "System Boot",
-          "line": 374
-        },
-        {
-          "level": 2,
-          "text": "Operating-System Debugging",
-          "line": 403
-        },
-        {
-          "level": 3,
-          "text": "Failure Analysis",
-          "line": 408
-        },
-        {
-          "level": 3,
-          "text": "Performance Monitoring and Tuning",
-          "line": 417
+          "line": 262,
+          "topicId": "t2-9-2",
+          "parentId": null
         }
       ]
     },
     {
       "chapter_key": "2.1",
       "file": "2.1-Rebuilding the Linux Kernel.md",
-      "sha256": "b61db34029acd1fd0c0e2e32715d00f9a6fcdbefdd4ef8382aae10c4c9f2a924",
+      "sha256": "1e49607c826c3444e0044d8428be0283415d879583843d5cf1a2cf7f10c46077",
       "headings": [
         {
           "level": 1,
@@ -253,129 +269,128 @@
         {
           "level": 2,
           "text": "Linux Kernel Overview",
-          "line": 31
-        },
-        {
-          "level": 3,
-          "text": "Why Study the Linux Kernel",
-          "line": 33
+          "line": 13,
+          "topicId": "t2.1-1",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "GNU/Linux Layered Structure",
-          "line": 43
+          "line": 15,
+          "topicId": "t2.1-1-2",
+          "parentId": "t2.1-1"
         },
         {
           "level": 3,
           "text": "Kernel Subsystems",
-          "line": 62
+          "line": 40,
+          "topicId": "t2.1-1-3",
+          "parentId": "t2.1-1"
         },
         {
           "level": 3,
           "text": "Monolithic but Modular",
-          "line": 79
+          "line": 57,
+          "topicId": "t2.1-1-4",
+          "parentId": "t2.1-1"
         },
         {
           "level": 2,
           "text": "Linux Kernel Source Tree",
-          "line": 93
+          "line": 69,
+          "topicId": "t2.1-2",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Directory Structure",
-          "line": 95
+          "line": 71,
+          "topicId": "t2.1-2-1",
+          "parentId": "t2.1-2"
         },
         {
           "level": 3,
           "text": "Characteristics of Kernel Development",
-          "line": 127
+          "line": 93,
+          "topicId": "t2.1-2-2",
+          "parentId": "t2.1-2"
         },
         {
           "level": 3,
           "text": "Kernel Image",
-          "line": 141
+          "line": 105,
+          "topicId": "t2.1-2-3",
+          "parentId": "t2.1-2"
         },
         {
           "level": 2,
           "text": "Compiling the Linux Kernel",
-          "line": 159
+          "line": 126,
+          "topicId": "t2.1-3",
+          "parentId": null
         },
         {
           "level": 3,
-          "text": "What Rebuilding Actually Does",
-          "line": 161
+          "text": "Build Pipeline Overview",
+          "line": 128,
+          "topicId": "t2.1-n1",
+          "parentId": "t2.1-3"
         },
         {
           "level": 3,
-          "text": "Preparing the Source Tree",
-          "line": 178
-        },
-        {
-          "level": 3,
-          "text": "Configuring the Kernel",
-          "line": 199
-        },
-        {
-          "level": 3,
-          "text": "Building and Installing",
-          "line": 223
-        },
-        {
-          "level": 3,
-          "text": "Build Flow Summary",
-          "line": 260
+          "text": "Configuration & Installation Mechanics",
+          "line": 153,
+          "topicId": "t2.1-n2",
+          "parentId": "t2.1-3"
         },
         {
           "level": 2,
           "text": "Linux Boot Process",
-          "line": 283
+          "line": 169,
+          "topicId": "t2.1-4",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Overall Process",
-          "line": 285
+          "line": 182,
+          "topicId": "t2.1-4-1",
+          "parentId": "t2.1-4"
         },
         {
           "level": 3,
-          "text": "BIOS, POST and Boot Sequence",
-          "line": 306
+          "text": "Stage 1: BIOS, POST & Boot Sequence",
+          "line": 198,
+          "topicId": "t2.1-n3",
+          "parentId": "t2.1-4"
         },
         {
           "level": 3,
-          "text": "MBR, Partitions and Boot Loader",
-          "line": 319
+          "text": "Stage 2: MBR, Partition Table & Boot Loader",
+          "line": 206,
+          "topicId": "t2.1-n4",
+          "parentId": "t2.1-4"
         },
         {
           "level": 3,
-          "text": "Kernel Boot Stage",
-          "line": 344
+          "text": "Stage 3: Kernel Boot Stage (IA-32 Example)",
+          "line": 235,
+          "topicId": "t2.1-n5",
+          "parentId": "t2.1-4"
         },
         {
           "level": 3,
-          "text": "PID 1 and the Init Stage",
-          "line": 387
-        },
-        {
-          "level": 3,
-          "text": "`/etc/inittab`",
-          "line": 401
-        },
-        {
-          "level": 3,
-          "text": "Run Levels",
-          "line": 436
-        },
-        {
-          "level": 2,
-          "text": "Review: Follow the Transfer of Control",
-          "line": 455
+          "text": "Stage 4: PID 1 & the Init Stage",
+          "line": 272,
+          "topicId": "t2.1-n6",
+          "parentId": "t2.1-4"
         }
       ]
     },
     {
       "chapter_key": "3",
       "file": "3-Processes.md",
-      "sha256": "59a7fbec749b2d27b45004f95b229847503b75afa3e43162aa2bc472a7c808be",
+      "sha256": "043f2093ff9573ebe0432f6a3cce6c70ffc108acf7708a0e4cc1c6ecfb260da6",
       "headings": [
         {
           "level": 1,
@@ -385,114 +400,128 @@
         {
           "level": 2,
           "text": "Concept",
-          "line": 15
+          "line": 16,
+          "topicId": "t3-1",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Process State",
-          "line": 67
+          "line": 52,
+          "topicId": "t3-1-1",
+          "parentId": "t3-1"
         },
         {
           "level": 3,
           "text": "Process Control Block",
-          "line": 82
+          "line": 81,
+          "topicId": "t3-1-2",
+          "parentId": "t3-1"
         },
         {
           "level": 3,
           "text": "Threads",
-          "line": 132
+          "line": 128,
+          "topicId": "t3-1-3",
+          "parentId": "t3-1"
         },
         {
           "level": 2,
           "text": "Process Scheduling",
-          "line": 139
+          "line": 132,
+          "topicId": "t3-2",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Scheduling Queues",
-          "line": 149
+          "line": 140,
+          "topicId": "t3-2-1",
+          "parentId": "t3-2"
         },
         {
           "level": 3,
           "text": "CPU Scheduling",
-          "line": 170
+          "line": 159,
+          "topicId": "t3-2-2",
+          "parentId": "t3-2"
         },
         {
           "level": 3,
           "text": "Context Switch",
-          "line": 186
+          "line": 175,
+          "topicId": "t3-2-3",
+          "parentId": "t3-2"
         },
         {
           "level": 2,
           "text": "Operations on Processes",
-          "line": 199
+          "line": 190,
+          "topicId": "t3-3",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Process Creation",
-          "line": 204
+          "line": 194,
+          "topicId": "t3-3-1",
+          "parentId": "t3-3"
         },
         {
           "level": 3,
           "text": "Process Termination",
-          "line": 358
-        },
-        {
-          "level": 2,
-          "text": "Mechanism: Limited Direct Execution",
-          "line": 376
-        },
-        {
-          "level": 3,
-          "text": "Restricted Operations",
-          "line": 394
-        },
-        {
-          "level": 3,
-          "text": "Switching Between Processes",
-          "line": 418
-        },
-        {
-          "level": 3,
-          "text": "Worried About Concurrency",
-          "line": 449
+          "line": 291,
+          "topicId": "t3-3-2",
+          "parentId": "t3-3"
         },
         {
           "level": 2,
           "text": "Interprocess Communication",
-          "line": 457
+          "line": 307,
+          "topicId": "t3-5",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Shared Memory",
-          "line": 486
+          "line": 328,
+          "topicId": "t3-5-1",
+          "parentId": "t3-5"
         },
         {
           "level": 3,
           "text": "Message Passing",
-          "line": 552
+          "line": 377,
+          "topicId": "t3-5-2",
+          "parentId": "t3-5"
         },
         {
           "level": 2,
           "text": "Communication in Client-Server Systems",
-          "line": 692
+          "line": 448,
+          "topicId": "t3-6",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Sockets",
-          "line": 697
+          "line": 452,
+          "topicId": "t3-6-1",
+          "parentId": "t3-6"
         },
         {
           "level": 3,
           "text": "Remote Procedure Calls",
-          "line": 784
+          "line": 460,
+          "topicId": "t3-6-2",
+          "parentId": "t3-6"
         }
       ]
     },
     {
       "chapter_key": "4",
       "file": "4-Threads and Concurrency.md",
-      "sha256": "4591185ead4217340b103c8123a1f86926e09cb5e910a9030dfc037766af9420",
+      "sha256": "5d78cad673067f241fc3b525ce2e773b3bb912b6aee9b757f01962f68fb33dd3",
       "headings": [
         {
           "level": 1,
@@ -502,114 +531,156 @@
         {
           "level": 2,
           "text": "Overview",
-          "line": 14
+          "line": 15,
+          "topicId": "t4-1",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Motivation",
-          "line": 38
+          "line": 42,
+          "topicId": "t4-1-1",
+          "parentId": "t4-1"
         },
         {
           "level": 3,
           "text": "Benefits",
-          "line": 64
+          "line": 64,
+          "topicId": "t4-1-2",
+          "parentId": "t4-1"
         },
         {
           "level": 2,
           "text": "Multicore Programming",
-          "line": 80
+          "line": 73,
+          "topicId": "t4-2",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Programming Challenges",
-          "line": 100
+          "line": 92,
+          "topicId": "t4-2-1",
+          "parentId": "t4-2"
         },
         {
           "level": 3,
           "text": "Types of Parallelism",
-          "line": 117
+          "line": 102,
+          "topicId": "t4-2-2",
+          "parentId": "t4-2"
         },
         {
           "level": 2,
           "text": "Multithreading Model",
-          "line": 142
+          "line": 118,
+          "topicId": "t4-3",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Many-to-One Model",
-          "line": 154
+          "line": 124,
+          "topicId": "t4-3-1",
+          "parentId": "t4-3"
         },
         {
           "level": 3,
           "text": "One-to-One Model",
-          "line": 165
+          "line": 134,
+          "topicId": "t4-3-2",
+          "parentId": "t4-3"
         },
         {
           "level": 3,
           "text": "Many-to-Many Model",
-          "line": 177
+          "line": 142,
+          "topicId": "t4-3-3",
+          "parentId": "t4-3"
         },
         {
           "level": 2,
           "text": "Thread Libraries",
-          "line": 192
+          "line": 167,
+          "topicId": "t4-4",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Pthreads",
-          "line": 222
+          "line": 184,
+          "topicId": "t4-4-1",
+          "parentId": "t4-4"
         },
         {
           "level": 2,
           "text": "Implicit Threading",
-          "line": 300
+          "line": 188,
+          "topicId": "t4-5",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Thread Pools",
-          "line": 309
+          "line": 192,
+          "topicId": "t4-5-1",
+          "parentId": "t4-5"
         },
         {
           "level": 3,
           "text": "Fork Join",
-          "line": 333
+          "line": 210,
+          "topicId": "t4-5-2",
+          "parentId": "t4-5"
         },
         {
           "level": 2,
           "text": "Threading Issues",
-          "line": 345
+          "line": 218,
+          "topicId": "t4-6",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "The fork() and exec() System Calls",
-          "line": 351
+          "line": 226,
+          "topicId": "t4-6-1",
+          "parentId": "t4-6"
         },
         {
           "level": 3,
           "text": "Signal Handling",
-          "line": 362
+          "line": 235,
+          "topicId": "t4-6-2",
+          "parentId": "t4-6"
         },
         {
           "level": 3,
           "text": "Thread Cancellation",
-          "line": 404
+          "line": 241,
+          "topicId": "t4-6-3",
+          "parentId": "t4-6"
         },
         {
           "level": 3,
           "text": "Thread-Local Storage",
-          "line": 474
+          "line": 247,
+          "topicId": "t4-6-4",
+          "parentId": "t4-6"
         },
         {
           "level": 3,
           "text": "Scheduler Activation",
-          "line": 491
+          "line": 251,
+          "topicId": "t4-6-5",
+          "parentId": "t4-6"
         }
       ]
     },
     {
       "chapter_key": "5",
       "file": "5-CPU Scheduling.md",
-      "sha256": "6e45fcde5f9bd96e9cad0e515889b7f5bdd007c29a834e2b9d23c1bc15eafa39",
+      "sha256": "6bf30496c1ce5c90a69154827469a05e719662ec38d436c847e96d02409a8d55",
       "headings": [
         {
           "level": 1,
@@ -619,194 +690,226 @@
         {
           "level": 2,
           "text": "Basic Concepts",
-          "line": 24
+          "line": 15,
+          "topicId": "t5-1",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "CPU-I/O Burst Cycle",
-          "line": 29
+          "line": 19,
+          "topicId": "t5-1-1",
+          "parentId": "t5-1"
         },
         {
           "level": 3,
           "text": "CPU Scheduler",
-          "line": 50
+          "line": 34,
+          "topicId": "t5-1-2",
+          "parentId": "t5-1"
         },
         {
           "level": 3,
           "text": "Preemptive and Nonpreemptive Scheduling",
-          "line": 56
+          "line": 40,
+          "topicId": "t5-1-3",
+          "parentId": "t5-1"
         },
         {
           "level": 3,
           "text": "Dispatcher",
-          "line": 92
+          "line": 66,
+          "topicId": "t5-1-4",
+          "parentId": "t5-1"
         },
         {
           "level": 2,
           "text": "Scheduling Criteria",
-          "line": 140
+          "line": 99,
+          "topicId": "t5-2",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Scheduling Algorithms",
-          "line": 195
+          "line": 134,
+          "topicId": "t5-3",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "First-Come, First-Served Scheduling",
-          "line": 203
+          "line": 142,
+          "topicId": "t5-3-1",
+          "parentId": "t5-3"
         },
         {
           "level": 3,
           "text": "Shortest-Job-First Scheduling",
-          "line": 241
+          "line": 168,
+          "topicId": "t5-3-2",
+          "parentId": "t5-3"
         },
         {
           "level": 3,
           "text": "Round-Robin Scheduling",
-          "line": 306
+          "line": 223,
+          "topicId": "t5-3-3",
+          "parentId": "t5-3"
         },
         {
           "level": 3,
           "text": "Priority Scheduling",
-          "line": 357
+          "line": 259,
+          "topicId": "t5-3-4",
+          "parentId": "t5-3"
         },
         {
           "level": 3,
           "text": "Multilevel Queue Scheduling",
-          "line": 406
+          "line": 281,
+          "topicId": "t5-3-5",
+          "parentId": "t5-3"
         },
         {
           "level": 3,
           "text": "Multilevel Feedback Queue Scheduling",
-          "line": 429
+          "line": 295,
+          "topicId": "t5-3-6",
+          "parentId": "t5-3"
+        },
+        {
+          "level": 3,
+          "text": "六大经典单核调度算法对比",
+          "line": 312,
+          "topicId": "t5-n1",
+          "parentId": "t5-3"
         },
         {
           "level": 2,
           "text": "Thread Scheduling",
-          "line": 464
+          "line": 323,
+          "topicId": "t5-4",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Contention Scope",
-          "line": 469
+          "line": 325,
+          "topicId": "t5-4-1",
+          "parentId": "t5-4"
         },
         {
           "level": 3,
           "text": "Pthread Scheduling",
-          "line": 479
+          "line": 334,
+          "topicId": "t5-4-2",
+          "parentId": "t5-4"
         },
         {
           "level": 2,
           "text": "Multi-Processor Scheduling",
-          "line": 550
+          "line": 338,
+          "topicId": "t5-5",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Approaches to Multiple-Processor Scheduling",
-          "line": 564
+          "line": 350,
+          "topicId": "t5-5-1",
+          "parentId": "t5-5"
         },
         {
           "level": 3,
           "text": "Multicore Processors",
-          "line": 581
+          "line": 362,
+          "topicId": "t5-5-2",
+          "parentId": "t5-5"
         },
         {
           "level": 3,
           "text": "Load Balancing",
-          "line": 620
-        },
-        {
-          "level": 3,
-          "text": "Single-Queue Scheduling",
-          "line": 644
-        },
-        {
-          "level": 3,
-          "text": "Multi-Queue Scheduling",
-          "line": 669
+          "line": 386,
+          "topicId": "t5-5-3",
+          "parentId": "t5-5"
         },
         {
           "level": 3,
           "text": "Processor Affinity",
-          "line": 727
+          "line": 394,
+          "topicId": "t5-5-6",
+          "parentId": "t5-5"
         },
         {
           "level": 3,
           "text": "Heterogeneous Multiprocessing",
-          "line": 758
+          "line": 409,
+          "topicId": "t5-5-7",
+          "parentId": "t5-5"
         },
         {
           "level": 2,
           "text": "Real-time CPU Scheduling",
-          "line": 773
+          "line": 418,
+          "topicId": "t5-6",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Minimizing Latency",
-          "line": 783
+          "line": 425,
+          "topicId": "t5-6-1",
+          "parentId": "t5-6"
         },
         {
           "level": 3,
           "text": "Priority-Based Scheduling",
-          "line": 812
+          "line": 439,
+          "topicId": "t5-6-2",
+          "parentId": "t5-6"
         },
         {
           "level": 3,
           "text": "Rate-Monotonic Scheduling",
-          "line": 832
+          "line": 447,
+          "topicId": "t5-6-3",
+          "parentId": "t5-6"
         },
         {
           "level": 3,
           "text": "Earliest-Deadline-First Scheduling",
-          "line": 872
-        },
-        {
-          "level": 3,
-          "text": "Proportional Share Scheduling",
-          "line": 891
+          "line": 477,
+          "topicId": "t5-6-4",
+          "parentId": "t5-6"
         },
         {
           "level": 3,
           "text": "POSIX Real-Time Scheduling",
-          "line": 1003
+          "line": 493,
+          "topicId": "t5-6-6",
+          "parentId": "t5-6"
         },
         {
           "level": 2,
           "text": "OS Examples: Linux Scheduling",
-          "line": 1067
+          "line": 497,
+          "topicId": "t5-7",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Algorithm Evaluation",
-          "line": 1158
-        },
-        {
-          "level": 3,
-          "text": "Deterministic Modeling",
-          "line": 1163
-        },
-        {
-          "level": 3,
-          "text": "Queueing Models",
-          "line": 1192
-        },
-        {
-          "level": 3,
-          "text": "Simulations",
-          "line": 1218
-        },
-        {
-          "level": 3,
-          "text": "Implementation",
-          "line": 1241
+          "line": 522,
+          "topicId": "t5-8",
+          "parentId": null
         }
       ]
     },
     {
       "chapter_key": "6",
       "file": "6-Synchronization Tools.md",
-      "sha256": "d8e146440fb1d666385b493d0744f02a17001bf700639d562b5fa1bba5d325ac",
+      "sha256": "f61e6dc0278fbcf6a2708e3de5e68e77fa1e110a83c3f50af6090bb84e56a785",
       "headings": [
         {
           "level": 1,
@@ -816,99 +919,107 @@
         {
           "level": 2,
           "text": "Critical-Section Problem",
-          "line": 74
+          "line": 61,
+          "topicId": "t6-1",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Peterson's Solution",
-          "line": 119
+          "line": 101,
+          "topicId": "t6-2",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Hardware Support for Synchronization",
-          "line": 218
+          "line": 160,
+          "topicId": "t6-3",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Memory Barriers",
-          "line": 223
+          "line": 164,
+          "topicId": "t6-3-1",
+          "parentId": "t6-3"
         },
         {
           "level": 3,
           "text": "Hardware Instructions",
-          "line": 260
+          "line": 185,
+          "topicId": "t6-3-2",
+          "parentId": "t6-3"
         },
         {
           "level": 3,
           "text": "Atomic Variables",
-          "line": 376
+          "line": 282,
+          "topicId": "t6-3-3",
+          "parentId": "t6-3"
         },
         {
           "level": 2,
           "text": "Mutex Locks",
-          "line": 400
+          "line": 301,
+          "topicId": "t6-4",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Semaphores",
-          "line": 442
+          "line": 337,
+          "topicId": "t6-5",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Usage",
-          "line": 461
+          "line": 355,
+          "topicId": "t6-5-1",
+          "parentId": "t6-5"
         },
         {
           "level": 3,
           "text": "Implementation",
-          "line": 542
-        },
-        {
-          "level": 2,
-          "text": "Monitors",
-          "line": 591
+          "line": 417,
+          "topicId": "t6-5-2",
+          "parentId": "t6-5"
         },
         {
           "level": 3,
-          "text": "Usage",
-          "line": 626
-        },
-        {
-          "level": 3,
-          "text": "Implementating a Monitor Using Semaphores",
-          "line": 665
-        },
-        {
-          "level": 3,
-          "text": "Resuming Processes with a Monitor",
-          "line": 702
+          "text": "同步工具横向对比",
+          "line": 467,
+          "topicId": "t6-n1",
+          "parentId": "t6-5"
         },
         {
           "level": 2,
           "text": "Liveness",
-          "line": 727
+          "line": 478,
+          "topicId": "t6-7",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Deadlock",
-          "line": 732
+          "line": 482,
+          "topicId": "t6-7-1",
+          "parentId": "t6-7"
         },
         {
           "level": 3,
           "text": "Priority Inversion",
-          "line": 747
-        },
-        {
-          "level": 2,
-          "text": "Evaluation",
-          "line": 768
+          "line": 496,
+          "topicId": "t6-7-2",
+          "parentId": "t6-7"
         }
       ]
     },
     {
       "chapter_key": "7",
       "file": "7-Synchronization Examples.md",
-      "sha256": "410f7bfa6fbb4c0b030a3ce0d03db59e211ae3d16a52c56171d251f5fd649fa0",
+      "sha256": "91e27fc7e9445fa354a6a54fb02f674e121818a4d5cabc16c347482d893c7572",
       "headings": [
         {
           "level": 1,
@@ -918,74 +1029,58 @@
         {
           "level": 2,
           "text": "Classic Problems on Synchronization",
-          "line": 11
+          "line": 13,
+          "topicId": "t7-1",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "The Bounded-Buffer Problem",
-          "line": 16
+          "line": 17,
+          "topicId": "t7-1-1",
+          "parentId": "t7-1"
         },
         {
           "level": 3,
           "text": "The Readers-Writers Problem",
-          "line": 70
+          "line": 68,
+          "topicId": "t7-1-2",
+          "parentId": "t7-1"
         },
         {
           "level": 3,
           "text": "The Dining-Philosophers Problem",
-          "line": 136
+          "line": 120,
+          "topicId": "t7-1-3",
+          "parentId": "t7-1"
+        },
+        {
+          "level": 3,
+          "text": "经典同步模式速查与真题答题套路",
+          "line": 155,
+          "topicId": "t7-n1",
+          "parentId": "t7-1"
         },
         {
           "level": 2,
-          "text": "Sychronization within the Kernel",
-          "line": 236
+          "text": "Synchronization within the Kernel",
+          "line": 171,
+          "topicId": "t7-n2",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "POSIX Synchronization",
-          "line": 265
-        },
-        {
-          "level": 3,
-          "text": "Mutex Locks",
-          "line": 270
-        },
-        {
-          "level": 3,
-          "text": "Semaphores",
-          "line": 291
-        },
-        {
-          "level": 3,
-          "text": "Condition Variables",
-          "line": 338
-        },
-        {
-          "level": 2,
-          "text": "Alternative Approaches",
-          "line": 362
-        },
-        {
-          "level": 3,
-          "text": "Transactional Memory",
-          "line": 364
-        },
-        {
-          "level": 3,
-          "text": "OpenMP",
-          "line": 394
-        },
-        {
-          "level": 3,
-          "text": "Functional Programming Languages",
-          "line": 415
+          "line": 197,
+          "topicId": "t7-3",
+          "parentId": null
         }
       ]
     },
     {
       "chapter_key": "8",
       "file": "8-Deadlocks.md",
-      "sha256": "8bebdee89c0a56178912c859d0ad0f6b78e562f2ea45d5874be76c1972c56ca6",
+      "sha256": "94530d6431c2232b3fe7981609d8c84e7686f6807abbc9e34ae2a9dc4616793e",
       "headings": [
         {
           "level": 1,
@@ -995,119 +1090,163 @@
         {
           "level": 2,
           "text": "System Model",
-          "line": 15
+          "line": 17,
+          "topicId": "t8-1",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Deadlock in Multithreaded Applications",
-          "line": 29
+          "line": 29,
+          "topicId": "t8-2",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Deadlock Characterization",
-          "line": 121
+          "line": 35,
+          "topicId": "t8-3",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Necessary Conditions",
-          "line": 123
+          "line": 37,
+          "topicId": "t8-3-1",
+          "parentId": "t8-3"
         },
         {
           "level": 3,
           "text": "Resource-Allocation Graph",
-          "line": 135
+          "line": 50,
+          "topicId": "t8-3-2",
+          "parentId": "t8-3"
         },
         {
           "level": 2,
           "text": "Methods for Handling Deadlocks",
-          "line": 164
+          "line": 83,
+          "topicId": "t8-4",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Deadlock Prevention",
-          "line": 176
+          "line": 94,
+          "topicId": "t8-5",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Mutual Exclusion",
-          "line": 181
+          "line": 98,
+          "topicId": "t8-5-1",
+          "parentId": "t8-5"
         },
         {
           "level": 3,
           "text": "Hold and Wait",
-          "line": 187
+          "line": 102,
+          "topicId": "t8-5-2",
+          "parentId": "t8-5"
         },
         {
           "level": 3,
           "text": "No Preemption",
-          "line": 197
+          "line": 111,
+          "topicId": "t8-5-3",
+          "parentId": "t8-5"
         },
         {
           "level": 3,
           "text": "Circular Wait",
-          "line": 204
+          "line": 117,
+          "topicId": "t8-5-4",
+          "parentId": "t8-5"
         },
         {
           "level": 2,
           "text": "Deadlock Avoidance",
-          "line": 222
+          "line": 136,
+          "topicId": "t8-6",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Safe State",
-          "line": 227
+          "line": 142,
+          "topicId": "t8-6-1",
+          "parentId": "t8-6"
         },
         {
           "level": 3,
           "text": "Resource-Allocation-Graph Algorithm",
-          "line": 241
+          "line": 159,
+          "topicId": "t8-6-2",
+          "parentId": "t8-6"
         },
         {
           "level": 3,
           "text": "Banker's Algorithm",
-          "line": 262
+          "line": 178,
+          "topicId": "t8-6-3",
+          "parentId": "t8-6"
         },
         {
           "level": 2,
           "text": "Deadlock Detection",
-          "line": 356
+          "line": 296,
+          "topicId": "t8-7",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Single Instance of Each Resource Type",
-          "line": 361
+          "line": 300,
+          "topicId": "t8-7-1",
+          "parentId": "t8-7"
         },
         {
           "level": 3,
           "text": "Several Instances of a Resource Type",
-          "line": 372
+          "line": 308,
+          "topicId": "t8-7-2",
+          "parentId": "t8-7"
         },
         {
           "level": 3,
           "text": "Detection-Algorithm Usage",
-          "line": 430
+          "line": 374,
+          "topicId": "t8-7-3",
+          "parentId": "t8-7"
         },
         {
           "level": 2,
           "text": "Recovery from Deadlock",
-          "line": 440
+          "line": 378,
+          "topicId": "t8-8",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Process and Thread Termination",
-          "line": 445
+          "line": 382,
+          "topicId": "t8-8-1",
+          "parentId": "t8-8"
         },
         {
           "level": 3,
           "text": "Resource Preemption",
-          "line": 461
+          "line": 387,
+          "topicId": "t8-8-2",
+          "parentId": "t8-8"
         }
       ]
     },
     {
       "chapter_key": "9",
       "file": "9-Main Memory.md",
-      "sha256": "11777d19305bf9bc791e7c1c38b82c5150790e01604894d7f1a8738cd7882810",
+      "sha256": "657caaca8138dd3c5bc8adbaad1f0d919f387a8d6df34eedb67cfcc69661e4ed",
       "headings": [
         {
           "level": 1,
@@ -1117,119 +1256,170 @@
         {
           "level": 2,
           "text": "Background",
-          "line": 29
+          "line": 17,
+          "topicId": "t9-1",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Basic Hardware",
-          "line": 36
+          "line": 21,
+          "topicId": "t9-1-1",
+          "parentId": "t9-1"
         },
         {
           "level": 3,
           "text": "Address Binding",
-          "line": 51
+          "line": 38,
+          "topicId": "t9-1-2",
+          "parentId": "t9-1"
         },
         {
           "level": 3,
           "text": "Logical v.s. Physical Address Space",
-          "line": 65
+          "line": 52,
+          "topicId": "t9-1-3",
+          "parentId": "t9-1"
         },
         {
           "level": 3,
           "text": "Dynamic Loading",
-          "line": 82
+          "line": 71,
+          "topicId": "t9-1-4",
+          "parentId": "t9-1"
         },
         {
           "level": 3,
           "text": "Dynamic Linking and Shared Libraries",
-          "line": 89
+          "line": 75,
+          "topicId": "t9-1-5",
+          "parentId": "t9-1"
         },
         {
           "level": 2,
           "text": "Contiguous Memory Allocation",
-          "line": 111
+          "line": 79,
+          "topicId": "t9-2",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Memory Protection",
-          "line": 118
+          "line": 83,
+          "topicId": "t9-2-1",
+          "parentId": "t9-2"
         },
         {
           "level": 3,
           "text": "Memory Allocation",
-          "line": 129
+          "line": 91,
+          "topicId": "t9-2-2",
+          "parentId": "t9-2"
         },
         {
           "level": 3,
           "text": "Fragmentation",
-          "line": 184
+          "line": 131,
+          "topicId": "t9-2-3",
+          "parentId": "t9-2"
+        },
+        {
+          "level": 3,
+          "text": "Segmentation",
+          "line": 142,
+          "topicId": "t9-n1",
+          "parentId": "t9-2"
         },
         {
           "level": 2,
           "text": "Paging",
-          "line": 218
+          "line": 157,
+          "topicId": "t9-3",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Basic Method",
-          "line": 220
+          "line": 161,
+          "topicId": "t9-3-1",
+          "parentId": "t9-3"
         },
         {
           "level": 3,
           "text": "Hardware Support",
-          "line": 270
+          "line": 201,
+          "topicId": "t9-3-2",
+          "parentId": "t9-3"
         },
         {
           "level": 3,
           "text": "Protection",
-          "line": 305
+          "line": 243,
+          "topicId": "t9-3-3",
+          "parentId": "t9-3"
         },
         {
           "level": 3,
           "text": "Shared Pages",
-          "line": 323
+          "line": 258,
+          "topicId": "t9-3-4",
+          "parentId": "t9-3"
         },
         {
           "level": 2,
           "text": "Structure of Page Table",
-          "line": 338
+          "line": 266,
+          "topicId": "t9-4",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Hierarchical Paging",
-          "line": 343
+          "line": 270,
+          "topicId": "t9-4-1",
+          "parentId": "t9-4"
+        },
+        {
+          "level": 3,
+          "text": "RISC-V Sv39 Three-Level Page Table",
+          "line": 296,
+          "topicId": "t9-n2",
+          "parentId": "t9-4"
         },
         {
           "level": 3,
           "text": "Hashed Page Tables",
-          "line": 389
+          "line": 380,
+          "topicId": "t9-4-2",
+          "parentId": "t9-4"
         },
         {
           "level": 3,
           "text": "Inverted Page Tables",
-          "line": 409
+          "line": 394,
+          "topicId": "t9-4-3",
+          "parentId": "t9-4"
         },
         {
           "level": 2,
           "text": "Swapping",
-          "line": 425
+          "line": 423,
+          "topicId": "t9-5",
+          "parentId": null
         },
         {
           "level": 3,
-          "text": "Standard Swapping",
-          "line": 434
-        },
-        {
-          "level": 3,
-          "text": "Swapping with Paging",
-          "line": 445
+          "text": "Standard Swapping vs Swapping with Paging",
+          "line": 429,
+          "topicId": "t9-n3",
+          "parentId": "t9-5"
         }
       ]
     },
     {
       "chapter_key": "10",
       "file": "10-Virtual Memory.md",
-      "sha256": "28c5b903ef3020e2e2470a36018cee4dd77ad76edb3687ab36b6d77b6c9eebb4",
+      "sha256": "ac9242ce4aa90da91155575dc0f05b848fb6690c434540eb465fdda6768fce14",
       "headings": [
         {
           "level": 1,
@@ -1239,184 +1429,233 @@
         {
           "level": 2,
           "text": "Background",
-          "line": 32
+          "line": 18,
+          "topicId": "t10-1",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Demand Paging",
-          "line": 68
+          "line": 49,
+          "topicId": "t10-2",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Basic Concepts",
-          "line": 73
+          "line": 53,
+          "topicId": "t10-2-1",
+          "parentId": "t10-2"
         },
         {
           "level": 3,
           "text": "Free-Frame List",
-          "line": 120
+          "line": 90,
+          "topicId": "t10-2-2",
+          "parentId": "t10-2"
         },
         {
           "level": 3,
           "text": "Performance",
-          "line": 127
+          "line": 98,
+          "topicId": "t10-2-3",
+          "parentId": "t10-2"
         },
         {
           "level": 2,
           "text": "Copy-on-Write",
-          "line": 155
+          "line": 118,
+          "topicId": "t10-3",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Page Replacement",
-          "line": 177
+          "line": 143,
+          "topicId": "t10-4",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Basic",
-          "line": 182
+          "line": 147,
+          "topicId": "t10-4-1",
+          "parentId": "t10-4"
         },
         {
           "level": 3,
           "text": "FIFO",
-          "line": 240
+          "line": 191,
+          "topicId": "t10-4-2",
+          "parentId": "t10-4"
         },
         {
           "level": 3,
           "text": "Optimal",
-          "line": 279
+          "line": 213,
+          "topicId": "t10-4-3",
+          "parentId": "t10-4"
         },
         {
           "level": 3,
           "text": "LRU",
-          "line": 298
+          "line": 227,
+          "topicId": "t10-4-4",
+          "parentId": "t10-4"
         },
         {
           "level": 3,
           "text": "LRU-Approximation",
-          "line": 367
+          "line": 267,
+          "topicId": "t10-4-5",
+          "parentId": "t10-4"
         },
         {
           "level": 3,
-          "text": "Counting-Based",
-          "line": 422
-        },
-        {
-          "level": 3,
-          "text": "Page-Buffering",
-          "line": 436
-        },
-        {
-          "level": 3,
-          "text": "Applications",
-          "line": 452
+          "text": "Comparison of Page-Replacement Algorithms",
+          "line": 303,
+          "topicId": "t10-n1",
+          "parentId": "t10-4"
         },
         {
           "level": 2,
           "text": "Allocations of Frames",
-          "line": 468
+          "line": 318,
+          "topicId": "t10-5",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Minimum Number of Frames",
-          "line": 473
+          "line": 322,
+          "topicId": "t10-5-1",
+          "parentId": "t10-5"
         },
         {
           "level": 3,
           "text": "Allocation Algorithms",
-          "line": 482
+          "line": 328,
+          "topicId": "t10-5-2",
+          "parentId": "t10-5"
         },
         {
           "level": 3,
           "text": "Global v.s. Local Allocation",
-          "line": 496
+          "line": 342,
+          "topicId": "t10-5-3",
+          "parentId": "t10-5"
         },
         {
           "level": 3,
           "text": "Non-Uniform Memory Access",
-          "line": 519
+          "line": 361,
+          "topicId": "t10-5-4",
+          "parentId": "t10-5"
         },
         {
           "level": 2,
           "text": "Thrashing",
-          "line": 536
+          "line": 371,
+          "topicId": "t10-6",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Cause of Thrashing",
-          "line": 541
+          "line": 375,
+          "topicId": "t10-6-1",
+          "parentId": "t10-6"
         },
         {
           "level": 3,
           "text": "Working-Set Model",
-          "line": 567
+          "line": 394,
+          "topicId": "t10-6-2",
+          "parentId": "t10-6"
         },
         {
           "level": 3,
           "text": "Page-Fault Frequency",
-          "line": 600
-        },
-        {
-          "level": 2,
-          "text": "Memory Compression",
-          "line": 617
+          "line": 413,
+          "topicId": "t10-6-3",
+          "parentId": "t10-6"
         },
         {
           "level": 2,
           "text": "Allocating Kernel Memory",
-          "line": 651
+          "line": 423,
+          "topicId": "t10-8",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Buddy System",
-          "line": 661
+          "line": 431,
+          "topicId": "t10-8-1",
+          "parentId": "t10-8"
         },
         {
           "level": 3,
           "text": "Slab Allocation",
-          "line": 679
+          "line": 448,
+          "topicId": "t10-8-2",
+          "parentId": "t10-8"
         },
         {
           "level": 2,
           "text": "Other Considerations",
-          "line": 717
+          "line": 475,
+          "topicId": "t10-9",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Prepaging",
-          "line": 722
+          "line": 479,
+          "topicId": "t10-9-1",
+          "parentId": "t10-9"
         },
         {
           "level": 3,
           "text": "Page Size",
-          "line": 730
+          "line": 485,
+          "topicId": "t10-9-2",
+          "parentId": "t10-9"
         },
         {
           "level": 3,
           "text": "TLB Reach",
-          "line": 740
+          "line": 499,
+          "topicId": "t10-9-3",
+          "parentId": "t10-9"
         },
         {
           "level": 3,
           "text": "Inverted Page Tables",
-          "line": 750
+          "line": 509,
+          "topicId": "t10-9-4",
+          "parentId": "t10-9"
         },
         {
           "level": 3,
           "text": "Program Structure",
-          "line": 753
+          "line": 513,
+          "topicId": "t10-9-5",
+          "parentId": "t10-9"
         },
         {
           "level": 3,
           "text": "I/O Interlock and Page Locking",
-          "line": 779
+          "line": 535,
+          "topicId": "t10-9-6",
+          "parentId": "t10-9"
         }
       ]
     },
     {
       "chapter_key": "11",
       "file": "11-Mass-Storage Structure.md",
-      "sha256": "3bd8d9cdecefa576a7620f289d11b4c2994aa33caa56dfb98bb61482ede559e7",
+      "sha256": "f14cce2e21bc7e5a2895013c9d0fe8b22ae8091c461709aed024dcb8ef17c7a6",
       "headings": [
         {
           "level": 1,
@@ -1426,169 +1665,177 @@
         {
           "level": 2,
           "text": "Overview",
-          "line": 18
+          "line": 18,
+          "topicId": "t11-1",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Hard Disk Drives",
-          "line": 23
+          "line": 22,
+          "topicId": "t11-1-1",
+          "parentId": "t11-1"
         },
         {
           "level": 3,
           "text": "Nonvolatile Memory Devices",
-          "line": 48
-        },
-        {
-          "level": 3,
-          "text": "Volatile Memory",
-          "line": 80
-        },
-        {
-          "level": 3,
-          "text": "Secondary Storage Connection Methods",
-          "line": 88
+          "line": 56,
+          "topicId": "t11-1-2",
+          "parentId": "t11-1"
         },
         {
           "level": 3,
           "text": "Address Mapping",
-          "line": 104
+          "line": 77,
+          "topicId": "t11-1-5",
+          "parentId": "t11-1"
         },
         {
           "level": 2,
           "text": "HDD Scheduling",
-          "line": 122
+          "line": 92,
+          "topicId": "t11-2",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "FCFS",
-          "line": 143
+          "line": 100,
+          "topicId": "t11-2-1",
+          "parentId": "t11-2"
         },
         {
           "level": 3,
           "text": "SSTF",
-          "line": 159
+          "line": 112,
+          "topicId": "t11-2-2",
+          "parentId": "t11-2"
         },
         {
           "level": 3,
           "text": "SCAN",
-          "line": 167
+          "line": 126,
+          "topicId": "t11-2-3",
+          "parentId": "t11-2"
         },
         {
           "level": 3,
           "text": "C-SCAN",
-          "line": 190
+          "line": 142,
+          "topicId": "t11-2-4",
+          "parentId": "t11-2"
         },
         {
           "level": 3,
           "text": "Selection of a Disk-Scheduling Algorithm",
-          "line": 215
+          "line": 160,
+          "topicId": "t11-2-5",
+          "parentId": "t11-2"
         },
         {
           "level": 2,
           "text": "NVM Scheduling",
-          "line": 264
-        },
-        {
-          "level": 2,
-          "text": "Error Detection and Correction",
-          "line": 279
+          "line": 204,
+          "topicId": "t11-3",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Storage Device Management",
-          "line": 295
+          "line": 211,
+          "topicId": "t11-5",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Drive Formatting, Partitions and Volumes",
-          "line": 297
+          "line": 215,
+          "topicId": "t11-5-1",
+          "parentId": "t11-5"
         },
         {
           "level": 3,
           "text": "Boot Block",
-          "line": 336
+          "line": 238,
+          "topicId": "t11-5-2",
+          "parentId": "t11-5"
         },
         {
           "level": 3,
           "text": "Bad Blocks",
-          "line": 347
+          "line": 255,
+          "topicId": "t11-5-3",
+          "parentId": "t11-5"
         },
         {
           "level": 2,
           "text": "Swap-Space Management",
-          "line": 378
+          "line": 268,
+          "topicId": "t11-6",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Swap-Space Use",
-          "line": 389
+          "line": 272,
+          "topicId": "t11-6-1",
+          "parentId": "t11-6"
         },
         {
           "level": 3,
           "text": "Swap-Space Location",
-          "line": 406
+          "line": 278,
+          "topicId": "t11-6-2",
+          "parentId": "t11-6"
         },
         {
           "level": 2,
           "text": "Storage Attachment",
-          "line": 418
-        },
-        {
-          "level": 3,
-          "text": "Host-Attached Storage",
-          "line": 427
-        },
-        {
-          "level": 3,
-          "text": "Network-Attached Storage",
-          "line": 436
-        },
-        {
-          "level": 3,
-          "text": "Cloud Storage",
-          "line": 452
-        },
-        {
-          "level": 3,
-          "text": "Storage-Area Networks and Storage Arrays",
-          "line": 463
+          "line": 286,
+          "topicId": "t11-7",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "RAID Structure",
-          "line": 476
+          "line": 295,
+          "topicId": "t11-8",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Improvement of Reliability via Redundancy",
-          "line": 481
+          "line": 299,
+          "topicId": "t11-8-1",
+          "parentId": "t11-8"
         },
         {
           "level": 3,
           "text": "Improvement in Performance via Parallelism",
-          "line": 496
+          "line": 307,
+          "topicId": "t11-8-2",
+          "parentId": "t11-8"
         },
         {
           "level": 3,
           "text": "RAID Levels",
-          "line": 515
+          "line": 315,
+          "topicId": "t11-8-3",
+          "parentId": "t11-8"
         },
         {
           "level": 3,
-          "text": "Selecting a RAID Level",
-          "line": 577
-        },
-        {
-          "level": 3,
-          "text": "Problems with RAID",
-          "line": 586
+          "text": "Selecting and Limitations of RAID",
+          "line": 357,
+          "topicId": "t11-n1",
+          "parentId": "t11-8"
         }
       ]
     },
     {
       "chapter_key": "12",
       "file": "12-I／O Systems.md",
-      "sha256": "8f6ec34ab66e8af85860d09bcf1acdd5843f1e3e0c1528b2a29fad624925cb07",
+      "sha256": "d57524a024a4faa774e51af085f0a705eacaaf2656380d77b04bc9a506d22f9b",
       "headings": [
         {
           "level": 1,
@@ -1598,119 +1845,149 @@
         {
           "level": 2,
           "text": "I/O Hardware",
-          "line": 28
+          "line": 17,
+          "topicId": "t12-1",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Memory-Mapped I/O",
-          "line": 51
+          "line": 34,
+          "topicId": "t12-1-1",
+          "parentId": "t12-1"
         },
         {
           "level": 3,
           "text": "Polling",
-          "line": 76
+          "line": 55,
+          "topicId": "t12-1-2",
+          "parentId": "t12-1"
         },
         {
           "level": 3,
           "text": "Interrupts",
-          "line": 109
+          "line": 71,
+          "topicId": "t12-1-3",
+          "parentId": "t12-1"
         },
         {
           "level": 3,
           "text": "Direct Memory Access",
-          "line": 157
+          "line": 92,
+          "topicId": "t12-1-4",
+          "parentId": "t12-1"
         },
         {
           "level": 2,
           "text": "Application I/O Interface",
-          "line": 179
+          "line": 115,
+          "topicId": "t12-2",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Block and Character Devices",
-          "line": 220
+          "line": 140,
+          "topicId": "t12-2-1",
+          "parentId": "t12-2"
         },
         {
           "level": 3,
           "text": "Network Devices",
-          "line": 244
+          "line": 162,
+          "topicId": "t12-2-2",
+          "parentId": "t12-2"
         },
         {
           "level": 3,
           "text": "Clocks and Timers",
-          "line": 249
+          "line": 166,
+          "topicId": "t12-2-3",
+          "parentId": "t12-2"
         },
         {
           "level": 3,
           "text": "Nonblocking and Asynchronous I/O",
-          "line": 280
+          "line": 179,
+          "topicId": "t12-2-4",
+          "parentId": "t12-2"
         },
         {
           "level": 3,
           "text": "Vectored I/O",
-          "line": 306
+          "line": 192,
+          "topicId": "t12-2-5",
+          "parentId": "t12-2"
+        },
+        {
+          "level": 2,
+          "text": "Kernel I/O Subsystem",
+          "line": 198,
+          "topicId": "t12-n1",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "I/O Scheduling",
-          "line": 322
+          "line": 200,
+          "topicId": "t12-2-6",
+          "parentId": "t12-n1"
         },
         {
           "level": 3,
           "text": "Buffering",
-          "line": 324
+          "line": 204,
+          "topicId": "t12-2-7",
+          "parentId": "t12-n1"
         },
         {
           "level": 3,
           "text": "Caching",
-          "line": 326
+          "line": 211,
+          "topicId": "t12-2-8",
+          "parentId": "t12-n1"
         },
         {
           "level": 3,
           "text": "Spooling and Device Reservation",
-          "line": 328
+          "line": 222,
+          "topicId": "t12-2-9",
+          "parentId": "t12-n1"
         },
         {
           "level": 3,
           "text": "Error Handling",
-          "line": 330
+          "line": 228,
+          "topicId": "t12-2-10",
+          "parentId": "t12-n1"
         },
         {
           "level": 3,
           "text": "I/O Protection",
-          "line": 332
-        },
-        {
-          "level": 3,
-          "text": "Kernel Data Sturctures",
-          "line": 334
-        },
-        {
-          "level": 3,
-          "text": "Power Management",
-          "line": 336
+          "line": 234,
+          "topicId": "t12-2-11",
+          "parentId": "t12-n1"
         },
         {
           "level": 2,
           "text": "Transforming I/O Requests to Hardware Operations",
-          "line": 339
+          "line": 238,
+          "topicId": "t12-3",
+          "parentId": null
         },
         {
           "level": 2,
-          "text": "STREAMS",
-          "line": 341
-        },
-        {
-          "level": 2,
-          "text": "Performance -->",
-          "line": 343
+          "text": "Performance",
+          "line": 257,
+          "topicId": "t12-5",
+          "parentId": null
         }
       ]
     },
     {
       "chapter_key": "13",
       "file": "13-File-System Interface.md",
-      "sha256": "a87b84b45baeb4ffbf6a002c3eb016079a7b4161b28f4034b5b3ce55ccc76f87",
+      "sha256": "abec59abbf315b0149799a49bf108d8c1a0e7eae3bf29f871c886c4f33c23d2d",
       "headings": [
         {
           "level": 1,
@@ -1720,114 +1997,149 @@
         {
           "level": 2,
           "text": "File Concepts",
-          "line": 27
+          "line": 14,
+          "topicId": "t13-1",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "File Attributes",
-          "line": 39
+          "line": 20,
+          "topicId": "t13-1-1",
+          "parentId": "t13-1"
         },
         {
           "level": 3,
           "text": "File Operations",
-          "line": 60
+          "line": 34,
+          "topicId": "t13-1-2",
+          "parentId": "t13-1"
         },
         {
           "level": 3,
           "text": "File Types",
-          "line": 125
+          "line": 63,
+          "topicId": "t13-1-3",
+          "parentId": "t13-1"
         },
         {
           "level": 3,
           "text": "File Structure",
-          "line": 149
+          "line": 67,
+          "topicId": "t13-1-4",
+          "parentId": "t13-1"
         },
         {
           "level": 3,
           "text": "Internal File Structure",
-          "line": 161
+          "line": 71,
+          "topicId": "t13-1-5",
+          "parentId": "t13-1"
         },
         {
           "level": 2,
           "text": "Access Methods",
-          "line": 176
+          "line": 77,
+          "topicId": "t13-2",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Sequential Access",
-          "line": 178
+          "line": 79,
+          "topicId": "t13-2-1",
+          "parentId": "t13-2"
         },
         {
           "level": 3,
           "text": "Direct Access",
-          "line": 192
+          "line": 85,
+          "topicId": "t13-2-2",
+          "parentId": "t13-2"
         },
         {
           "level": 3,
           "text": "Other Access Methods",
-          "line": 211
+          "line": 95,
+          "topicId": "t13-2-3",
+          "parentId": "t13-2"
         },
         {
           "level": 2,
           "text": "Directory Structure",
-          "line": 222
+          "line": 111,
+          "topicId": "t13-3",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Single-Level Directory",
-          "line": 241
+          "line": 122,
+          "topicId": "t13-3-1",
+          "parentId": "t13-3"
         },
         {
           "level": 3,
           "text": "Two-Level Directory",
-          "line": 250
+          "line": 130,
+          "topicId": "t13-3-2",
+          "parentId": "t13-3"
         },
         {
           "level": 3,
           "text": "Tree-Structured Directories",
-          "line": 298
+          "line": 142,
+          "topicId": "t13-3-3",
+          "parentId": "t13-3"
         },
         {
           "level": 3,
           "text": "Acyclic-Graph Directories",
-          "line": 337
+          "line": 155,
+          "topicId": "t13-3-4",
+          "parentId": "t13-3"
         },
         {
           "level": 3,
           "text": "General Graph Directory",
-          "line": 387
+          "line": 178,
+          "topicId": "t13-3-5",
+          "parentId": "t13-3"
         },
         {
           "level": 2,
           "text": "Protection",
-          "line": 406
+          "line": 200,
+          "topicId": "t13-4",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Type of Access",
-          "line": 421
+          "line": 204,
+          "topicId": "t13-4-1",
+          "parentId": "t13-4"
         },
         {
           "level": 3,
           "text": "Access Control",
-          "line": 436
-        },
-        {
-          "level": 3,
-          "text": "Other Protection Approaches",
-          "line": 464
+          "line": 217,
+          "topicId": "t13-4-2",
+          "parentId": "t13-4"
         },
         {
           "level": 2,
           "text": "Memory-Mapped Files",
-          "line": 479
+          "line": 236,
+          "topicId": "t13-5",
+          "parentId": null
         }
       ]
     },
     {
       "chapter_key": "14",
       "file": "14-File-System Implementation.md",
-      "sha256": "f80cef83284e189aaf85d63334a537df6ba64caab1d7583fffde0ceb48ccd737",
+      "sha256": "7ff1012df00d4a201594f80c45c4af4a266f00bb99c093ed4006363a0ff1a110",
       "headings": [
         {
           "level": 1,
@@ -1837,114 +2149,149 @@
         {
           "level": 2,
           "text": "File-System Structure",
-          "line": 35
+          "line": 16,
+          "topicId": "t14-1",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "File-System Operations",
-          "line": 70
+          "line": 33,
+          "topicId": "t14-2",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Directory Implementation",
-          "line": 125
+          "line": 59,
+          "topicId": "t14-3",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Linear List",
-          "line": 130
+          "line": 67,
+          "topicId": "t14-3-1",
+          "parentId": "t14-3"
         },
         {
           "level": 3,
           "text": "Hash Table",
-          "line": 155
+          "line": 75,
+          "topicId": "t14-3-2",
+          "parentId": "t14-3"
         },
         {
           "level": 2,
           "text": "Allocation Methods",
-          "line": 173
+          "line": 83,
+          "topicId": "t14-4",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Contiguous Allocation",
-          "line": 181
+          "line": 87,
+          "topicId": "t14-4-1",
+          "parentId": "t14-4"
         },
         {
           "level": 3,
           "text": "Linked Allocation",
-          "line": 231
+          "line": 102,
+          "topicId": "t14-4-2",
+          "parentId": "t14-4"
         },
         {
           "level": 3,
           "text": "Indexed Allocation",
-          "line": 290
+          "line": 128,
+          "topicId": "t14-4-3",
+          "parentId": "t14-4"
         },
         {
           "level": 2,
           "text": "Free-Space Management",
-          "line": 334
+          "line": 190,
+          "topicId": "t14-5",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Bit Vector",
-          "line": 344
+          "line": 194,
+          "topicId": "t14-5-1",
+          "parentId": "t14-5"
         },
         {
           "level": 3,
           "text": "Linked List",
-          "line": 358
+          "line": 205,
+          "topicId": "t14-5-2",
+          "parentId": "t14-5"
         },
         {
           "level": 3,
           "text": "Grouping",
-          "line": 367
+          "line": 213,
+          "topicId": "t14-5-3",
+          "parentId": "t14-5"
         },
         {
           "level": 3,
           "text": "Counting",
-          "line": 375
+          "line": 217,
+          "topicId": "t14-5-4",
+          "parentId": "t14-5"
         },
         {
           "level": 2,
           "text": "Efficiency and Performance",
-          "line": 385
+          "line": 230,
+          "topicId": "t14-6",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Efficiency",
-          "line": 390
+          "line": 234,
+          "topicId": "t14-6-1",
+          "parentId": "t14-6"
         },
         {
           "level": 3,
           "text": "Performance",
-          "line": 408
+          "line": 238,
+          "topicId": "t14-6-2",
+          "parentId": "t14-6"
         },
         {
           "level": 2,
           "text": "Recovery",
-          "line": 456
+          "line": 259,
+          "topicId": "t14-7",
+          "parentId": null
         },
         {
           "level": 3,
           "text": "Consistency Checking",
-          "line": 461
+          "line": 263,
+          "topicId": "t14-7-1",
+          "parentId": "t14-7"
         },
         {
           "level": 3,
           "text": "Log-Structured File Systems",
-          "line": 490
-        },
-        {
-          "level": 3,
-          "text": "Backup and Restore",
-          "line": 514
+          "line": 273,
+          "topicId": "t14-7-2",
+          "parentId": "t14-7"
         }
       ]
     },
     {
       "chapter_key": "15",
       "file": "15-File-System Internals.md",
-      "sha256": "92bdb71b45fe5a6d9275fe51f8dba81a40e360aeadec491de412c20051951fef",
+      "sha256": "72d181a536c54cf4001ea5bb040952dd028575cb840f84db948e69c3cafa668f",
       "headings": [
         {
           "level": 1,
@@ -1954,87 +2301,37 @@
         {
           "level": 2,
           "text": "File-System Mounting",
-          "line": 14
+          "line": 18,
+          "topicId": "t15-1",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Partitions and Mounting",
-          "line": 30
+          "line": 40,
+          "topicId": "t15-2",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "File Sharing",
-          "line": 43
+          "line": 50,
+          "topicId": "t15-3",
+          "parentId": null
         },
         {
           "level": 2,
           "text": "Virtual File Systems",
-          "line": 57
+          "line": 57,
+          "topicId": "t15-4",
+          "parentId": null
         },
         {
           "level": 2,
-          "text": "Remote File Systems",
-          "line": 98
-        },
-        {
-          "level": 3,
-          "text": "The Client-Server Model",
-          "line": 100
-        },
-        {
-          "level": 3,
-          "text": "Distributed Information Systems",
-          "line": 102
-        },
-        {
-          "level": 3,
-          "text": "Failure Modes",
-          "line": 104
-        },
-        {
-          "level": 2,
-          "text": "Consistency Semantics",
-          "line": 106
-        },
-        {
-          "level": 3,
-          "text": "UNIX Semantics",
-          "line": 108
-        },
-        {
-          "level": 3,
-          "text": "Sessions Semantics",
-          "line": 110
-        },
-        {
-          "level": 3,
-          "text": "Immutable-Shared-Files Semantics",
-          "line": 112
-        },
-        {
-          "level": 2,
-          "text": "NFS",
-          "line": 114
-        },
-        {
-          "level": 3,
-          "text": "The Mount Protocol",
-          "line": 116
-        },
-        {
-          "level": 3,
-          "text": "The NFS Protocol",
-          "line": 118
-        },
-        {
-          "level": 3,
-          "text": "Path-Name Translation",
-          "line": 120
-        },
-        {
-          "level": 3,
-          "text": "Remote Operations",
-          "line": 122
+          "text": "Consistency Semantics & NFS",
+          "line": 111,
+          "topicId": "t15-n1",
+          "parentId": null
         }
       ]
     }

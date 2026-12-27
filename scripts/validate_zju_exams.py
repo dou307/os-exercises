@@ -13,11 +13,12 @@ CHAPTERS_PATH = ROOT / "data" / "chapters.json"
 TOPICS_PATH = ROOT / "data" / "topics.json"
 ASSET_ROOT = ROOT / "data"
 EXPECTED_SET_COUNTS = {
-    "zju-2024-final": 36,
+    "zju-2024-final": 38,
     "zju-2024-ws-hw": 43,
     "zju-2025-sld-quiz": 103,
     "zju-2021-jjm-quiz": 57,
-    "zju-past-constructed": 12,
+    "zju-past-constructed": 19,
+    "zju-2026-focus-drill": 23,
 }
 
 class HTMLReferenceParser(HTMLParser):

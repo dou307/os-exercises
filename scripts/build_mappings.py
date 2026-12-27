@@ -492,19 +492,22 @@ def build_chapters_and_topics(notes: dict) -> tuple[dict, dict]:
         }
         h2_index = 0
         h3_index = 0
+        last_h2_id = None
         for heading in note["headings"]:
             if heading["level"] == 1:
                 continue
+            explicit_id = heading.get("topicId")
             if heading["level"] == 2:
                 h2_index += 1
                 h3_index = 0
-                topic_id = f"t{key}-{h2_index}"
+                topic_id = explicit_id or f"t{key}-{h2_index}"
+                last_h2_id = topic_id
                 parent = None
                 level = 2
             elif heading["level"] == 3:
                 h3_index += 1
-                topic_id = f"t{key}-{h2_index}-{h3_index}"
-                parent = f"t{key}-{h2_index}"
+                topic_id = explicit_id or f"t{key}-{h2_index}-{h3_index}"
+                parent = heading.get("parentId") if "parentId" in heading else (last_h2_id or f"t{key}-{h2_index}")
                 level = 3
             else:
                 continue

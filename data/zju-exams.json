@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "datasetVersion": "zju-os-2026-12-21",
+  "datasetVersion": "zju-os-2026-12-28",
   "sets": [
     {
       "id": "zju-2024-final",
       "order": 1,
       "title": "2024-2025 秋冬 OS 期末回忆卷",
-      "subtitle": "申文博命题 · 28 单选 + 8 填空与大题（含 Sv39 页表）",
+      "subtitle": "申文博命题 · 30 单选 + 7 填空与大题（含 Sv39 页表，已拆分修复 Q38）",
       "year": "2024-2025",
       "teacher": "申文博",
       "category": "final_exam",
       "cc98TopicIds": [],
-      "note": "原回忆卷含 29 道单选回忆（第 38 题原稿无 A-D 选项改为自评题）、4 道填空与 3 道大题，共 36 题。"
+      "note": "原回忆卷含单选、4 道填空与 3 道大题；已将原脏拼接记录移出线上题库并本地归档，按原卷 PDF 拆分为干净原题 zju-24f-q037（缺页步骤）与 zju-24f-q038（MLFQ）。"
     },
     {
       "id": "zju-2024-ws-hw",
@@ -50,12 +50,23 @@
       "id": "zju-past-constructed",
       "order": 5,
       "title": "浙大 OS 历年经典综合题与 sys2 小测精选",
-      "subtitle": "2016–2026 · 12 道综合题与简答题",
+      "subtitle": "2016–2026 · 19 道历年期末大题与 sys2 小测精选（补齐 25-26 三大题等）",
       "year": "2016-2026",
       "teacher": "浙大操作系统",
       "category": "constructed",
       "cc98TopicIds": [],
-      "note": "精选可独立作答的大题，保留计算步骤和同步设计。"
+      "note": "精选可独立作答的历年期末大题（含 25-26 CPU→I/O→CPU 混合调度、6 空信号量与 C-SCAN，22-23 段页式与 monophore，21-22 调度对比，20-21 二级页表），保留完整推演步骤。"
+    },
+    {
+      "id": "zju-2026-focus-drill",
+      "order": 6,
+      "title": "26-27 复习课件精选与薄弱必考强化",
+      "subtitle": "23 题 · 伍赛复习课件原例 + Sv39 / COW / 变参 inode / 磁盘 RAID / ext2 与 VFS",
+      "year": "2026-2027",
+      "teacher": "26-27 考纲精选",
+      "category": "drill",
+      "cc98TopicIds": [],
+      "note": "收录 26-27 复习课件高复用例题（SRTF、RR、Priority+老化、MLFQ、TLB EAT、二级页表、FIFO/OPT/LRU、Clock）并定向补齐 Sv39、COW 双口径、变参 inode、SCAN/LOOK、多盘面/RAID/Swap、ext2 与 VFS 四对象等薄弱必考专题。"
     }
   ],
   "questions": [
@@ -15598,6 +15609,1890 @@
       "originalAnswerHtml": "<p>答案：C 语言二维数组按行优先连续存储。页大小为 P 时，按行访问通常在每个页内连续取数，缺页次数接近覆盖页数。按列访问步长较大，可能每次访问都落在新页，缺页次数显著增加。具体地址按基址加 i×列数×元素大小+j×元素大小计算。</p>",
       "answerFormat": "text",
       "originalExplanationHtml": "<p>解析：比较访问步长与页大小即可判断局部性，按行访问拥有更好的空间局部性。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-24f-q037",
+      "setId": "zju-2024-final",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "10",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t10-2-1"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2024-final",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2024-final",
+        "sectionTitle": "2024-2025 秋冬 OS 期末回忆卷 · 单项选择题",
+        "subsectionTitle": null,
+        "originalLabel": "第 38 题（独立拆分版）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2024-2025",
+        "teacher": "申文博"
+      },
+      "stemHtml": "<p>When a page fault occurs, the operating system handles it through the following steps:</p><ol><li>Reset the page table entry (set valid bit = 1).</li><li>Swap the target page from backing store into the frame.</li><li>Find an empty physical frame.</li><li>Inspect internal PCB/memory information to determine whether the reference is invalid or simply not in memory.</li><li>Restart the instruction that caused the trap.</li></ol><p>What is the correct execution order?</p>",
+      "stemText": "When a page fault occurs, the operating system handles it through the following steps: (1) Reset the page table entry (set valid bit = 1). (2) Swap the target page from backing store into the frame. (3) Find an empty physical frame. (4) Inspect internal PCB/memory information to determine whether the reference is invalid or simply not in memory. (5) Restart the instruction that caused the trap. What is the correct execution order?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>(4) -> (2) -> (3) -> (1) -> (5)</p>",
+          "text": "(4) -> (2) -> (3) -> (1) -> (5)"
+        },
+        {
+          "key": "B",
+          "html": "<p>(4) -> (3) -> (2) -> (1) -> (5)</p>",
+          "text": "(4) -> (3) -> (2) -> (1) -> (5)"
+        },
+        {
+          "key": "C",
+          "html": "<p>(3) -> (4) -> (2) -> (1) -> (5)</p>",
+          "text": "(3) -> (4) -> (2) -> (1) -> (5)"
+        },
+        {
+          "key": "D",
+          "html": "<p>(4) -> (3) -> (1) -> (2) -> (5)</p>",
+          "text": "(4) -> (3) -> (1) -> (2) -> (5)"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "B",
+      "originalAnswerHtml": "<p>答案：B</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析：按恐龙书 Demand Paging 缺页处理标准 6 步流程：先陷入内核检查内部表判定是合法缺页还是非法越界 (4) → 找到空闲物理帧 (3) → 调度磁盘 I/O 将目标页读入该帧 (2) → 更新页表并将有效位置 1 (1) → 重启触发缺页的指令 (5)，正确顺序为 <strong>(4) → (3) → (2) → (1) → (5)</strong>，故选 B。</p><p>注：24-25 回忆卷整理 PDF 原文曾误抄为 4-2-3-1-5（先读入帧再找空闲帧在物理上不可能成立），本题已按 OSC 教材标准纠正并自原回忆卷脏拼接记录独立拆分。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-24f-q038",
+      "setId": "zju-2024-final",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "5",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t5-3-6"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2024-final",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2024-final",
+        "sectionTitle": "2024-2025 秋冬 OS 期末回忆卷 · 单项选择题",
+        "subsectionTitle": null,
+        "originalLabel": "回忆单选（独立拆分版）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2024-2025",
+        "teacher": "申文博"
+      },
+      "stemHtml": "<p>Which of the scheduling algorithms below is the most flexible (and most general)?</p>",
+      "stemText": "Which of the scheduling algorithms below is the most flexible (and most general)?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>Multilevel Queue Scheduling</p>",
+          "text": "Multilevel Queue Scheduling"
+        },
+        {
+          "key": "B",
+          "html": "<p>Multilevel Feedback Queue Scheduling</p>",
+          "text": "Multilevel Feedback Queue Scheduling"
+        },
+        {
+          "key": "C",
+          "html": "<p>First-Come, First-Served (FCFS) Scheduling</p>",
+          "text": "First-Come, First-Served (FCFS) Scheduling"
+        },
+        {
+          "key": "D",
+          "html": "<p>Round-Robin (RR) Scheduling</p>",
+          "text": "Round-Robin (RR) Scheduling"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "B",
+      "originalAnswerHtml": "<p>答案：B</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析：多级反馈队列（Multilevel Feedback Queue, MLFQ）允许进程在不同优先级的队列之间动态迁移，并可配置队列数、各队列调度算法、升降级策略与老化机制，因此是 OSC 教材明确指出的最通用（most general）、最灵活的 CPU 调度算法，故选 B。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-past-q013",
+      "setId": "zju-past-constructed",
+      "type": "constructed_response",
+      "scoring": "self_assess",
+      "primaryChapterId": "5",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t5-1-1",
+        "t5-3-2"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-past-constructed",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-past-constructed",
+        "sectionTitle": "历年经典综合题与 sys2 小测精选",
+        "subsectionTitle": null,
+        "originalLabel": "25-26 期末大题 1（CPU→I/O→CPU 混合调度）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2025-2026",
+        "teacher": "浙大操作系统"
+      },
+      "stemHtml": "<p><strong>[2025-2026 Final Prototype]</strong> Three processes execute alternating CPU and I/O bursts on a single CPU with independent I/O channels (I/O operations of different processes may overlap without queuing). Context-switch overhead is negligible.</p><table><thead><tr><th>Process</th><th>Arrival Time</th><th>1st CPU Burst</th><th>I/O Burst</th><th>2nd CPU Burst</th></tr></thead><tbody><tr><td>P1</td><td>0</td><td>4</td><td>4</td><td>2</td></tr><tr><td>P2</td><td>1</td><td>2</td><td>3</td><td>3</td></tr><tr><td>P3</td><td>2</td><td>3</td><td>2</td><td>1</td></tr></tbody></table><p>Using <strong>Non-preemptive Shortest-Job-First (SJF)</strong> based on each ready process's <em>next</em> CPU burst (break ties by earlier ready-queue arrival, then lower PID):</p><ol><li>Draw the CPU Gantt chart from t = 0 until all processes terminate.</li><li>Compute each process's Turnaround Time (TT) and Ready-Queue Waiting Time (WT), as well as Average Turnaround Time (ATT) and Average Waiting Time (AWT).</li></ol>",
+      "stemText": "[2025-2026 Final Prototype] Three processes execute alternating CPU and I/O bursts on a single CPU with independent I/O channels (P1: arrival 0, CPU1 4, I/O 4, CPU2 2; P2: arrival 1, CPU1 2, I/O 3, CPU2 3; P3: arrival 2, CPU1 3, I/O 2, CPU2 1). Using Non-preemptive SJF based on next CPU burst (tie-break by earlier ready time, then lower PID): (1) Draw the CPU Gantt chart. (2) Compute each process's Turnaround Time, Ready-Queue Waiting Time, ATT, and AWT.",
+      "options": [],
+      "optionBlocks": [],
+      "originalAnswer": "甘特图：P1(0-4) -> P2(4-6) -> P3(6-9) -> P1(9-11) -> P3(11-12) -> P2(12-15)。周转时间：P1=11, P2=14, P3=10，ATT=35/3≈11.67；就绪队列等待时间：P1=1, P2=6, P3=4，AWT=11/3≈3.67。",
+      "originalAnswerHtml": "<p><strong>参考答案：</strong>甘特图 <code>P1(0-4) | P2(4-6) | P3(6-9) | P1(9-11) | P3(11-12) | P2(12-15)</code>；ATT = 35/3 ≈ 11.67，AWT = 11/3 ≈ 3.67。</p>",
+      "answerFormat": "text",
+      "originalExplanationHtml": "<p><strong>逐时刻推演（核心防坑：I/O 完成后必须回到就绪队列，且 Waiting Time 不包含 I/O 阻塞时间）：</strong></p><ol><li><code>t=0</code>：仅 P1 就绪（下段 CPU=4），P1 运行 <code>[0, 4]</code>；t=4 进入 I/O <code>[4, 8]</code>，将于 t=8 重新就绪（下段 CPU=2）。</li><li><code>t=4</code>：就绪队列有 P2(arr=1, CPU=2) 与 P3(arr=2, CPU=3)。按非抢占 SJF 选更短的 P2 运行 <code>[4, 6]</code>；t=6 P2 进入 I/O <code>[6, 9]</code>，将于 t=9 重新就绪（下段 CPU=3）。</li><li><code>t=6</code>：仅 P3 就绪（CPU=3），P3 运行 <code>[6, 9]</code>；t=9 进入 I/O <code>[9, 11]</code>，将于 t=11 重新就绪（下段 CPU=1）。</li><li><code>t=9</code>：就绪队列有 P1(t=8 就绪, CPU=2) 与 P2(t=9 就绪, CPU=3)。选更短的 P1 运行 <code>[9, 11]</code>，<strong>P1 于 t=11 终止</strong>。</li><li><code>t=11</code>：P3 恰完成 I/O 回到就绪队列（CPU=1），与 P2(CPU=3) 竞争。选更短的 P3 运行 <code>[11, 12]</code>，<strong>P3 于 t=12 终止</strong>。</li><li><code>t=12</code>：P2 运行 <code>[12, 15]</code>，<strong>P2 于 t=15 终止</strong>。</li></ol><p><strong>指标核算：</strong></p><ul><li>P1：TT = 11 − 0 = 11；WT = 11 − (4+2) − 4 = 1（仅在 [8,9] 等待）。</li><li>P2：TT = 15 − 1 = 14；WT = 14 − (2+3) − 3 = 6（在 [1,4] 等 3，[9,12] 等 3）。</li><li>P3：TT = 12 − 2 = 10；WT = 10 − (3+1) − 2 = 4（在 [2,6] 等 4）。</li><li><strong>ATT</strong> = (11 + 14 + 10) / 3 = 35/3 ≈ <strong>11.67</strong>；<strong>AWT</strong> = (1 + 6 + 4) / 3 = 11/3 ≈ <strong>3.67</strong>。</li></ul>",
+      "assets": {
+        "images": [],
+        "tables": 1,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-past-q014",
+      "setId": "zju-past-constructed",
+      "type": "constructed_response",
+      "scoring": "self_assess",
+      "primaryChapterId": "7",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t7-1",
+        "t6-5"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-past-constructed",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-past-constructed",
+        "sectionTitle": "历年经典综合题与 sys2 小测精选",
+        "subsectionTitle": null,
+        "originalLabel": "25-26 期末大题 2（信号量 6 空同步填空）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2025-2026",
+        "teacher": "浙大操作系统"
+      },
+      "stemHtml": "<p><strong>[2025-2026 Final Prototype]</strong> Four concurrent processes P1, P2, P3, and P4 must satisfy the precedence constraints: <strong>P2</strong> can run only after <strong>P1</strong> finishes; <strong>P3</strong> can run only after <strong>P1</strong> finishes; <strong>P4</strong> can run only after <strong>both P2 and P3</strong> finish. Using four semaphores initialized to <code>0</code>: <code>s12 = 0, s13 = 0, s24 = 0, s34 = 0</code>, fill in the 6 blanks below (each blank contains one or two <code>wait()</code> / <code>signal()</code> calls):</p><pre><code>// P1\nwork1();\n____(1)____\n\n// P2\n____(2)____\nwork2();\n____(3)____\n\n// P3\n____(4)____\nwork3();\n____(5)____\n\n// P4\n____(6)____\nwork4();</code></pre>",
+      "stemText": "[2025-2026 Final Prototype] Four concurrent processes P1, P2, P3, P4 satisfy: P2 after P1, P3 after P1, P4 after both P2 and P3. Using semaphores s12=0, s13=0, s24=0, s34=0, fill in the 6 blanks with wait()/signal() calls.",
+      "options": [],
+      "optionBlocks": [],
+      "originalAnswer": "(1) signal(s12); signal(s13);  (2) wait(s12);  (3) signal(s24);  (4) wait(s13);  (5) signal(s34);  (6) wait(s24); wait(s34);",
+      "originalAnswerHtml": "<p><strong>参考答案：</strong>(1) <code>signal(s12); signal(s13);</code>；(2) <code>wait(s12);</code>；(3) <code>signal(s24);</code>；(4) <code>wait(s13);</code>；(5) <code>signal(s34);</code>；(6) <code>wait(s24); wait(s34);</code>。</p>",
+      "answerFormat": "text",
+      "originalExplanationHtml": "<p>解析：前驱图同步的标准答题套路是「<strong>每一条有向边对应一个初值为 0 的专用信号量，起点完成后 <code>signal</code>，终点开始前 <code>wait</code></strong>」：</p><ul><li>边 P1→P2 与 P1→P3 必须用两个独立信号量（<code>s12</code> 与 <code>s13</code>），或由 P1 连续发出两次 <code>signal</code>；若只给一个信号量发一次 <code>signal</code>，P2 与 P3 会互相抢夺许可导致其中一个永久阻塞。</li><li>汇合点 P4 在 (6) 处依次 <code>wait(s24); wait(s34);</code>（两句顺序可互换，因为不存在循环等待，不会死锁）。</li></ul>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 1,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-past-q015",
+      "setId": "zju-past-constructed",
+      "type": "constructed_response",
+      "scoring": "self_assess",
+      "primaryChapterId": "11",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t11-1-1",
+        "t11-2-4",
+        "t11-3",
+        "t14-5-1"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-past-constructed",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-past-constructed",
+        "sectionTitle": "历年经典综合题与 sys2 小测精选",
+        "subsectionTitle": null,
+        "originalLabel": "25-26 期末大题 3（磁盘访问时间 + SSTF/C-SCAN + SSD）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2025-2026",
+        "teacher": "浙大操作系统"
+      },
+      "stemHtml": "<p><strong>[2025-2026 Final Prototype]</strong> A hard disk drive rotates at <strong>6000 RPM</strong>, has 200 cylinders numbered <code>0..199</code>, and takes <code>0.1 ms</code> per cylinder of seek movement. The disk head is currently at cylinder <code>50</code> moving toward cylinder <code>199</code>, with pending cylinder requests: <code>[82, 170, 43, 140, 24, 16, 190]</code>.</p><ol><li>Compute the disk's average rotational latency (in ms).</li><li>Compute the exact service order and total head movement (in cylinders) under <strong>SSTF</strong> and <strong>C-SCAN</strong> (report both including and excluding the <code>199 -> 0</code> return sweep for C-SCAN).</li><li>Briefly explain why modern SSDs generally avoid SCAN/C-SCAN and prefer simple FCFS/NOOP-style schedulers.</li></ol>",
+      "stemText": "[2025-2026 Final Prototype] A 6000 RPM HDD has 200 cylinders (0..199), 0.1 ms/cylinder seek, head at 50 moving toward 199, requests [82, 170, 43, 140, 24, 16, 190]. (1) Average rotational latency. (2) Service order and total head movement for SSTF and C-SCAN. (3) Why SSDs avoid SCAN/C-SCAN.",
+      "options": [],
+      "optionBlocks": [],
+      "originalAnswer": "(1) 5 ms。(2) SSTF 顺序 50->43->24->16->82->140->170->190，总移动 208 柱面（寻道 20.8 ms）；C-SCAN 顺序 50->82->140->170->190->199->0->16->24->43，含回程总移动 391 柱面（不含回程 192 柱面）。(3) SSD 无机械磁头寻道与盘片旋转延迟，随机与顺序读延迟接近，扫描排序徒增调度延迟。",
+      "originalAnswerHtml": "<p><strong>参考答案：</strong>(1) 平均旋转延迟 <code>5 ms</code>；(2) SSTF 总移动 <code>208</code> 柱面；C-SCAN 含回程 <code>391</code> 柱面（不含回程 <code>192</code> 柱面）；(3) SSD 无机械寻道/旋转开销。</p>",
+      "answerFormat": "text",
+      "originalExplanationHtml": "<ol><li><strong>平均旋转延迟</strong>：6000 RPM = 100 转/秒 → 旋转一圈耗时 <code>10 ms</code> → 平均旋转半圈 = <strong>5 ms</strong>。</li><li><strong>SSTF</strong>：每次选距离当前磁头最近的柱面：<code>50 → 43 (7) → 24 (19) → 16 (8) → 82 (66) → 140 (58) → 170 (30) → 190 (20)</code>，总移动 = <code>7+19+8+66+58+30+20 = 208</code> 柱面（纯寻道 <code>20.8 ms</code>）。</li><li><strong>C-SCAN</strong>：单向向 199 扫至物理端点后回跳 0 再继续向大号扫描：<code>50 → 82 → 140 → 170 → 190 → 199</code>（149 柱面）+ <code>199 → 0</code>（199 柱面）+ <code>0 → 16 → 24 → 43</code>（43 柱面）。按 OSC 教材计入回程为 <strong>391 柱面</strong>；若题目明确不计回程则为 <code>149 + 43 = 192</code> 柱面（考试务必双口径写明防扣分）。</li><li><strong>SSD 调度</strong>：SSD 为纯闪存电子寻址，没有磁臂寻道和盘片旋转延迟，SCAN/C-SCAN 排序既不能显著提速又增加 CPU 与排队开销，因此 Linux/现代 OS 对 NVMe/SSD 常用 NOOP/None/FIFO 合并相邻块即可。</li></ol>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-past-q016",
+      "setId": "zju-past-constructed",
+      "type": "constructed_response",
+      "scoring": "self_assess",
+      "primaryChapterId": "9",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t9-3-1",
+        "t9-4-1"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-past-constructed",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-past-constructed",
+        "sectionTitle": "历年经典综合题与 sys2 小测精选",
+        "subsectionTitle": null,
+        "originalLabel": "22-23 期末大题（段页式地址翻译与越界判别）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2022-2023",
+        "teacher": "浙大操作系统"
+      },
+      "stemHtml": "<p><strong>[2022-2023 Final Prototype]</strong> A system uses <strong>segmented paging</strong> with a page size of <code>4 KiB</code> (12-bit page offset). The segment table and page tables for a process are given below:</p><table><thead><tr><th>Segment s</th><th>Page Count (Limit)</th><th>Page Table Entries (Page p -> Frame f, Valid V)</th></tr></thead><tbody><tr><td>0</td><td>3</td><td>p=0 -> (f=5, V=1); p=1 -> (f=9, V=1); p=2 -> (f=12, V=0)</td></tr><tr><td>1</td><td>2</td><td>p=0 -> (f=3, V=1); p=1 -> (f=7, V=1)</td></tr></tbody></table><p>Translate each logical address <code>&lt;s, p, d&gt;</code> (where <code>d</code> is in hex) into its physical address (in hex), or state <code>Invalid</code> / <code>Page Fault</code> with the exact reason:</p><ol><li><code>&lt;0, 1, 0x24A&gt;</code></li><li><code>&lt;1, 2, 0x010&gt;</code></li><li><code>&lt;0, 2, 0x100&gt;</code></li></ol>",
+      "stemText": "[2022-2023 Final Prototype] Segmented paging with 4 KiB pages. Segment 0 has 3 pages: p0->(f=5,V=1), p1->(f=9,V=1), p2->(f=12,V=0). Segment 1 has 2 pages: p0->(f=3,V=1), p1->(f=7,V=1). Translate <0, 1, 0x24A>, <1, 2, 0x010>, and <0, 2, 0x100> into physical addresses or report Invalid / Page Fault.",
+      "options": [],
+      "optionBlocks": [],
+      "originalAnswer": "(1) 0x924A；(2) Invalid（段 1 仅有 2 页，p=2 >= 段页数界限 2，触发段越界异常）；(3) Page Fault / Invalid（段 0 的 p=2 在合法范围内，但页表项有效位 V=0，不在主存中）。",
+      "originalAnswerHtml": "<p><strong>参考答案：</strong>(1) <code>0x924A</code>；(2) <code>Invalid</code>（段越界）；(3) <code>Page Fault</code>（有效位 V=0）。</p>",
+      "answerFormat": "text",
+      "originalExplanationHtml": "<p>解析：段页式翻译严格遵循「<strong>查段表检段界 → 查该段页表检有效位 → 帧号拼偏移</strong>」三步：</p><ol><li><code>&lt;0, 1, 0x24A&gt;</code>：段 0 有效且 <code>p=1 &lt; 3</code>，查得帧号 <code>f=9</code> 且 <code>V=1</code>，偏移 <code>0x24A &lt; 0x1000</code>，物理地址 = <code>(9 &lt;&lt; 12) | 0x24A = 0x924A</code>。</li><li><code>&lt;1, 2, 0x010&gt;</code>：段 1 仅有 2 页（合法页号为 0、1），<code>p=2 ≥ 2</code> 触发段越界，判为 <strong>Invalid</strong>。</li><li><code>&lt;0, 2, 0x100&gt;</code>：<code>p=2 &lt; 3</code> 未越界，但对应页表项 <code>V=0</code>，表示页面不在主存，触发 <strong>Page Fault</strong>（按纯地址有效性问法也常标为 Invalid/缺页，答卷把原因写清即可）。</li></ol>",
+      "assets": {
+        "images": [],
+        "tables": 1,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-past-q017",
+      "setId": "zju-past-constructed",
+      "type": "constructed_response",
+      "scoring": "self_assess",
+      "primaryChapterId": "6",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t6-4",
+        "t6-5"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-past-constructed",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-past-constructed",
+        "sectionTitle": "历年经典综合题与 sys2 小测精选",
+        "subsectionTitle": null,
+        "originalLabel": "22-23 期末大题（自定义同步原语 monophore）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2022-2023",
+        "teacher": "浙大操作系统"
+      },
+      "stemHtml": "<p><strong>[2022-2023 Final Prototype]</strong> Suppose we define a custom binary mutual-exclusion primitive called <code>monophore</code> built using a shared integer counter and two standard semaphores:</p><pre><code>struct monophore {\n    int count;          // initialized to 1 (1 = unlocked, <=0 = locked)\n    semaphore mutex;    // initialized to 1 (protects count)\n    semaphore waitq;    // initialized to 0 (blocks waiting threads)\n};</code></pre><p>Write <code>mono_lock(struct monophore *m)</code> and <code>mono_unlock(struct monophore *m)</code> so that multiple threads achieve deadlock-free mutual exclusion without busy waiting or lost wakeups. Explain why <code>mutex</code> must be released before blocking on <code>waitq</code>.</p>",
+      "stemText": "[2022-2023 Final Prototype] Given struct monophore { int count=1; semaphore mutex=1; semaphore waitq=0; }, implement mono_lock() and mono_unlock() with no race condition, deadlock, or lost wakeup, and explain why mutex is released before blocking.",
+      "options": [],
+      "optionBlocks": [],
+      "originalAnswer": "mono_lock: wait(m->mutex); m->count--; if (m->count < 0) { signal(m->mutex); wait(m->waitq); } else { signal(m->mutex); }。mono_unlock: wait(m->mutex); m->count++; if (m->count <= 0) { signal(m->waitq); } signal(m->mutex);。",
+      "originalAnswerHtml": "<pre><code>void mono_lock(struct monophore *m) {\n    wait(&amp;m-&gt;mutex);\n    m-&gt;count--;\n    if (m-&gt;count &lt; 0) {\n        signal(&amp;m-&gt;mutex);\n        wait(&amp;m-&gt;waitq);\n    } else {\n        signal(&amp;m-&gt;mutex);\n    }\n}\n\nvoid mono_unlock(struct monophore *m) {\n    wait(&amp;m-&gt;mutex);\n    m-&gt;count++;\n    if (m-&gt;count &lt;= 0) {\n        signal(&amp;m-&gt;waitq);\n    }\n    signal(&amp;m-&gt;mutex);\n}</code></pre>",
+      "answerFormat": "text",
+      "originalExplanationHtml": "<p>解析：这是典型的「用二值信号量与计数器构造阻塞锁/信号量」题型，核心要点有三：</p><ol><li><strong>先放 <code>mutex</code> 再 <code>wait(waitq)</code></strong>：若持着 <code>mutex</code> 去阻塞在 <code>waitq</code> 上，后续调用 <code>mono_unlock()</code> 的线程在入口 <code>wait(mutex)</code> 就会永久死锁。</li><li><strong>为何不会丢失唤醒（Lost Wakeup）</strong>：因为 <code>waitq</code> 是记录型信号量（自带计数值），即使线程 A 刚执行完 <code>signal(mutex)</code> 尚未进入 <code>wait(waitq)</code> 时线程 B 执行了 <code>mono_unlock()</code> 并 <code>signal(waitq)</code>，<code>waitq</code> 的值也会先增 1，随后 A 调用 <code>wait(waitq)</code> 立即消耗该许可通过，不会永久沉睡。</li><li><strong>边界条件</strong>：初值 <code>count=1</code>；第 1 个线程减成 0 直接进入；第 2 个线程减成 -1 进入阻塞；解锁时 <code>count++</code> 后若仍 <code>&lt;= 0</code>，说明有等待者，唤醒 1 个。</li></ol>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 1,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-past-q018",
+      "setId": "zju-past-constructed",
+      "type": "constructed_response",
+      "scoring": "self_assess",
+      "primaryChapterId": "9",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t9-4-1"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-past-constructed",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-past-constructed",
+        "sectionTitle": "历年经典综合题与 sys2 小测精选",
+        "subsectionTitle": null,
+        "originalLabel": "20-21 期末大题（32 位二级页表设计与地址拆分）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2020-2021",
+        "teacher": "浙大操作系统"
+      },
+      "stemHtml": "<p><strong>[2020-2021 Final Prototype]</strong> A byte-addressable system has a <strong>32-bit</strong> virtual address space, a page size of <code>4 KiB</code>, and each Page Table Entry (PTE) occupies <code>4 bytes</code>.</p><ol><li>How many bits are required for the page offset and for the virtual page number?</li><li>If each second-level (inner) page table must fit exactly in one physical frame, how many entries can one inner page table hold, and how are the 32 bits split into <code>(outer page number, inner page number, page offset)</code>?</li><li>How many physical frames are needed to hold the entire page-table hierarchy if a process uses its full 4 GiB address space (1 outer table + all inner tables)?</li><li>Split the 32-bit hexadecimal virtual address <code>0x00403018</code> into its decimal outer page number, decimal inner page number, and hexadecimal page offset.</li></ol>",
+      "stemText": "[2020-2021 Final Prototype] 32-bit byte-addressable virtual address space, 4 KiB page, 4-byte PTE. (1) Offset & VPN bits. (2) Inner table entries & (outer, inner, offset) bit split. (3) Total frames for full two-level hierarchy. (4) Split 0x00403018 into outer, inner, and offset.",
+      "options": [],
+      "optionBlocks": [],
+      "originalAnswer": "(1) 偏移 12 位，虚拟页号 20 位。(2) 每张内层页表含 1024 项，地址拆分为 10 + 10 + 12 位。(3) 满载需 1 + 1024 = 1025 帧。(4) 0x00403018 -> outer = 1, inner = 3, offset = 0x018。",
+      "originalAnswerHtml": "<p><strong>参考答案：</strong>(1) 12 位偏移 / 20 位页号；(2) 1024 项，<code>10 / 10 / 12</code>；(3) <code>1025</code> 帧；(4) <code>outer = 1, inner = 3, offset = 0x018</code>。</p>",
+      "answerFormat": "text",
+      "originalExplanationHtml": "<ol><li>页大小 <code>4 KiB = 2^12 B</code> → 页内偏移 <strong>12 位</strong>；虚拟页号 = <code>32 − 12 = 20 位</code>。</li><li>一张内层页表占 1 帧（4096 B），每项 4 B → 可存 <code>4096 / 4 = 1024 = 2^10</code> 项 → 内层页号占 <strong>10 位</strong>，剩余外层页号占 <code>20 − 10 = 10 位</code>（即经典的 x86 <code>10-10-12</code> 划分）。</li><li>满地址空间需要 1 帧外层页目录 + <code>2^10 = 1024</code> 帧内层页表 = <strong>1025 帧</strong>（比单级 1024 帧略多 1 帧，但稀疏进程只需为已使用区域分配内层页表，实占内存大幅减少）。</li><li><code>0x00403018</code> 展开二进制：高 10 位 <code>0000000001</code> = <strong>1</strong>（outer），中 10 位 <code>0000000011</code> = <strong>3</strong>（inner），低 12 位 = <strong>0x018</strong>（offset）。验证：<code>(1 &lt;&lt; 22) + (3 &lt;&lt; 12) + 0x18 = 0x00400000 + 0x00003000 + 0x18 = 0x00403018</code>。</li></ol>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-past-q019",
+      "setId": "zju-past-constructed",
+      "type": "constructed_response",
+      "scoring": "self_assess",
+      "primaryChapterId": "5",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t5-3-1",
+        "t5-3-2",
+        "t5-3-4"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-past-constructed",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-past-constructed",
+        "sectionTitle": "历年经典综合题与 sys2 小测精选",
+        "subsectionTitle": null,
+        "originalLabel": "21-22 期末大题 1（四调度算法 AWT/ATT 全对比）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2021-2022",
+        "teacher": "申文博"
+      },
+      "stemHtml": "<p><strong>[2021-2022 Final Prototype]</strong> Consider the following four processes on a single CPU (smaller priority number indicates higher priority; break ties by earlier arrival time):</p><table><thead><tr><th>Process</th><th>Arrival Time</th><th>CPU Burst</th><th>Priority</th></tr></thead><tbody><tr><td>P1</td><td>0</td><td>8</td><td>3</td></tr><tr><td>P2</td><td>1</td><td>4</td><td>1</td></tr><tr><td>P3</td><td>2</td><td>2</td><td>4</td></tr><tr><td>P4</td><td>3</td><td>1</td><td>2</td></tr></tbody></table><p>Draw the Gantt charts and compute both <strong>Average Waiting Time (AWT)</strong> and <strong>Average Turnaround Time (ATT)</strong> for:</p><ol><li>FCFS</li><li>Non-preemptive SJF</li><li>Preemptive SJF (SRTF)</li><li>Preemptive Priority Scheduling</li></ol>",
+      "stemText": "[2021-2022 Final Prototype] Four processes: P1(arr=0,burst=8,prio=3), P2(1,4,1), P3(2,2,4), P4(3,1,2), smaller number = higher priority. Draw Gantt charts and compute AWT & ATT for: (1) FCFS, (2) Non-preemptive SJF, (3) Preemptive SRTF, (4) Preemptive Priority.",
+      "options": [],
+      "optionBlocks": [],
+      "originalAnswer": "(1) FCFS: AWT=7.0, ATT=10.75；(2) 非抢占 SJF: AWT=5.5, ATT=9.25；(3) 抢占 SRTF: AWT=2.75, ATT=6.5；(4) 抢占 Priority: AWT=4.5, ATT=8.25。",
+      "originalAnswerHtml": "<p><strong>参考答案：</strong>FCFS（AWT=7.0, ATT=10.75）；非抢占 SJF（AWT=5.5, ATT=9.25）；抢占 SRTF（AWT=2.75, ATT=6.5）；抢占 Priority（AWT=4.5, ATT=8.25）。</p>",
+      "answerFormat": "text",
+      "originalExplanationHtml": "<ol><li><strong>FCFS</strong>：<code>P1(0-8) | P2(8-12) | P3(12-14) | P4(14-15)</code>。<br>TT = [8, 11, 12, 12] → ATT = 43/4 = <strong>10.75</strong>；WT = [0, 7, 10, 11] → AWT = 28/4 = <strong>7.0</strong>。</li><li><strong>非抢占 SJF</strong>：<code>P1(0-8) | P4(8-9) | P3(9-11) | P2(11-15)</code>。<br>TT = [8, 14, 9, 6] → ATT = 37/4 = <strong>9.25</strong>；WT = [0, 10, 7, 5] → AWT = 22/4 = <strong>5.5</strong>。</li><li><strong>抢占 SRTF</strong>：t=1 P2(4&lt;7) 抢占 P1；t=2 P3(2&lt;3) 抢占 P2；t=3 P3 剩余 1 与刚到的 P4(1) 平局，按先到达继续运行 P3 至 4；随后 P4(4-5) → P2(5-8) → P1(8-15)。<br>TT = [15, 7, 2, 2] → ATT = 26/4 = <strong>6.5</strong>；WT = [7, 3, 0, 1] → AWT = 11/4 = <strong>2.75</strong>。</li><li><strong>抢占 Priority</strong>：<code>P1(0-1) | P2(1-5) | P4(5-6) | P1(6-13) | P3(13-15)</code>。<br>TT = [13, 4, 13, 3] → ATT = 33/4 = <strong>8.25</strong>；WT = [5, 0, 11, 2] → AWT = 18/4 = <strong>4.5</strong>。</li></ol>",
+      "assets": {
+        "images": [],
+        "tables": 1,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q001",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "5",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t5-3-2"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 复习课件精选 · Ch1-5 调度例题",
+        "subsectionTitle": null,
+        "originalLabel": "复习课件 Q4（抢占 SJF / SRTF）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "伍赛复习课件"
+      },
+      "stemHtml": "<p>Four processes arrive on a single CPU with negligible context-switch overhead:</p><table><thead><tr><th>Process</th><th>Arrival (ms)</th><th>CPU Burst (ms)</th></tr></thead><tbody><tr><td>P1</td><td>0</td><td>7</td></tr><tr><td>P2</td><td>2</td><td>4</td></tr><tr><td>P3</td><td>4</td><td>1</td></tr><tr><td>P4</td><td>5</td><td>4</td></tr></tbody></table><p>Under <strong>Preemptive SJF (SRTF)</strong> (breaking ties by earlier arrival), what are the waiting time of P1 and the overall average waiting time?</p>",
+      "stemText": "Four processes: P1(arrival 0, burst 7), P2(2, 4), P3(4, 1), P4(5, 4). Under Preemptive SJF (SRTF), what are P1's waiting time and the overall average waiting time?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>P1 waits 0 ms; average waiting time is 4 ms</p>",
+          "text": "P1 waits 0 ms; average waiting time is 4 ms"
+        },
+        {
+          "key": "B",
+          "html": "<p>P1 waits 9 ms; average waiting time is 3 ms</p>",
+          "text": "P1 waits 9 ms; average waiting time is 3 ms"
+        },
+        {
+          "key": "C",
+          "html": "<p>P1 waits 7 ms; average waiting time is 3.5 ms</p>",
+          "text": "P1 waits 7 ms; average waiting time is 3.5 ms"
+        },
+        {
+          "key": "D",
+          "html": "<p>P1 waits 9 ms; average waiting time is 4 ms</p>",
+          "text": "P1 waits 9 ms; average waiting time is 4 ms"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "B",
+      "originalAnswerHtml": "<p>答案：B</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析（来源：伍赛 Ch1-5 复习课件 Q4）：SRTF 甘特图为 <code>P1(0-2) | P2(2-4) | P3(4-5) | P2(5-7) | P4(7-11) | P1(11-16)</code>。</p><p>各进程等待时间 = 完成时间 − 到达时间 − 运行时间：P1 = 16−0−7 = <strong>9 ms</strong>，P2 = 7−2−4 = 1 ms，P3 = 5−4−1 = 0 ms，P4 = 11−5−4 = 2 ms；平均等待时间 = (9+1+0+2)/4 = <strong>3 ms</strong>（对比非抢占 SJF 的 4 ms，整体均值下降但长作业 P1 等待拉长至 9 ms），故选 B。</p>",
+      "assets": {
+        "images": [],
+        "tables": 1,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q002",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "5",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t5-3-3"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 复习课件精选 · Ch1-5 调度例题",
+        "subsectionTitle": null,
+        "originalLabel": "复习课件 Q6（Round Robin 第二轮回归时刻）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "伍赛复习课件"
+      },
+      "stemHtml": "<p>Four processes arrive at <code>t = 0 ms</code> in queue order <code>P1, P2, P3, P4</code> with CPU bursts of <code>53 ms, 17 ms, 68 ms, 24 ms</code>, respectively. Using <strong>Round-Robin (RR)</strong> scheduling with a time quantum of <code>20 ms</code> (and zero context-switch overhead), when does P1 start its second turn, and how long does it wait between turns?</p>",
+      "stemText": "Four processes arrive at t=0 in order P1(53 ms), P2(17 ms), P3(68 ms), P4(24 ms). Under Round-Robin with quantum 20 ms, when does P1 start its second turn and how long does it wait between turns?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>Resumes at 80 ms; waits 60 ms between turns</p>",
+          "text": "Resumes at 80 ms; waits 60 ms between turns"
+        },
+        {
+          "key": "B",
+          "html": "<p>Resumes at 77 ms; waits 57 ms between turns</p>",
+          "text": "Resumes at 77 ms; waits 57 ms between turns"
+        },
+        {
+          "key": "C",
+          "html": "<p>Resumes at 73 ms; waits 53 ms between turns</p>",
+          "text": "Resumes at 73 ms; waits 53 ms between turns"
+        },
+        {
+          "key": "D",
+          "html": "<p>Resumes at 60 ms; waits 40 ms between turns</p>",
+          "text": "Resumes at 60 ms; waits 40 ms between turns"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "B",
+      "originalAnswerHtml": "<p>答案：B</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析（来源：伍赛 Ch1-5 复习课件 Q6）：第一轮运行轨迹为 <code>P1(0-20) | P2(20-37) | P3(37-57) | P4(57-77)</code>。注意 P2 只需 17 ms 会提前让出 CPU（不会空等满 20 ms），因此 P1 在 <strong>77 ms</strong> 重新获得 CPU，两轮之间等待 <code>17 + 20 + 20 = 57 ms</code>（剩余 CPU 时间 33 ms），故选 B。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q003",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "5",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t5-3-4"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 复习课件精选 · Ch1-5 调度例题",
+        "subsectionTitle": null,
+        "originalLabel": "复习课件 Q7（优先级调度与老化防饥饿）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "伍赛复习课件"
+      },
+      "stemHtml": "<p>A single-CPU priority scheduler (smaller number = higher priority; ties broken by earlier arrival) runs non-preemptively between 1 ms completions. Job <code>L</code> arrives at <code>0 ms</code> with CPU burst <code>2 ms</code> and initial priority <code>5</code>. High-priority jobs <code>H0, H1, H2, ...</code> arrive at <code>0 ms, 1 ms, 2 ms, ...</code>, each with CPU burst <code>1 ms</code> and priority <code>1</code>. Suppose <strong>aging</strong> improves a waiting job's priority by 1 level (priority number decreases by 1) per 1 ms of waiting. During which time interval does <code>L</code> execute?</p>",
+      "stemText": "Priority scheduler (smaller number = higher priority, ties by earlier arrival): L arrives at 0 ms (burst 2 ms, priority 5), H0, H1, H2... arrive at 0, 1, 2... ms (burst 1 ms each, priority 1). With aging improving waiting priority by 1 level per ms, when does L run?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>L still starves and never executes</p>",
+          "text": "L still starves and never executes"
+        },
+        {
+          "key": "B",
+          "html": "<p>[3 ms, 5 ms]</p>",
+          "text": "[3 ms, 5 ms]"
+        },
+        {
+          "key": "C",
+          "html": "<p>[4 ms, 6 ms]</p>",
+          "text": "[4 ms, 6 ms]"
+        },
+        {
+          "key": "D",
+          "html": "<p>[5 ms, 7 ms]</p>",
+          "text": "[5 ms, 7 ms]"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "C",
+      "originalAnswerHtml": "<p>答案：C</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析（来源：伍赛 Ch1-5 复习课件 Q7）：无老化时 H0, H1, H2... 源源不断到达导致 L 永久饥饿；加入每等待 1 ms 优先数减 1 的老化后，0–4 ms 依次运行 H0, H1, H2, H3。到 <code>t = 4 ms</code> 时，L 已等待 4 ms，其优先数从 5 降至 <code>5 − 4 = 1</code>，与刚到的 H4（优先数 1）平局；因 L 到达更早（0 ms &lt; 4 ms），L 胜出并在 <strong>[4 ms, 6 ms]</strong> 运行，故选 C。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q004",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "5",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t5-3-6"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 复习课件精选 · Ch1-5 调度例题",
+        "subsectionTitle": null,
+        "originalLabel": "复习课件 Q8（多级反馈队列降级轨迹）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "伍赛复习课件"
+      },
+      "stemHtml": "<p>A Multilevel Feedback Queue (MLFQ) has three queues: <code>Q0</code> (RR, quantum = 8 ms), <code>Q1</code> (RR, quantum = 16 ms), and <code>Q2</code> (FCFS). A single CPU-bound job with a <code>30 ms</code> burst enters <code>Q0</code> at <code>t = 0</code>, never blocks, and no other jobs arrive. When does the job enter <code>Q2</code>, and how much CPU work remains at that moment?</p>",
+      "stemText": "An MLFQ has Q0 (RR, q=8 ms), Q1 (RR, q=16 ms), and Q2 (FCFS). A single 30 ms CPU-bound job enters Q0 at t=0. When does it enter Q2 and how much work remains?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>Enters Q2 at 16 ms with 14 ms remaining</p>",
+          "text": "Enters Q2 at 16 ms with 14 ms remaining"
+        },
+        {
+          "key": "B",
+          "html": "<p>Enters Q2 at 24 ms with 6 ms remaining</p>",
+          "text": "Enters Q2 at 24 ms with 6 ms remaining"
+        },
+        {
+          "key": "C",
+          "html": "<p>Finishes inside Q1 at 24 ms</p>",
+          "text": "Finishes inside Q1 at 24 ms"
+        },
+        {
+          "key": "D",
+          "html": "<p>Enters Q2 at 22 ms with 8 ms remaining</p>",
+          "text": "Enters Q2 at 22 ms with 8 ms remaining"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "B",
+      "originalAnswerHtml": "<p>答案：B</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析（来源：伍赛 Ch1-5 复习课件 Q8）：进程先在 Q0 消耗 8 ms（剩 22 ms）被降级到 Q1；在 Q1 消耗 16 ms（累计 24 ms，剩 6 ms）后再次降级进入 Q2，并在 Q2 执行完最后 6 ms（24–30 ms）。因此于 <strong>24 ms 进入 Q2，剩余 6 ms</strong>，故选 B。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q005",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "9",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t9-3-2"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 复习课件精选 · Ch6-9 同步与内存例题",
+        "subsectionTitle": null,
+        "originalLabel": "复习课件 Q16（TLB 有效访问时间 EAT）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "伍赛复习课件"
+      },
+      "stemHtml": "<p>In a single-level paged system with a serial TLB lookup, a TLB lookup takes <code>20 ns</code> and one main-memory access takes <code>100 ns</code>. Assume all pages are resident in memory (no page faults). What is the Effective Access Time (EAT) when the TLB hit ratio is <code>80%</code>, and what does it drop to if the hit ratio improves to <code>90%</code>?</p>",
+      "stemText": "Serial TLB lookup = 20 ns, memory access = 100 ns, no page faults. What is the EAT at 80% TLB hit ratio, and at 90% TLB hit ratio?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>120 ns at 80%; 110 ns at 90%</p>",
+          "text": "120 ns at 80%; 110 ns at 90%"
+        },
+        {
+          "key": "B",
+          "html": "<p>140 ns at 80%; 130 ns at 90%</p>",
+          "text": "140 ns at 80%; 130 ns at 90%"
+        },
+        {
+          "key": "C",
+          "html": "<p>160 ns at 80%; 140 ns at 90%</p>",
+          "text": "160 ns at 80%; 140 ns at 90%"
+        },
+        {
+          "key": "D",
+          "html": "<p>140 ns at 80%; 120 ns at 90%</p>",
+          "text": "140 ns at 80%; 120 ns at 90%"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "B",
+      "originalAnswerHtml": "<p>答案：B</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析（来源：伍赛 Ch6-9 复习课件 Q16）：串行查 TLB 时，命中开销 = <code>20 + 100 = 120 ns</code>，未命中开销 = <code>20 + 100 + 100 = 220 ns</code>。</p><ul><li>命中率 80%：<code>EAT = 0.80 × 120 + 0.20 × 220 = 96 + 44 = 140 ns</code>。</li><li>命中率 90%：<code>EAT = 0.90 × 120 + 0.10 × 220 = 108 + 22 = 130 ns</code>。</li></ul><p>故选 B。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q006",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "9",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t9-4-1"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 复习课件精选 · Ch6-9 同步与内存例题",
+        "subsectionTitle": null,
+        "originalLabel": "复习课件 Q17（单级页表大小与二级页表容量）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "伍赛复习课件"
+      },
+      "stemHtml": "<p>A byte-addressable computer uses <code>32-bit</code> virtual addresses, <code>4 KiB</code> pages, and <code>4-byte</code> page table entries. How much memory does a single flat (one-level) page table require per process, and how many entries fit inside a single one-page second-level page table?</p>",
+      "stemText": "32-bit virtual addresses, 4 KiB pages, 4-byte PTEs. How large is a flat one-level page table per process, and how many entries fit in one second-level page table page?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>1 MiB flat table; 512 entries per second-level page</p>",
+          "text": "1 MiB flat table; 512 entries per second-level page"
+        },
+        {
+          "key": "B",
+          "html": "<p>4 MiB flat table; 1024 entries per second-level page</p>",
+          "text": "4 MiB flat table; 1024 entries per second-level page"
+        },
+        {
+          "key": "C",
+          "html": "<p>4 MiB flat table; 2048 entries per second-level page</p>",
+          "text": "4 MiB flat table; 2048 entries per second-level page"
+        },
+        {
+          "key": "D",
+          "html": "<p>2 MiB flat table; 1024 entries per second-level page</p>",
+          "text": "2 MiB flat table; 1024 entries per second-level page"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "B",
+      "originalAnswerHtml": "<p>答案：B</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析（来源：伍赛 Ch6-9 复习课件 Q17）：虚拟页总数 = <code>2^32 / 2^12 = 2^20 = 1M</code> 页；单级平坦页表大小 = <code>2^20 × 4 B = 4 MiB</code>。若一张二级页表恰好装进 1 页（4096 B），可存 <code>4096 / 4 = 1024</code> 项，故选 B。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q007",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "10",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t10-4-2",
+        "t10-4-3",
+        "t10-4-4"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 复习课件精选 · Ch6-9 同步与内存例题",
+        "subsectionTitle": null,
+        "originalLabel": "复习课件 Q19（初始空帧 FIFO/OPT/LRU 缺页数）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "伍赛复习课件"
+      },
+      "stemHtml": "<p>Given <strong>3 initially empty frames</strong> and the 20-page reference string:</p><pre><code>7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1</code></pre><p>Counting every initial cold-start load as a page fault, how many total page faults occur under <strong>FIFO</strong>, <strong>Optimal (OPT)</strong>, and <strong>LRU</strong>, respectively?</p>",
+      "stemText": "With 3 initially empty frames and reference string 7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1 (counting initial loads), how many page faults occur under FIFO, OPT, and LRU respectively?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>FIFO = 12, OPT = 6, LRU = 9</p>",
+          "text": "FIFO = 12, OPT = 6, LRU = 9"
+        },
+        {
+          "key": "B",
+          "html": "<p>FIFO = 15, OPT = 9, LRU = 12</p>",
+          "text": "FIFO = 15, OPT = 9, LRU = 12"
+        },
+        {
+          "key": "C",
+          "html": "<p>FIFO = 15, OPT = 10, LRU = 12</p>",
+          "text": "FIFO = 15, OPT = 10, LRU = 12"
+        },
+        {
+          "key": "D",
+          "html": "<p>FIFO = 14, OPT = 9, LRU = 11</p>",
+          "text": "FIFO = 14, OPT = 9, LRU = 11"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "B",
+      "originalAnswerHtml": "<p>答案：B</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析（来源：伍赛 Ch6-9 复习课件 Q19 / OSC 经典串）：题目明确 3 个物理帧初始为空，前三次装入（7, 0, 1）均计入缺页：</p><ul><li><strong>FIFO</strong>：15 次缺页（5 次命中），第 6 步引用 3 时淘汰最先进入的 0（尽管第 5 步刚命中 0，FIFO 不更新到达顺序）。</li><li><strong>OPT</strong>：9 次缺页（11 次命中），第 6 步淘汰最远才再用的 1。</li><li><strong>LRU</strong>：12 次缺页（8 次命中），第 6 步淘汰最近最久未用的 1。</li></ul><p>切忌把「置换次数（12/6/9）」误答成「缺页次数（15/9/12）」，故选 B。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 1,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q008",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "10",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t10-4-5"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 复习课件精选 · Ch6-9 同步与内存例题",
+        "subsectionTitle": null,
+        "originalLabel": "复习课件 Q20（Clock 时钟置换与指针落点）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "伍赛复习课件"
+      },
+      "stemHtml": "<p>A system uses the standard <strong>Clock (Second-Chance)</strong> page-replacement algorithm with 4 frames. Currently, the clock hand points to <strong>Frame 0</strong>:</p><table><thead><tr><th>Frame</th><th>Page</th><th>Reference Bit</th></tr></thead><tbody><tr><td>0 (hand)</td><td>2</td><td>1</td></tr><tr><td>1</td><td>5</td><td>1</td></tr><tr><td>2</td><td>7</td><td>0</td></tr><tr><td>3</td><td>8</td><td>1</td></tr></tbody></table><p>Now <strong>Page 9</strong> faults. Which page is evicted, what are the reference bits of Frames 0..3 afterward, and which frame does the hand point to next?</p>",
+      "stemText": "Clock replacement with 4 frames: Frame 0(page 2, R=1, hand here), Frame 1(page 5, R=1), Frame 2(page 7, R=0), Frame 3(page 8, R=1). Page 9 faults. Which page is evicted, what are the resulting reference bits of frames 0..3, and where does the hand stop?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>Evicts Page 2 (Frame 0); bits = [1, 1, 0, 1]; hand -> Frame 1</p>",
+          "text": "Evicts Page 2 (Frame 0); bits = [1, 1, 0, 1]; hand -> Frame 1"
+        },
+        {
+          "key": "B",
+          "html": "<p>Evicts Page 7 (Frame 2); bits = [0, 0, 1, 1]; hand -> Frame 3</p>",
+          "text": "Evicts Page 7 (Frame 2); bits = [0, 0, 1, 1]; hand -> Frame 3"
+        },
+        {
+          "key": "C",
+          "html": "<p>Evicts Page 7 (Frame 2); bits = [1, 1, 1, 1]; hand -> Frame 3</p>",
+          "text": "Evicts Page 7 (Frame 2); bits = [1, 1, 1, 1]; hand -> Frame 3"
+        },
+        {
+          "key": "D",
+          "html": "<p>Evicts Page 7 (Frame 2); bits = [0, 0, 0, 1]; hand -> Frame 2</p>",
+          "text": "Evicts Page 7 (Frame 2); bits = [0, 0, 0, 1]; hand -> Frame 2"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "B",
+      "originalAnswerHtml": "<p>答案：B</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析（来源：伍赛 Ch6-9 复习课件 Q20）：时钟指针从 Frame 0 开始扫描：</p><ol><li>Frame 0（Page 2, R=1）：清零为 0，给二次机会并前移；</li><li>Frame 1（Page 5, R=1）：清零为 0，给二次机会并前移；</li><li>Frame 2（Page 7, R=0）：首个 R=0，<strong>淘汰 Page 7</strong>，装入 Page 9 并置其 R=1，随后指针前移指向 <strong>Frame 3</strong>（Frame 3 未扫描，R 保持 1）。</li></ol><p>最终各帧 R 位为 <code>[0, 0, 1, 1]</code>，指针停在 Frame 3，故选 B。</p>",
+      "assets": {
+        "images": [],
+        "tables": 1,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q009",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "9",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t9-4-1"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 薄弱高频必考专题强化",
+        "subsectionTitle": null,
+        "originalLabel": "Sv39 专题 1（三级虚拟页号拆位）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "薄弱专题强化"
+      },
+      "stemHtml": "<p>In RISC-V <strong>Sv39</strong> paging, a 39-bit virtual address is partitioned as <code>VPN[2] (9 bits) | VPN[1] (9 bits) | VPN[0] (9 bits) | Offset (12 bits)</code>, with 8-byte PTEs (512 entries per 4 KiB page table). For virtual address <code>0x0000_0000_8020_1040</code>, what are the values of <code>(VPN[2], VPN[1], VPN[0], Offset)</code>?</p>",
+      "stemText": "In RISC-V Sv39 (9/9/9/12 bit split), for virtual address 0x0000000080201040, what are (VPN[2], VPN[1], VPN[0], Offset)?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>(VPN[2]=2, VPN[1]=1, VPN[0]=1, Offset=0x040)</p>",
+          "text": "(VPN[2]=2, VPN[1]=1, VPN[0]=1, Offset=0x040)"
+        },
+        {
+          "key": "B",
+          "html": "<p>(VPN[2]=4, VPN[1]=0, VPN[0]=1, Offset=0x040)</p>",
+          "text": "(VPN[2]=4, VPN[1]=0, VPN[0]=1, Offset=0x040)"
+        },
+        {
+          "key": "C",
+          "html": "<p>(VPN[2]=2, VPN[1]=2, VPN[0]=1, Offset=0x040)</p>",
+          "text": "(VPN[2]=2, VPN[1]=2, VPN[0]=1, Offset=0x040)"
+        },
+        {
+          "key": "D",
+          "html": "<p>(VPN[2]=1, VPN[1]=1, VPN[0]=1, Offset=0x040)</p>",
+          "text": "(VPN[2]=1, VPN[1]=1, VPN[0]=1, Offset=0x040)"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "A",
+      "originalAnswerHtml": "<p>答案：A</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析：按 Sv39 位域规则从低到高拆位：</p><ul><li><code>Offset = VA &amp; 0xFFF = 0x040</code>（bits 11..0）</li><li><code>VPN[0] = (0x80201040 &gt;&gt; 12) &amp; 0x1FF = 0x80201 &amp; 0x1FF = 1</code>（bits 20..12）</li><li><code>VPN[1] = (0x80201040 &gt;&gt; 21) &amp; 0x1FF = 0x401 &amp; 0x1FF = 1</code>（bits 29..21）</li><li><code>VPN[2] = (0x80201040 &gt;&gt; 30) &amp; 0x1FF = 0x2 &amp; 0x1FF = 2</code>（bits 38..30；记住 <code>0x8000_0000 = 2 GiB = 2 × 1 GiB</code>，所以 VPN[2]=2）</li></ul><p>故选 A。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q010",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "9",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t9-4-1",
+        "t9-3-3"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 薄弱高频必考专题强化",
+        "subsectionTitle": null,
+        "originalLabel": "Sv39 专题 2（PTE 位域与非叶/叶节点判别）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "薄弱专题强化"
+      },
+      "stemHtml": "<p>In RISC-V <strong>Sv39</strong>, each 64-bit PTE stores permission/status flags in bits <code>9..0</code> (including <code>V</code> at bit 0, <code>R/W/X</code> at bits 1/2/3) and the 44-bit physical page number <code>PPN</code> in bits <code>53..10</code>. Which statement below is <strong>TRUE</strong>?</p>",
+      "stemText": "In RISC-V Sv39 (flags in bits 9..0 with V=bit0, R/W/X=bits 1..3; PPN in bits 53..10), which statement is TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>A valid non-leaf PTE has V=1 and R=W=X=0, and the next-level page table physical base is ((PTE >> 10) << 12)</p>",
+          "text": "A valid non-leaf PTE has V=1 and R=W=X=0, and the next-level page table physical base is ((PTE >> 10) << 12)"
+        },
+        {
+          "key": "B",
+          "html": "<p>A valid non-leaf PTE must set R=1 and W=1 so the MMU can read the next-level page table</p>",
+          "text": "A valid non-leaf PTE must set R=1 and W=1 so the MMU can read the next-level page table"
+        },
+        {
+          "key": "C",
+          "html": "<p>The physical page base of a leaf PTE is computed by (PTE & ~0xFFF) directly without shifting</p>",
+          "text": "The physical page base of a leaf PTE is computed by (PTE & ~0xFFF) directly without shifting"
+        },
+        {
+          "key": "D",
+          "html": "<p>A PTE with V=1, R=0, W=1, X=0 represents a valid write-only data page in Sv39</p>",
+          "text": "A PTE with V=1, R=0, W=1, X=0 represents a valid write-only data page in Sv39"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "A",
+      "originalAnswerHtml": "<p>答案：A</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析：逐项排查 Sv39 高频铁律：</p><ul><li><strong>A 正确</strong>：Sv39 规定有效非叶 PTE 满足 <code>V=1, R=W=X=0</code>（只要 R/W/X 不全为 0 即视为叶节点/大页）；因 PTE 低位标志占 <strong>10 位</strong>而物理页内偏移占 <strong>12 位</strong>，从 PTE 提取物理页基址必须先右移 10 位取 PPN 再左移 12 位：<code>((PTE &gt;&gt; 10) &lt;&lt; 12)</code>。</li><li>B 错：非叶节点 R=W=X=0；若设 R/W=1 会被 MMU 当作 1 GiB / 2 MiB 大页叶节点终止遍历。</li><li>C 错：直接掩码 <code>&amp; ~0xFFF</code> 漏掉了 10 位标志与 12 位偏移之间的 2 位移位差（这是手算 Sv39 第一大丢分坑）。</li><li>D 错：Sv39 规范明确规定 <code>R=0, W=1</code> 为保留非法编码，会触发 page fault。</li></ul>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q011",
+      "setId": "zju-2026-focus-drill",
+      "type": "constructed_response",
+      "scoring": "self_assess",
+      "primaryChapterId": "9",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t9-4-1"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 薄弱高频必考专题强化",
+        "subsectionTitle": null,
+        "originalLabel": "Sv39 专题 3（三级页表全流程十六进制手算）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "薄弱专题强化"
+      },
+      "stemHtml": "<p>In a RISC-V <strong>Sv39</strong> system, the root page table (Level 2) physical base address is <code>0x8000_0000</code>. Relevant 64-bit PTEs in memory are:</p><ul><li>At physical address <code>0x8000_0010</code>: <code>PTE2 = 0x0000_0000_2000_0401</code></li><li>At physical address <code>0x8000_1008</code>: <code>PTE1 = 0x0000_0000_2000_0801</code></li><li>At physical address <code>0x8000_2008</code>: <code>PTE0 = 0x0000_0000_2001_4007</code></li></ul><p>Perform the complete 3-level page-table walk for virtual address <code>0x0000_0000_8020_1040</code>:</p><ol><li>Show <code>VPN[2]</code>, <code>VPN[1]</code>, <code>VPN[0]</code>, and <code>Offset</code>.</li><li>For each level, verify the PTE physical address, determine whether it is a non-leaf or leaf PTE (from V/R/W/X), and extract its PPN.</li><li>Compute the final physical address and state whether a <strong>write</strong> access to this address succeeds (ignoring U/A/D bits).</li></ol>",
+      "stemText": "RISC-V Sv39 walk: root L2 base=0x80000000; mem[0x80000010]=0x20000401, mem[0x80001008]=0x20000801, mem[0x80002008]=0x20014007. Walk VA=0x80201040: give VPN[2..0]+Offset, verify each level's PTE address, leaf/non-leaf status, PPN, final PA, and whether a write succeeds.",
+      "options": [],
+      "optionBlocks": [],
+      "originalAnswer": "VPN[2]=2, VPN[1]=1, VPN[0]=1, Offset=0x040；L2 PTE@0x80000010 非叶 PPN=0x80001；L1 PTE@0x80001008 非叶 PPN=0x80002；L0 PTE@0x80002008 叶节点(V=1,R=1,W=1,X=0) PPN=0x80050；最终物理地址 0x8005_0040，写操作允许成功。",
+      "originalAnswerHtml": "<p><strong>参考答案：</strong><code>VPN[2]=2, VPN[1]=1, VPN[0]=1, Offset=0x040</code>；三级 PPN 依次为 <code>0x80001 → 0x80002 → 0x80050</code>；最终物理地址 <strong><code>0x8005_0040</code></strong>；<code>V=1, R=1, W=1</code>，写操作成功。</p>",
+      "answerFormat": "text",
+      "originalExplanationHtml": "<ol><li><strong>拆位</strong>：<code>0x8020_1040</code> → <code>VPN[2] = 2</code>，<code>VPN[1] = 1</code>，<code>VPN[0] = 1</code>，<code>Offset = 0x040</code>。</li><li><strong>查 L2</strong>：地址 = <code>0x8000_0000 + 2 × 8 = 0x8000_0010</code>，读得 <code>0x2000_0401</code>。低 4 位 = <code>0001</code>（V=1, R=W=X=0 → 有效非叶）；<code>PPN = 0x2000_0401 &gt;&gt; 10 = 0x80001</code> → 下一级页表基址 <code>0x8000_1000</code>。</li><li><strong>查 L1</strong>：地址 = <code>0x8000_1000 + 1 × 8 = 0x8000_1008</code>，读得 <code>0x2000_0801</code>。低 4 位 = <code>0001</code>（有效非叶）；<code>PPN = 0x80002</code> → 下一级页表基址 <code>0x8000_2000</code>。</li><li><strong>查 L0</strong>：地址 = <code>0x8000_2000 + 1 × 8 = 0x8000_2008</code>，读得 <code>0x2001_4007</code>。低 4 位 = <code>0111</code>（V=1, R=1, W=1, X=0 → 有效可读可写叶节点）；<code>PPN = 0x2001_4007 &gt;&gt; 10 = 0x80050</code>。</li><li><strong>合成物理地址</strong>：<code>(0x80050 &lt;&lt; 12) | 0x040 = 0x8005_0040</code>；因 <code>W=1</code>，写操作合法。</li></ol>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q012",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "10",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t10-3"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 薄弱高频必考专题强化",
+        "subsectionTitle": null,
+        "originalLabel": "COW 专题 1（fork 后读写混合缺页计数）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "薄弱专题强化"
+      },
+      "stemHtml": "<p>Before calling <code>fork()</code>, a process already has 4 pages resident in physical memory: 1 read-only code page (C) and 3 writable pages (stack S, heap H, global data G). The OS implements <strong>Copy-on-Write (COW)</strong> on <code>fork()</code>. After <code>fork()</code> returns:</p><ul><li>The child reads all 4 pages (C, S, H, G) and writes to S and H.</li><li>The parent reads C and S, and writes to G (and later writes to S once after the child already copied S).</li></ul><p>Assume all pages remain resident (no evictions). How many <strong>COW write-protection page faults</strong> occur in total (assuming the OS does not trigger a copy when a page's reference count has already dropped to 1, OR count how many faults occur if the parent's PTE for S was still marked read-only until touched)?</p><p><em>Specifically: under standard Linux/OSC COW where the child's write to S decrements S's refcount to 1 and only the child's PTE becomes writable, while the parent's PTE for S remains read-only until the parent writes S (which triggers a minor protection fault to clear COW without copying), how many total write-protection faults occur?</em></p>",
+      "stemText": "Before fork(), 4 resident pages: code C, stack S, heap H, data G. Under COW: child reads all 4 and writes S and H; parent reads C and S, writes G, and later writes S (whose parent PTE is still read-only). How many write-protection page faults occur, and how many physical page copies are allocated?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>2 faults and 2 physical copies</p>",
+          "text": "2 faults and 2 physical copies"
+        },
+        {
+          "key": "B",
+          "html": "<p>3 faults and 3 physical copies</p>",
+          "text": "3 faults and 3 physical copies"
+        },
+        {
+          "key": "C",
+          "html": "<p>4 faults and 3 physical copies</p>",
+          "text": "4 faults and 3 physical copies"
+        },
+        {
+          "key": "D",
+          "html": "<p>8 faults and 4 physical copies</p>",
+          "text": "8 faults and 4 physical copies"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "C",
+      "originalAnswerHtml": "<p>答案：C</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析：逐页核对 COW 机制（纯读 0 缺页，仅首次写只读共享 PTE 触发保护异常）：</p><ol><li>子进程读 C/S/H/G：<strong>0 次</strong>缺页；</li><li>子进程写 S：S 共享计数为 2 → <strong>第 1 次缺页 + 第 1 次物理页复制</strong>（原 S 引用计数降为 1，子 PTE 改可写，父 PTE 仍只读）；</li><li>子进程写 H：H 共享计数为 2 → <strong>第 2 次缺页 + 第 2 次物理页复制</strong>；</li><li>父进程写 G：G 共享计数为 2 → <strong>第 3 次缺页 + 第 3 次物理页复制</strong>；</li><li>父进程随后写 S：父 PTE 仍标只读，硬件陷入 <strong>第 4 次保护缺页</strong>；内核发现原 S 的引用计数已为 1，直接将父 PTE 恢复为可写而<strong>无需再复制物理页</strong>（第 0 次新增复制）。</li></ol><p>总计 <strong>4 次写保护缺页、3 次物理页复制</strong>，故选 C。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q013",
+      "setId": "zju-2026-focus-drill",
+      "type": "constructed_response",
+      "scoring": "self_assess",
+      "primaryChapterId": "10",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t10-3",
+        "t10-2-1"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 薄弱高频必考专题强化",
+        "subsectionTitle": null,
+        "originalLabel": "COW 专题 2（双口径：冷启动按需调页 + fork COW 缺页）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "薄弱专题强化"
+      },
+      "stemHtml": "<p>A newly started process has 3 pages: 1 code page (C), 1 stack page (S), and 1 data/heap page (D). Initially, <strong>no pages are loaded</strong> (pure demand paging, no prefetching). The process executes:</p><pre><code>compute1(); // executes C, reads &amp; writes S and D\nfork();     // creates child using Copy-on-Write\ncompute2(); // both parent and child execute C, and write to S and D</code></pre><p>Assume enough physical frames (no evictions) and once a page's COW refcount drops to 1, the remaining owner still suffers a trap if its PTE was marked read-only, OR handle both interpretations clearly:</p><ol><li>How many demand-paging faults happen during <code>compute1()</code> before <code>fork()</code>?</li><li>After <code>fork()</code>, during <code>compute2()</code>, distinguish: (a) how many <strong>physical page copies</strong> are required, and (b) how many total page faults occur across the entire run under both the <em>standard hardware-trap</em> model (both owners' PTEs were marked RO at fork) and the <em>idealized copy-count</em> model (only copies counted)?</li></ol>",
+      "stemText": "A newly started process has 3 pages (C, S, D), initially none loaded (pure demand paging). It runs compute1() (exec C, R/W S & D), calls fork() with COW, then both parent and child run compute2() (exec C, write S & D). (1) Faults in compute1(). (2) Physical copies and total page faults under both hardware-trap and copy-count calibers.",
+      "options": [],
+      "optionBlocks": [],
+      "originalAnswer": "(1) compute1() 冷启动发生 3 次缺页（C、S、D 各 1 次）。(2) fork 后 C 只读执行 0 缺页；S 和 D 各发生 1 次物理页复制（共 2 次复制）。若只按「触发复制的写」计为 3+2=5 次总缺页；若按硬件 PTE 均置只读计，后写入方还会触发 2 次仅改权限位的次要缺页，共 3+4=7 次总缺页。",
+      "originalAnswerHtml": "<p><strong>参考答案：</strong>(1) <code>compute1()</code> 发生 <strong>3 次</strong>冷启动缺页；(2) <code>fork()</code> 后需 <strong>2 次</strong>物理页复制；总缺页按「仅计复制口径」为 <strong>5 次</strong>，按「双端 PTE 只读陷入口径」为 <strong>7 次</strong>。</p>",
+      "answerFormat": "text",
+      "originalExplanationHtml": "<p>解析（直击 24-25 申文博大题双口径高频分歧）：</p><ol><li><strong>fork 前冷启动</strong>：C、S、D 三页首次访问各触发 1 次按需调页缺页 → <strong>3 次</strong>。</li><li><strong>fork 时 COW 标记</strong>：内核复制页表，把父、子双方的 S、D 页表项写权限 W 清零并令物理页引用计数 = 2（C 本身只读共享，永远不触发 COW）。</li><li><strong>compute2() 期间的双口径对比</strong>：<ul><li><strong>口径 A（物理复制口径 / 简化教学口径）</strong>：先写的进程对 S、D 各触发 1 次 COW 复制缺页（共 2 次），后写的进程因 S、D 已不再共享不计复制 → 总缺页 = <code>3 + 2 = 5 次</code>（物理复制 2 次）。</li><li><strong>口径 B（真实硬件 PTE 陷入口径）</strong>：后写的进程 PTE 仍为 RO，首次写 S、D 时硬件仍陷入 2 次保护异常（内核见 refcount==1 直接置 W=1 不复制）→ 总缺页 = <code>3 + 4 = 7 次</code>（物理复制仍为 2 次）。</li></ul></li></ol><p>考试遇到此类大题，先写出 3 次冷启动，再明确写清上述两种统计假设与结果，可确保无论阅卷按哪种口径都不丢分。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 1,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q014",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "14",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t14-4-3"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 薄弱高频必考专题强化",
+        "subsectionTitle": null,
+        "originalLabel": "变参 inode 专题 1（2 KiB 块 + 10 直接 + 1/2 级间接）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "薄弱专题强化"
+      },
+      "stemHtml": "<p>A UNIX-like file system uses a block size of <code>2 KiB</code> and <code>4-byte</code> disk block addresses. Each inode contains <code>10</code> direct pointers, <code>1</code> single-indirect pointer, and <code>1</code> double-indirect pointer (no triple-indirect pointer). What is the exact maximum file size supported?</p>",
+      "stemText": "Block size = 2 KiB, block address = 4 B. Each inode has 10 direct, 1 single-indirect, and 1 double-indirect pointer (no triple-indirect). What is the exact maximum file size?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>513 MiB + 20 KiB</p>",
+          "text": "513 MiB + 20 KiB"
+        },
+        {
+          "key": "B",
+          "html": "<p>512 MiB + 20 KiB</p>",
+          "text": "512 MiB + 20 KiB"
+        },
+        {
+          "key": "C",
+          "html": "<p>1 GiB + 20 KiB</p>",
+          "text": "1 GiB + 20 KiB"
+        },
+        {
+          "key": "D",
+          "html": "<p>256 MiB + 10 KiB</p>",
+          "text": "256 MiB + 10 KiB"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "A",
+      "originalAnswerHtml": "<p>答案：A</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析（切忌背诵 4 KiB / 1024 指针固定数）：</p><ol><li>每间接块指针数 <code>P = 2048 B / 4 B = 512</code>。</li><li>直接块：<code>10 × 2 KiB = 20 KiB</code>。</li><li>一级间接：<code>512 × 2 KiB = 1024 KiB = 1 MiB</code>。</li><li>二级间接：<code>512 × 512 × 2 KiB = 512 × 1 MiB = 512 MiB</code>。</li><li>总计：<code>512 MiB + 1 MiB + 20 KiB = 513 MiB + 20 KiB</code>，故选 A。</li></ol>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q015",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "14",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t14-4-3"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 薄弱高频必考专题强化",
+        "subsectionTitle": null,
+        "originalLabel": "变参 inode 专题 2（8 B 指针与二级间接访盘次数）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "薄弱专题强化"
+      },
+      "stemHtml": "<p>A file system has <code>4 KiB</code> blocks, <code>8-byte</code> block pointers, and an inode with <code>12</code> direct, <code>1</code> single-indirect, and <code>1</code> double-indirect pointer. Suppose the file's inode is <strong>already cached in memory</strong>, while no index blocks or data blocks are cached. How many disk block reads are required to read a byte at offset <code>3,000,000</code> (approx. 2.86 MiB)?</p>",
+      "stemText": "4 KiB blocks, 8-byte pointers, 12 direct + 1 single + 1 double indirect. Inode is in memory; no index/data blocks cached. How many disk block reads are needed to read byte offset 3,000,000?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>1 disk read</p>",
+          "text": "1 disk read"
+        },
+        {
+          "key": "B",
+          "html": "<p>2 disk reads</p>",
+          "text": "2 disk reads"
+        },
+        {
+          "key": "C",
+          "html": "<p>3 disk reads</p>",
+          "text": "3 disk reads"
+        },
+        {
+          "key": "D",
+          "html": "<p>4 disk reads</p>",
+          "text": "4 disk reads"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "C",
+      "originalAnswerHtml": "<p>答案：C</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析：先算每级覆盖范围（注意指针为 8 B 而非 4 B）：</p><ul><li>每间接块指针数 <code>P = 4096 / 8 = 512</code>。</li><li>逻辑块号 = <code>floor(3,000,000 / 4096) = 732</code>。</li><li>直接块覆盖 <code>0..11</code>（12 块）；一级间接覆盖 <code>12..523</code>（512 块）；二级间接起始于块 <code>524</code>。</li><li>块 732 落在<strong>二级间接区</strong>。因 inode 已在内存，需依次读磁盘：① 二级间接首层索引块 → ② 次层索引块 → ③ 目标数据块，共 <strong>3 次</strong>磁盘读，故选 C。</li></ul>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q016",
+      "setId": "zju-2026-focus-drill",
+      "type": "constructed_response",
+      "scoring": "self_assess",
+      "primaryChapterId": "14",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t14-4-3"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 薄弱高频必考专题强化",
+        "subsectionTitle": null,
+        "originalLabel": "变参 inode 专题 3（1 KiB 块全混合索引定位与访盘核算）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "薄弱专题强化"
+      },
+      "stemHtml": "<p>Consider an inode-based file system with <code>1 KiB</code> disk blocks and <code>4-byte</code> block pointers. Each inode has <code>10</code> direct pointers, <code>1</code> single-indirect, <code>1</code> double-indirect, and <code>1</code> triple-indirect pointer.</p><ol><li>Compute the exact maximum file size (in blocks and in KiB/GiB).</li><li>For logical block number <code>1000</code> (0-indexed), determine which level of indirection locates it, and give its exact 0-based indices inside each index block along the path.</li><li>How many disk reads are required to access logical block <code>1000</code> if (a) the inode is already in memory, vs. (b) the inode itself must first be read from disk?</li></ol>",
+      "stemText": "1 KiB blocks, 4-byte pointers; 10 direct + 1 single + 1 double + 1 triple indirect. (1) Exact max file size. (2) Locate 0-indexed logical block #1000 with exact index-block offsets. (3) Disk reads with inode in memory vs not in memory.",
+      "options": [],
+      "optionBlocks": [],
+      "originalAnswer": "(1) 每块 256 个指针，最大 10 + 256 + 65,536 + 16,777,216 = 16,843,018 块 = 16,843,018 KiB（约 16.06 GiB）。(2) 块 #1000 位于二级间接区：1000 - 266 = 734，外层索引下标 734 // 256 = 2，内层索引下标 734 % 256 = 222。(3) inode 在内存需 3 次访盘；inode 不在内存需 4 次访盘。",
+      "originalAnswerHtml": "<p><strong>参考答案：</strong>(1) <code>16,843,018 KiB</code>（约 16.06 GiB）；(2) 二级间接区，外层下标 <code>2</code>、内层下标 <code>222</code>；(3) inode 在内存 <code>3</code> 次 / 不在内存 <code>4</code> 次。</p>",
+      "answerFormat": "text",
+      "originalExplanationHtml": "<ol><li>每间接块指针数 <code>P = 1024 / 4 = 256</code>。最大块数 = <code>10 + 256 + 256^2 + 256^3 = 10 + 256 + 65,536 + 16,777,216 = 16,843,018</code> 块，因每块 1 KiB，故最大文件为 <strong>16,843,018 KiB</strong>（约 16.06 GiB）。</li><li>直接区占 <code>0..9</code>（10 块），一级间接区占 <code>10..265</code>（256 块），二级间接区自 <code>266</code> 开始。对块 #1000：在二级间接区内的相对序号为 <code>1000 − 266 = 734</code>；外层索引块下标 = <code>734 // 256 = 2</code>，内层索引块下标 = <code>734 % 256 = 222</code>。</li><li>访问二级间接数据块的路径为「(读 inode) → 读二级外层索引块 → 读二级内层索引块 → 读数据块」，故 inode 已在内存需 <strong>3 次</strong>访盘，否则需 <strong>4 次</strong>。</li></ol>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q017",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "11",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t11-2-3"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 薄弱高频必考专题强化",
+        "subsectionTitle": null,
+        "originalLabel": "磁盘调度专题 1（SCAN 与 LOOK 物理端点差异）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "薄弱专题强化"
+      },
+      "stemHtml": "<p>A disk has 200 cylinders numbered <code>0..199</code>. The head starts at cylinder <code>53</code> moving toward cylinder <code>199</code>, with pending requests: <code>[98, 183, 37, 122, 14, 124, 65, 67]</code>. What are the exact total head movements (in cylinders) under <strong>SCAN</strong> (reaches cylinder 199 before reversing) and <strong>LOOK</strong> (reverses at the farthest request 183)?</p>",
+      "stemText": "Disk cylinders 0..199, head at 53 moving toward 199, queue [98, 183, 37, 122, 14, 124, 65, 67]. What are total head movements under SCAN and LOOK?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>SCAN = 299, LOOK = 299</p>",
+          "text": "SCAN = 299, LOOK = 299"
+        },
+        {
+          "key": "B",
+          "html": "<p>SCAN = 331, LOOK = 299</p>",
+          "text": "SCAN = 331, LOOK = 299"
+        },
+        {
+          "key": "C",
+          "html": "<p>SCAN = 331, LOOK = 313</p>",
+          "text": "SCAN = 331, LOOK = 313"
+        },
+        {
+          "key": "D",
+          "html": "<p>SCAN = 345, LOOK = 299</p>",
+          "text": "SCAN = 345, LOOK = 299"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "B",
+      "originalAnswerHtml": "<p>答案：B</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析（12-24 课堂明确区分 SCAN vs LOOK 端点）：</p><ul><li><strong>SCAN（电梯算法，必达物理端点 199）</strong>：<code>53 → 65 → 67 → 98 → 122 → 124 → 183 → 199 → 37 → 14</code>，总移动 = <code>(199 − 53) + (199 − 14) = 146 + 185 = 331</code> 柱面。</li><li><strong>LOOK（在最后请求 183 处直接折返）</strong>：<code>53 → 65 → 67 → 98 → 122 → 124 → 183 → 37 → 14</code>，总移动 = <code>(183 − 53) + (183 − 14) = 130 + 169 = 299</code> 柱面。</li></ul><p>两者正好相差往返空跑 <code>2 × (199 − 183) = 32</code> 柱面，故选 B。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q018",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "11",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t11-1-1"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 薄弱高频必考专题强化",
+        "subsectionTitle": null,
+        "originalLabel": "磁盘结构专题 2（多盘面几何容量与柱面零寻道）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "薄弱专题强化"
+      },
+      "stemHtml": "<p>A multi-platter HDD has <code>4</code> double-sided platters (<code>8</code> recording surfaces), <code>1024</code> cylinders, <code>64</code> sectors per track, and <code>512 bytes</code> per sector. What is its total raw capacity, and why does sequential allocation map consecutive blocks across tracks of the <em>same cylinder</em> before moving to the next cylinder?</p>",
+      "stemText": "A multi-platter HDD has 4 double-sided platters (8 surfaces), 1024 cylinders, 64 sectors/track, 512 B/sector. What is its capacity, and why are consecutive blocks mapped across tracks of the same cylinder first?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>128 MiB; because switching tracks inside a cylinder doubles rotational speed</p>",
+          "text": "128 MiB; because switching tracks inside a cylinder doubles rotational speed"
+        },
+        {
+          "key": "B",
+          "html": "<p>256 MiB; because all read/write heads move in unison so switching surfaces within one cylinder requires zero mechanical seek</p>",
+          "text": "256 MiB; because all read/write heads move in unison so switching surfaces within one cylinder requires zero mechanical seek"
+        },
+        {
+          "key": "C",
+          "html": "<p>256 MiB; because sectors on different cylinders share the same magnetic track</p>",
+          "text": "256 MiB; because sectors on different cylinders share the same magnetic track"
+        },
+        {
+          "key": "D",
+          "html": "<p>512 MiB; because every surface has an independent actuator arm</p>",
+          "text": "512 MiB; because every surface has an independent actuator arm"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "B",
+      "originalAnswerHtml": "<p>答案：B</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析：总容量 = <code>8 盘面 × 1024 柱面 × 64 扇区/磁道 × 512 B/扇区 = 2^3 × 2^10 × 2^6 × 2^9 B = 2^28 B = 256 MiB</code>。所有盘面的读写磁头固连在同一根传动臂上同步移动，因此在同一柱面的不同盘面间切换只需电子切头，<strong>不需要机械寻道</strong>，故选 B。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q019",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "11",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t11-8-3"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 薄弱高频必考专题强化",
+        "subsectionTitle": null,
+        "originalLabel": "RAID 专题（6 盘阵列的容量与容错对比）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "薄弱专题强化"
+      },
+      "stemHtml": "<p>An array is built from <code>6</code> identical <code>2 TB</code> disks. Which RAID configuration provides <strong>8 TB</strong> of usable capacity while guaranteeing survival of <strong>any 2 simultaneous disk failures</strong>?</p>",
+      "stemText": "An array uses 6 identical 2 TB disks. Which RAID level provides 8 TB usable capacity and survives any 2 simultaneous disk failures?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>RAID 5</p>",
+          "text": "RAID 5"
+        },
+        {
+          "key": "B",
+          "html": "<p>RAID 6</p>",
+          "text": "RAID 6"
+        },
+        {
+          "key": "C",
+          "html": "<p>RAID 1+0 (RAID 10)</p>",
+          "text": "RAID 1+0 (RAID 10)"
+        },
+        {
+          "key": "D",
+          "html": "<p>RAID 4</p>",
+          "text": "RAID 4"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "B",
+      "originalAnswerHtml": "<p>答案：B</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析：6 块 2 TB 盘逐项核算：</p><ul><li><strong>RAID 5 / RAID 4</strong>：可用容量 = <code>(6−1)×2 = 10 TB</code>，仅容忍任意 <strong>1 盘</strong>故障。</li><li><strong>RAID 6（P+Q 双重分布式校验）</strong>：可用容量 = <code>(6−2)×2 = 8 TB</code>，可保证容忍<strong>任意 2 盘</strong>同时故障。</li><li><strong>RAID 1+0</strong>：可用容量 = <code>(6/2)×2 = 6 TB</code>，且若同一镜像对的两盘同时损坏即丢失数据，不能保证容忍任意 2 盘故障。</li></ul><p>故选 B。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q020",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "11",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t11-6-2"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 薄弱高频必考专题强化",
+        "subsectionTitle": null,
+        "originalLabel": "Swap-Space 专题（独立原始分区 vs 文件系统内交换文件）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "薄弱专题强化"
+      },
+      "stemHtml": "<p>Compared with placing swap space inside a regular file within an existing file system, what is the primary advantage of dedicating a <strong>separate raw disk partition</strong> to swap space?</p>",
+      "stemText": "Compared with a swap file inside a regular file system, what is the primary advantage of a dedicated raw disk partition for swap space?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>It can be dynamically resized at runtime without repartitioning the disk</p>",
+          "text": "It can be dynamically resized at runtime without repartitioning the disk"
+        },
+        {
+          "key": "B",
+          "html": "<p>It bypasses file-system directory lookups and indirect-block allocation, optimizing swap I/O speed over space efficiency</p>",
+          "text": "It bypasses file-system directory lookups and indirect-block allocation, optimizing swap I/O speed over space efficiency"
+        },
+        {
+          "key": "C",
+          "html": "<p>It eliminates internal fragmentation completely because pages are compressed into single bytes</p>",
+          "text": "It eliminates internal fragmentation completely because pages are compressed into single bytes"
+        },
+        {
+          "key": "D",
+          "html": "<p>It allows normal user programs to open and edit swapped-out kernel pages via standard POSIX paths</p>",
+          "text": "It allows normal user programs to open and edit swapped-out kernel pages via standard POSIX paths"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "B",
+      "originalAnswerHtml": "<p>答案：B</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析：OSC Ch11 Swap-Space Location 明确对比两种实现：普通文件实现便于增删扩容，但需经过文件系统目录解析与间接块映射；<strong>独立原始分区（raw partition）</strong>由专用交换空间管理器直接按大块连续分配，省去目录与间接块寻址开销，<strong>以速度为第一目标</strong>（代价是分区大小不易动态调整），故选 B。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q021",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "15",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t15-4"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 薄弱高频必考专题强化",
+        "subsectionTitle": null,
+        "originalLabel": "ext2 专题（块组物理布局与局部性/容错）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "薄弱专题强化"
+      },
+      "stemHtml": "<p>In Linux's <code>ext2</code> on-disk layout, a partition is divided into multiple <strong>block groups</strong>, each containing a group descriptor, block bitmap, inode bitmap, inode table, and data blocks (with redundant superblock backups in designated groups). What are the two primary reasons for this block-group design?</p>",
+      "stemText": "Why does Linux ext2 divide a partition into multiple block groups, each with bitmaps, inode table, data blocks, and backup superblocks?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>To keep each file's inode physically close to its data blocks (reducing disk seek distance) and to improve metadata fault tolerance via backup superblocks</p>",
+          "text": "To keep each file's inode physically close to its data blocks (reducing disk seek distance) and to improve metadata fault tolerance via backup superblocks"
+        },
+        {
+          "key": "B",
+          "html": "<p>To eliminate the need for inodes by embedding file data directly inside directory entries</p>",
+          "text": "To eliminate the need for inodes by embedding file data directly inside directory entries"
+        },
+        {
+          "key": "C",
+          "html": "<p>To guarantee that every file occupies a single contiguous extent across the entire disk</p>",
+          "text": "To guarantee that every file occupies a single contiguous extent across the entire disk"
+        },
+        {
+          "key": "D",
+          "html": "<p>To remove the superblock entirely so the OS does not need to mount partitions</p>",
+          "text": "To remove the superblock entirely so the OS does not need to mount partitions"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "A",
+      "originalAnswerHtml": "<p>答案：A</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析：传统单一 inode 区放在磁盘头部会导致访问尾部数据块时磁头大幅来回寻道；<code>ext2</code> 将分区划成多个 <strong>Block Group</strong>，每个块组自带 block/inode bitmap、inode table 和 data blocks，既把文件 inode 与其数据块尽量放在同一块组以<strong>缩短寻道距离、提升局部性</strong>，又通过备份 Superblock 与 Group Descriptors 增强<strong>元数据容错恢复能力</strong>，故选 A。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q022",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "15",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t15-4"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 薄弱高频必考专题强化",
+        "subsectionTitle": null,
+        "originalLabel": "VFS 专题（Linux 虚拟文件系统四大核心对象）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "薄弱专题强化"
+      },
+      "stemHtml": "<p>Linux's Virtual File System (VFS) defines four primary object types: <code>superblock</code>, <code>inode</code>, <code>dentry</code>, and <code>file</code>. Which mapping below accurately describes their roles?</p>",
+      "stemText": "Which mapping accurately describes the roles of Linux VFS's four core objects: superblock, inode, dentry, and file?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>superblock = single open file offset; inode = pathname cache; dentry = mounted filesystem metadata; file = on-disk block pointers</p>",
+          "text": "superblock = single open file offset; inode = pathname cache; dentry = mounted filesystem metadata; file = on-disk block pointers"
+        },
+        {
+          "key": "B",
+          "html": "<p>superblock = mounted filesystem metadata; inode = specific file's metadata & disk layout; dentry = directory entry mapping name to inode; file = open file instance (holding f_pos and access mode)</p>",
+          "text": "superblock = mounted filesystem metadata; inode = specific file's metadata & disk layout; dentry = directory entry mapping name to inode; file = open file instance (holding f_pos and access mode)"
+        },
+        {
+          "key": "C",
+          "html": "<p>superblock = partition table; inode = directory path string; dentry = open file descriptor number; file = raw disk sector</p>",
+          "text": "superblock = partition table; inode = directory path string; dentry = open file descriptor number; file = raw disk sector"
+        },
+        {
+          "key": "D",
+          "html": "<p>superblock = process PCB; inode = memory-mapped page frame; dentry = symbolic link target only; file = disk scheduler queue</p>",
+          "text": "superblock = process PCB; inode = memory-mapped page frame; dentry = symbolic link target only; file = disk scheduler queue"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "B",
+      "originalAnswerHtml": "<p>答案：B</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析：Linux VFS 四大核心对象分工清晰：</p><ul><li><code>superblock</code>：描述整个已挂载文件系统的全局元数据（块大小、挂载点、空闲统计等）；</li><li><code>inode</code>：唯一标识一个具体文件的元数据与数据块位置（不含文件名）；</li><li><code>dentry</code>（directory entry）：将路径分量/文件名链接到对应 inode，并缓存目录解析结果；</li><li><code>file</code>：表示进程打开的一个文件实例，保存当前读写偏移 <code>f_pos</code>、打开标志（读/写）与操作函数表。</li></ul><p>故选 B。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q023",
+      "setId": "zju-2026-focus-drill",
+      "type": "single_choice",
+      "scoring": "auto",
+      "primaryChapterId": "15",
+      "secondaryChapterIds": [],
+      "topicIds": [
+        "t15-3",
+        "t15-4"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "26-27 薄弱高频必考专题强化",
+        "subsectionTitle": null,
+        "originalLabel": "文件打开链表专题（open / dup / fork 与 f_pos 共享）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "薄弱专题强化"
+      },
+      "stemHtml": "<p>In Linux's three-level open-file architecture (per-process descriptor table -> system-wide open-file table of <code>struct file</code> -> <code>inode</code> table), consider three scenarios on the same regular file <code>data.txt</code>:</p><ol><li>Process A calls <code>fd1 = open(\"data.txt\", O_RDONLY)</code> and <code>fd2 = open(\"data.txt\", O_RDONLY)</code>.</li><li>Process A calls <code>fd3 = dup(fd1)</code>.</li><li>Process A calls <code>fork()</code>, creating child process B that inherits <code>fd1</code>.</li></ol><p>Which file descriptors share the <strong>same</strong> <code>struct file</code> object and therefore advance the <strong>same</strong> file offset (<code>f_pos</code>)?</p>",
+      "stemText": "On Linux's 3-level open-file structures: (1) fd1 and fd2 from two separate open() calls; (2) fd1 and fd3=dup(fd1); (3) parent fd1 and child fd1 after fork(). Which pairs share the same struct file and file offset f_pos?",
+      "options": [
+        {
+          "key": "A",
+          "html": "<p>Only (1): fd1 and fd2</p>",
+          "text": "Only (1): fd1 and fd2"
+        },
+        {
+          "key": "B",
+          "html": "<p>Only (2): fd1 and fd3</p>",
+          "text": "Only (2): fd1 and fd3"
+        },
+        {
+          "key": "C",
+          "html": "<p>(2) and (3): fd1 with fd3 (dup), and parent fd1 with child fd1 (fork); whereas fd1 and fd2 have independent f_pos</p>",
+          "text": "(2) and (3): fd1 with fd3 (dup), and parent fd1 with child fd1 (fork); whereas fd1 and fd2 have independent f_pos"
+        },
+        {
+          "key": "D",
+          "html": "<p>All three: (1), (2), and (3) share a single f_pos stored inside the inode</p>",
+          "text": "All three: (1), (2), and (3) share a single f_pos stored inside the inode"
+        }
+      ],
+      "optionBlocks": [],
+      "originalAnswer": "C",
+      "originalAnswerHtml": "<p>答案：C</p>",
+      "answerFormat": "single_letter",
+      "originalExplanationHtml": "<p>解析：区分三层结构的黄金判据：</p><ul><li>两次独立 <code>open()</code>：在系统级打开文件表中创建<strong>两个独立的 <code>struct file</code></strong>（各自维护独立的 <code>f_pos</code>），仅底层指向同一个 <code>inode</code>。</li><li><code>dup()</code> 复制描述符、或 <code>fork()</code> 继承描述符表：新旧描述符指向<strong>同一个 <code>struct file</code></strong>，因此共享同一个读写偏移 <code>f_pos</code>（一方 <code>read</code>/<code>lseek</code> 会直接移动另一方的偏移）。</li></ul><p>故选 C。</p>",
       "assets": {
         "images": [],
         "tables": 0,

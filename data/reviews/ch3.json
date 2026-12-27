@@ -76,7 +76,7 @@
         {
           "topicId": "t9-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 29
+          "noteLine": 17
         }
       ]
     },
@@ -121,7 +121,7 @@
         {
           "topicId": "t9-2-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 118
+          "noteLine": 83
         }
       ]
     },
@@ -154,7 +154,7 @@
         {
           "topicId": "t9-2-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 118
+          "noteLine": 83
         }
       ]
     },
@@ -206,17 +206,17 @@
         {
           "topicId": "t9-1-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 51
+          "noteLine": 38
         },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -249,7 +249,7 @@
         {
           "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 129
+          "noteLine": 91
         }
       ]
     },
@@ -282,7 +282,7 @@
         {
           "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 129
+          "noteLine": 91
         }
       ]
     },
@@ -336,7 +336,7 @@
         {
           "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 129
+          "noteLine": 91
         }
       ]
     },
@@ -375,12 +375,12 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         },
         {
           "topicId": "t9-1-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 65
+          "noteLine": 52
         }
       ]
     },
@@ -413,7 +413,7 @@
         {
           "topicId": "t9-1-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 51
+          "noteLine": 38
         }
       ]
     },
@@ -462,12 +462,12 @@
         {
           "topicId": "t9-1-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 36
+          "noteLine": 21
         },
         {
           "topicId": "t3-2-3",
           "noteFile": "3-Processes.md",
-          "noteLine": 186
+          "noteLine": 175
         }
       ]
     },
@@ -516,12 +516,12 @@
         {
           "topicId": "t9-1-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 51
+          "noteLine": 38
         },
         {
           "topicId": "t2-5",
           "noteFile": "2-Operating-System Structures.md",
-          "noteLine": 203
+          "noteLine": 150
         }
       ]
     },
@@ -554,7 +554,7 @@
         {
           "topicId": "t9-1-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 51
+          "noteLine": 38
         }
       ]
     },
@@ -604,12 +604,12 @@
         {
           "topicId": "t9-1-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 51
+          "noteLine": 38
         },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         }
       ]
     },
@@ -658,12 +658,12 @@
         {
           "topicId": "t9-1-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 36
+          "noteLine": 21
         },
         {
           "topicId": "t3-2-3",
           "noteFile": "3-Processes.md",
-          "noteLine": 186
+          "noteLine": 175
         }
       ]
     },
@@ -698,12 +698,12 @@
         {
           "topicId": "t9-2-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 184
+          "noteLine": 131
         },
         {
           "topicId": "t9-1-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 51
+          "noteLine": 38
         }
       ]
     },
@@ -738,7 +738,7 @@
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -790,12 +790,12 @@
         {
           "topicId": "t9-2-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 184
+          "noteLine": 131
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -830,12 +830,12 @@
         {
           "topicId": "t9-2-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 118
+          "noteLine": 83
         },
         {
           "topicId": "t9-3-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 305
+          "noteLine": 243
         }
       ]
     },
@@ -870,12 +870,12 @@
         {
           "topicId": "t9-2-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 184
+          "noteLine": 131
         },
         {
           "topicId": "t9-1-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 51
+          "noteLine": 38
         }
       ]
     },
@@ -923,7 +923,7 @@
         {
           "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 129
+          "noteLine": 91
         }
       ]
     },
@@ -956,7 +956,7 @@
         {
           "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 129
+          "noteLine": 91
         }
       ]
     },
@@ -989,7 +989,7 @@
         {
           "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 129
+          "noteLine": 91
         }
       ]
     },
@@ -1041,12 +1041,12 @@
         {
           "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 129
+          "noteLine": 91
         },
         {
           "topicId": "t10-8-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 661
+          "noteLine": 431
         }
       ]
     },
@@ -1081,12 +1081,12 @@
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-2-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 184
+          "noteLine": 131
         }
       ]
     },
@@ -1119,7 +1119,7 @@
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -1168,12 +1168,12 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         },
         {
           "topicId": "t9-3-4",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 323
+          "noteLine": 258
         }
       ]
     },
@@ -1208,7 +1208,7 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         }
       ]
     },
@@ -1245,22 +1245,22 @@
         {
           "topicId": "t9-4",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 338
+          "noteLine": 266
         },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -1305,7 +1305,7 @@
         {
           "topicId": "t9-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 218
+          "noteLine": 157
         }
       ]
     },
@@ -1338,7 +1338,7 @@
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -1386,7 +1386,7 @@
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -1421,7 +1421,7 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         }
       ]
     },
@@ -1473,12 +1473,12 @@
         {
           "topicId": "t9-1-5",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 89
+          "noteLine": 75
         },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         }
       ]
     },
@@ -1530,12 +1530,12 @@
         {
           "topicId": "t9-1-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 51
+          "noteLine": 38
         },
         {
           "topicId": "t2-5",
           "noteFile": "2-Operating-System Structures.md",
-          "noteLine": 203
+          "noteLine": 150
         }
       ]
     },
@@ -1572,12 +1572,12 @@
         {
           "topicId": "t9-3-4",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 323
+          "noteLine": 258
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         }
       ]
     },
@@ -1622,7 +1622,7 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         }
       ]
     },
@@ -1655,7 +1655,7 @@
         {
           "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 129
+          "noteLine": 91
         }
       ]
     },
@@ -1707,12 +1707,12 @@
         {
           "topicId": "t10-9-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 730
+          "noteLine": 485
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -1764,12 +1764,12 @@
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-9-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 730
+          "noteLine": 485
         }
       ]
     },
@@ -1806,12 +1806,12 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         },
         {
           "topicId": "t9-3-4",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 323
+          "noteLine": 258
         }
       ]
     },
@@ -1856,7 +1856,7 @@
         {
           "topicId": "t9-1-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 36
+          "noteLine": 21
         }
       ]
     },
@@ -1889,7 +1889,7 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         }
       ]
     },
@@ -1922,7 +1922,7 @@
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -1972,7 +1972,7 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         }
       ]
     },
@@ -2025,12 +2025,12 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -2068,12 +2068,12 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -2111,12 +2111,12 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -2167,17 +2167,17 @@
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         },
         {
           "topicId": "t9-4-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 409
+          "noteLine": 394
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -2212,7 +2212,7 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         }
       ]
     },
@@ -2247,7 +2247,7 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         }
       ]
     },
@@ -2285,12 +2285,12 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -2325,12 +2325,12 @@
         {
           "topicId": "t9-2-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 184
+          "noteLine": 131
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -2378,7 +2378,7 @@
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -2427,12 +2427,12 @@
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-1-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 65
+          "noteLine": 52
         }
       ]
     },
@@ -2467,7 +2467,7 @@
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -2502,12 +2502,12 @@
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         }
       ]
     },
@@ -2544,17 +2544,17 @@
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -2608,12 +2608,12 @@
         {
           "topicId": "t9-3-4",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 323
+          "noteLine": 258
         },
         {
           "topicId": "t10-3",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 155
+          "noteLine": 118
         }
       ]
     },
@@ -2646,7 +2646,7 @@
         {
           "topicId": "t9-2-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 118
+          "noteLine": 83
         }
       ]
     },
@@ -2681,7 +2681,7 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         }
       ]
     },
@@ -2716,7 +2716,7 @@
         {
           "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 129
+          "noteLine": 91
         }
       ]
     },
@@ -2753,17 +2753,17 @@
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -2815,12 +2815,12 @@
         {
           "topicId": "t2-5",
           "noteFile": "2-Operating-System Structures.md",
-          "noteLine": 203
+          "noteLine": 150
         },
         {
           "topicId": "t9-1-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 51
+          "noteLine": 38
         }
       ]
     },
@@ -2855,17 +2855,17 @@
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -2902,12 +2902,12 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         },
         {
           "topicId": "t9-2-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 118
+          "noteLine": 83
         }
       ]
     },
@@ -2940,7 +2940,7 @@
         {
           "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 129
+          "noteLine": 91
         }
       ]
     },
@@ -2977,12 +2977,12 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         },
         {
           "topicId": "t9-3-4",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 323
+          "noteLine": 258
         }
       ]
     },
@@ -3019,17 +3019,17 @@
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -3079,12 +3079,12 @@
         {
           "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 129
+          "noteLine": 91
         },
         {
           "topicId": "t9-2-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 184
+          "noteLine": 131
         }
       ]
     },
@@ -3120,17 +3120,17 @@
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -3167,12 +3167,12 @@
         {
           "topicId": "t9-3-4",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 323
+          "noteLine": 258
         },
         {
           "topicId": "t3-5-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 486
+          "noteLine": 328
         }
       ]
     },
@@ -3221,12 +3221,12 @@
         {
           "topicId": "t10-8-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 661
+          "noteLine": 431
         },
         {
           "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 129
+          "noteLine": 91
         }
       ]
     },
@@ -3263,12 +3263,12 @@
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 68
+          "noteLine": 49
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -3315,12 +3315,12 @@
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 68
+          "noteLine": 49
         },
         {
           "topicId": "t10-9-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 730
+          "noteLine": 485
         }
       ]
     },
@@ -3353,7 +3353,7 @@
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -3386,7 +3386,7 @@
         {
           "topicId": "t10-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 32
+          "noteLine": 18
         }
       ]
     },
@@ -3419,7 +3419,7 @@
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 68
+          "noteLine": 49
         }
       ]
     },
@@ -3454,12 +3454,12 @@
         {
           "topicId": "t10-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 32
+          "noteLine": 18
         },
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 68
+          "noteLine": 49
         }
       ]
     },
@@ -3494,12 +3494,12 @@
         {
           "topicId": "t10-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 32
+          "noteLine": 18
         },
         {
           "topicId": "t10-6-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 567
+          "noteLine": 394
         }
       ]
     },
@@ -3536,12 +3536,12 @@
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 68
+          "noteLine": 49
         },
         {
           "topicId": "t9-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 218
+          "noteLine": 157
         }
       ]
     },
@@ -3574,7 +3574,7 @@
         {
           "topicId": "t9-2-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 118
+          "noteLine": 83
         }
       ]
     },
@@ -3631,17 +3631,17 @@
         {
           "topicId": "t2-5",
           "noteFile": "2-Operating-System Structures.md",
-          "noteLine": 203
+          "noteLine": 150
         },
         {
           "topicId": "t9-1-5",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 89
+          "noteLine": 75
         },
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 68
+          "noteLine": 49
         }
       ]
     },
@@ -3674,7 +3674,7 @@
         {
           "topicId": "t9-1-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 65
+          "noteLine": 52
         }
       ]
     },
@@ -3726,17 +3726,17 @@
         {
           "topicId": "t10-9-5",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 753
+          "noteLine": 513
         },
         {
           "topicId": "t10-5-3",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 496
+          "noteLine": 342
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -3791,27 +3791,27 @@
         {
           "topicId": "t10-9-5",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 753
+          "noteLine": 513
         },
         {
           "topicId": "t10-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 177
+          "noteLine": 143
         },
         {
           "topicId": "t10-5-3",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 496
+          "noteLine": 342
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -3849,17 +3849,17 @@
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         },
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -3906,17 +3906,17 @@
         {
           "topicId": "t10-4-5",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 367
+          "noteLine": 267
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -3963,17 +3963,17 @@
         {
           "topicId": "t10-4-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 182
+          "noteLine": 147
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -4010,17 +4010,17 @@
         {
           "topicId": "t10-4-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 240
+          "noteLine": 191
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -4069,12 +4069,12 @@
         {
           "topicId": "t10-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 32
+          "noteLine": 18
         },
         {
           "topicId": "t9-1-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 65
+          "noteLine": 52
         }
       ]
     },
@@ -4109,7 +4109,7 @@
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -4144,7 +4144,7 @@
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -4189,7 +4189,7 @@
         {
           "topicId": "t10-9-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 730
+          "noteLine": 485
         }
       ]
     },
@@ -4226,17 +4226,17 @@
         {
           "topicId": "t10-4-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 298
+          "noteLine": 227
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -4283,17 +4283,17 @@
         {
           "topicId": "t10-4-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 298
+          "noteLine": 227
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -4345,12 +4345,12 @@
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         },
         {
           "topicId": "t9-3-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 305
+          "noteLine": 243
         }
       ]
     },
@@ -4387,22 +4387,22 @@
         {
           "topicId": "t10-6",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 536
+          "noteLine": 371
         },
         {
           "topicId": "t10-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 177
+          "noteLine": 143
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -4435,7 +4435,7 @@
         {
           "topicId": "t10-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 32
+          "noteLine": 18
         }
       ]
     },
@@ -4468,7 +4468,7 @@
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 68
+          "noteLine": 49
         }
       ]
     },
@@ -4503,17 +4503,17 @@
         {
           "topicId": "t10-4-5",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 367
+          "noteLine": 267
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -4548,12 +4548,12 @@
         {
           "topicId": "t10-6-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 567
+          "noteLine": 394
         },
         {
           "topicId": "t10-5",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 468
+          "noteLine": 318
         }
       ]
     },
@@ -4592,12 +4592,12 @@
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         },
         {
           "topicId": "t10-2-3",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 127
+          "noteLine": 98
         }
       ]
     },
@@ -4616,11 +4616,11 @@
         "primaryChapterId": "10",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t10-4-7",
+          "t10-4",
           "t10-2-3"
         ],
         "prerequisiteTopicIds": [
-          "t10-4-7",
+          "t10-4",
           "t10-2-3",
           "t9-3-1",
           "t10-2-1"
@@ -4644,24 +4644,24 @@
       ],
       "noteEvidence": [
         {
-          "topicId": "t10-4-7",
+          "topicId": "t10-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 436
+          "noteLine": 143
         },
         {
           "topicId": "t10-2-3",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 127
+          "noteLine": 98
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -4706,7 +4706,7 @@
         {
           "topicId": "t10-5-3",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 496
+          "noteLine": 342
         }
       ]
     },
@@ -4759,22 +4759,22 @@
         {
           "topicId": "t10-4-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 240
+          "noteLine": 191
         },
         {
           "topicId": "t10-4-5",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 367
+          "noteLine": 267
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -4819,7 +4819,7 @@
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 68
+          "noteLine": 49
         }
       ]
     },
@@ -4856,12 +4856,12 @@
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 68
+          "noteLine": 49
         },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         }
       ]
     },
@@ -4913,12 +4913,12 @@
         {
           "topicId": "t10-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 32
+          "noteLine": 18
         },
         {
           "topicId": "t9-3-4",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 323
+          "noteLine": 258
         }
       ]
     },
@@ -4954,17 +4954,17 @@
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         },
         {
           "topicId": "t10-4-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 182
+          "noteLine": 147
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -4999,17 +4999,17 @@
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -5060,27 +5060,27 @@
         {
           "topicId": "t10-4-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 240
+          "noteLine": 191
         },
         {
           "topicId": "t10-4-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 298
+          "noteLine": 227
         },
         {
           "topicId": "t10-6-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 567
+          "noteLine": 394
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -5131,12 +5131,12 @@
         {
           "topicId": "t10-6",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 536
+          "noteLine": 371
         },
         {
           "topicId": "t10-2-3",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 127
+          "noteLine": 98
         }
       ]
     },
@@ -5187,12 +5187,12 @@
         {
           "topicId": "t10-6",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 536
+          "noteLine": 371
         },
         {
           "topicId": "t10-2-3",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 127
+          "noteLine": 98
         }
       ]
     },
@@ -5241,12 +5241,12 @@
         {
           "topicId": "t10-9-3",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 740
+          "noteLine": 499
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -5279,7 +5279,7 @@
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -5312,7 +5312,7 @@
         {
           "topicId": "t10-6-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 541
+          "noteLine": 375
         }
       ]
     },
@@ -5361,12 +5361,12 @@
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 68
+          "noteLine": 49
         },
         {
           "topicId": "t9-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 218
+          "noteLine": 157
         }
       ]
     },
@@ -5418,12 +5418,12 @@
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         },
         {
           "topicId": "t9-3-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 305
+          "noteLine": 243
         }
       ]
     },
@@ -5459,17 +5459,17 @@
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         },
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -5524,27 +5524,27 @@
         {
           "topicId": "t10-4-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 240
+          "noteLine": 191
         },
         {
           "topicId": "t10-4-3",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 279
+          "noteLine": 213
         },
         {
           "topicId": "t10-4-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 298
+          "noteLine": 227
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -5577,7 +5577,7 @@
         {
           "topicId": "t10-5-3",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 496
+          "noteLine": 342
         }
       ]
     },
@@ -5614,17 +5614,17 @@
         {
           "topicId": "t10-4-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 298
+          "noteLine": 227
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -5671,17 +5671,17 @@
         {
           "topicId": "t10-4-5",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 367
+          "noteLine": 267
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -5730,7 +5730,7 @@
         {
           "topicId": "t10-6-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 567
+          "noteLine": 394
         }
       ]
     },
@@ -5767,17 +5767,17 @@
         {
           "topicId": "t10-4-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 298
+          "noteLine": 227
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -5810,7 +5810,7 @@
         {
           "topicId": "t10-2-3",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 127
+          "noteLine": 98
         }
       ]
     },
@@ -5848,17 +5848,17 @@
         {
           "topicId": "t10-4-5",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 367
+          "noteLine": 267
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -5906,7 +5906,7 @@
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -5927,11 +5927,11 @@
         "primaryChapterId": "10",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t10-4-7",
+          "t10-4",
           "t10-6-2"
         ],
         "prerequisiteTopicIds": [
-          "t10-4-7",
+          "t10-4",
           "t10-6-2",
           "t9-3-1",
           "t10-2-1"
@@ -5957,24 +5957,24 @@
       ],
       "noteEvidence": [
         {
-          "topicId": "t10-4-7",
+          "topicId": "t10-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 436
+          "noteLine": 143
         },
         {
           "topicId": "t10-6-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 567
+          "noteLine": 394
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -6011,12 +6011,12 @@
         {
           "topicId": "t10-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 32
+          "noteLine": 18
         },
         {
           "topicId": "t9-1-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 65
+          "noteLine": 52
         }
       ]
     },
@@ -6053,17 +6053,17 @@
         {
           "topicId": "t10-4-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 298
+          "noteLine": 227
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -6096,7 +6096,7 @@
         {
           "topicId": "t10-5-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 473
+          "noteLine": 322
         }
       ]
     },
@@ -6148,12 +6148,12 @@
         {
           "topicId": "t10-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 32
+          "noteLine": 18
         },
         {
           "topicId": "t9-3-4",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 323
+          "noteLine": 258
         }
       ]
     },
@@ -6189,7 +6189,7 @@
         {
           "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 129
+          "noteLine": 91
         }
       ]
     },
@@ -6242,12 +6242,12 @@
         {
           "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 129
+          "noteLine": 91
         },
         {
           "topicId": "t9-2-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 184
+          "noteLine": 131
         }
       ]
     },
@@ -6300,12 +6300,12 @@
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         }
       ]
     },
@@ -6344,12 +6344,12 @@
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         },
         {
           "topicId": "t9-2-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 118
+          "noteLine": 83
         }
       ]
     },
@@ -6400,12 +6400,12 @@
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -6452,7 +6452,7 @@
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -6489,12 +6489,12 @@
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -6529,7 +6529,7 @@
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -6578,12 +6578,12 @@
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 111
+          "noteLine": 79
         }
       ]
     },
@@ -6632,12 +6632,12 @@
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-2-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 184
+          "noteLine": 131
         }
       ]
     },
@@ -6675,17 +6675,17 @@
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         },
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -6722,12 +6722,12 @@
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -6778,12 +6778,12 @@
         {
           "topicId": "t10-2-3",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 127
+          "noteLine": 98
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -6820,22 +6820,22 @@
         {
           "topicId": "t10-4-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 240
+          "noteLine": 191
         },
         {
           "topicId": "t10-4-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 298
+          "noteLine": 227
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -6886,17 +6886,17 @@
         {
           "topicId": "t10-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 177
+          "noteLine": 143
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -6945,12 +6945,12 @@
         {
           "topicId": "t10-6",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 536
+          "noteLine": 371
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -6997,7 +6997,7 @@
         {
           "topicId": "t10-2-3",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 127
+          "noteLine": 98
         }
       ]
     },
@@ -7051,17 +7051,17 @@
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -7112,17 +7112,17 @@
         {
           "topicId": "t10-4-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 298
+          "noteLine": 227
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -7173,17 +7173,17 @@
         {
           "topicId": "t10-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 177
+          "noteLine": 143
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -7236,22 +7236,22 @@
         {
           "topicId": "t10-4-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 240
+          "noteLine": 191
         },
         {
           "topicId": "t10-4-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 298
+          "noteLine": 227
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -7290,27 +7290,27 @@
         {
           "topicId": "t10-4-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 240
+          "noteLine": 191
         },
         {
           "topicId": "t10-4-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 298
+          "noteLine": 227
         },
         {
           "topicId": "t10-4-5",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 367
+          "noteLine": 267
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -7365,22 +7365,22 @@
         {
           "topicId": "t10-9-5",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 753
+          "noteLine": 513
         },
         {
           "topicId": "t10-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 177
+          "noteLine": 143
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -7431,17 +7431,17 @@
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -7496,22 +7496,22 @@
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t10-2-3",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 127
+          "noteLine": 98
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -7553,22 +7553,22 @@
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         },
         {
           "topicId": "t10-4-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 298
+          "noteLine": 227
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         }
       ]
     },
@@ -7610,22 +7610,22 @@
         {
           "topicId": "t10-4-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 240
+          "noteLine": 191
         },
         {
           "topicId": "t10-4-5",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 367
+          "noteLine": 267
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -7646,11 +7646,11 @@
         "primaryChapterId": "10",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t10-4-7",
+          "t10-4",
           "t10-4-5"
         ],
         "prerequisiteTopicIds": [
-          "t10-4-7",
+          "t10-4",
           "t10-4-5",
           "t9-3-1",
           "t10-2-1"
@@ -7662,24 +7662,24 @@
       "errata": [],
       "noteEvidence": [
         {
-          "topicId": "t10-4-7",
+          "topicId": "t10-4",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 436
+          "noteLine": 143
         },
         {
           "topicId": "t10-4-5",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 367
+          "noteLine": 267
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         }
       ]
     },
@@ -7728,17 +7728,17 @@
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -7792,27 +7792,27 @@
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t2-3",
           "noteFile": "2-Operating-System Structures.md",
-          "noteLine": 90
+          "noteLine": 74
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -7870,37 +7870,37 @@
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t3-2-3",
           "noteFile": "3-Processes.md",
-          "noteLine": 186
+          "noteLine": 175
         },
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         },
         {
           "topicId": "t10-4-5",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 367
+          "noteLine": 267
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t10-2-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 73
+          "noteLine": 53
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -7941,22 +7941,22 @@
         {
           "topicId": "t9-4-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 343
+          "noteLine": 270
         },
         {
           "topicId": "t10-9-5",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 753
+          "noteLine": 513
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 220
+          "noteLine": 161
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -8007,12 +8007,12 @@
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         },
         {
           "topicId": "t9-1-3",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 65
+          "noteLine": 52
         }
       ]
     }

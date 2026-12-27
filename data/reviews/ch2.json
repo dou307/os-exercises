@@ -83,12 +83,12 @@
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         },
         {
           "topicId": "t3-1-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 82
+          "noteLine": 81
         }
       ]
     },
@@ -135,12 +135,12 @@
         {
           "topicId": "t3-5",
           "noteFile": "3-Processes.md",
-          "noteLine": 457
+          "noteLine": 307
         },
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         }
       ]
     },
@@ -173,7 +173,7 @@
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         }
       ]
     },
@@ -210,12 +210,12 @@
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         },
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         }
       ]
     },
@@ -264,12 +264,12 @@
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         }
       ]
     },
@@ -304,12 +304,12 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t3-2-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 170
+          "noteLine": 159
         }
       ]
     },
@@ -342,7 +342,7 @@
         {
           "topicId": "t3-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 139
+          "noteLine": 132
         }
       ]
     },
@@ -377,12 +377,12 @@
         {
           "topicId": "t3-3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 204
+          "noteLine": 194
         },
         {
           "topicId": "t3-1-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 82
+          "noteLine": 81
         }
       ]
     },
@@ -432,12 +432,12 @@
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         },
         {
           "topicId": "t3-3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 204
+          "noteLine": 194
         }
       ]
     },
@@ -482,7 +482,7 @@
         {
           "topicId": "t3-3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 204
+          "noteLine": 194
         }
       ]
     },
@@ -515,7 +515,7 @@
         {
           "topicId": "t3-1-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 82
+          "noteLine": 81
         }
       ]
     },
@@ -550,12 +550,12 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t3-5",
           "noteFile": "3-Processes.md",
-          "noteLine": 457
+          "noteLine": 307
         }
       ]
     },
@@ -602,12 +602,12 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t3-2-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 170
+          "noteLine": 159
         }
       ]
     },
@@ -644,12 +644,12 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         }
       ]
     },
@@ -694,7 +694,7 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -727,7 +727,7 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -776,12 +776,12 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t5-1",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 24
+          "noteLine": 15
         }
       ]
     },
@@ -818,12 +818,12 @@
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         }
       ]
     },
@@ -858,12 +858,12 @@
         {
           "topicId": "t3-3-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 358
+          "noteLine": 291
         },
         {
           "topicId": "t3-1-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 82
+          "noteLine": 81
         }
       ]
     },
@@ -898,12 +898,12 @@
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         },
         {
           "topicId": "t3-5",
           "noteFile": "3-Processes.md",
-          "noteLine": 457
+          "noteLine": 307
         }
       ]
     },
@@ -951,7 +951,7 @@
         {
           "topicId": "t3-3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 204
+          "noteLine": 194
         }
       ]
     },
@@ -1004,17 +1004,17 @@
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         },
         {
           "topicId": "t9-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 29
+          "noteLine": 17
         },
         {
           "topicId": "t2-5",
           "noteFile": "2-Operating-System Structures.md",
-          "noteLine": 203
+          "noteLine": 150
         }
       ]
     },
@@ -1049,12 +1049,12 @@
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         },
         {
           "topicId": "t3-3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 204
+          "noteLine": 194
         }
       ]
     },
@@ -1089,12 +1089,12 @@
         {
           "topicId": "t3-1-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 82
+          "noteLine": 81
         },
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         }
       ]
     },
@@ -1139,7 +1139,7 @@
         {
           "topicId": "t3-3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 204
+          "noteLine": 194
         }
       ]
     },
@@ -1186,12 +1186,12 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t3-2-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 149
+          "noteLine": 140
         }
       ]
     },
@@ -1241,12 +1241,12 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t3-2-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 170
+          "noteLine": 159
         }
       ]
     },
@@ -1295,12 +1295,12 @@
         {
           "topicId": "t3-3",
           "noteFile": "3-Processes.md",
-          "noteLine": 199
+          "noteLine": 190
         },
         {
           "topicId": "t6-3",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 218
+          "noteLine": 160
         }
       ]
     },
@@ -1347,12 +1347,12 @@
         {
           "topicId": "t3-5-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 486
+          "noteLine": 328
         },
         {
           "topicId": "t3-5-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 552
+          "noteLine": 377
         }
       ]
     },
@@ -1397,7 +1397,7 @@
         {
           "topicId": "t3-5-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 552
+          "noteLine": 377
         }
       ]
     },
@@ -1445,7 +1445,7 @@
         {
           "topicId": "t4-6-2",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 362
+          "noteLine": 235
         }
       ]
     },
@@ -1498,17 +1498,17 @@
         {
           "topicId": "t4-6-2",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 362
+          "noteLine": 235
         },
         {
           "topicId": "t2-3",
           "noteFile": "2-Operating-System Structures.md",
-          "noteLine": 90
+          "noteLine": 74
         },
         {
           "topicId": "t1-4-2",
           "noteFile": "1-Introduction.md",
-          "noteLine": 213
+          "noteLine": 190
         }
       ]
     },
@@ -1545,12 +1545,12 @@
         {
           "topicId": "t4-3",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 142
+          "noteLine": 118
         },
         {
           "topicId": "t3-2-3",
           "noteFile": "3-Processes.md",
-          "noteLine": 186
+          "noteLine": 175
         }
       ]
     },
@@ -1587,12 +1587,12 @@
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         },
         {
           "topicId": "t3-2-3",
           "noteFile": "3-Processes.md",
-          "noteLine": 186
+          "noteLine": 175
         }
       ]
     },
@@ -1660,12 +1660,12 @@
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         },
         {
           "topicId": "t4-2",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 80
+          "noteLine": 73
         }
       ]
     },
@@ -1702,12 +1702,12 @@
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         },
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         }
       ]
     },
@@ -1773,7 +1773,7 @@
         {
           "topicId": "t4-1-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 38
+          "noteLine": 42
         }
       ]
     },
@@ -1806,7 +1806,7 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -1843,12 +1843,12 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t5-3-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 306
+          "noteLine": 223
         }
       ]
     },
@@ -1885,12 +1885,12 @@
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         },
         {
           "topicId": "t3-5-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 486
+          "noteLine": 328
         }
       ]
     },
@@ -1927,12 +1927,12 @@
         {
           "topicId": "t5-1-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 56
+          "noteLine": 40
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -1982,12 +1982,12 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t3-2-3",
           "noteFile": "3-Processes.md",
-          "noteLine": 186
+          "noteLine": 175
         }
       ]
     },
@@ -2020,7 +2020,7 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -2053,7 +2053,7 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -2088,12 +2088,12 @@
         {
           "topicId": "t3-3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 204
+          "noteLine": 194
         },
         {
           "topicId": "t3-2-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 170
+          "noteLine": 159
         }
       ]
     },
@@ -2144,17 +2144,17 @@
         {
           "topicId": "t4-3-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 154
+          "noteLine": 124
         },
         {
           "topicId": "t4-3-2",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 165
+          "noteLine": 134
         },
         {
           "topicId": "t5-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 464
+          "noteLine": 323
         }
       ]
     },
@@ -2199,7 +2199,7 @@
         {
           "topicId": "t4-3-2",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 165
+          "noteLine": 134
         }
       ]
     },
@@ -2248,12 +2248,12 @@
         {
           "topicId": "t4-3-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 154
+          "noteLine": 124
         },
         {
           "topicId": "t2-3",
           "noteFile": "2-Operating-System Structures.md",
-          "noteLine": 90
+          "noteLine": 74
         }
       ]
     },
@@ -2303,12 +2303,12 @@
         {
           "topicId": "t4-3-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 154
+          "noteLine": 124
         },
         {
           "topicId": "t4-4",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 192
+          "noteLine": 167
         }
       ]
     },
@@ -2343,12 +2343,12 @@
         {
           "topicId": "t4-3-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 154
+          "noteLine": 124
         },
         {
           "topicId": "t4-4",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 192
+          "noteLine": 167
         }
       ]
     },
@@ -2381,7 +2381,7 @@
         {
           "topicId": "t4-3-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 154
+          "noteLine": 124
         }
       ]
     },
@@ -2418,12 +2418,12 @@
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         },
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         }
       ]
     },
@@ -2472,12 +2472,12 @@
         {
           "topicId": "t4-3-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 154
+          "noteLine": 124
         },
         {
           "topicId": "t2-3",
           "noteFile": "2-Operating-System Structures.md",
-          "noteLine": 90
+          "noteLine": 74
         }
       ]
     },
@@ -2514,17 +2514,17 @@
         {
           "topicId": "t4-3-2",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 165
+          "noteLine": 134
         },
         {
           "topicId": "t4-3-3",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 177
+          "noteLine": 142
         },
         {
           "topicId": "t4-2",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 80
+          "noteLine": 73
         }
       ]
     },
@@ -2573,12 +2573,12 @@
         {
           "topicId": "t4-3-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 154
+          "noteLine": 124
         },
         {
           "topicId": "t2-3",
           "noteFile": "2-Operating-System Structures.md",
-          "noteLine": 90
+          "noteLine": 74
         }
       ]
     },
@@ -2611,7 +2611,7 @@
         {
           "topicId": "t3-3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 204
+          "noteLine": 194
         }
       ]
     },
@@ -2663,12 +2663,12 @@
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         },
         {
           "topicId": "t3-2-3",
           "noteFile": "3-Processes.md",
-          "noteLine": 186
+          "noteLine": 175
         }
       ]
     },
@@ -2705,12 +2705,12 @@
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         },
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         }
       ]
     },
@@ -2747,12 +2747,12 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t5-1-1",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 29
+          "noteLine": 19
         }
       ]
     },
@@ -2802,12 +2802,12 @@
         {
           "topicId": "t3-5-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 552
+          "noteLine": 377
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -2856,12 +2856,12 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t5-1-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 56
+          "noteLine": 40
         }
       ]
     },
@@ -2894,7 +2894,7 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -2927,7 +2927,7 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -2960,7 +2960,7 @@
         {
           "topicId": "t4-3-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 154
+          "noteLine": 124
         }
       ]
     },
@@ -3012,12 +3012,12 @@
         {
           "topicId": "t3-3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 204
+          "noteLine": 194
         },
         {
           "topicId": "t9-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 29
+          "noteLine": 17
         }
       ]
     },
@@ -3052,12 +3052,12 @@
         {
           "topicId": "t3-3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 204
+          "noteLine": 194
         },
         {
           "topicId": "t3-1-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 82
+          "noteLine": 81
         }
       ]
     },
@@ -3094,12 +3094,12 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         }
       ]
     },
@@ -3121,11 +3121,11 @@
         ],
         "topicIds": [
           "t2-3",
-          "t3-4-1"
+          "t3-2-3"
         ],
         "prerequisiteTopicIds": [
           "t2-3",
-          "t3-4-1",
+          "t3-2-3",
           "t1-4-2"
         ],
         "readinessTier": "later",
@@ -3137,17 +3137,17 @@
         {
           "topicId": "t2-3",
           "noteFile": "2-Operating-System Structures.md",
-          "noteLine": 90
+          "noteLine": 74
         },
         {
-          "topicId": "t3-4-1",
+          "topicId": "t3-2-3",
           "noteFile": "3-Processes.md",
-          "noteLine": 394
+          "noteLine": 175
         },
         {
           "topicId": "t1-4-2",
           "noteFile": "1-Introduction.md",
-          "noteLine": 213
+          "noteLine": 190
         }
       ]
     },
@@ -3182,12 +3182,12 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t3-2-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 170
+          "noteLine": 159
         }
       ]
     },
@@ -3237,12 +3237,12 @@
         {
           "topicId": "t3-3-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 358
+          "noteLine": 291
         },
         {
           "topicId": "t3-1-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 82
+          "noteLine": 81
         }
       ]
     },
@@ -3292,12 +3292,12 @@
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         },
         {
           "topicId": "t4-4",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 192
+          "noteLine": 167
         }
       ]
     },
@@ -3335,17 +3335,17 @@
         {
           "topicId": "t3-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 139
+          "noteLine": 132
         },
         {
           "topicId": "t9-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 29
+          "noteLine": 17
         },
         {
           "topicId": "t9-5",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 425
+          "noteLine": 423
         }
       ]
     },
@@ -3382,12 +3382,12 @@
         {
           "topicId": "t3-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 139
+          "noteLine": 132
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -3424,12 +3424,12 @@
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         }
       ]
     },
@@ -3476,12 +3476,12 @@
         {
           "topicId": "t5-3-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 306
+          "noteLine": 223
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -3516,12 +3516,12 @@
         {
           "topicId": "t5-1-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 50
+          "noteLine": 34
         },
         {
           "topicId": "t5-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 195
+          "noteLine": 134
         }
       ]
     },
@@ -3558,12 +3558,12 @@
         {
           "topicId": "t5-1-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 56
+          "noteLine": 40
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         }
       ]
     },
@@ -3600,12 +3600,12 @@
         {
           "topicId": "t3-2-3",
           "noteFile": "3-Processes.md",
-          "noteLine": 186
+          "noteLine": 175
         },
         {
           "topicId": "t1-2-1",
           "noteFile": "1-Introduction.md",
-          "noteLine": 74
+          "noteLine": 60
         }
       ]
     },
@@ -3642,12 +3642,12 @@
         {
           "topicId": "t3-2-3",
           "noteFile": "3-Processes.md",
-          "noteLine": 186
+          "noteLine": 175
         },
         {
           "topicId": "t9-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 29
+          "noteLine": 17
         }
       ]
     },
@@ -3684,12 +3684,12 @@
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         },
         {
           "topicId": "t3-2-3",
           "noteFile": "3-Processes.md",
-          "noteLine": 186
+          "noteLine": 175
         }
       ]
     },
@@ -3724,12 +3724,12 @@
         {
           "topicId": "t5-3-1",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 203
+          "noteLine": 142
         },
         {
           "topicId": "t5-1-1",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 29
+          "noteLine": 19
         }
       ]
     },
@@ -3762,7 +3762,7 @@
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -3809,12 +3809,12 @@
         {
           "topicId": "t5-3-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 357
+          "noteLine": 259
         },
         {
           "topicId": "t5-6",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 773
+          "noteLine": 418
         }
       ]
     },
@@ -3861,12 +3861,12 @@
         {
           "topicId": "t5-1-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 56
+          "noteLine": 40
         },
         {
           "topicId": "t5-1-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 50
+          "noteLine": 34
         }
       ]
     },
@@ -3903,12 +3903,12 @@
         {
           "topicId": "t5-1-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 50
+          "noteLine": 34
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -3943,12 +3943,12 @@
         {
           "topicId": "t5-3-1",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 203
+          "noteLine": 142
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -3993,7 +3993,7 @@
         {
           "topicId": "t5-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 195
+          "noteLine": 134
         }
       ]
     },
@@ -4026,7 +4026,7 @@
         {
           "topicId": "t5-3-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 357
+          "noteLine": 259
         }
       ]
     },
@@ -4061,12 +4061,12 @@
         {
           "topicId": "t5-3-1",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 203
+          "noteLine": 142
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -4101,12 +4101,12 @@
         {
           "topicId": "t5-3-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 241
+          "noteLine": 168
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -4143,12 +4143,12 @@
         {
           "topicId": "t5-3-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 306
+          "noteLine": 223
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -4185,12 +4185,12 @@
         {
           "topicId": "t5-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 195
+          "noteLine": 134
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -4235,7 +4235,7 @@
         {
           "topicId": "t5-3-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 357
+          "noteLine": 259
         }
       ]
     },
@@ -4270,12 +4270,12 @@
         {
           "topicId": "t5-3-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 306
+          "noteLine": 223
         },
         {
           "topicId": "t5-1-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 56
+          "noteLine": 40
         }
       ]
     },
@@ -4310,7 +4310,7 @@
         {
           "topicId": "t3-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 139
+          "noteLine": 132
         }
       ]
     },
@@ -4345,12 +4345,12 @@
         {
           "topicId": "t5-3-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 306
+          "noteLine": 223
         },
         {
           "topicId": "t5-3-1",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 203
+          "noteLine": 142
         }
       ]
     },
@@ -4387,17 +4387,17 @@
         {
           "topicId": "t5-3-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 241
+          "noteLine": 168
         },
         {
           "topicId": "t5-1-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 56
+          "noteLine": 40
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -4448,12 +4448,12 @@
         {
           "topicId": "t5-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 195
+          "noteLine": 134
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -4488,12 +4488,12 @@
         {
           "topicId": "t5-3-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 241
+          "noteLine": 168
         },
         {
           "topicId": "t5-1-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 56
+          "noteLine": 40
         }
       ]
     },
@@ -4528,12 +4528,12 @@
         {
           "topicId": "t5-3-6",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 429
+          "noteLine": 295
         },
         {
           "topicId": "t5-3-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 306
+          "noteLine": 223
         }
       ]
     },
@@ -4568,12 +4568,12 @@
         {
           "topicId": "t5-3-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 306
+          "noteLine": 223
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -4606,7 +4606,7 @@
         {
           "topicId": "t5-3-1",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 203
+          "noteLine": 142
         }
       ]
     },
@@ -4653,12 +4653,12 @@
         {
           "topicId": "t5-3-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 241
+          "noteLine": 168
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -4693,12 +4693,12 @@
         {
           "topicId": "t5-3-6",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 429
+          "noteLine": 295
         },
         {
           "topicId": "t5-1-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 92
+          "noteLine": 66
         }
       ]
     },
@@ -4733,12 +4733,12 @@
         {
           "topicId": "t5-3-1",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 203
+          "noteLine": 142
         },
         {
           "topicId": "t5-1-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 92
+          "noteLine": 66
         }
       ]
     },
@@ -4773,12 +4773,12 @@
         {
           "topicId": "t5-3-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 241
+          "noteLine": 168
         },
         {
           "topicId": "t5-3-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 357
+          "noteLine": 259
         }
       ]
     },
@@ -4813,12 +4813,12 @@
         {
           "topicId": "t5-5-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 620
+          "noteLine": 386
         },
         {
           "topicId": "t5-5-6",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 727
+          "noteLine": 394
         }
       ]
     },
@@ -4855,12 +4855,12 @@
         {
           "topicId": "t5-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 195
+          "noteLine": 134
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -4893,7 +4893,7 @@
         {
           "topicId": "t5-3-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 357
+          "noteLine": 259
         }
       ]
     },
@@ -4942,12 +4942,12 @@
         {
           "topicId": "t5-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 195
+          "noteLine": 134
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -4998,12 +4998,12 @@
         {
           "topicId": "t5-1-1",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 29
+          "noteLine": 19
         },
         {
           "topicId": "t5-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 195
+          "noteLine": 134
         }
       ]
     },
@@ -5040,12 +5040,12 @@
         {
           "topicId": "t5-1-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 56
+          "noteLine": 40
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         }
       ]
     },
@@ -5092,12 +5092,12 @@
         {
           "topicId": "t5-3-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 357
+          "noteLine": 259
         },
         {
           "topicId": "t5-1-1",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 29
+          "noteLine": 19
         }
       ]
     },
@@ -5142,7 +5142,7 @@
         {
           "topicId": "t5-3-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 306
+          "noteLine": 223
         }
       ]
     },
@@ -5177,12 +5177,12 @@
         {
           "topicId": "t5-1-1",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 29
+          "noteLine": 19
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -5217,12 +5217,12 @@
         {
           "topicId": "t5-3-1",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 203
+          "noteLine": 142
         },
         {
           "topicId": "t5-3-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 241
+          "noteLine": 168
         }
       ]
     },
@@ -5259,12 +5259,12 @@
         {
           "topicId": "t5-3-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 306
+          "noteLine": 223
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -5299,12 +5299,12 @@
         {
           "topicId": "t5-3-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 357
+          "noteLine": 259
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -5341,17 +5341,17 @@
         {
           "topicId": "t5-3-5",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 406
+          "noteLine": 281
         },
         {
           "topicId": "t5-3-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 306
+          "noteLine": 223
         },
         {
           "topicId": "t5-3-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 241
+          "noteLine": 168
         }
       ]
     },
@@ -5384,7 +5384,7 @@
         {
           "topicId": "t5-3-6",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 429
+          "noteLine": 295
         }
       ]
     },
@@ -5423,17 +5423,17 @@
         {
           "topicId": "t5-3-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 306
+          "noteLine": 223
         },
         {
           "topicId": "t3-1-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 82
+          "noteLine": 81
         },
         {
           "topicId": "t3-2-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 149
+          "noteLine": 140
         }
       ]
     },
@@ -5470,12 +5470,12 @@
         {
           "topicId": "t5-1-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 50
+          "noteLine": 34
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -5526,12 +5526,12 @@
         {
           "topicId": "t5-3-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 357
+          "noteLine": 259
         },
         {
           "topicId": "t5-1-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 56
+          "noteLine": 40
         }
       ]
     },
@@ -5568,17 +5568,17 @@
         {
           "topicId": "t5-3-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 357
+          "noteLine": 259
         },
         {
           "topicId": "t5-1-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 56
+          "noteLine": 40
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -5611,7 +5611,7 @@
         {
           "topicId": "t5-3-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 306
+          "noteLine": 223
         }
       ]
     },
@@ -5649,17 +5649,17 @@
         {
           "topicId": "t3-2-3",
           "noteFile": "3-Processes.md",
-          "noteLine": 186
+          "noteLine": 175
         },
         {
           "topicId": "t9-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 29
+          "noteLine": 17
         },
         {
           "topicId": "t9-3-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 270
+          "noteLine": 201
         }
       ]
     },
@@ -5696,12 +5696,12 @@
         {
           "topicId": "t5-3-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 357
+          "noteLine": 259
         },
         {
           "topicId": "t3-2-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 149
+          "noteLine": 140
         }
       ]
     },
@@ -5738,12 +5738,12 @@
         {
           "topicId": "t3-2-3",
           "noteFile": "3-Processes.md",
-          "noteLine": 186
+          "noteLine": 175
         },
         {
           "topicId": "t1-2-1",
           "noteFile": "1-Introduction.md",
-          "noteLine": 74
+          "noteLine": 60
         }
       ]
     },
@@ -5776,7 +5776,7 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         }
       ]
     },
@@ -5796,13 +5796,11 @@
         "secondaryChapterIds": [],
         "topicIds": [
           "t6-5",
-          "t6-4",
-          "t6-6"
+          "t6-4"
         ],
         "prerequisiteTopicIds": [
           "t6-5",
           "t6-4",
-          "t6-6",
           "t6-1",
           "t3-1-1"
         ],
@@ -5827,27 +5825,22 @@
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-4",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 400
-        },
-        {
-          "topicId": "t6-6",
-          "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 591
+          "noteLine": 301
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -5882,17 +5875,17 @@
         {
           "topicId": "t6-5-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 542
+          "noteLine": 417
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -5927,12 +5920,12 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-4",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 400
+          "noteLine": 301
         }
       ]
     },
@@ -5967,12 +5960,12 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-4",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 400
+          "noteLine": 301
         }
       ]
     },
@@ -6020,17 +6013,17 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -6065,12 +6058,12 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-7",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 727
+          "noteLine": 478
         }
       ]
     },
@@ -6103,7 +6096,7 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         }
       ]
     },
@@ -6136,7 +6129,7 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         }
       ]
     },
@@ -6173,12 +6166,12 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         }
       ]
     },
@@ -6217,22 +6210,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -6269,22 +6262,22 @@
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-3",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 218
+          "noteLine": 160
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -6319,17 +6312,17 @@
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -6378,22 +6371,22 @@
         {
           "topicId": "t6-3",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 218
+          "noteLine": 160
         },
         {
           "topicId": "t6-5-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 542
+          "noteLine": 417
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -6412,10 +6405,10 @@
         "primaryChapterId": "6",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t6-6"
+          "t6-5"
         ],
         "prerequisiteTopicIds": [
-          "t6-6"
+          "t6-5"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题依据：管程封装共享数据及允许操作的过程，原选 A。",
@@ -6424,9 +6417,9 @@
       "errata": [],
       "noteEvidence": [
         {
-          "topicId": "t6-6",
+          "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 591
+          "noteLine": 337
         }
       ]
     },
@@ -6464,17 +6457,17 @@
         {
           "topicId": "t6-5-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 542
+          "noteLine": 417
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         }
       ]
     },
@@ -6509,17 +6502,17 @@
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -6554,17 +6547,17 @@
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -6613,12 +6606,12 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         }
       ]
     },
@@ -6655,12 +6648,12 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         }
       ]
     },
@@ -6708,7 +6701,7 @@
         {
           "topicId": "t6-4",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 400
+          "noteLine": 301
         }
       ]
     },
@@ -6764,7 +6757,7 @@
         {
           "topicId": "t6-4",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 400
+          "noteLine": 301
         },
         {
           "topicId": "t8-2",
@@ -6804,17 +6797,17 @@
         {
           "topicId": "t6-5-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 542
+          "noteLine": 417
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -6849,17 +6842,17 @@
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -6894,17 +6887,17 @@
         {
           "topicId": "t6-5-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 542
+          "noteLine": 417
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -6939,17 +6932,17 @@
         {
           "topicId": "t6-5-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 542
+          "noteLine": 417
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -6982,7 +6975,7 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         }
       ]
     },
@@ -7001,10 +6994,10 @@
         "primaryChapterId": "6",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t6-6"
+          "t6-5"
         ],
         "prerequisiteTopicIds": [
-          "t6-6"
+          "t6-5"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题依据：管程组织数据、过程和互斥进入约束，原选 C。",
@@ -7013,9 +7006,9 @@
       "errata": [],
       "noteEvidence": [
         {
-          "topicId": "t6-6",
+          "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 591
+          "noteLine": 337
         }
       ]
     },
@@ -7034,11 +7027,9 @@
         "primaryChapterId": "6",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t6-6",
           "t6-5"
         ],
         "prerequisiteTopicIds": [
-          "t6-6",
           "t6-5",
           "t6-1",
           "t3-1-1"
@@ -7062,24 +7053,19 @@
       ],
       "noteEvidence": [
         {
-          "topicId": "t6-6",
-          "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 591
-        },
-        {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -7114,17 +7100,17 @@
         {
           "topicId": "t6-5-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 542
+          "noteLine": 417
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -7173,12 +7159,12 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t5-1-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 50
+          "noteLine": 34
         }
       ]
     },
@@ -7225,17 +7211,17 @@
         {
           "topicId": "t6-5-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 542
+          "noteLine": 417
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -7280,7 +7266,7 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         }
       ]
     },
@@ -7317,12 +7303,12 @@
         {
           "topicId": "t3-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 15
+          "noteLine": 16
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         }
       ]
     },
@@ -7357,17 +7343,17 @@
         {
           "topicId": "t6-5-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 542
+          "noteLine": 417
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -7412,7 +7398,7 @@
         {
           "topicId": "t6-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 119
+          "noteLine": 101
         }
       ]
     },
@@ -7445,7 +7431,7 @@
         {
           "topicId": "t6-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 119
+          "noteLine": 101
         }
       ]
     },
@@ -7478,7 +7464,7 @@
         {
           "topicId": "t6-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 119
+          "noteLine": 101
         }
       ]
     },
@@ -7517,22 +7503,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -7571,22 +7557,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -7637,22 +7623,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -7691,22 +7677,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -7745,22 +7731,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -7795,17 +7781,17 @@
         {
           "topicId": "t7-1-2",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 70
+          "noteLine": 68
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -7844,22 +7830,22 @@
         {
           "topicId": "t7-1-3",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 136
+          "noteLine": 120
         },
         {
           "topicId": "t8-5-4",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 204
+          "noteLine": 117
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -7910,17 +7896,17 @@
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -7955,17 +7941,17 @@
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -8010,7 +7996,7 @@
         {
           "topicId": "t6-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 119
+          "noteLine": 101
         }
       ]
     },
@@ -8045,12 +8031,12 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-3",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 218
+          "noteLine": 160
         }
       ]
     },
@@ -8087,12 +8073,12 @@
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         }
       ]
     },
@@ -8139,12 +8125,12 @@
         {
           "topicId": "t6-3-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 260
+          "noteLine": 185
         },
         {
           "topicId": "t6-4",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 400
+          "noteLine": 301
         }
       ]
     },
@@ -8163,10 +8149,10 @@
         "primaryChapterId": "6",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t6-6"
+          "t6-5"
         ],
         "prerequisiteTopicIds": [
-          "t6-6"
+          "t6-5"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题依据：管程既提供互斥也可借条件变量同步，原选 A。",
@@ -8175,9 +8161,9 @@
       "errata": [],
       "noteEvidence": [
         {
-          "topicId": "t6-6",
+          "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 591
+          "noteLine": 337
         }
       ]
     },
@@ -8228,12 +8214,12 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-3",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 218
+          "noteLine": 160
         }
       ]
     },
@@ -8252,10 +8238,10 @@
         "primaryChapterId": "6",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t6-6-1"
+          "t6-5"
         ],
         "prerequisiteTopicIds": [
-          "t6-6-1"
+          "t6-5"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题依据：条件 wait 释放管程互斥权并等待条件，原选 D。",
@@ -8264,9 +8250,9 @@
       "errata": [],
       "noteEvidence": [
         {
-          "topicId": "t6-6-1",
+          "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 626
+          "noteLine": 337
         }
       ]
     },
@@ -8315,22 +8301,22 @@
         {
           "topicId": "t6-5-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 542
+          "noteLine": 417
         },
         {
           "topicId": "t6-4",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 400
+          "noteLine": 301
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -8365,12 +8351,12 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 119
+          "noteLine": 101
         }
       ]
     },
@@ -8420,12 +8406,12 @@
         {
           "topicId": "t8-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 121
+          "noteLine": 35
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         }
       ]
     },
@@ -8476,22 +8462,22 @@
         {
           "topicId": "t7-1-3",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 136
+          "noteLine": 120
         },
         {
           "topicId": "t8-5",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 176
+          "noteLine": 94
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -8528,12 +8514,12 @@
         {
           "topicId": "t8-5",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 176
+          "noteLine": 94
         },
         {
           "topicId": "t5-3-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 357
+          "noteLine": 259
         }
       ]
     },
@@ -8566,7 +8552,7 @@
         {
           "topicId": "t8-5-2",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 187
+          "noteLine": 102
         }
       ]
     },
@@ -8611,7 +8597,7 @@
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         }
       ]
     },
@@ -8645,12 +8631,12 @@
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         }
       ]
     },
@@ -8683,7 +8669,7 @@
         {
           "topicId": "t8-5-4",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 204
+          "noteLine": 117
         }
       ]
     },
@@ -8716,7 +8702,7 @@
         {
           "topicId": "t8-5-2",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 187
+          "noteLine": 102
         }
       ]
     },
@@ -8749,7 +8735,7 @@
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         }
       ]
     },
@@ -8782,7 +8768,7 @@
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         }
       ]
     },
@@ -8815,7 +8801,7 @@
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         }
       ]
     },
@@ -8860,7 +8846,7 @@
         {
           "topicId": "t8-8",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 440
+          "noteLine": 378
         }
       ]
     },
@@ -8893,7 +8879,7 @@
         {
           "topicId": "t8-8",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 440
+          "noteLine": 378
         }
       ]
     },
@@ -8926,7 +8912,7 @@
         {
           "topicId": "t8-5-4",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 204
+          "noteLine": 117
         }
       ]
     },
@@ -8977,12 +8963,12 @@
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-7",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 356
+          "noteLine": 296
         }
       ]
     },
@@ -9015,7 +9001,7 @@
         {
           "topicId": "t8-3-2",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 135
+          "noteLine": 50
         }
       ]
     },
@@ -9060,7 +9046,7 @@
         {
           "topicId": "t8-5-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 181
+          "noteLine": 98
         }
       ]
     },
@@ -9106,12 +9092,12 @@
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         }
       ]
     },
@@ -9146,12 +9132,12 @@
         {
           "topicId": "t8-7",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 356
+          "noteLine": 296
         },
         {
           "topicId": "t8-3-2",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 135
+          "noteLine": 50
         }
       ]
     },
@@ -9186,12 +9172,12 @@
         {
           "topicId": "t8-5-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 197
+          "noteLine": 111
         },
         {
           "topicId": "t8-8-2",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 461
+          "noteLine": 387
         }
       ]
     },
@@ -9224,7 +9210,7 @@
         {
           "topicId": "t8-3-2",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 135
+          "noteLine": 50
         }
       ]
     },
@@ -9257,7 +9243,7 @@
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         }
       ]
     },
@@ -9311,27 +9297,27 @@
         {
           "topicId": "t7-1-2",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 70
+          "noteLine": 68
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t8-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 121
+          "noteLine": 35
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -9380,12 +9366,12 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t8-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 121
+          "noteLine": 35
         }
       ]
     },
@@ -9420,12 +9406,12 @@
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-5-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 197
+          "noteLine": 111
         }
       ]
     },
@@ -9460,17 +9446,17 @@
         {
           "topicId": "t8-6-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 262
+          "noteLine": 178
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         }
       ]
     },
@@ -9505,12 +9491,12 @@
         {
           "topicId": "t8-7-2",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 372
+          "noteLine": 308
         },
         {
           "topicId": "t8-3-2",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 135
+          "noteLine": 50
         }
       ]
     },
@@ -9562,17 +9548,17 @@
         {
           "topicId": "t8-6-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 262
+          "noteLine": 178
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         }
       ]
     },
@@ -9608,17 +9594,17 @@
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         },
         {
           "topicId": "t8-6-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 262
+          "noteLine": 178
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         }
       ]
     },
@@ -9669,17 +9655,17 @@
         {
           "topicId": "t8-6-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 262
+          "noteLine": 178
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         }
       ]
     },
@@ -9712,7 +9698,7 @@
         {
           "topicId": "t8-8",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 440
+          "noteLine": 378
         }
       ]
     },
@@ -9745,7 +9731,7 @@
         {
           "topicId": "t8-3-2",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 135
+          "noteLine": 50
         }
       ]
     },
@@ -9784,22 +9770,22 @@
         {
           "topicId": "t7-1-3",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 136
+          "noteLine": 120
         },
         {
           "topicId": "t8-5-4",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 204
+          "noteLine": 117
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -9832,7 +9818,7 @@
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         }
       ]
     },
@@ -9867,17 +9853,17 @@
         {
           "topicId": "t8-6-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 262
+          "noteLine": 178
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         }
       ]
     },
@@ -9928,17 +9914,17 @@
         {
           "topicId": "t8-6-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 262
+          "noteLine": 178
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         }
       ]
     },
@@ -9974,17 +9960,17 @@
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         },
         {
           "topicId": "t8-5",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 176
+          "noteLine": 94
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         }
       ]
     },
@@ -10017,7 +10003,7 @@
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         }
       ]
     },
@@ -10052,17 +10038,17 @@
         {
           "topicId": "t8-6",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 222
+          "noteLine": 136
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         }
       ]
     },
@@ -10095,7 +10081,7 @@
         {
           "topicId": "t8-3-2",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 135
+          "noteLine": 50
         }
       ]
     },
@@ -10130,17 +10116,17 @@
         {
           "topicId": "t8-6-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 262
+          "noteLine": 178
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         }
       ]
     },
@@ -10190,7 +10176,7 @@
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-2",
@@ -10230,17 +10216,17 @@
         {
           "topicId": "t8-6-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 262
+          "noteLine": 178
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         }
       ]
     },
@@ -10273,7 +10259,7 @@
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         }
       ]
     },
@@ -10308,17 +10294,17 @@
         {
           "topicId": "t8-6-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 262
+          "noteLine": 178
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         }
       ]
     },
@@ -10372,22 +10358,22 @@
         {
           "topicId": "t3-1-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 82
+          "noteLine": 81
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t9-1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 29
+          "noteLine": 17
         },
         {
           "topicId": "t2-3",
           "noteFile": "2-Operating-System Structures.md",
-          "noteLine": 90
+          "noteLine": 74
         }
       ]
     },
@@ -10424,17 +10410,17 @@
         {
           "topicId": "t5-3-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 357
+          "noteLine": 259
         },
         {
           "topicId": "t5-1-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 56
+          "noteLine": 40
         },
         {
           "topicId": "t5-1-1",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 29
+          "noteLine": 19
         }
       ]
     },
@@ -10487,17 +10473,17 @@
         {
           "topicId": "t5-1-1",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 29
+          "noteLine": 19
         },
         {
           "topicId": "t5-3-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 357
+          "noteLine": 259
         },
         {
           "topicId": "t5-1-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 56
+          "noteLine": 40
         }
       ]
     },
@@ -10551,17 +10537,17 @@
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         },
         {
           "topicId": "t5-3-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 306
+          "noteLine": 223
         },
         {
           "topicId": "t3-2-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 170
+          "noteLine": 159
         }
       ]
     },
@@ -10596,12 +10582,12 @@
         {
           "topicId": "t5-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 195
+          "noteLine": 134
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -10660,22 +10646,22 @@
         {
           "topicId": "t3-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 139
+          "noteLine": 132
         },
         {
           "topicId": "t5-3-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 241
+          "noteLine": 168
         },
         {
           "topicId": "t5-3-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 357
+          "noteLine": 259
         },
         {
           "topicId": "t5-1-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 56
+          "noteLine": 40
         }
       ]
     },
@@ -10728,17 +10714,17 @@
         {
           "topicId": "t5-3-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 241
+          "noteLine": 168
         },
         {
           "topicId": "t5-3-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 306
+          "noteLine": 223
         },
         {
           "topicId": "t5-1-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 56
+          "noteLine": 40
         }
       ]
     },
@@ -10775,12 +10761,12 @@
         {
           "topicId": "t5-1-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 92
+          "noteLine": 66
         },
         {
           "topicId": "t1-2-1",
           "noteFile": "1-Introduction.md",
-          "noteLine": 74
+          "noteLine": 60
         }
       ]
     },
@@ -10817,12 +10803,12 @@
         {
           "topicId": "t5-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 195
+          "noteLine": 134
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -10864,17 +10850,17 @@
         {
           "topicId": "t3-2",
           "noteFile": "3-Processes.md",
-          "noteLine": 139
+          "noteLine": 132
         },
         {
           "topicId": "t5-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 195
+          "noteLine": 134
         },
         {
           "topicId": "t5-1-3",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 56
+          "noteLine": 40
         }
       ]
     },
@@ -10921,12 +10907,12 @@
         {
           "topicId": "t5-3-4",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 357
+          "noteLine": 259
         },
         {
           "topicId": "t5-2",
           "noteFile": "5-CPU Scheduling.md",
-          "noteLine": 140
+          "noteLine": 99
         }
       ]
     },
@@ -10978,22 +10964,22 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -11048,22 +11034,22 @@
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -11114,22 +11100,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -11168,22 +11154,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -11225,27 +11211,27 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t8-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 121
+          "noteLine": 35
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -11296,17 +11282,17 @@
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -11357,22 +11343,22 @@
         {
           "topicId": "t7-1-2",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 70
+          "noteLine": 68
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -11407,12 +11393,12 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 119
+          "noteLine": 101
         }
       ]
     },
@@ -11466,27 +11452,27 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t8-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 121
+          "noteLine": 35
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -11508,11 +11494,11 @@
         ],
         "topicIds": [
           "t7-1-1",
-          "t6-6"
+          "t6-5"
         ],
         "prerequisiteTopicIds": [
           "t7-1-1",
-          "t6-6",
+          "t6-5",
           "t6-1",
           "t6-5-1"
         ],
@@ -11537,22 +11523,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
-          "topicId": "t6-6",
+          "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 591
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -11603,22 +11589,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -11669,22 +11655,22 @@
         {
           "topicId": "t7-1-2",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 70
+          "noteLine": 68
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -11719,17 +11705,17 @@
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -11764,17 +11750,17 @@
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -11825,22 +11811,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -11894,17 +11880,17 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         }
       ]
     },
@@ -11943,22 +11929,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -12009,22 +11995,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -12063,22 +12049,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -12117,22 +12103,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -12171,22 +12157,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -12238,22 +12224,22 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -12295,27 +12281,27 @@
         {
           "topicId": "t7-1-3",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 136
+          "noteLine": 120
         },
         {
           "topicId": "t8-5-4",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 204
+          "noteLine": 117
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -12350,17 +12336,17 @@
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -12383,12 +12369,12 @@
         "topicIds": [
           "t6-3",
           "t6-5-2",
-          "t3-4-1"
+          "t3-2-3"
         ],
         "prerequisiteTopicIds": [
           "t6-3",
           "t6-5-2",
-          "t3-4-1",
+          "t3-2-3",
           "t1-2-1",
           "t1-4-2",
           "t6-1",
@@ -12415,37 +12401,37 @@
         {
           "topicId": "t6-3",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 218
+          "noteLine": 160
         },
         {
           "topicId": "t6-5-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 542
+          "noteLine": 417
         },
         {
-          "topicId": "t3-4-1",
+          "topicId": "t3-2-3",
           "noteFile": "3-Processes.md",
-          "noteLine": 394
+          "noteLine": 175
         },
         {
           "topicId": "t1-2-1",
           "noteFile": "1-Introduction.md",
-          "noteLine": 74
+          "noteLine": 60
         },
         {
           "topicId": "t1-4-2",
           "noteFile": "1-Introduction.md",
-          "noteLine": 213
+          "noteLine": 190
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -12484,22 +12470,22 @@
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         },
         {
           "topicId": "t4-1",
           "noteFile": "4-Threads and Concurrency.md",
-          "noteLine": 14
+          "noteLine": 15
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -12546,12 +12532,12 @@
         {
           "topicId": "t6-3-2",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 260
+          "noteLine": 185
         },
         {
           "topicId": "t6-4",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 400
+          "noteLine": 301
         }
       ]
     },
@@ -12587,17 +12573,17 @@
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         },
         {
           "topicId": "t3-1-1",
           "noteFile": "3-Processes.md",
-          "noteLine": 67
+          "noteLine": 52
         }
       ]
     },
@@ -12648,22 +12634,22 @@
         {
           "topicId": "t7-1-1",
           "noteFile": "7-Synchronization Examples.md",
-          "noteLine": 16
+          "noteLine": 17
         },
         {
           "topicId": "t6-5",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 442
+          "noteLine": 337
         },
         {
           "topicId": "t6-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 74
+          "noteLine": 61
         },
         {
           "topicId": "t6-5-1",
           "noteFile": "6-Synchronization Tools.md",
-          "noteLine": 461
+          "noteLine": 355
         }
       ]
     },
@@ -12696,7 +12682,7 @@
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         }
       ]
     },
@@ -12747,27 +12733,27 @@
         {
           "topicId": "t8-3-2",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 135
+          "noteLine": 50
         },
         {
           "topicId": "t8-5",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 176
+          "noteLine": 94
         },
         {
           "topicId": "t8-6",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 222
+          "noteLine": 136
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         }
       ]
     },
@@ -12820,22 +12806,22 @@
         {
           "topicId": "t8-6-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 262
+          "noteLine": 178
         },
         {
           "topicId": "t8-7-2",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 372
+          "noteLine": 308
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         }
       ]
     },
@@ -12870,17 +12856,17 @@
         {
           "topicId": "t8-6-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 262
+          "noteLine": 178
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         }
       ]
     },
@@ -12933,22 +12919,22 @@
         {
           "topicId": "t8-6-3",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 262
+          "noteLine": 178
         },
         {
           "topicId": "t8-7-2",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 372
+          "noteLine": 308
         },
         {
           "topicId": "t8-3-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 123
+          "noteLine": 37
         },
         {
           "topicId": "t8-6-1",
           "noteFile": "8-Deadlocks.md",
-          "noteLine": 227
+          "noteLine": 142
         }
       ]
     }

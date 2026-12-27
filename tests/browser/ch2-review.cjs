@@ -20,10 +20,10 @@ const check=(name,value)=>{checks.push({name,ok:Boolean(value)});console.log(`${
   page.on('response',r=>{if(r.status()>=400)failures.push(`${r.status()} ${r.url()}`);});
   const go=async(hash)=>{await page.goto(BASE+hash,{waitUntil:'networkidle'});await page.waitForSelector('main h1');};
   await go('');
-  check('首页交代760题全部逐题复核',/760/.test(await page.locator('main').innerText()) && /逐题/.test(await page.locator('main').innerText()));
+  check('首页交代755题全部逐题复核',/755/.test(await page.locator('main').innerText()) && /逐题/.test(await page.locator('main').innerText()));
   const index=await page.evaluate(async()=> (await (await fetch('data/index.json')).json()).questions);
   const chapter2=index.filter(q=>q.id.startsWith('c2-'));
-  check('276题覆盖且全部退出systematic',chapter2.length===276 && chapter2.every(q=>q.status==='reviewed' && q.review!=='systematic'));
+  check('271题覆盖且全部退出systematic（5道超纲Monitor/CV已归档移出）',chapter2.length===271 && chapter2.every(q=>q.status==='reviewed' && q.review!=='systematic'));
   check('第二章23争议全部不计分',chapter2.filter(q=>q.review==='disputed').length===23 && chapter2.filter(q=>q.review==='disputed').every(q=>q.scoring==='excluded'));
   check('初始学习事实仍只有课程第一章',JSON.stringify(await page.evaluate(()=>window.__osExercises.meta.studyDefaults.confirmedCompletedChapters))==='["1"]');
   await go('#/q/c2-s2-0-q021');

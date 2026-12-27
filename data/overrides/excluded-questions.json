@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-28",
+  "policy": "严格遵循宁缺毋滥原则，仅移出有教师明确不考证据（Monitor / Condition Variable）或原数据脏拼接无法作答的题目；被移出题目在构建 dist/ 时彻底剔除，不在前端展示，全部原记录已完整快照归档至 archive/excluded-out-of-scope/，支持随时按题号或专题一键恢复。",
+  "archiveDir": "archive/excluded-out-of-scope",
+  "excluded": [
+    {
+      "id": "c2-s3-0-q015",
+      "bank": "408",
+      "primaryChapterId": "6",
+      "topic": "monitor-cv",
+      "reason": "明确不考：管程（Monitor）定义单选题（伍赛 26-27 L28 明确不考 Monitor / Condition Variable）",
+      "evidence": "2026-12-22 伍赛 L28 智云课堂证据：管程与条件变量不在期末笔试范围内"
+    },
+    {
+      "id": "c2-s3-0-q028",
+      "bank": "408",
+      "primaryChapterId": "6",
+      "topic": "monitor-cv",
+      "reason": "明确不考：管程组成部分单选题（伍赛 26-27 L28 明确不考 Monitor）",
+      "evidence": "2026-12-22 伍赛 L28 智云课堂证据：管程与条件变量不在期末笔试范围内"
+    },
+    {
+      "id": "c2-s3-0-q029",
+      "bank": "408",
+      "primaryChapterId": "6",
+      "topic": "monitor-cv",
+      "reason": "明确不考：管程语义与 signal 辨析单选题（伍赛 26-27 L28 明确不考 Monitor）",
+      "evidence": "2026-12-22 伍赛 L28 智云课堂证据：管程与条件变量不在期末笔试范围内"
+    },
+    {
+      "id": "c2-s3-0-q052",
+      "bank": "408",
+      "primaryChapterId": "6",
+      "topic": "monitor-cv",
+      "reason": "明确不考：2016 统考管程叙述单选题（伍赛 26-27 L28 明确不考 Monitor）",
+      "evidence": "2026-12-22 伍赛 L28 智云课堂证据：管程与条件变量不在期末笔试范围内"
+    },
+    {
+      "id": "c2-s3-0-q054",
+      "bank": "408",
+      "primaryChapterId": "6",
+      "topic": "monitor-cv",
+      "reason": "明确不考：2018 统考管程条件变量 x.wait() 单选题（伍赛 26-27 L28 明确不考 Condition Variable）",
+      "evidence": "2026-12-22 伍赛 L28 智云课堂证据：管程与条件变量不在期末笔试范围内"
+    },
+    {
+      "id": "zju-24f-q026",
+      "bank": "zju",
+      "primaryChapterId": "10",
+      "topic": "corrupted-merge",
+      "reason": "原记录脏拼接：将 2024-2025 Q38 缺页处理步骤排序题与另一道“最灵活调度算法”单选题混拼且缺选项；已按原卷 PDF 拆分为干净原题 zju-24f-q037 与 zju-24f-q038",
+      "evidence": "2024-2025 秋冬回忆卷带答案 PDF 第 7 页原题核对"
+    }
+  ]
+}

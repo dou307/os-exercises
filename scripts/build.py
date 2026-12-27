@@ -90,6 +90,22 @@ def main() -> int:
     study = load("study-defaults.json")
     errata = load("overrides/errata.json")
 
+    excluded_path = DATA / "overrides" / "excluded-questions.json"
+    excluded_ids: set[str] = set()
+    if excluded_path.exists():
+        excluded_doc = json.loads(excluded_path.read_text(encoding="utf-8"))
+        excluded_ids = {str(item["id"]) for item in excluded_doc.get("excluded", []) if item.get("id")}
+
+    zju_notes_path = DATA / "overrides" / "zju-notes.json"
+    zju_notes_map: dict[str, str] = {}
+    if zju_notes_path.exists():
+        zju_notes_doc = json.loads(zju_notes_path.read_text(encoding="utf-8"))
+        zju_notes_map = {
+            str(k): str(v).strip()
+            for k, v in (zju_notes_doc.get("byQuestion") or {}).items()
+            if str(v).strip()
+        }
+
     errata_by_q: dict[str, list[dict]] = {}
     for entry in errata["entries"]:
         errata_by_q.setdefault(entry["questionId"], []).append(entry)
@@ -98,6 +114,8 @@ def main() -> int:
     followups = {row["questionId"]: row for row in load("reviews/dispute-followup.json")["questions"]}
     year_notices = {row["questionId"]: row for row in load("reviews/exam-years.json")["questions"] if row.get("displayNotice")}
     for q in questions_doc["questions"]:
+        if q["id"] in excluded_ids:
+            continue
         m = mappings_doc["byQuestion"][q["id"]]
         merged = OrderedDict(q)
         merged["primaryChapterId"] = m["primaryChapterId"]
@@ -146,15 +164,15 @@ def main() -> int:
     confirmed_chapters = {str(c) for c in study.get("confirmedCompletedChapters", [])}
     zju_path = DATA / "zju-exams.json"
     zju_assets_src = DATA / "zju-assets"
+    zju_doc = None
     zju_meta = None
     zju_merged_questions: list[dict] = []
     if zju_path.exists():
         zju_doc = json.loads(zju_path.read_text(encoding="utf-8"))
-        zju_questions = zju_doc.get("questions", [])
+        zju_questions = [zq for zq in zju_doc.get("questions", []) if zq.get("id") not in excluded_ids]
         set_title_map = {s["id"]: s.get("title", s["id"]) for s in zju_doc.get("sets", [])}
         zju_by_set: dict[str, list[dict]] = {}
         for zq in zju_questions:
-            zju_by_set.setdefault(zq["setId"], []).append(zq)
             merged_zq = OrderedDict(zq)
             ch_id = str(zq.get("primaryChapterId") or "1")
             merged_zq["primaryChapterId"] = ch_id
@@ -164,6 +182,7 @@ def main() -> int:
             src["bank"] = "zju"
             src["setTitle"] = set_title_map.get(zq["setId"], zq["setId"])
             merged_zq["source"] = src
+            zju_by_set.setdefault(zq["setId"], []).append(merged_zq)
             zju_merged_questions.append(merged_zq)
         zju_sets_meta = []
         for s in zju_doc.get("sets", []):
@@ -181,15 +200,11 @@ def main() -> int:
             )
         zju_meta = {
             "datasetVersion": zju_doc.get("datasetVersion", ""),
-            "total": len(zju_questions),
-            "singleChoice": sum(1 for item in zju_questions if item["type"] == "single_choice"),
-            "constructed": sum(1 for item in zju_questions if item["type"] != "single_choice"),
+            "total": len(zju_merged_questions),
+            "singleChoice": sum(1 for item in zju_merged_questions if item["type"] == "single_choice"),
+            "constructed": sum(1 for item in zju_merged_questions if item["type"] != "single_choice"),
             "sets": zju_sets_meta,
         }
-        (DIST / "data" / "zju-exams.json").write_text(
-            json.dumps({**zju_doc, "questions": zju_merged_questions}, ensure_ascii=False, separators=(",", ":")) + "\n",
-            encoding="utf-8",
-        )
         if zju_assets_src.exists() and any(zju_assets_src.iterdir()):
             shutil.copytree(zju_assets_src, DIST / "assets" / "zju")
 
@@ -212,23 +227,21 @@ def main() -> int:
             if "optionBlocks" in ov and isinstance(ov["optionBlocks"], list):
                 q["optionBlocks"] = ov["optionBlocks"]
             en_applied += 1
-        if zju_path.exists() and en_applied:
-            # 同步把英文题干/选项写入 dist/data/zju-exams.json，确保套卷模式与章节模式一致
-            zju_out_doc = json.loads((DIST / "data" / "zju-exams.json").read_text(encoding="utf-8"))
-            for zq in zju_out_doc.get("questions", []):
-                ov = en_map.get(zq["id"])
-                if not ov:
-                    continue
-                zq["stemHtml"] = ov["stemHtml"]
-                zq["stemText"] = ov["stemText"]
-                if "options" in ov and isinstance(ov["options"], list):
-                    zq["options"] = ov["options"]
-                if "optionBlocks" in ov and isinstance(ov["optionBlocks"], list):
-                    zq["optionBlocks"] = ov["optionBlocks"]
-            (DIST / "data" / "zju-exams.json").write_text(
-                json.dumps(zju_out_doc, ensure_ascii=False, separators=(",", ":")) + "\n",
-                encoding="utf-8",
-            )
+
+    # ---- 可选：浙大口径提醒覆盖层（仅在存在真实口径差异/高频陷阱的题目解析区按需显示） ----
+    zju_notes_applied = 0
+    if zju_notes_map:
+        for q in all_questions:
+            note = zju_notes_map.get(q["id"])
+            if note:
+                q["zjuScopeNote"] = note
+                zju_notes_applied += 1
+
+    if zju_doc is not None:
+        (DIST / "data" / "zju-exams.json").write_text(
+            json.dumps({**zju_doc, "questions": zju_merged_questions}, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+        )
 
     # ---- 按章节写入合并后的题目文件 ----
     by_chapter: dict[str, list[dict]] = {}
@@ -290,6 +303,8 @@ def main() -> int:
         "total": len(all_questions),
         "baseTotal": len(questions),
         "zjuTotal": len(zju_merged_questions),
+        "excludedCount": len(excluded_ids),
+        "zjuScopeNoteCount": zju_notes_applied,
         "byType": dict(type_totals),
     }
 
@@ -352,7 +367,13 @@ def main() -> int:
     )
 
     shutil.copy2(DATA / "topics.json", DIST / "data" / "topics.json")
-    shutil.copy2(DATA / "overrides" / "errata.json", DIST / "data" / "errata.json")
+    filtered_errata = {
+        **errata,
+        "entries": [e for e in errata.get("entries", []) if e.get("questionId") not in excluded_ids],
+    }
+    (DIST / "data" / "errata.json").write_text(
+        json.dumps(filtered_errata, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
 
     total_bytes = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file())
     print(f"构建完成：dist/（共 {len(all_questions)} 道题：408 基准 {len(questions)} + 浙大真题 {len(zju_merged_questions)}，{len(by_chapter)} 个章节文件，{total_bytes / 1024 / 1024:.1f} MB）")

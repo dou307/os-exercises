@@ -150,6 +150,12 @@ export function setSelectionPopoverQuestion(qid) {
 function explainDetails(q) {
   const wrap = el("div", { class: "explain" });
   wrap.appendChild(el("div", { class: "answer-line", text: `参考答案：${q.originalAnswer || "—"}` }));
+  if (q.zjuScopeNote) {
+    const scopeBox = el("div", { class: "zju-scope-note" });
+    scopeBox.appendChild(el("span", { class: "zju-scope-note-label", text: "浙大口径提醒" }));
+    scopeBox.appendChild(el("p", { text: q.zjuScopeNote }));
+    wrap.appendChild(scopeBox);
+  }
   if (q.answerReview) {
     wrap.appendChild(el("p", { class: "qmeta", text: `复核（${q.answerReview.reviewedAt}）：${q.answerReview.conclusion}` }));
   }

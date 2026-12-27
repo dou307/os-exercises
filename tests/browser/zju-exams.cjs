@@ -33,15 +33,15 @@ const check = (name, value) => {
       await page.waitForSelector('main h1');
     };
 
-    // 1. 首页展示合并后的全库 1011 题（408 760 + 浙大 251）与 16 张章节卡片
+    // 1. 首页展示合并后的全库 1037 题（408 755 + 浙大 282）与 16 张章节卡片
     await go('');
     const homeText = await page.locator('main').innerText();
-    check('首页展示 1011 总题数与 408 760 逐题复核口径', homeText.includes('1011') && homeText.includes('760') && homeText.includes('逐题'));
+    check('首页展示 1037 总题数与 408 755 逐题复核口径', homeText.includes('1037') && homeText.includes('755') && homeText.includes('逐题'));
     check('首页保持 16 张课程章节卡且标出浙大题量', await page.locator('.chapter-card').count() === 16 && homeText.includes('含浙大'));
     check('侧栏与首页保留浙大套卷快捷入口', await page.locator('#chapterNav a[href="#/zju"]').count() === 1 && await page.locator('main a[href="#/zju"]').count() === 1);
     await page.screenshot({ path: path.join(OUT, `${ENGINE}-home-merged-desktop-light.png`), fullPage: false });
 
-    // 1.5 验证 408 与浙大题目题干/选项均为全英文，同时解析与界面保持中文原样
+    // 1.5 验证 408 与浙大题目题干/选项均为全英文，同时解析与界面保持中文原样，且未标注题无口径提醒噪音
     await go('#/q/c1-s1-0-q001');
     const enStem408 = await page.locator('.stem').innerText();
     const enOpts408 = (await page.locator('.options .opt-text').allInnerTexts()).join(' ');
@@ -49,12 +49,24 @@ const check = (name, value) => {
     await page.getByRole('button', { name: '查看解析', exact: true }).click();
     const explain408 = await page.locator('.explain').innerText();
     check('参考解析与界面按钮保持中文原样', /[\u4e00-\u9fff]/.test(explain408));
+    check('无口径差异题目不渲染浙大口径提醒（零噪音）', await page.locator('.zju-scope-note').count() === 0);
     await page.screenshot({ path: path.join(OUT, `${ENGINE}-q408-english-desktop-light.png`), fullPage: false });
 
-    // 2. 核心验证：浙大题已真正合入对应章节（Ch1、Ch3、Ch9、Ch10、Ch2.1、Ch15）
+    // 1.6 验证存在口径差异/高频陷阱的题目：未展开解析前不可见，展开解析后精准显示「浙大口径提醒」
+    await go('#/q/zju-26-drill-q017');
+    check('有口径提醒题在展开解析前不泄露提示', !(await page.locator('.zju-scope-note').isVisible()));
+    await page.getByRole('button', { name: '查看解析', exact: true }).click();
+    check('展开解析后精准显示浙大口径提醒', (await page.locator('.zju-scope-note').isVisible()) && (await page.locator('.zju-scope-note').innerText()).includes('浙大口径提醒'));
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-scope-note-desktop-light.png`), fullPage: false });
+    await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-scope-note-desktop-dark.png`), fullPage: false });
+    await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
+
+    // 2. 核心验证：浙大题已真正合入对应章节，且 6 道归档移出题彻底不出现在构建索引中
     const indexData = await page.evaluate(async () => (await fetch('data/index.json')).json());
     const zjuInIndex = indexData.questions.filter((q) => q.bank === 'zju');
-    check('全库索引合并为 1011 题（760 408 + 251 浙大）', indexData.questions.length === 1011 && zjuInIndex.length === 251);
+    const excludedIds = ['c2-s3-0-q015', 'c2-s3-0-q028', 'c2-s3-0-q029', 'c2-s3-0-q052', 'c2-s3-0-q054', 'zju-24f-q026'];
+    check('全库索引合并为 1037 题（755 408 + 282 浙大）且不含已归档超纲题', indexData.questions.length === 1037 && zjuInIndex.length === 282 && excludedIds.every((id) => !indexData.questions.some((q) => q.id === id)));
 
     await go('#/ch/1');
     const ch1ZjuExpected = zjuInIndex.filter((q) => String(q.ch) === '1').length;
@@ -89,9 +101,9 @@ const check = (name, value) => {
 
     // 3. 浙大套卷视角（#/zju 与 #/zju/<setId>）依然完整可用
     const zjuData = await page.evaluate(async () => (await fetch('data/zju-exams.json')).json());
-    check('浙大套卷 JSON 包含 5 套 251 题', zjuData.sets.length === 5 && zjuData.questions.length === 251);
+    check('浙大套卷 JSON 包含 6 套 282 题', zjuData.sets.length === 6 && zjuData.questions.length === 282);
     await go('#/zju');
-    check('浙大套卷总览渲染全部 5 套卡片且亮色无横向溢出', await page.locator('.zju-set-card').count() === 5 && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    check('浙大套卷总览渲染全部 6 套卡片且亮色无横向溢出', await page.locator('.zju-set-card').count() === 6 && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-hub-desktop-light.png`), fullPage: true });
     await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
     await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-hub-desktop-dark.png`), fullPage: true });
@@ -137,13 +149,13 @@ const check = (name, value) => {
     const crAns = await page.evaluate((id) => window.__osExercises.storage.getAnswer(id), crQ.id);
     check('浙大综合题展开解析并完成自评', crAns && crAns.selfAssessment === 'got');
 
-    // 7. 搜索：全库 858 单选 / 408 645 单选 / 浙大 213 单选精准切换
+    // 7. 搜索：全库 875 单选 / 408 640 单选 / 浙大 235 单选精准切换
     await go('#/search?type=single_choice');
-    check('默认全库单选搜索命中 858 道', (await page.locator('main').innerText()).includes('命中 858 道'));
+    check('默认全库单选搜索命中 875 道', (await page.locator('main').innerText()).includes('命中 875 道'));
     await go('#/search?bank=408&type=single_choice');
-    check('筛选 408 单选保持 645 道', (await page.locator('main').innerText()).includes('命中 645 道'));
+    check('筛选 408 单选保持 640 道', (await page.locator('main').innerText()).includes('命中 640 道'));
     await go('#/search?bank=zju&type=single_choice');
-    check('筛选浙大单选命中 213 道且无 undefined', (await page.locator('main').innerText()).includes('命中 213 道') && !(await page.locator('main').innerText()).includes('undefined'));
+    check('筛选浙大单选命中 235 道且无 undefined', (await page.locator('main').innerText()).includes('命中 235 道') && !(await page.locator('main').innerText()).includes('undefined'));
 
     // 8. 模拟考试：支持全部题库按章抽题与浙大真题预设
     await go('#/exam?preset=zju');

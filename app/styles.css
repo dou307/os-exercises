@@ -1022,6 +1022,16 @@ h3 { font-size: 15.5px; font-weight: 650; margin: 0 0 8px; }
 }
 .errata h4 { margin: 0 0 6px; font-size: 13.5px; }
 .errata ul { margin: 6px 0 0; padding-left: 20px; }
+.zju-scope-note {
+  margin: 10px 0 12px; padding: 10px 14px; border-radius: 10px;
+  background: var(--accent-soft); color: var(--text); font-size: 13.5px; line-height: 1.65;
+  border-left: 3.5px solid var(--accent);
+}
+.zju-scope-note-label {
+  display: inline-block; margin-bottom: 3px; font-size: 12px; font-weight: 700;
+  color: var(--accent); letter-spacing: .02em;
+}
+.zju-scope-note p { margin: 0; }
 
 .q-topics-bar {
   margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);

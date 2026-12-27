@@ -115,10 +115,24 @@ def main() -> int:
             errors.append(f"{qid}: <img> src mismatch {ni} != {oi}")
 
     # 若 dist/ 已构建，额外校验 dist/data/index.json 与 dist/data/questions/*.json 零中文题干/选项且原解析未改
+    excluded_path = DATA / "overrides" / "excluded-questions.json"
+    excluded_ids: set[str] = set()
+    if excluded_path.is_file():
+        excl_doc = json.loads(excluded_path.read_text(encoding="utf-8"))
+        excluded_ids = {str(item["id"]) for item in excl_doc.get("excluded", []) if item.get("id")}
+    expected_dist_ids = set(orig_by_id) - excluded_ids
+
     if (DIST / "data" / "index.json").is_file():
         dist_index = json.loads((DIST / "data" / "index.json").read_text(encoding="utf-8"))["questions"]
-        if len(dist_index) != len(orig_by_id):
-            errors.append(f"dist/data/index.json count {len(dist_index)} != {len(orig_by_id)}")
+        dist_ids = {row["id"] for row in dist_index}
+        if dist_ids != expected_dist_ids:
+            errors.append(
+                f"dist/data/index.json IDs mismatch: got {len(dist_ids)}, expected {len(expected_dist_ids)} "
+                f"(extra={sorted(dist_ids - expected_dist_ids)[:5]}, missing={sorted(expected_dist_ids - dist_ids)[:5]})"
+            )
+        leaked = dist_ids & excluded_ids
+        if leaked:
+            errors.append(f"excluded IDs leaked into dist/data/index.json: {sorted(leaked)}")
         for row in dist_index:
             if ZH_RE.search(row.get("stem", "")):
                 errors.append(f"dist index {row['id']}: stem still contains Chinese")

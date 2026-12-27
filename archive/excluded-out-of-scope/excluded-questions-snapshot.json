@@ -1,0 +1,746 @@
+{
+  "schemaVersion": 1,
+  "archivedAt": "2026-12-28",
+  "count": 6,
+  "items": [
+    {
+      "id": "c2-s3-0-q015",
+      "bank": "408",
+      "primaryChapterId": "6",
+      "topic": "monitor-cv",
+      "reason": "明确不考：管程（Monitor）定义单选题（伍赛 26-27 L28 明确不考 Monitor / Condition Variable）",
+      "evidence": "2026-12-22 伍赛 L28 智云课堂证据：管程与条件变量不在期末笔试范围内",
+      "question": {
+        "id": "c2-s3-0-q015",
+        "type": "single_choice",
+        "chapter": "ch2",
+        "source": {
+          "repository": "jlshdsdk/kaoyan-408-os",
+          "revision": "e360b96fbd6522656d633ad9e26b7dd91f7bd1b4",
+          "path": "ch2/quiz.html",
+          "sectionId": "toc-3",
+          "sectionTitle": "2.3 同步与互斥 · 选择题",
+          "subsectionId": null,
+          "subsectionTitle": null,
+          "questionHeadingId": null,
+          "originalLabel": "第 15 题",
+          "originalNumber": 15,
+          "title": "",
+          "hasQContainer": true,
+          "contentHash": "sha256:acb18b6bdf6b0fe5833c00154108e71f41e077e202d9c91a67e7dfbbe1f5d085"
+        },
+        "stemHtml": "<p>（　）定义了共享数据结构和各种进程在该数据结构上的全部操作。</p>",
+        "stemText": "（ ）定义了共享数据结构和各种进程在该数据结构上的全部操作。",
+        "options": [
+          {
+            "key": "A",
+            "html": "管程",
+            "text": "管程"
+          },
+          {
+            "key": "B",
+            "html": "类程",
+            "text": "类程"
+          },
+          {
+            "key": "C",
+            "html": "线程",
+            "text": "线程"
+          },
+          {
+            "key": "D",
+            "html": "程序",
+            "text": "程序"
+          }
+        ],
+        "optionBlocks": [],
+        "originalAnswer": "A",
+        "originalAnswerHtml": "答案：A",
+        "answerFormat": "single_letter",
+        "originalExplanationHtml": "<p>解析：管程定义了一个共享数据结构，以及能为并发进程所执行的、在该数据结构上的一组操作（过程），这组操作能同步进程并改变管程中的数据，A 正确。线程是处理机调度和分派的基本单位，程序是静态的指令序列，均无\"集中定义共享数据及其全部操作\"的特征，C、D 错误；B 不是操作系统的标准术语。</p>",
+        "examYear": null,
+        "examYearVerified": false,
+        "assets": {
+          "images": [],
+          "tables": 0,
+          "codeBlocks": 0,
+          "formulas": 0
+        },
+        "reviewStatus": "unreviewed",
+        "searchText": "（ ）定义了共享数据结构和各种进程在该数据结构上的全部操作。 管程 类程 线程 程序 A 解析：管程定义了一个共享数据结构，以及能为并发进程所执行的、在该数据结构上的一组操作（过程），这组操作能同步进程并改变管程中的数据，A 正确。线程是处理机调度和分派的基本单位，程序是静态的指令序列，均无\"集中定义共享数据及其全部操作\"的特征，C、D 错误；B 不是操作系统的标准术语。"
+      },
+      "mapping": {
+        "primaryChapterId": "6",
+        "secondaryChapterIds": [],
+        "topicIds": [
+          "t6-6"
+        ],
+        "prerequisiteTopicIds": [
+          "t6-6"
+        ],
+        "readinessTier": "later",
+        "mappingReason": "逐题依据：管程封装共享数据及允许操作的过程，原选 A。",
+        "prerequisiteGaps": [],
+        "mappingStatus": "reviewed",
+        "reviewStatus": "verified",
+        "answerReview": {
+          "status": "verified",
+          "conclusion": "管程封装共享数据及允许操作的过程，原选 A。",
+          "evidenceRefs": [
+            "source-snapshot"
+          ],
+          "checkIds": [],
+          "reviewedAt": "2026-10-23"
+        },
+        "reviewEvidence": {
+          "noteFiles": [
+            "6-Synchronization Tools.md"
+          ],
+          "noteLocations": [
+            {
+              "topicId": "t6-6",
+              "noteFile": "6-Synchronization Tools.md",
+              "noteLine": 591
+            }
+          ],
+          "reviewedAt": "2026-10-23",
+          "sourceContentHash": "sha256:acb18b6bdf6b0fe5833c00154108e71f41e077e202d9c91a67e7dfbbe1f5d085"
+        }
+      },
+      "enStem": {
+        "stemHtml": "<p>Which construct defines a shared data structure and all the operations that processes can perform on it? ( )</p>",
+        "stemText": "Which construct defines a shared data structure and all the operations that processes can perform on it? ( )",
+        "options": [
+          {
+            "key": "A",
+            "html": "A monitor",
+            "text": "A monitor"
+          },
+          {
+            "key": "B",
+            "html": "A class procedure",
+            "text": "A class procedure"
+          },
+          {
+            "key": "C",
+            "html": "A thread",
+            "text": "A thread"
+          },
+          {
+            "key": "D",
+            "html": "A program",
+            "text": "A program"
+          }
+        ],
+        "optionBlocks": []
+      }
+    },
+    {
+      "id": "c2-s3-0-q028",
+      "bank": "408",
+      "primaryChapterId": "6",
+      "topic": "monitor-cv",
+      "reason": "明确不考：管程组成部分单选题（伍赛 26-27 L28 明确不考 Monitor）",
+      "evidence": "2026-12-22 伍赛 L28 智云课堂证据：管程与条件变量不在期末笔试范围内",
+      "question": {
+        "id": "c2-s3-0-q028",
+        "type": "single_choice",
+        "chapter": "ch2",
+        "source": {
+          "repository": "jlshdsdk/kaoyan-408-os",
+          "revision": "e360b96fbd6522656d633ad9e26b7dd91f7bd1b4",
+          "path": "ch2/quiz.html",
+          "sectionId": "toc-3",
+          "sectionTitle": "2.3 同步与互斥 · 选择题",
+          "subsectionId": null,
+          "subsectionTitle": null,
+          "questionHeadingId": null,
+          "originalLabel": "第 28 题",
+          "originalNumber": 28,
+          "title": "",
+          "hasQContainer": true,
+          "contentHash": "sha256:49517831851f8ae454c460de2e41a789ff4a983afc4d050fd4ecbd2d0871c376"
+        },
+        "stemHtml": "<p>下述（　）选项不是管程的组成部分。</p>",
+        "stemText": "下述（ ）选项不是管程的组成部分。",
+        "options": [
+          {
+            "key": "A",
+            "html": "局限于管程的共享数据结构",
+            "text": "局限于管程的共享数据结构"
+          },
+          {
+            "key": "B",
+            "html": "对管程内数据结构进行操作的一组过程",
+            "text": "对管程内数据结构进行操作的一组过程"
+          },
+          {
+            "key": "C",
+            "html": "管程外过程调用管程内数据结构的说明",
+            "text": "管程外过程调用管程内数据结构的说明"
+          },
+          {
+            "key": "D",
+            "html": "对局限于管程的数据结构设置初始值的语句",
+            "text": "对局限于管程的数据结构设置初始值的语句"
+          }
+        ],
+        "optionBlocks": [],
+        "originalAnswer": "C",
+        "originalAnswerHtml": "答案：C",
+        "answerFormat": "single_letter",
+        "originalExplanationHtml": "<p>解析：管程由三部分组成：①局限于管程的共享数据结构的说明；②对该数据结构进行操作的一组过程（函数）；③对局限于管程的数据设置初始值的语句，A、B、D 都属于管程的组成部分。管程外的过程不能直接访问管程内的数据结构，只能通过调用管程内的过程进入，因此 C 的说法不属于管程的组成部分，选 C。</p>",
+        "examYear": null,
+        "examYearVerified": false,
+        "assets": {
+          "images": [],
+          "tables": 0,
+          "codeBlocks": 0,
+          "formulas": 0
+        },
+        "reviewStatus": "unreviewed",
+        "searchText": "下述（ ）选项不是管程的组成部分。 局限于管程的共享数据结构 对管程内数据结构进行操作的一组过程 管程外过程调用管程内数据结构的说明 对局限于管程的数据结构设置初始值的语句 C 解析：管程由三部分组成：①局限于管程的共享数据结构的说明；②对该数据结构进行操作的一组过程（函数）；③对局限于管程的数据设置初始值的语句，A、B、D 都属于管程的组成部分。管程外的过程不能直接访问管程内的数据结构，只能通过调用管程内的过程进入，因此 C 的说法不属于管程的组成部分，选 C。"
+      },
+      "mapping": {
+        "primaryChapterId": "6",
+        "secondaryChapterIds": [],
+        "topicIds": [
+          "t6-6"
+        ],
+        "prerequisiteTopicIds": [
+          "t6-6"
+        ],
+        "readinessTier": "later",
+        "mappingReason": "逐题依据：管程组织数据、过程和互斥进入约束，原选 C。",
+        "prerequisiteGaps": [],
+        "mappingStatus": "reviewed",
+        "reviewStatus": "verified",
+        "answerReview": {
+          "status": "verified",
+          "conclusion": "管程组织数据、过程和互斥进入约束，原选 C。",
+          "evidenceRefs": [
+            "source-snapshot"
+          ],
+          "checkIds": [],
+          "reviewedAt": "2026-10-23"
+        },
+        "reviewEvidence": {
+          "noteFiles": [
+            "6-Synchronization Tools.md"
+          ],
+          "noteLocations": [
+            {
+              "topicId": "t6-6",
+              "noteFile": "6-Synchronization Tools.md",
+              "noteLine": 591
+            }
+          ],
+          "reviewedAt": "2026-10-23",
+          "sourceContentHash": "sha256:49517831851f8ae454c460de2e41a789ff4a983afc4d050fd4ecbd2d0871c376"
+        }
+      },
+      "enStem": {
+        "stemHtml": "<p>Which of the following is not part of a monitor? ( )</p>",
+        "stemText": "Which of the following is not part of a monitor? ( )",
+        "options": [
+          {
+            "key": "A",
+            "html": "A shared data structure local to the monitor",
+            "text": "A shared data structure local to the monitor"
+          },
+          {
+            "key": "B",
+            "html": "A set of procedures that operate on the monitor's data structures",
+            "text": "A set of procedures that operate on the monitor's data structures"
+          },
+          {
+            "key": "C",
+            "html": "A specification of how external procedures access the monitor's internal data structures",
+            "text": "A specification of how external procedures access the monitor's internal data structures"
+          },
+          {
+            "key": "D",
+            "html": "Statements that initialize the monitor's local data structures",
+            "text": "Statements that initialize the monitor's local data structures"
+          }
+        ],
+        "optionBlocks": []
+      }
+    },
+    {
+      "id": "c2-s3-0-q029",
+      "bank": "408",
+      "primaryChapterId": "6",
+      "topic": "monitor-cv",
+      "reason": "明确不考：管程语义与 signal 辨析单选题（伍赛 26-27 L28 明确不考 Monitor）",
+      "evidence": "2026-12-22 伍赛 L28 智云课堂证据：管程与条件变量不在期末笔试范围内",
+      "question": {
+        "id": "c2-s3-0-q029",
+        "type": "single_choice",
+        "chapter": "ch2",
+        "source": {
+          "repository": "jlshdsdk/kaoyan-408-os",
+          "revision": "e360b96fbd6522656d633ad9e26b7dd91f7bd1b4",
+          "path": "ch2/quiz.html",
+          "sectionId": "toc-3",
+          "sectionTitle": "2.3 同步与互斥 · 选择题",
+          "subsectionId": null,
+          "subsectionTitle": null,
+          "questionHeadingId": null,
+          "originalLabel": "第 29 题",
+          "originalNumber": 29,
+          "title": "",
+          "hasQContainer": true,
+          "contentHash": "sha256:24a75d79ab20b25613d1cd99e8cf05f2586d3b19f83b62a02e72e51fbcab1081"
+        },
+        "stemHtml": "<p>以下关于管程的叙述中，错误的是（　）。</p>",
+        "stemText": "以下关于管程的叙述中，错误的是（ ）。",
+        "options": [
+          {
+            "key": "A",
+            "html": "管程是进程同步工具，解决信号量机制大量同步操作分散的问题",
+            "text": "管程是进程同步工具，解决信号量机制大量同步操作分散的问题"
+          },
+          {
+            "key": "B",
+            "html": "管程每次只允许一个进程进入管程",
+            "text": "管程每次只允许一个进程进入管程"
+          },
+          {
+            "key": "C",
+            "html": "管程中 signal 操作的作用和信号量机制中的 V 操作相同",
+            "text": "管程中 signal 操作的作用和信号量机制中的 V 操作相同"
+          },
+          {
+            "key": "D",
+            "html": "管程是被进程调用的，管程是语法范围，无法创建和撤销",
+            "text": "管程是被进程调用的，管程是语法范围，无法创建和撤销"
+          }
+        ],
+        "optionBlocks": [],
+        "originalAnswer": "C",
+        "originalAnswerHtml": "答案：C",
+        "answerFormat": "single_letter",
+        "originalExplanationHtml": "<p>解析：管程中的 signal 操作针对条件变量，若该条件变量上没有进程阻塞，signal 不产生任何影响；而信号量机制中的 V 操作总会使信号量值加 1，二者作用并不相同，C 错误（本题选错误项）。管程作为同步工具解决了信号量操作分散、易出错的问题，每次仅允许一个进程进入，且它是被进程调用的语法范围，不能创建和撤销，A、B、D 均正确。</p>",
+        "examYear": null,
+        "examYearVerified": false,
+        "assets": {
+          "images": [],
+          "tables": 0,
+          "codeBlocks": 0,
+          "formulas": 0
+        },
+        "reviewStatus": "unreviewed",
+        "searchText": "以下关于管程的叙述中，错误的是（ ）。 管程是进程同步工具，解决信号量机制大量同步操作分散的问题 管程每次只允许一个进程进入管程 管程中 signal 操作的作用和信号量机制中的 V 操作相同 管程是被进程调用的，管程是语法范围，无法创建和撤销 C 解析：管程中的 signal 操作针对条件变量，若该条件变量上没有进程阻塞，signal 不产生任何影响；而信号量机制中的 V 操作总会使信号量值加 1，二者作用并不相同，C 错误（本题选错误项）。管程作为同步工具解决了信号量操作分散、易出错的问题，每次仅允许一个进程进入，且它是被进程调用的语法范围，不能创建和撤销，A、B、D 均正确。"
+      },
+      "mapping": {
+        "primaryChapterId": "6",
+        "secondaryChapterIds": [],
+        "topicIds": [
+          "t6-6",
+          "t6-5"
+        ],
+        "prerequisiteTopicIds": [
+          "t6-6",
+          "t6-5",
+          "t6-1",
+          "t3-1-1"
+        ],
+        "readinessTier": "later",
+        "mappingReason": "逐题依据：条件变量的通知不累积为可用计数，原选 C；管程能否动态实例化依语言模型而定。",
+        "prerequisiteGaps": [],
+        "mappingStatus": "reviewed",
+        "reviewStatus": "verified",
+        "answerReview": {
+          "status": "qualified",
+          "conclusion": "条件变量的通知不累积为可用计数，原选 C；管程能否动态实例化依语言模型而定。",
+          "evidenceRefs": [
+            "source-snapshot"
+          ],
+          "checkIds": [],
+          "reviewedAt": "2026-10-23"
+        },
+        "reviewEvidence": {
+          "noteFiles": [
+            "6-Synchronization Tools.md",
+            "3-Processes.md"
+          ],
+          "noteLocations": [
+            {
+              "topicId": "t6-6",
+              "noteFile": "6-Synchronization Tools.md",
+              "noteLine": 591
+            },
+            {
+              "topicId": "t6-5",
+              "noteFile": "6-Synchronization Tools.md",
+              "noteLine": 442
+            },
+            {
+              "topicId": "t6-1",
+              "noteFile": "6-Synchronization Tools.md",
+              "noteLine": 74
+            },
+            {
+              "topicId": "t3-1-1",
+              "noteFile": "3-Processes.md",
+              "noteLine": 67
+            }
+          ],
+          "reviewedAt": "2026-10-23",
+          "sourceContentHash": "sha256:24a75d79ab20b25613d1cd99e8cf05f2586d3b19f83b62a02e72e51fbcab1081"
+        }
+      },
+      "enStem": {
+        "stemHtml": "<p>Which statement about monitors is incorrect? ( )</p>",
+        "stemText": "Which statement about monitors is incorrect? ( )",
+        "options": [
+          {
+            "key": "A",
+            "html": "A monitor is a synchronization construct that brings together operations that would otherwise be scattered throughout code that uses semaphores.",
+            "text": "A monitor is a synchronization construct that brings together operations that would otherwise be scattered throughout code that uses semaphores."
+          },
+          {
+            "key": "B",
+            "html": "A monitor allows only one process to enter at a time.",
+            "text": "A monitor allows only one process to enter at a time."
+          },
+          {
+            "key": "C",
+            "html": "The signal operation in a monitor has the same effect as the V operation on a semaphore.",
+            "text": "The signal operation in a monitor has the same effect as the V operation on a semaphore."
+          },
+          {
+            "key": "D",
+            "html": "Processes invoke monitors. A monitor is a syntactic scope and cannot be created or destroyed.",
+            "text": "Processes invoke monitors. A monitor is a syntactic scope and cannot be created or destroyed."
+          }
+        ],
+        "optionBlocks": []
+      }
+    },
+    {
+      "id": "c2-s3-0-q052",
+      "bank": "408",
+      "primaryChapterId": "6",
+      "topic": "monitor-cv",
+      "reason": "明确不考：2016 统考管程叙述单选题（伍赛 26-27 L28 明确不考 Monitor）",
+      "evidence": "2026-12-22 伍赛 L28 智云课堂证据：管程与条件变量不在期末笔试范围内",
+      "question": {
+        "id": "c2-s3-0-q052",
+        "type": "single_choice",
+        "chapter": "ch2",
+        "source": {
+          "repository": "jlshdsdk/kaoyan-408-os",
+          "revision": "e360b96fbd6522656d633ad9e26b7dd91f7bd1b4",
+          "path": "ch2/quiz.html",
+          "sectionId": "toc-3",
+          "sectionTitle": "2.3 同步与互斥 · 选择题",
+          "subsectionId": null,
+          "subsectionTitle": null,
+          "questionHeadingId": null,
+          "originalLabel": "第 52 题",
+          "originalNumber": 52,
+          "title": "",
+          "hasQContainer": true,
+          "contentHash": "sha256:d625d8630e2bebf9a1624146a0290ebbd2ef8b934fb0344ec67a9768a9846a1b"
+        },
+        "stemHtml": "<p>【2016 统考真题】下列关于管程的叙述中，错误的是（　）。</p>",
+        "stemText": "【2016 统考真题】下列关于管程的叙述中，错误的是（ ）。",
+        "options": [
+          {
+            "key": "A",
+            "html": "管程只能用于实现进程的互斥",
+            "text": "管程只能用于实现进程的互斥"
+          },
+          {
+            "key": "B",
+            "html": "管程是由编程语言支持的进程同步机制",
+            "text": "管程是由编程语言支持的进程同步机制"
+          },
+          {
+            "key": "C",
+            "html": "任何时候只能有一个进程在管程中执行",
+            "text": "任何时候只能有一个进程在管程中执行"
+          },
+          {
+            "key": "D",
+            "html": "管程中定义的变量只能被管程内的过程访问",
+            "text": "管程中定义的变量只能被管程内的过程访问"
+          }
+        ],
+        "optionBlocks": [],
+        "originalAnswer": "A",
+        "originalAnswerHtml": "答案：A",
+        "answerFormat": "single_letter",
+        "originalExplanationHtml": "<p>解析：管程是由一组数据及定义其上的操作组成的软件模块，不仅能实现进程间的互斥，还能借助条件变量实现进程间的同步，\"只能用于实现互斥\"的说法错误，选 A。管程由程序设计语言支持（如 Java 的 synchronized），任何时候仅允许一个进程在管程内执行，且局部于管程的数据只能被管程内的过程访问，B、C、D 均正确。</p>",
+        "examYear": 2016,
+        "examYearVerified": false,
+        "assets": {
+          "images": [],
+          "tables": 0,
+          "codeBlocks": 0,
+          "formulas": 0
+        },
+        "reviewStatus": "unreviewed",
+        "searchText": "【2016 统考真题】下列关于管程的叙述中，错误的是（ ）。 管程只能用于实现进程的互斥 管程是由编程语言支持的进程同步机制 任何时候只能有一个进程在管程中执行 管程中定义的变量只能被管程内的过程访问 A 解析：管程是由一组数据及定义其上的操作组成的软件模块，不仅能实现进程间的互斥，还能借助条件变量实现进程间的同步，\"只能用于实现互斥\"的说法错误，选 A。管程由程序设计语言支持（如 Java 的 synchronized），任何时候仅允许一个进程在管程内执行，且局部于管程的数据只能被管程内的过程访问，B、C、D 均正确。"
+      },
+      "mapping": {
+        "primaryChapterId": "6",
+        "secondaryChapterIds": [],
+        "topicIds": [
+          "t6-6"
+        ],
+        "prerequisiteTopicIds": [
+          "t6-6"
+        ],
+        "readinessTier": "later",
+        "mappingReason": "逐题依据：管程既提供互斥也可借条件变量同步，原选 A。",
+        "prerequisiteGaps": [],
+        "mappingStatus": "reviewed",
+        "reviewStatus": "verified",
+        "answerReview": {
+          "status": "verified",
+          "conclusion": "管程既提供互斥也可借条件变量同步，原选 A。",
+          "evidenceRefs": [
+            "source-snapshot"
+          ],
+          "checkIds": [],
+          "reviewedAt": "2026-10-23"
+        },
+        "reviewEvidence": {
+          "noteFiles": [
+            "6-Synchronization Tools.md"
+          ],
+          "noteLocations": [
+            {
+              "topicId": "t6-6",
+              "noteFile": "6-Synchronization Tools.md",
+              "noteLine": 591
+            }
+          ],
+          "reviewedAt": "2026-10-23",
+          "sourceContentHash": "sha256:d625d8630e2bebf9a1624146a0290ebbd2ef8b934fb0344ec67a9768a9846a1b"
+        }
+      },
+      "enStem": {
+        "stemHtml": "<p>[2016 National Entrance Exam] Which statement about monitors is incorrect? ( )</p>",
+        "stemText": "[2016 National Entrance Exam] Which statement about monitors is incorrect? ( )",
+        "options": [
+          {
+            "key": "A",
+            "html": "Monitors can be used only to enforce mutual exclusion between processes.",
+            "text": "Monitors can be used only to enforce mutual exclusion between processes."
+          },
+          {
+            "key": "B",
+            "html": "A monitor is a process synchronization mechanism supported by the programming language.",
+            "text": "A monitor is a process synchronization mechanism supported by the programming language."
+          },
+          {
+            "key": "C",
+            "html": "Only one process at a time can execute within a monitor.",
+            "text": "Only one process at a time can execute within a monitor."
+          },
+          {
+            "key": "D",
+            "html": "Only procedures within a monitor can access the variables defined in it.",
+            "text": "Only procedures within a monitor can access the variables defined in it."
+          }
+        ],
+        "optionBlocks": []
+      }
+    },
+    {
+      "id": "c2-s3-0-q054",
+      "bank": "408",
+      "primaryChapterId": "6",
+      "topic": "monitor-cv",
+      "reason": "明确不考：2018 统考管程条件变量 x.wait() 单选题（伍赛 26-27 L28 明确不考 Condition Variable）",
+      "evidence": "2026-12-22 伍赛 L28 智云课堂证据：管程与条件变量不在期末笔试范围内",
+      "question": {
+        "id": "c2-s3-0-q054",
+        "type": "single_choice",
+        "chapter": "ch2",
+        "source": {
+          "repository": "jlshdsdk/kaoyan-408-os",
+          "revision": "e360b96fbd6522656d633ad9e26b7dd91f7bd1b4",
+          "path": "ch2/quiz.html",
+          "sectionId": "toc-3",
+          "sectionTitle": "2.3 同步与互斥 · 选择题",
+          "subsectionId": null,
+          "subsectionTitle": null,
+          "questionHeadingId": null,
+          "originalLabel": "第 54 题",
+          "originalNumber": 54,
+          "title": "",
+          "hasQContainer": true,
+          "contentHash": "sha256:5429eaca4f263e4e117518dd1597dcf32eac63ca799cbda13d2d4f9dfa496f33"
+        },
+        "stemHtml": "<p>【2018 统考真题】若 x 是管程内的条件变量，则当进程执行 x.wait() 时所做的工作是（　）。</p>",
+        "stemText": "【2018 统考真题】若 x 是管程内的条件变量，则当进程执行 x.wait() 时所做的工作是（ ）。",
+        "options": [
+          {
+            "key": "A",
+            "html": "实现对变量 x 的互斥访问",
+            "text": "实现对变量 x 的互斥访问"
+          },
+          {
+            "key": "B",
+            "html": "唤醒一个在 x 上阻塞的进程",
+            "text": "唤醒一个在 x 上阻塞的进程"
+          },
+          {
+            "key": "C",
+            "html": "根据 x 的值判断该进程是否进入阻塞态",
+            "text": "根据 x 的值判断该进程是否进入阻塞态"
+          },
+          {
+            "key": "D",
+            "html": "阻塞该进程，并将之插入 x 的阻塞队列中",
+            "text": "阻塞该进程，并将之插入 x 的阻塞队列中"
+          }
+        ],
+        "optionBlocks": [],
+        "originalAnswer": "D",
+        "originalAnswerHtml": "答案：D",
+        "answerFormat": "single_letter",
+        "originalExplanationHtml": "<p>解析：条件变量的 wait 操作使当前进程阻塞，并将其挂到条件变量 x 对应的阻塞队列上，同时释放管程的使用权，让其他进程可以进入管程，D 正确。对变量的互斥访问由管程本身保证（每次仅一个进程在管程内执行），不是 wait 的功能，A 错误；唤醒阻塞进程是 x.signal() 的功能，B 错误；wait 是无条件阻塞该进程，并不依据 x 的数值作判断，C 错误。</p>",
+        "examYear": 2018,
+        "examYearVerified": false,
+        "assets": {
+          "images": [],
+          "tables": 0,
+          "codeBlocks": 0,
+          "formulas": 0
+        },
+        "reviewStatus": "unreviewed",
+        "searchText": "【2018 统考真题】若 x 是管程内的条件变量，则当进程执行 x.wait() 时所做的工作是（ ）。 实现对变量 x 的互斥访问 唤醒一个在 x 上阻塞的进程 根据 x 的值判断该进程是否进入阻塞态 阻塞该进程，并将之插入 x 的阻塞队列中 D 解析：条件变量的 wait 操作使当前进程阻塞，并将其挂到条件变量 x 对应的阻塞队列上，同时释放管程的使用权，让其他进程可以进入管程，D 正确。对变量的互斥访问由管程本身保证（每次仅一个进程在管程内执行），不是 wait 的功能，A 错误；唤醒阻塞进程是 x.signal() 的功能，B 错误；wait 是无条件阻塞该进程，并不依据 x 的数值作判断，C 错误。"
+      },
+      "mapping": {
+        "primaryChapterId": "6",
+        "secondaryChapterIds": [],
+        "topicIds": [
+          "t6-6-1"
+        ],
+        "prerequisiteTopicIds": [
+          "t6-6-1"
+        ],
+        "readinessTier": "later",
+        "mappingReason": "逐题依据：条件 wait 释放管程互斥权并等待条件，原选 D。",
+        "prerequisiteGaps": [],
+        "mappingStatus": "reviewed",
+        "reviewStatus": "verified",
+        "answerReview": {
+          "status": "verified",
+          "conclusion": "条件 wait 释放管程互斥权并等待条件，原选 D。",
+          "evidenceRefs": [
+            "source-snapshot"
+          ],
+          "checkIds": [],
+          "reviewedAt": "2026-10-23"
+        },
+        "reviewEvidence": {
+          "noteFiles": [
+            "6-Synchronization Tools.md"
+          ],
+          "noteLocations": [
+            {
+              "topicId": "t6-6-1",
+              "noteFile": "6-Synchronization Tools.md",
+              "noteLine": 626
+            }
+          ],
+          "reviewedAt": "2026-10-23",
+          "sourceContentHash": "sha256:5429eaca4f263e4e117518dd1597dcf32eac63ca799cbda13d2d4f9dfa496f33"
+        }
+      },
+      "enStem": {
+        "stemHtml": "<p>[2018 National Entrance Exam] Suppose x is a condition variable in a monitor. What happens when a process executes x.wait()? ( )</p>",
+        "stemText": "[2018 National Entrance Exam] Suppose x is a condition variable in a monitor. What happens when a process executes x.wait()? ( )",
+        "options": [
+          {
+            "key": "A",
+            "html": "The process gains mutually exclusive access to x.",
+            "text": "The process gains mutually exclusive access to x."
+          },
+          {
+            "key": "B",
+            "html": "One process blocked on x is awakened.",
+            "text": "One process blocked on x is awakened."
+          },
+          {
+            "key": "C",
+            "html": "The value of x determines whether the calling process blocks.",
+            "text": "The value of x determines whether the calling process blocks."
+          },
+          {
+            "key": "D",
+            "html": "The calling process blocks and is placed in the wait queue for x.",
+            "text": "The calling process blocks and is placed in the wait queue for x."
+          }
+        ],
+        "optionBlocks": []
+      }
+    },
+    {
+      "id": "zju-24f-q026",
+      "bank": "zju",
+      "primaryChapterId": "10",
+      "topic": "corrupted-merge",
+      "reason": "原记录脏拼接：将 2024-2025 Q38 缺页处理步骤排序题与另一道“最灵活调度算法”单选题混拼且缺选项；已按原卷 PDF 拆分为干净原题 zju-24f-q037 与 zju-24f-q038",
+      "evidence": "2024-2025 秋冬回忆卷带答案 PDF 第 7 页原题核对",
+      "question": {
+        "id": "zju-24f-q026",
+        "setId": "zju-2024-final",
+        "type": "constructed_response",
+        "scoring": "self_assess",
+        "primaryChapterId": "10",
+        "secondaryChapterIds": [],
+        "topicIds": [
+          "t10-1"
+        ],
+        "prerequisiteTopicIds": [],
+        "prerequisiteGaps": [],
+        "readinessTier": "core",
+        "mappingStatus": "reviewed",
+        "mappingReason": "浙大操作系统题源：zju-2024-final",
+        "reviewStatus": "verified",
+        "errata": [],
+        "source": {
+          "bank": "zju",
+          "setId": "zju-2024-final",
+          "sectionTitle": "2024-2025 秋冬 OS 期末回忆卷 · 单项选择题",
+          "subsectionTitle": null,
+          "originalLabel": "第 38 题",
+          "originalNumber": 38,
+          "title": "",
+          "cc98TopicId": null,
+          "year": "2024-2025",
+          "teacher": "申文博"
+        },
+        "stemHtml": "<p>In case a page fault happened, the operation system will process the page fault including following steps: (1) Reset page tables, validation bit=1. (2) Swap page into frame. (3) Get an empty frame. (4) Operation system looks at memory info to decide whether invalid reference of or just not in memory. (5) Restart instruction. The correct order is ( ) 选项略 ccj 马二马纯上 (题号未知) Which of the scheduling algorithm is the most flexible below?</p>",
+        "stemText": "In case a page fault happened, the operation system will process the page fault including following steps: (1) Reset page tables, validation bit=1. (2) Swap page into frame. (3) Get an empty frame. (4) Operation system looks at memory info to decide whether invalid reference of or just not in memory. (5) Restart instruction. The correct order is ( ) 选项略 ccj 马二马纯上 (题号未知) Which of the scheduling algorithm is the most flexible below?",
+        "options": [],
+        "optionBlocks": [],
+        "originalAnswer": "4-2-3-1-5",
+        "originalAnswerHtml": "<p>答案：4-2-3-1-5</p>",
+        "answerFormat": "text",
+        "originalExplanationHtml": "<p>解析：缺页处理顺序是先判定非法引用或缺页，再取得空闲页框，换入页面，更新页表有效位，最后重启指令。</p>",
+        "assets": {
+          "images": [],
+          "tables": 0,
+          "codeBlocks": 0,
+          "formulas": 0
+        }
+      },
+      "mapping": null,
+      "enStem": {
+        "stemHtml": "<p>If a page fault occurs, the operating system handles it through the following steps: (1) Reset the page-table valid bit to 1. (2) Swap the page into a frame. (3) Obtain an empty frame. (4) The operating system examines memory information to determine whether the reference is invalid or the page is simply not in memory. (5) Restart the instruction. What is the correct order ( )? [Options omitted; source note: question number unknown.] Which scheduling algorithm below is the most flexible?</p>",
+        "stemText": "If a page fault occurs, the operating system handles it through the following steps: (1) Reset the page-table valid bit to 1. (2) Swap the page into a frame. (3) Obtain an empty frame. (4) The operating system examines memory information to determine whether the reference is invalid or the page is simply not in memory. (5) Restart the instruction. What is the correct order ( )? [Options omitted; source note: question number unknown.] Which scheduling algorithm below is the most flexible?",
+        "options": [],
+        "optionBlocks": []
+      }
+    }
+  ]
+}
