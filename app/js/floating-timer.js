@@ -33,6 +33,20 @@
   );
   const clone = (value) => JSON.parse(JSON.stringify(value));
 
+  function shanghaiToday(now = new Date()) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Shanghai",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).formatToParts(now);
+      const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+      if (values.year && values.month && values.day) return `${values.year}-${values.month}-${values.day}`;
+    } catch {}
+    return new Date(now.getTime() + 8 * 3600000).toISOString().slice(0, 10);
+  }
+
   function formatClock(seconds) {
     const value = Math.max(0, Math.floor(Number(seconds) || 0));
     const hours = Math.floor(value / 3600);
@@ -300,7 +314,11 @@
     const companionUrl = () => getCompanionUrl(options.companionUrl);
     let destroyed = false;
     let expanded = false;
-    let snapshot;
+    let snapshot = normalizeSnapshot(null, {
+      source,
+      dayTasks: options.dayTasks,
+      todayFocusMinutes: options.todayFocusMinutes,
+    });
     let host = null;
     let shadow = null;
     let channel = null;
@@ -509,7 +527,7 @@
       let next = { ...snapshot };
       if (next.mode !== "break" && !next.taskId) {
         const task = (next.dayTasks || []).find((item) => !item.completed) || next.dayTasks?.[0] || defaultTask();
-        next = { ...next, taskId: task.id, taskTitle: task.title, taskMinutes: task.minutes, subject: task.subject, subjectShort: task.subjectShort, subjectColor: task.subjectColor, logDate: next.logDate || new Date().toISOString().slice(0, 10) };
+        next = { ...next, taskId: task.id, taskTitle: task.title, taskMinutes: task.minutes, subject: task.subject, subjectShort: task.subjectShort, subjectColor: task.subjectColor, logDate: next.logDate || shanghaiToday() };
       }
       if (visibleSeconds(next) <= 0) {
         next.seconds = next.totalSeconds || next.preset * 60;
@@ -523,7 +541,8 @@
       if (!snapshot.running) return;
       const now = Date.now();
       const remaining = visibleSeconds(snapshot, now);
-      const elapsed = Math.max(0, snapshot.accumulatedSeconds + visibleSeconds(snapshot) - remaining);
+      const segElapsed = Math.max(0, integer(snapshot.seconds, remaining, 0, MAX_SECONDS) - remaining);
+      const elapsed = Math.max(0, snapshot.accumulatedSeconds + segElapsed);
       persist({ ...snapshot, running: false, seconds: remaining, accumulatedSeconds: elapsed, segmentStartMs: 0, endAtMs: 0 });
     }
 
@@ -547,7 +566,7 @@
         subject: item.subject,
         subjectShort: item.subjectShort,
         subjectColor: item.subjectColor,
-        logDate: text(task.logDate || snapshot.logDate || new Date().toISOString().slice(0, 10), "", 32),
+        logDate: text(task.logDate || snapshot.logDate || shanghaiToday(), "", 32),
         totalSeconds: item.minutes * 60,
         seconds: item.minutes * 60,
         accumulatedSeconds: 0,
@@ -567,7 +586,10 @@
       if (snapshot.mode === "break" || !snapshot.taskId) return;
       const now = Date.now();
       const remaining = visibleSeconds(snapshot, now);
-      const elapsed = Math.max(0, snapshot.accumulatedSeconds + snapshot.totalSeconds - remaining);
+      const segElapsed = snapshot.running
+        ? Math.max(0, integer(snapshot.seconds, remaining, 0, MAX_SECONDS) - remaining)
+        : 0;
+      const elapsed = Math.max(0, snapshot.accumulatedSeconds + segElapsed);
       const minutes = Math.max(1, Math.min(MAX_MINUTES, integer(elapsed / 60, 1)));
       const at = snapshot.endAtMs || now;
       const focusEvent = {
@@ -598,8 +620,17 @@
       if (!delta) return;
       const now = Date.now();
       if (snapshot.running) {
-        const remaining = Math.max(60, Math.min(MAX_SECONDS, visibleSeconds(snapshot, now) + delta));
-        persist({ ...snapshot, seconds: remaining, totalSeconds: Math.max(remaining, Math.min(MAX_SECONDS, snapshot.totalSeconds + delta)), endAtMs: now + remaining * 1000 });
+        const before = visibleSeconds(snapshot, now);
+        const segElapsed = Math.max(0, integer(snapshot.seconds, before, 0, MAX_SECONDS) - before);
+        const remaining = Math.max(60, Math.min(MAX_SECONDS, before + delta));
+        persist({
+          ...snapshot,
+          seconds: remaining,
+          accumulatedSeconds: Math.min(MAX_SECONDS, snapshot.accumulatedSeconds + segElapsed),
+          totalSeconds: Math.max(remaining, Math.min(MAX_SECONDS, snapshot.totalSeconds + delta)),
+          segmentStartMs: now,
+          endAtMs: now + remaining * 1000,
+        });
       } else {
         const total = Math.max(60, Math.min(MAX_SECONDS, snapshot.totalSeconds + delta));
         persist({ ...snapshot, totalSeconds: total, seconds: Math.max(60, Math.min(total, snapshot.seconds + delta)), mode: snapshot.mode === "task" || snapshot.mode === "preset" ? "custom" : snapshot.mode });
@@ -939,6 +970,7 @@
   let explicitMountCalled = false;
   let activeController = null;
   const api = {
+    shanghaiToday,
     formatClock,
     clampPosition,
     normalizeSnapshot,
