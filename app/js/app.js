@@ -74,15 +74,13 @@ import {
   renderPlanPage,
 } from "./study-plan.js";
 
-const COURSE_PARTS = [
-  { id: "p1", label: "Part 1 · 概述与系统结构", chapters: ["1", "2"] },
-  { id: "p2", label: "Part 2 · 进程、线程与调度", chapters: ["3", "4", "5"] },
-  { id: "p3", label: "Part 3 · 同步与死锁", chapters: ["6", "7", "8"] },
-  { id: "p4", label: "Part 4 · 内存与虚拟内存", chapters: ["9", "10"] },
-  { id: "p5", label: "Part 5 · 存储与 I/O 系统", chapters: ["11", "12"] },
-  { id: "p6", label: "Part 6 · 文件系统", chapters: ["13", "14", "15"] },
-  { id: "ps", label: "Supplement · Linux 实践", chapters: ["2.1"] },
-];
+const TIER1_CORE_CHAPTERS = new Set(["3", "4", "5", "6", "7", "8", "9", "10"]);
+const TIER1_CHAPTER_ORDER = ["3", "4", "5", "6", "7", "8", "9", "10"];
+const TIER2_CHAPTER_ORDER = ["1", "2", "2.1", "11", "12", "13", "14", "15"];
+
+function isCoreChapter(chapterId) {
+  return TIER1_CORE_CHAPTERS.has(String(chapterId));
+}
 
 const state = {
   meta: null,
@@ -213,8 +211,7 @@ async function loadChapter(id) {
   return list;
 }
 
-function chapterDetailStats(chapterId) {
-  const items = state.index.questions.filter((q) => String(q.ch) === String(chapterId));
+function detailStatsForEntries(items) {
   let answered = 0;
   let correct = 0;
   let wrong = 0;
@@ -231,7 +228,37 @@ function chapterDetailStats(chapterId) {
   const total = items.length;
   const scored = correct + wrong;
   const accuracy = scored > 0 ? Math.round((correct / scored) * 100) : null;
-  return { total, answered, correct, wrong, needReview: wrong + selfReview, accuracy };
+  const pct = total ? Math.round((answered / total) * 100) : 0;
+  return { total, answered, correct, wrong, needReview: wrong + selfReview, accuracy, pct };
+}
+
+function chapterDetailStats(chapterId) {
+  const items = state.index.questions.filter((q) => String(q.ch) === String(chapterId));
+  return detailStatsForEntries(items);
+}
+
+function chapterBankStats(chapterId) {
+  const items = state.index.questions.filter((q) => String(q.ch) === String(chapterId));
+  const zjuItems = items.filter((q) => (q.bank || (isZjuQuestionId(q.id) ? "zju" : "408")) === "zju");
+  const baseItems = items.filter((q) => (q.bank || (isZjuQuestionId(q.id) ? "zju" : "408")) !== "zju");
+  return {
+    zju: detailStatsForEntries(zjuItems),
+    base: detailStatsForEntries(baseItems),
+  };
+}
+
+function computeDualTierStats() {
+  const all = state.index.questions;
+  const zjuItems = all.filter((q) => (q.bank || (isZjuQuestionId(q.id) ? "zju" : "408")) === "zju");
+  const core408Items = all.filter((q) => (q.bank || (isZjuQuestionId(q.id) ? "zju" : "408")) !== "zju" && isCoreChapter(q.ch));
+  const tier1Items = all.filter((q) => (q.bank || (isZjuQuestionId(q.id) ? "zju" : "408")) === "zju" || isCoreChapter(q.ch));
+  const tier2Items = all.filter((q) => (q.bank || (isZjuQuestionId(q.id) ? "zju" : "408")) !== "zju" && !isCoreChapter(q.ch));
+  return {
+    zju: detailStatsForEntries(zjuItems),
+    core408: detailStatsForEntries(core408Items),
+    tier1: detailStatsForEntries(tier1Items),
+    tier2: detailStatsForEntries(tier2Items),
+  };
 }
 
 /* ------------------------------------------------------------------ */
@@ -323,12 +350,21 @@ function renderNav(activeChapterId) {
   mainGroup.appendChild(navLink("#/stats", "学习统计", null, activeChapterId === "stats", { icon: "◔" }));
   nav.appendChild(mainGroup);
 
+  const chaptersById = new Map(state.meta.chapters.map((c) => [String(c.id), c]));
   const groups = [
-    { label: "课程主线", items: state.meta.chapters.filter((c) => c.kind === "main") },
-    { label: "Linux 补充", items: state.meta.chapters.filter((c) => c.kind === "supplement") },
+    {
+      label: "第一梯队 · 核心章",
+      cls: "is-tier1",
+      items: TIER1_CHAPTER_ORDER.map((id) => chaptersById.get(id)).filter(Boolean),
+    },
+    {
+      label: "第二梯队 · 拓展章",
+      cls: "is-tier2",
+      items: TIER2_CHAPTER_ORDER.map((id) => chaptersById.get(id)).filter(Boolean),
+    },
   ];
   groups.forEach((group) => {
-    const box = el("div", { class: "nav-group" });
+    const box = el("div", { class: `nav-group ${group.cls}` });
     box.appendChild(el("div", { class: "nav-label", text: group.label }));
     group.items.forEach((chapter) => {
       const st = chapterDetailStats(chapter.id);
@@ -393,6 +429,8 @@ async function renderHome() {
   const zjuTotal = meta.counts.zjuTotal || 0;
   const overallPct = totalQuestions ? Math.round((stats.answered / totalQuestions) * 100) : 0;
 
+  const dualTier = computeDualTierStats();
+
   const container = main();
   container.innerHTML = "";
 
@@ -409,9 +447,6 @@ async function renderHome() {
       class: "badge core",
       text: zjuTotal ? `全库 ${totalQuestions} 题（408 ${baseTotal} 逐题复核 + 浙大 ${zjuTotal}）` : `全库 ${totalQuestions} 题逐题复核`,
     }),
-    ...(zjuTotal > 0
-      ? [el("a", { class: "badge is-zju", href: "#/zju", text: `浙大真题分类（${zjuTotal} 题）→` })]
-      : []),
     el("span", { class: "badge is-obsidian", text: examTag }),
     ...(sprint.rawDaysToFinish >= 0
       ? [el("span", { class: "badge", text: `目标学完剩 ${sprint.daysToFinish} 天` })]
@@ -490,10 +525,10 @@ async function renderHome() {
   heroSide.appendChild(ringCard);
 
   const miniStats = el("div", { class: "home-mini-stats" }, [
-    miniStatBox(`${stats.answered}/${totalQuestions}`, `总覆盖 (${overallPct}%)`),
+    miniStatBox(`${dualTier.tier1.answered}/${dualTier.tier1.total}`, `第一梯队主线 (${dualTier.tier1.pct}%)`, "accent"),
     miniStatBox(String(stats.correct), "累计答对", "ok"),
     miniStatBox(String(wrongEntries.length), "待攻坚错题", wrongEntries.length ? "bad" : ""),
-    miniStatBox(String(favCount), "收藏与笔记", "accent"),
+    miniStatBox(String(favCount), "收藏与笔记"),
   ]);
   heroSide.appendChild(miniStats);
 
@@ -503,115 +538,246 @@ async function renderHome() {
   // 1.5 今日冲刺 3 件事（零基础 24 天通关入口，复用同一份 sprint 统计避免重复计算与口径偏差）
   container.appendChild(buildHomeSprintBanner(meta, state.index, { sprint }));
 
-  // 2. 课程 6 大模块章节卡片网格
+  // 2. 结构化双梯队主分区（第一梯队·必刷主线 vs 第二梯队·拓展加练池）
   const chaptersById = new Map(meta.chapters.map((c) => [String(c.id), c]));
-  const gridSection = el("section", { class: "home-parts" });
+  const renderChapterCard = (chapter, tier) => {
+    const st = chapterDetailStats(chapter.id);
+    const bankSt = chapterBankStats(chapter.id);
+    const isDone = completed.has(String(chapter.id));
+    const confirmed = (meta.studyDefaults.confirmedCompletedChapters || []).map(String).includes(String(chapter.id));
+    const okPct = st.total ? (st.correct / st.total) * 100 : 0;
+    const badPct = st.total ? (st.needReview / st.total) * 100 : 0;
+    const otherPct = st.total ? Math.max(0, ((st.answered - st.correct - st.needReview) / st.total) * 100) : 0;
 
-  COURSE_PARTS.forEach((part) => {
-    const partChapters = part.chapters.map((id) => chaptersById.get(id)).filter(Boolean);
-    if (!partChapters.length) return;
-    const partWrap = el("div", { class: "part-section" });
-    partWrap.appendChild(el("div", { class: "part-head" }, [
-      el("h2", { class: "part-title", text: part.label }),
-    ]));
-    const cardsGrid = el("div", { class: "chapter-cards-grid" });
+    const card = el("article", {
+      class: `card chapter-card is-tier-${tier}${!st.total ? " is-empty" : ""}${isDone ? " is-completed" : ""}`,
+      "data-chapter": String(chapter.id),
+      "data-tier": String(tier),
+    });
 
-    partChapters.forEach((chapter) => {
-      const st = chapterDetailStats(chapter.id);
-      const isDone = completed.has(String(chapter.id));
-      const confirmed = (meta.studyDefaults.confirmedCompletedChapters || []).map(String).includes(String(chapter.id));
-      const okPct = st.total ? (st.correct / st.total) * 100 : 0;
-      const badPct = st.total ? (st.needReview / st.total) * 100 : 0;
-      const otherPct = st.total ? Math.max(0, ((st.answered - st.correct - st.needReview) / st.total) * 100) : 0;
+    const top = el("div", { class: "chapter-card-top" });
+    const guide = getChapterGuide(chapter.id);
+    const topLeft = el("div", { class: "chapter-card-pills" }, [
+      el("span", { class: "chapter-no-pill", text: chapter.kind === "supplement" ? "补充 2.1" : `Ch ${chapter.id}` }),
+      ...(tier === 1 && guide.weight >= 4
+        ? [el("span", { class: `chapter-weight-tag${guide.weight >= 5 ? " is-hot" : ""}`, text: guide.weight >= 5 ? "必考大头" : "核心必刷" })]
+        : []),
+      ...(tier === 2 && bankSt.base.total > 0
+        ? [el("span", { class: "chapter-tier2-pill", text: `408 拓展 ${bankSt.base.total}` })]
+        : []),
+    ]);
+    top.appendChild(topLeft);
 
-      const card = el("article", { class: `card chapter-card${!st.total ? " is-empty" : ""}${isDone ? " is-completed" : ""}` });
-
-      const top = el("div", { class: "chapter-card-top" });
-      const guide = getChapterGuide(chapter.id);
-      const topLeft = el("div", { class: "chapter-card-pills" }, [
-        el("span", { class: "chapter-no-pill", text: chapter.kind === "supplement" ? "补充 2.1" : `Ch ${chapter.id}` }),
-        ...(guide.weight >= 4 ? [el("span", { class: `chapter-weight-tag${guide.weight >= 5 ? " is-hot" : ""}`, text: guide.weight >= 5 ? "必考大头" : "高频" })] : []),
-      ]);
-      top.appendChild(topLeft);
-
-      const statusBtn = el("button", {
-        type: "button",
-        class: `chapter-done-btn${isDone ? " is-done" : ""}`,
-        text: isDone ? "✓ 已学完" : "标记已学",
-        disabled: confirmed,
-        title: confirmed ? "第一章已确认学完" : (isDone ? "点击取消本机已学标记" : "点击标记本章已学完"),
+    const statusBtn = el("button", {
+      type: "button",
+      class: `chapter-done-btn${isDone ? " is-done" : ""}`,
+      text: isDone ? "✓ 已学完" : "标记已学",
+      disabled: confirmed,
+      title: confirmed ? "第一章已确认学完" : (isDone ? "点击取消本机已学标记" : "点击标记本章已学完"),
+    });
+    if (!confirmed) {
+      statusBtn.addEventListener("click", () => {
+        toggleChapterCompleted(state.meta, chapter.id);
+        renderNav("home");
+        renderHome();
       });
-      if (!confirmed) {
-        statusBtn.addEventListener("click", () => {
-          toggleChapterCompleted(state.meta, chapter.id);
-          renderNav("home");
-          renderHome();
-        });
-      }
-      top.appendChild(statusBtn);
-      card.appendChild(top);
+    }
+    top.appendChild(statusBtn);
+    card.appendChild(top);
 
-      const titleLink = el("a", { class: "chapter-card-title-link", href: `#/ch/${encodeURIComponent(chapter.id)}` }, [
-        el("h3", { class: "chapter-card-zh", text: chapter.titleZh }),
-        el("p", { class: "chapter-card-en", text: chapter.title }),
-      ]);
-      card.appendChild(titleLink);
+    const titleLink = el("a", { class: "chapter-card-title-link", href: `#/ch/${encodeURIComponent(chapter.id)}` }, [
+      el("h3", { class: "chapter-card-zh", text: chapter.titleZh }),
+      el("p", { class: "chapter-card-en", text: chapter.title }),
+    ]);
+    card.appendChild(titleLink);
 
-      // 双色可视化进度条
-      const progWrap = el("div", { class: "chapter-card-prog" });
-      const bar = el("div", { class: "dual-bar", "aria-label": `已作答 ${st.answered} / ${st.total}` }, [
-        el("i", { class: "bar-ok", style: `width:${okPct.toFixed(1)}%` }),
-        el("i", { class: "bar-bad", style: `width:${badPct.toFixed(1)}%` }),
-        el("i", { class: "bar-other", style: `width:${otherPct.toFixed(1)}%` }),
-      ]);
-      const zjuInCh = chapter.counts?.zjuTotal || 0;
-      const progMeta = el("div", { class: "chapter-card-meta" }, [
-        el("span", { text: st.total ? `${st.answered} / ${st.total} 题${zjuInCh ? `（含浙大 ${zjuInCh}）` : ""}` : "仅笔记 · 暂无题" }),
-        el("span", {
-          class: st.accuracy !== null ? (st.accuracy >= 80 ? "is-ok" : (st.accuracy < 60 ? "is-bad" : "")) : "",
-          text: st.accuracy !== null ? `正确率 ${st.accuracy}%` : (st.needReview ? `错题 ${st.needReview}` : ""),
-        }),
-      ]);
-      progWrap.append(bar, progMeta);
-      card.appendChild(progWrap);
+    const progWrap = el("div", { class: "chapter-card-prog" });
+    const bar = el("div", { class: "dual-bar", "aria-label": `已作答 ${st.answered} / ${st.total}` }, [
+      el("i", { class: "bar-ok", style: `width:${okPct.toFixed(1)}%` }),
+      el("i", { class: "bar-bad", style: `width:${badPct.toFixed(1)}%` }),
+      el("i", { class: "bar-other", style: `width:${otherPct.toFixed(1)}%` }),
+    ]);
+    const zjuInCh = bankSt.zju.total;
+    const progText = st.total
+      ? (tier === 2
+        ? (bankSt.base.total > 0
+          ? `408 ${bankSt.base.answered}/${bankSt.base.total}${zjuInCh ? ` · 含浙大 ${zjuInCh}（主线）` : ""}`
+          : `仅浙大 ${zjuInCh}（含浙大 ${zjuInCh} · 计入主线）`)
+        : `${st.answered} / ${st.total} 题${zjuInCh ? `（含浙大 ${zjuInCh}）` : ""}`)
+      : "仅笔记 · 暂无题";
+    const progMeta = el("div", { class: "chapter-card-meta" }, [
+      el("span", { text: progText }),
+      el("span", {
+        class: st.accuracy !== null ? (st.accuracy >= 80 ? "is-ok" : (st.accuracy < 60 ? "is-bad" : "")) : "",
+        text: st.accuracy !== null ? `正确率 ${st.accuracy}%` : (st.needReview ? `错题 ${st.needReview}` : ""),
+      }),
+    ]);
+    progWrap.append(bar, progMeta);
+    card.appendChild(progWrap);
 
-      const foot = el("div", { class: "chapter-card-actions" });
-      if (st.total > 0) {
+    const foot = el("div", { class: "chapter-card-actions" });
+    if (st.total > 0) {
+      if (tier === 1) {
         const scope = defaultPracticeScope(chapter, completed);
         foot.appendChild(el("a", {
           class: "btn small primary",
           href: `#/practice/${encodeURIComponent(chapter.id)}?scope=${encodeURIComponent(scope)}&i=0`,
           text: st.answered > 0 ? "继续刷题" : "开始刷题",
         }));
+      } else if (zjuInCh > 0) {
         foot.appendChild(el("a", {
-          class: "btn small",
-          href: `#/ch/${encodeURIComponent(chapter.id)}`,
-          text: "题单",
+          class: "btn small zju-soft-btn",
+          href: queueHash({ mode: "chapter", ch: chapter.id, bank: "zju", title: `${shortLabel(chapter)} · 浙大真题` }),
+          text: `刷浙大 (${zjuInCh})`,
         }));
       }
-      if (chapter.file) {
-        foot.appendChild(el("a", {
-          class: "btn small ghost obsidian-ghost",
-          href: notesHash(chapter.id),
-          text: "📓 笔记",
-        }));
-      }
-      if (st.needReview > 0) {
-        foot.appendChild(el("a", {
-          class: "badge bad chapter-wrong-link",
-          href: queueHash({ mode: "wrong", ch: chapter.id }),
-          text: `错 ${st.needReview}`,
-          title: "直接连续重刷本章错题",
-        }));
-      }
-      card.appendChild(foot);
-      cardsGrid.appendChild(card);
-    });
+      foot.appendChild(el("a", {
+        class: "btn small",
+        href: `#/ch/${encodeURIComponent(chapter.id)}`,
+        text: "题单",
+      }));
+    }
+    if (chapter.file) {
+      foot.appendChild(el("a", {
+        class: "btn small ghost obsidian-ghost",
+        href: notesHash(chapter.id),
+        text: "📓 笔记",
+      }));
+    }
+    if (st.needReview > 0) {
+      foot.appendChild(el("a", {
+        class: "badge bad chapter-wrong-link",
+        href: queueHash({ mode: "wrong", ch: chapter.id }),
+        text: `错 ${st.needReview}`,
+        title: "直接连续重刷本章错题",
+      }));
+    }
+    card.appendChild(foot);
+    return card;
+  };
 
-    partWrap.appendChild(cardsGrid);
-    gridSection.appendChild(partWrap);
+  // ---- 第一梯队 · 必刷主线（独立主容器 + 独立总覆盖进度条）----
+  const tier1Sec = el("section", { class: "tier-section tier-primary", "data-tier-section": "1", "aria-label": "第一梯队 必刷主线" });
+  const t1OkPct = dualTier.tier1.total ? (dualTier.tier1.correct / dualTier.tier1.total) * 100 : 0;
+  const t1BadPct = dualTier.tier1.total ? (dualTier.tier1.needReview / dualTier.tier1.total) * 100 : 0;
+  const t1OtherPct = dualTier.tier1.total
+    ? Math.max(0, ((dualTier.tier1.answered - dualTier.tier1.correct - dualTier.tier1.needReview) / dualTier.tier1.total) * 100)
+    : 0;
+  tier1Sec.appendChild(el("div", { class: "tier-header" }, [
+    el("div", { class: "tier-header-top" }, [
+      el("div", { class: "tier-title-wrap" }, [
+        el("span", { class: "tier-kicker is-t1", text: "第一梯队 · 必刷主线" }),
+        el("h2", { class: "tier-heading", text: `期末主战区（${dualTier.tier1.total} 题）` }),
+      ]),
+      el("span", {
+        class: "tier-progress-text",
+        text: `已覆盖 ${dualTier.tier1.answered} / ${dualTier.tier1.total} 题（${dualTier.tier1.pct}%）· 浙大 ${dualTier.zju.total} + 核心章 408 ${dualTier.core408.total}`,
+      }),
+    ]),
+    el("div", { class: "dual-bar is-tall", "aria-label": `第一梯队进度 ${dualTier.tier1.answered} / ${dualTier.tier1.total}` }, [
+      el("i", { class: "bar-ok", style: `width:${t1OkPct.toFixed(1)}%` }),
+      el("i", { class: "bar-bad", style: `width:${t1BadPct.toFixed(1)}%` }),
+      el("i", { class: "bar-other", style: `width:${t1OtherPct.toFixed(1)}%` }),
+    ]),
+  ]));
+
+  // 第一梯队子区 ①：浙大 6 套真题与薄弱强化（282 题）
+  if (state.zju?.sets?.length) {
+    const zjuBlock = el("div", { class: "tier-subblock is-zju-block" });
+    zjuBlock.appendChild(el("div", { class: "tier-subhead" }, [
+      el("div", { class: "tier-subhead-left" }, [
+        el("h3", { class: "tier-subtitle", text: `① 浙大 ${state.zju.sets.length} 套真题与薄弱强化` }),
+        el("span", { class: "badge is-zju", text: `${dualTier.zju.answered} / ${dualTier.zju.total} 题` }),
+      ]),
+      el("a", { class: "btn small zju-soft-btn", href: "#/zju", text: "查看全部套卷 →" }),
+    ]));
+    const zjuGrid = el("div", { class: "home-zju-grid" });
+    state.zju.sets.forEach((set) => {
+      const setEntries = state.zjuEntries.filter((q) => q.setId === set.id);
+      const setSt = detailStatsForEntries(setEntries);
+      const sOkPct = setSt.total ? (setSt.correct / setSt.total) * 100 : 0;
+      const sBadPct = setSt.total ? (setSt.needReview / setSt.total) * 100 : 0;
+      const sOtherPct = setSt.total ? Math.max(0, ((setSt.answered - setSt.correct - setSt.needReview) / setSt.total) * 100) : 0;
+      const zCard = el("article", { class: "home-zju-card" }, [
+        el("div", { class: "home-zju-top" }, [
+          el("span", { class: "badge is-zju", text: set.year || "浙大" }),
+          el("span", { class: "home-zju-count", text: `${setSt.answered}/${setSt.total} 题` }),
+        ]),
+        el("a", { class: "home-zju-title", href: `#/zju/${encodeURIComponent(set.id)}`, text: set.title }),
+        el("div", { class: "dual-bar", "aria-label": `${set.title} 已作答 ${setSt.answered} / ${setSt.total}` }, [
+          el("i", { class: "bar-ok", style: `width:${sOkPct.toFixed(1)}%` }),
+          el("i", { class: "bar-bad", style: `width:${sBadPct.toFixed(1)}%` }),
+          el("i", { class: "bar-other", style: `width:${sOtherPct.toFixed(1)}%` }),
+        ]),
+        el("div", { class: "home-zju-actions" }, [
+          el("a", {
+            class: "btn small primary",
+            href: zjuPracticeHash(set.id),
+            text: setSt.answered > 0 ? "继续刷" : "开刷",
+          }),
+          el("a", {
+            class: "btn small ghost",
+            href: zjuHash(set.id),
+            text: "题单",
+          }),
+        ]),
+      ]);
+      zjuGrid.appendChild(zCard);
+    });
+    zjuBlock.appendChild(zjuGrid);
+    tier1Sec.appendChild(zjuBlock);
+  }
+
+  // 第一梯队子区 ②：重点章核心必刷（Ch3–10）
+  const coreBlock = el("div", { class: "tier-subblock is-core-chapters" });
+  coreBlock.appendChild(el("div", { class: "tier-subhead" }, [
+    el("div", { class: "tier-subhead-left" }, [
+      el("h3", { class: "tier-subtitle", text: "② 重点章核心必刷（Ch3–10 · 进程 / 调度 / 同步 / 死锁 / 内存与虚存）" }),
+      el("span", { class: "badge core", text: `408 ${dualTier.core408.answered}/${dualTier.core408.total}` }),
+    ]),
+  ]));
+  const coreGrid = el("div", { class: "chapter-cards-grid" });
+  TIER1_CHAPTER_ORDER.map((id) => chaptersById.get(id)).filter(Boolean).forEach((chapter) => {
+    coreGrid.appendChild(renderChapterCard(chapter, 1));
   });
-  container.appendChild(gridSection);
+  coreBlock.appendChild(coreGrid);
+  tier1Sec.appendChild(coreBlock);
+  container.appendChild(tier1Sec);
+
+  // ---- 第二梯队 · 拓展加练池（独立次级容器，独立计数不混入主线压力）----
+  const tier2Sec = el("section", { class: "tier-section tier-secondary", "data-tier-section": "2", "aria-label": "第二梯队 拓展加练池" });
+  const t2OkPct = dualTier.tier2.total ? (dualTier.tier2.correct / dualTier.tier2.total) * 100 : 0;
+  const t2BadPct = dualTier.tier2.total ? (dualTier.tier2.needReview / dualTier.tier2.total) * 100 : 0;
+  const t2OtherPct = dualTier.tier2.total
+    ? Math.max(0, ((dualTier.tier2.answered - dualTier.tier2.correct - dualTier.tier2.needReview) / dualTier.tier2.total) * 100)
+    : 0;
+  tier2Sec.appendChild(el("div", { class: "tier-header is-t2" }, [
+    el("div", { class: "tier-header-top" }, [
+      el("div", { class: "tier-title-wrap" }, [
+        el("span", { class: "tier-kicker is-t2", text: "第二梯队 · 拓展加练池" }),
+        el("h2", { class: "tier-heading is-t2", text: `非重点章 408 选刷（${dualTier.tier2.total} 题）` }),
+      ]),
+      el("span", {
+        class: "tier-progress-text",
+        text: `已选刷 ${dualTier.tier2.answered} / ${dualTier.tier2.total} 题（${dualTier.tier2.pct}%）· 独立计数不计入主线压力`,
+      }),
+    ]),
+    el("p", {
+      class: "tier-note",
+      text: "Ch1–2、2.1、Ch11–15 的 408 常规题按薄弱点按需选刷；这些章节内的浙大真题均已计入第一梯队必刷。",
+    }),
+    el("div", { class: "dual-bar", "aria-label": `第二梯队选刷进度 ${dualTier.tier2.answered} / ${dualTier.tier2.total}` }, [
+      el("i", { class: "bar-ok", style: `width:${t2OkPct.toFixed(1)}%` }),
+      el("i", { class: "bar-bad", style: `width:${t2BadPct.toFixed(1)}%` }),
+      el("i", { class: "bar-other", style: `width:${t2OtherPct.toFixed(1)}%` }),
+    ]),
+  ]));
+  const extGrid = el("div", { class: "chapter-cards-grid" });
+  TIER2_CHAPTER_ORDER.map((id) => chaptersById.get(id)).filter(Boolean).forEach((chapter) => {
+    extGrid.appendChild(renderChapterCard(chapter, 2));
+  });
+  tier2Sec.appendChild(extGrid);
+  container.appendChild(tier2Sec);
 
   // 3. 底部紧凑备份与同步条
   container.appendChild(buildRecordsCard());
@@ -822,6 +988,73 @@ async function renderChapter(chapterId, params = {}) {
   const learnCard = buildChapterLearnCard(chapter, state.meta, state.index);
   container.appendChild(learnCard.element);
 
+  // ---- 本章双梯队题池结构化拆分（浙大真题/小测 vs 408 章节题库）----
+  const bankSt = chapterBankStats(chapterId);
+  const chIsCore = isCoreChapter(chapterId);
+  const tierSplit = el("section", { class: "chapter-tier-split", "aria-label": "本章双梯队题池" });
+  const poolCards = [];
+  let setBankFilter = null;
+
+  const makePoolCard = ({ kind, badgeText, badgeCls, title, st: pSt, primaryText, primaryCls, primaryHref, bankKey }) => {
+    const pOk = pSt.total ? (pSt.correct / pSt.total) * 100 : 0;
+    const pBad = pSt.total ? (pSt.needReview / pSt.total) * 100 : 0;
+    const pOther = pSt.total ? Math.max(0, ((pSt.answered - pSt.correct - pSt.needReview) / pSt.total) * 100) : 0;
+    const filterBtn = el("button", { type: "button", class: "btn small ghost", text: "筛选题单" });
+    filterBtn.addEventListener("click", () => {
+      if (typeof setBankFilter === "function") setBankFilter(bankKey);
+      filterCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return el("article", { class: `card chapter-pool-card is-${kind}`, "data-pool": kind }, [
+      el("div", { class: "chapter-pool-head" }, [
+        el("span", { class: `badge ${badgeCls}`, text: badgeText }),
+        el("span", { class: "chapter-pool-ratio", text: `${pSt.answered} / ${pSt.total} 题（${pSt.pct}%）` }),
+      ]),
+      el("h3", { class: "chapter-pool-title", text: title }),
+      el("div", { class: "dual-bar", "aria-label": `${title} 已作答 ${pSt.answered} / ${pSt.total}` }, [
+        el("i", { class: "bar-ok", style: `width:${pOk.toFixed(1)}%` }),
+        el("i", { class: "bar-bad", style: `width:${pBad.toFixed(1)}%` }),
+        el("i", { class: "bar-other", style: `width:${pOther.toFixed(1)}%` }),
+      ]),
+      el("div", { class: "chapter-pool-actions" }, [
+        el("a", { class: `btn small ${primaryCls}`, href: primaryHref, text: primaryText }),
+        ...(bankSt.zju.total > 0 && bankSt.base.total > 0 ? [filterBtn] : []),
+      ]),
+    ]);
+  };
+
+  if (bankSt.zju.total > 0) {
+    poolCards.push(makePoolCard({
+      kind: "t1-zju",
+      badgeText: "第一梯队 · 浙大必刷",
+      badgeCls: "is-zju",
+      title: `浙大真题 / 作业 / 小测（${bankSt.zju.total} 题）`,
+      st: bankSt.zju,
+      primaryText: bankSt.zju.answered > 0 ? "继续刷浙大题" : "开刷本章浙大题",
+      primaryCls: "primary",
+      primaryHref: queueHash({ mode: "chapter", ch: chapterId, bank: "zju", title: `${shortLabel(chapter)} · 浙大真题` }),
+      bankKey: "zju",
+    }));
+  }
+  if (bankSt.base.total > 0) {
+    poolCards.push(makePoolCard({
+      kind: chIsCore ? "t1-408" : "t2-408",
+      badgeText: chIsCore ? "第一梯队 · 408 核心必刷" : "第二梯队 · 408 拓展选刷",
+      badgeCls: chIsCore ? "core" : "is-tier2-badge",
+      title: `408 章节题库（${bankSt.base.total} 题）`,
+      st: bankSt.base,
+      primaryText: chIsCore
+        ? (bankSt.base.answered > 0 ? "继续刷 408 核心" : "开刷 408 核心")
+        : (bankSt.base.answered > 0 ? "继续选刷 408" : "按需选刷 408"),
+      primaryCls: chIsCore ? "primary" : "ghost",
+      primaryHref: queueHash({ mode: "chapter", ch: chapterId, bank: "408", title: `${shortLabel(chapter)} · 408 ${chIsCore ? "核心" : "拓展"}` }),
+      bankKey: "408",
+    }));
+  }
+  if (poolCards.length) {
+    poolCards.forEach((c) => tierSplit.appendChild(c));
+    container.appendChild(tierSplit);
+  }
+
   const groups = [
     { title: SCOPE_TEXT.core, filter: (q) => q.effectiveTier === "core" || q.effectiveTier === "bridge" },
     { title: SCOPE_TEXT.later, filter: (q) => q.effectiveTier === "later" },
@@ -898,6 +1131,7 @@ async function renderChapter(chapterId, params = {}) {
 
   if (chapterHasZju && chapterHas408) {
     const bankSeg = el("div", { class: "seg", role: "group", "aria-label": "按题源筛选" });
+    const bankButtons = new Map();
     [
       { key: "all", label: "全部来源" },
       { key: "408", label: "408" },
@@ -906,11 +1140,17 @@ async function renderChapter(chapterId, params = {}) {
       const btn = el("button", { type: "button", text: opt.label, "aria-pressed": String(listFilter.bank === opt.key) });
       btn.addEventListener("click", () => {
         listFilter.bank = opt.key;
-        bankSeg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        bankButtons.forEach((b, k) => b.setAttribute("aria-pressed", String(k === opt.key)));
         paint();
       });
+      bankButtons.set(opt.key, btn);
       bankSeg.appendChild(btn);
     });
+    setBankFilter = (bankKey) => {
+      listFilter.bank = bankKey;
+      bankButtons.forEach((b, k) => b.setAttribute("aria-pressed", String(k === bankKey)));
+      paint();
+    };
     filterBar.appendChild(bankSeg);
   }
 

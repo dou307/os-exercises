@@ -33,13 +33,36 @@ const check = (name, value) => {
       await page.waitForSelector('main h1');
     };
 
-    // 1. 首页展示合并后的全库 1037 题（408 755 + 浙大 282）与 16 张章节卡片
+    // 1. 首页展示合并后的全库 1037 题（408 755 + 浙大 282）、结构化双梯队主/次分区与 16 张章节卡片
     await go('');
     const homeText = await page.locator('main').innerText();
     check('首页展示 1037 总题数与 408 755 逐题复核口径', homeText.includes('1037') && homeText.includes('755') && homeText.includes('逐题'));
     check('首页保持 16 张课程章节卡且标出浙大题量', await page.locator('.chapter-card').count() === 16 && homeText.includes('含浙大'));
     check('侧栏与首页保留浙大套卷快捷入口', await page.locator('#chapterNav a[href="#/zju"]').count() === 1 && await page.locator('main a[href="#/zju"]').count() === 1);
-    await page.screenshot({ path: path.join(OUT, `${ENGINE}-home-merged-desktop-light.png`), fullPage: false });
+    check(
+      '首页结构化拆分为第一梯队（720题=浙大282+核心408 438）与第二梯队拓展池（317题）',
+      await page.locator('section.tier-primary[data-tier-section="1"]').count() === 1
+        && await page.locator('section.tier-secondary[data-tier-section="2"]').count() === 1
+        && await page.locator('section.tier-primary .home-zju-card').count() === 6
+        && await page.locator('section.tier-primary .chapter-card').count() === 8
+        && await page.locator('section.tier-secondary .chapter-card').count() === 8
+        && homeText.includes('第一梯队')
+        && homeText.includes('第二梯队')
+        && homeText.includes('720')
+        && homeText.includes('317')
+    );
+    const navText = await page.locator('#chapterNav').innerText();
+    check(
+      '侧栏按第一梯队核心章与第二梯队拓展章结构分组',
+      navText.includes('第一梯队 · 核心章')
+        && navText.includes('第二梯队 · 拓展章')
+        && await page.locator('#chapterNav .nav-group.is-tier1 .nav-chapter-item').count() === 8
+        && await page.locator('#chapterNav .nav-group.is-tier2 .nav-chapter-item').count() === 8
+    );
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-home-merged-desktop-light.png`), fullPage: true });
+    await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-home-merged-desktop-dark.png`), fullPage: true });
+    await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
 
     // 1.5 验证 408 与浙大题目题干/选项均为全英文，同时解析与界面保持中文原样，且未标注题无口径提醒噪音
     await go('#/q/c1-s1-0-q001');
@@ -72,6 +95,19 @@ const check = (name, value) => {
     const ch1ZjuExpected = zjuInIndex.filter((q) => String(q.ch) === '1').length;
     const ch1AllRows = await page.locator('.chapter-lists a.qitem').count();
     check('第 1 章题单直接包含 408 与浙大真题', ch1AllRows === 56 + ch1ZjuExpected && await page.locator('.chapter-lists .badge.is-zju').count() === ch1ZjuExpected);
+    check(
+      '第 1 章详情页结构化拆分「浙大必刷（第一梯队）」与「408 拓展选刷（第二梯队）」',
+      await page.locator('.chapter-tier-split .chapter-pool-card.is-t1-zju').count() === 1
+        && await page.locator('.chapter-tier-split .chapter-pool-card.is-t2-408').count() === 1
+    );
+    await go('#/ch/5');
+    check(
+      '核心章（Ch5）详情页将 408 标注为「第一梯队 · 408 核心必刷」',
+      await page.locator('.chapter-tier-split .chapter-pool-card.is-t1-zju').count() === 1
+        && await page.locator('.chapter-tier-split .chapter-pool-card.is-t1-408').count() === 1
+    );
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-ch5-dual-tier-desktop-light.png`), fullPage: false });
+    await go('#/ch/1');
     await page.locator('[aria-label="按题源筛选"] button', { hasText: '浙大真题' }).click();
     check('第 1 章可一键筛选仅看本章浙大真题', await page.locator('.chapter-lists a.qitem').count() === ch1ZjuExpected);
     await page.screenshot({ path: path.join(OUT, `${ENGINE}-ch1-merged-desktop-light.png`), fullPage: true });
@@ -182,8 +218,33 @@ const check = (name, value) => {
     await page.waitForSelector('.exam-inline-detail');
     check('浙大模拟考交卷与行内解析正常', await page.locator('.exam-inline-detail').isVisible());
 
-    // 9. 390px 移动端章节融合页与套卷总览无横向溢出
+    // 9. 390px 移动端首页双梯队、章节融合页与套卷总览无横向溢出，且滚动到底部时末尾卡片不被浮动计时器遮挡
     await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => {
+      Object.keys(localStorage).forEach((k) => { if (k.includes('timer') || k.includes('focus')) localStorage.removeItem(k); });
+    });
+    await page.reload({ waitUntil: 'networkidle' });
+    await go('');
+    await page.waitForFunction(() => document.querySelector('#sidebar').getBoundingClientRect().right <= 1);
+    check('390px 移动端首页双梯队无横向溢出', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const mobileBottomClear = await page.evaluate(() => {
+      window.scrollTo(0, document.documentElement.scrollHeight);
+      const lastCard = [...document.querySelectorAll('main > section, main > .card')].pop();
+      const host = document.querySelector('focus-sync-timer, [data-focus-sync-timer]')
+        || [...document.body.children].find((el) => el.shadowRoot && el.shadowRoot.querySelector('.fs-shell'));
+      const shell = host?.shadowRoot?.querySelector('.fs-shell');
+      if (!lastCard || !shell) return { ok: false, reason: 'missing element' };
+      const cardRect = lastCard.getBoundingClientRect();
+      const timerRect = shell.getBoundingClientRect();
+      return {
+        ok: cardRect.bottom <= timerRect.top,
+        cardBottom: Math.round(cardRect.bottom),
+        timerTop: Math.round(timerRect.top),
+      };
+    });
+    check(`390px 移动端滚动到底部不被浮动计时器遮挡 (cardBottom=${mobileBottomClear.cardBottom} <= timerTop=${mobileBottomClear.timerTop})`, mobileBottomClear.ok);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-home-merged-mobile.png`), fullPage: true });
     await go('#/ch/1');
     await page.waitForFunction(() => document.querySelector('#sidebar').getBoundingClientRect().right <= 1);
     check('390px 移动端第 1 章融合题单无横向溢出', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
