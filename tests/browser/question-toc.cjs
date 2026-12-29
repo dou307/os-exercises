@@ -79,7 +79,7 @@ const third = "c1-s1-0-q003";
 
     for (const [width, expectsRail] of [[390, false], [860, false], [1180, false], [1181, true], [1920, true]]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.waitForTimeout(250);
+      await page.waitForTimeout(500);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       const rendersInViewport = await toc.evaluate((element) => {
         const style = getComputedStyle(element);

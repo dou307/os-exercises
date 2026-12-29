@@ -684,11 +684,12 @@ export function buildCard(q, ctx = {}) {
         correct ? "ok" : "bad",
         correct
           ? `回答正确，选 ${selected}`
-          : `回答错误，你选了 ${selected}，参考答案 ${q.originalAnswer}，已加入收藏`
+          : `回答错误，你选了 ${selected}，参考答案 ${q.originalAnswer}${savedRec?.autoStarred ? "，已自动收藏" : ""}`
       );
       reveal();
       if (typeof ctx.onRoundResult === "function") ctx.onRoundResult(q.id, correct);
       onChange();
+      if (savedRec?.autoStarred) showToast("已自动收藏");
       if (correct && getPrefs().autoNext && typeof ctx.onAutoNext === "function") {
         cancelAutoNext();
         autoNextTimer = setTimeout(() => {
@@ -762,7 +763,7 @@ function buildSelfAssess(q, card, explainBox, showResult, ctx) {
         storage.clearPending(q.id);
         blindAttemptCommitted = true;
       }
-      storage.recordSelfAssessment(q.id, value);
+      const savedRec = storage.recordSelfAssessment(q.id, value);
       const rec = storage.getAnswer(q.id);
       recordReviewOutcome(q.id, value === "got", { attemptCount: rec?.attempts });
       const submit = card.querySelector(".q-primary-actions .btn.primary");
@@ -773,6 +774,7 @@ function buildSelfAssess(q, card, explainBox, showResult, ctx) {
       showResult(kind, text);
       if (typeof ctx.onRoundResult === "function") ctx.onRoundResult(q.id, value === "got");
       if (ctx.onChange) ctx.onChange(q.id);
+      if (savedRec?.autoStarred) showToast("已自动收藏");
     };
     ok.addEventListener("click", () => mark("got", "已记为“会做”。", "ok"));
     no.addEventListener("click", () => mark("review", "已记为“还需复习”，会出现在错题回顾里。", "neutral"));

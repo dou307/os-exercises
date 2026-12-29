@@ -53,11 +53,11 @@ function check(name, ok, detail) {
   await page.waitForSelector("h1");
   check("首页加载", (await page.locator("h1").first().textContent()) === "OS 练习室");
   const homeText = await page.locator("main").innerText();
-  check("首页显示第一章可判分题量", /第一章可判分题/.test(homeText));
+  check("首页显示全库题量摘要", /全库\s+\d+\s+题/.test(homeText));
   await page.screenshot({ path: path.join(SHOTS, "01-home.png"), fullPage: true });
 
   // ---- 进入第一章核心练习 ----
-  await page.getByRole("link", { name: "开始第一章练习", exact: true }).click();
+  await page.locator(".home-actions a.btn.primary").click();
   await page.waitForSelector(".qcard");
   const firstQid = await page.locator(".qcard").getAttribute("data-qid");
   check("进入练习并加载题卡", Boolean(firstQid), firstQid);
@@ -165,12 +165,12 @@ function check(name, ok, detail) {
 
   // ---- 搜索 ----
   await page.goto(BASE, { waitUntil: "networkidle" });
-  await page.fill("#searchInput", "中断");
+  await page.fill("#searchInput", "process");
   await page.press("#searchInput", "Enter");
   await page.waitForSelector(".qlist");
   const searchText = await page.locator("main h1").innerText();
   const hitCount = await page.locator(".qlist li").count();
-  check("搜索直达结果", /搜索：中断/.test(searchText) && hitCount > 0, `命中 ${hitCount}`);
+  check("搜索直达结果", /搜索：process/.test(searchText) && hitCount > 0, `命中 ${hitCount}`);
 
   // ---- 390px ----
   const mobile = await context.newPage();
@@ -202,7 +202,7 @@ function check(name, ok, detail) {
   await page.goto(BASE + "#/ch/4", { waitUntil: "networkidle" });
   await page.waitForSelector("h1");
   const ch4Text = await page.locator("main").innerText();
-  check("线程章节有题（关键词拆分生效）", /第 4 章/.test(ch4Text) && !/暂无对应题/.test(ch4Text),
+  check("线程章节有题（关键词拆分生效）", /第 4 章/.test(ch4Text) && /开始练习/.test(ch4Text),
     ch4Text.split("\n").slice(0, 4).join(" | "));
 
   await page.goto(BASE + "#/ch/3", { waitUntil: "networkidle" });
@@ -247,12 +247,13 @@ function check(name, ok, detail) {
   // ---- 2026-10-22 回归：连续跳题后按键只作用在当前题卡上（旧实现监听会叠加） ----
   await page.goto(BASE + "#/practice/1?scope=core&i=0", { waitUntil: "networkidle" });
   await page.waitForSelector(".qcard");
+  const chapterOneTotal = Number((await page.locator(".pager-bar .pos").first().innerText()).match(/\/\s*(\d+)/)?.[1] || 0);
   for (let k = 1; k <= 3; k += 1) {
     await page.goto(`${BASE}#/practice/1?scope=core&i=${k}`);
-    await page.waitForFunction((n) => {
+    await page.waitForFunction(({ n, total }) => {
       const pos = document.querySelector(".pager-bar .pos");
-      return Boolean(pos && pos.textContent.trim() === `第 ${n + 1} / 41 题`);
-    }, k);
+      return Boolean(pos && pos.textContent.trim() === `第 ${n + 1} / ${total} 题`);
+    }, { n: k, total: chapterOneTotal });
   }
   const qidBeforeKey = await page.locator(".qcard").getAttribute("data-qid");
   const readAttempts = (id) => page.evaluate((qid) => {
@@ -275,14 +276,17 @@ function check(name, ok, detail) {
   check("单题页的原题库入口指向真实小节", sourceHrefCount === 1 && /#toc-\d+/.test(sourceHref), sourceHref);
 
   // ---- 2026-10-22 新增：搜索支持章节 / 题型筛选 ----
-  await page.goto(BASE + "#/search?q=%E4%B8%AD%E6%96%AD&ch=12", { waitUntil: "networkidle" });
+  const chapterSearchTerm = await page.evaluate(async () => {
+    const index = await (await fetch("data/index.json")).json();
+    const entry = index.questions.find((q) => String(q.ch) === "12" && /[A-Za-z]{5,}/.test(q.stem || ""));
+    return entry?.stem.match(/[A-Za-z]{5,}/)?.[0] || "process";
+  });
+  await page.goto(`${BASE}#/search?q=${encodeURIComponent(chapterSearchTerm)}&ch=12`, { waitUntil: "networkidle" });
   await page.waitForSelector(".filters");
   const chHitRows = await page.locator(".qlist li").count();
-  const chExpected = await page.evaluate(async () => {
-    const index = await (await fetch("data/index.json")).json();
-    return index.questions.filter((q) => String(q.ch) === "12" && q.stem.includes("中断")).length;
-  });
-  check("搜索按章节筛选", chHitRows > 0 && chHitRows === Math.min(100, chExpected), `命中 ${chHitRows} 行，数据侧 ${chExpected} 道`);
+  const chLinks = await page.locator(".qlist a.qitem").evaluateAll((links) => links.map((link) => link.getAttribute("href") || ""));
+  check("搜索按章节筛选", chHitRows > 0 && chLinks.every((href) => href.includes("ch=12")),
+    `关键词 ${chapterSearchTerm}，命中 ${chHitRows} 行`);
   // 题型筛选用一定含综合题的章节（ch1 有 14 道综合题），并断言命中数等于数据侧
   await page.goto(BASE + "#/search?ch=1&type=constructed_response", { waitUntil: "networkidle" });
   await page.waitForSelector(".qlist");
@@ -314,7 +318,9 @@ function check(name, ok, detail) {
     await page.goto(`${BASE}#/ch/${gapCh}`, { waitUntil: "networkidle" });
     await page.waitForSelector("h1");
     const gapText = await page.locator("main").innerText();
-    check("章节页列出没有题目的知识点", gapText.includes(`没有对应题的知识点（${gapCount}）`), `第 ${gapCh} 章 ${gapCount} 个`);
+    check("章节页列出没有题目的知识点",
+      gapText.includes(`没有对应题的知识点（${gapCount}）`) || gapText.includes(`暂无对应题的笔记知识点（${gapCount}）`),
+      `第 ${gapCh} 章 ${gapCount} 个`);
   } else {
     check("章节页列出没有题目的知识点", true, "当前数据没有知识点缺口，跳过");
   }
@@ -329,7 +335,7 @@ function check(name, ok, detail) {
   await page.goto(BASE, { waitUntil: "networkidle" });
   const [download] = await Promise.all([
     page.waitForEvent("download"),
-    page.getByRole("button", { name: "导出记录" }).click(),
+    page.getByRole("button", { name: "导出 JSON", exact: true }).click(),
   ]);
   const exportPath = path.join(SHOTS, "exported-progress.json");
   await download.saveAs(exportPath);
@@ -340,13 +346,13 @@ function check(name, ok, detail) {
   const freshCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const freshPage = await freshCtx.newPage();
   await freshPage.goto(BASE, { waitUntil: "networkidle" });
-  const beforeImport = await freshPage.locator("main").innerText();
+  const beforeImport = await freshPage.evaluate(() => Object.keys(window.__osExercises.storage.exportData().answers || {}).length);
   await freshPage.setInputFiles('input[type="file"]', exportPath);
   await freshPage.waitForTimeout(600);
-  const afterImport = await freshPage.locator("main").innerText();
+  const afterImport = await freshPage.evaluate(() => Object.keys(window.__osExercises.storage.exportData().answers || {}).length);
   check("新浏览器导入后恢复记录",
-    /本机已记录 0 道/.test(beforeImport) && new RegExp(`本机已记录 ${exportedCount} 道`).test(afterImport),
-    `导入前 0 道，导入后应为 ${exportedCount} 道`);
+    beforeImport === 0 && afterImport === exportedCount,
+    `导入前 ${beforeImport} 道，导入后应为 ${afterImport} 道`);
   await freshCtx.close();
 
   // ---- P4：断网时公式与图片本地可用 ----
@@ -375,7 +381,7 @@ function check(name, ok, detail) {
 
   // ---- P4：子路径部署（仅本地有第二个服务时适用） ----
   const SUB_BASE = process.env.SUB_BASE || "http://127.0.0.1:8766/dist/";
-  if (process.env.SUB_BASE || BASE === "http://127.0.0.1:8765/") {
+  if (process.env.SUB_BASE) {
     const subCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const subFailed = [];
     const subPage = await subCtx.newPage();

@@ -6,6 +6,8 @@
  * localStorage 不可用时退回内存并显式告警，不让用户误以为已保存。
  */
 
+import { getPrefs } from "./settings.js";
+
 const KEY = "os-exercises:v1";
 const SCHEMA_VERSION = 1;
 
@@ -207,11 +209,15 @@ export function recordAnswer(id, selected, correct, scoring) {
   delete state.ui.retrying[id];
   if (state.ui.pending) delete state.ui.pending[id];
   const policy = questionPolicies.get(id);
-  if (correct === false && scoring === "auto" && policy?.scoring === "auto" && policy.review !== "disputed") updateFavorite(id, true);
+  const autoStarred = correct === false
+    && scoring === "auto"
+    && policy?.scoring === "auto"
+    && policy.review !== "disputed"
+    && autoFavorite(id);
   const day = localDateKey(new Date());
   state.dailyActivity[day] = (state.dailyActivity[day] || 0) + 1;
   persist();
-  return state.answers[id];
+  return { ...state.answers[id], autoStarred };
 }
 
 export function recordSelfAssessment(id, value) {
@@ -219,7 +225,9 @@ export function recordSelfAssessment(id, value) {
   if (!prev || isRetrying(id)) recordAnswer(id, "", null, "self_assess");
   const now = new Date().toISOString();
   Object.assign(state.answers[id], { selfAssessment: value, lastAt: now });
+  const autoStarred = value === "review" && autoFavorite(id);
   persist();
+  return { ...state.answers[id], autoStarred };
 }
 
 /**
@@ -356,6 +364,14 @@ export function favoriteIds() {
 
 function updateFavorite(id, saved) {
   state.favorites[id] = { saved, updatedAt: nextTimestamp(state.favorites[id]) };
+}
+
+function autoFavorite(id) {
+  if (!getPrefs().autoStarWrong) return false;
+  const previous = state.favorites[id];
+  if (previous?.saved === false || previous?.saved === true) return false;
+  updateFavorite(id, true);
+  return true;
 }
 
 function nextTimestamp(previous) {

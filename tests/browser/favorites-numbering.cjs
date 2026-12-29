@@ -78,7 +78,7 @@ const check = (name, ok) => {
     await page.locator(".opt").first().click();
     await page.getByRole("button", { name: "提交答案", exact: true }).click();
     check("答错自动收藏且按钮立即更新", await page.locator(".favorite-toggle").getAttribute("aria-pressed") === "true"
-      && (await page.locator(".result").innerText()).includes("已加入收藏"));
+      && (await page.locator(".result").innerText()).includes("已自动收藏"));
     const first = (await state()).answers["c1-s1-0-q001"];
     await page.getByRole("button", { name: "重做本题", exact: true }).click();
     await page.waitForSelector(".opt:not([disabled])");
@@ -94,18 +94,18 @@ const check = (name, ok) => {
     await page.waitForSelector(".opt:not([disabled])");
     await page.locator(".opt").first().click();
     await page.getByRole("button", { name: "提交答案", exact: true }).click();
-    check("取消后再次答错重新收藏", await page.locator(".favorite-toggle").getAttribute("aria-pressed") === "true");
+    check("手动取消后再次答错仍保持取消", await page.locator(".favorite-toggle").getAttribute("aria-pressed") === "false");
     await goto("#/ch/1");
     await page.getByRole("button", { name: "已收藏", exact: true }).click();
     const favorites = await page.locator(".chapter-lists .qitem").count();
-    check("章节已收藏筛选只含收藏题", favorites === 2);
+    check("章节已收藏筛选只含收藏题", favorites === 1);
     const firstFiltered = page.locator(".chapter-lists .qitem").first();
     const firstFilteredLabel = await firstFiltered.locator(".no").innerText();
     await firstFiltered.click();
     check("收藏筛选后题卡编号一致", await label() === firstFilteredLabel);
     await goto("#/favorites?ch=1");
     await page.getByRole("button", { name: "取消收藏", exact: true }).first().click();
-    check("收藏列表可直接取消", await page.locator(".qlist li").count() === 1);
+    check("收藏列表可直接取消", await page.locator(".qlist li").count() === 0);
 
     await goto("#/q/c1-s3-0-q009");
     await page.locator(".opt").first().click();

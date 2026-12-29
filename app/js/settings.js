@@ -76,6 +76,7 @@ export function getPrefs() {
   return {
     instantSubmit: Boolean(current.instantSubmit),
     autoNext: Boolean(current.autoNext),
+    autoStarWrong: current.autoStarWrong !== false,
     dailyGoal: Number.isFinite(goal) && goal >= 1 && goal <= 300 ? goal : 28,
     aiUseNotes: current.aiUseNotes !== false,
     focusMode: Boolean(current.focusMode),

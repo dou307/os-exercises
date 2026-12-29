@@ -2309,6 +2309,10 @@ function renderSettings() {
     saveSettings({ autoNext: v });
     showToast(v ? "已开启答对自动下一题" : "已关闭答对自动下一题");
   });
+  makeCheck("做错或自评仍需复习时自动收藏题目", prefs.autoStarWrong, (v) => {
+    saveSettings({ autoStarWrong: v });
+    showToast(v ? "已开启错题自动收藏" : "已关闭错题自动收藏");
+  });
   makeCheck("AI 讲解自动结合本地 Obsidian 笔记小节上下文（推荐）", prefs.aiUseNotes, (v) => {
     saveSettings({ aiUseNotes: v });
     showToast(v ? "AI 将结合本地笔记进行讲解" : "AI 已关闭本地笔记上下文");
