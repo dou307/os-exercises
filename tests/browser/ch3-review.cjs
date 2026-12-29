@@ -21,7 +21,7 @@ const check=(name,value)=>{checks.push({name,ok:Boolean(value)});console.log(`${
   const go=async h=>{await page.goto(BASE+h,{waitUntil:'networkidle'});await page.waitForSelector('main h1');};
   await go('');
   const text=await page.locator('main').innerText();
-  check('首页755题全部逐题复核口径',text.includes('755')&&text.includes('逐题'));
+  check('首页展示755题408口径',text.includes('755'));
   const index=await page.evaluate(async()=>(await(await fetch('data/index.json')).json()).questions);
   const reviewed=index.filter(q=>q.id.startsWith('c3-'));
   check('第三章166题都有逐题状态',reviewed.length===166&&reviewed.every(q=>q.status==='reviewed'&&q.review!=='systematic'));
@@ -46,7 +46,8 @@ const check=(name,value)=>{checks.push({name,ok:Boolean(value)});console.log(`${
   await page.getByRole('button',{name:'查看解析',exact:true}).click();
   check('缺算法题展示LRU与OPT不同结果',(await page.locator('.errata').innerText()).includes('2048')&&(await page.locator('.errata').innerText()).includes('1917'));
   await go('#/q/c3-s1-0-q008');
-  check('分段映射显示真实209行callout缺口',(await page.locator('.qcard').innerText()).includes('209行')&&(await page.locator('.qcard').innerText()).includes('前置缺口'));
+  await page.locator('.q-note-gap summary').click();
+  check('分段映射显示209行折叠笔记提示',(await page.locator('.q-note-gap').innerText()).includes('209 行')&&(await page.locator('.q-note-gap').innerText()).includes('分段'));
   await go('#/q/c3-s2-0-q053');
   check('LRU正常题继续自动计分',index.find(q=>q.id==='c3-s2-0-q053').scoring==='auto');
   await page.locator('.opt').nth(2).click();await page.getByRole('button',{name:'提交答案',exact:true}).click();

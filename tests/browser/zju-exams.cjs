@@ -36,7 +36,7 @@ const check = (name, value) => {
     // 1. 首页展示合并后的全库 1035 题（408 755 + 浙大 280）、结构化双梯队主/次分区与 16 张章节卡片
     await go('');
     const homeText = await page.locator('main').innerText();
-    check('首页展示 1035 总题数与 408 755 逐题复核口径', homeText.includes('1035') && homeText.includes('755') && homeText.includes('逐题'));
+    check('首页展示 1035 总题数与 408 755 + 浙大 280 口径（无开发审核术语）', homeText.includes('1035') && homeText.includes('755') && homeText.includes('280') && !homeText.includes('逐题复核'));
     check('首页保持 16 张课程章节卡且标出浙大题量', await page.locator('.chapter-card').count() === 16 && homeText.includes('含浙大'));
     check('侧栏与首页保留浙大套卷快捷入口', await page.locator('#chapterNav a[href="#/zju"]').count() === 1 && await page.locator('main a[href="#/zju"]').count() === 1);
     check(
@@ -61,7 +61,7 @@ const check = (name, value) => {
     );
     await page.screenshot({ path: path.join(OUT, `${ENGINE}-home-merged-desktop-light.png`), fullPage: true });
     await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
-    await page.screenshot({ path: path.join(OUT, `${ENGINE}-home-merged-desktop-dark.png`), fullPage: true });
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-home-merged-desktop-dark.png`), fullPage: true, animations: 'disabled' });
     await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
 
     // 1.5 验证 408 与浙大题目题干/选项均为全英文，同时解析与界面保持中文原样，且未标注题无口径提醒噪音
@@ -75,6 +75,22 @@ const check = (name, value) => {
     check('无口径差异题目不渲染浙大口径提醒（零噪音）', await page.locator('.zju-scope-note').count() === 0);
     await page.screenshot({ path: path.join(OUT, `${ENGINE}-q408-english-desktop-light.png`), fullPage: false });
 
+    // 1.55 验证常规前提说明题（c1-s3-0-q010）不再弹出“复核(2026-10-23)”和“本地审核备注”黄框，而是自然并入解析附注
+    await go('#/q/c1-s3-0-q010');
+    await page.getByRole('button', { name: '查看解析', exact: true }).click();
+    const cleanExplainText = await page.locator('.explain').innerText();
+    check(
+      '常规前提说明自然并入解析附注（无复核日期与本地审核备注黄框）',
+      !cleanExplainText.includes('复核（')
+        && !cleanExplainText.includes('本地审核备注')
+        && await page.locator('.explain .errata').count() === 0
+        && await page.locator('.explain .explain-footnote').count() === 1
+    );
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-clean-explain-desktop-light.png`), fullPage: false });
+    await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-clean-explain-desktop-dark.png`), fullPage: false, animations: 'disabled' });
+    await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
+
     // 1.6 验证存在口径差异/高频陷阱的题目：未展开解析前不可见，展开解析后精准显示「浙大口径提醒」
     await go('#/q/zju-26-drill-q017');
     check('有口径提醒题在展开解析前不泄露提示', !(await page.locator('.zju-scope-note').isVisible()));
@@ -82,7 +98,7 @@ const check = (name, value) => {
     check('展开解析后精准显示浙大口径提醒', (await page.locator('.zju-scope-note').isVisible()) && (await page.locator('.zju-scope-note').innerText()).includes('浙大口径提醒'));
     await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-scope-note-desktop-light.png`), fullPage: false });
     await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
-    await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-scope-note-desktop-dark.png`), fullPage: false });
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-scope-note-desktop-dark.png`), fullPage: false, animations: 'disabled' });
     await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
 
     // 1.7 验证曾残缺的 zju-24-ws-q007 已恢复完整 fork() 代码块与实质解析，zju-24-ws-q041 已恢复 HTML 表格与单选选项
@@ -165,7 +181,7 @@ const check = (name, value) => {
     check('浙大套卷总览渲染全部 6 套卡片且亮色无横向溢出', await page.locator('.zju-set-card').count() === 6 && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-hub-desktop-light.png`), fullPage: true });
     await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
-    await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-hub-desktop-dark.png`), fullPage: true });
+    await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-hub-desktop-dark.png`), fullPage: true, animations: 'disabled' });
     await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
 
     // 4. 自动判分 + 刷新持久化 + 错题回顾与收藏联动

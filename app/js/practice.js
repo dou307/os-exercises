@@ -17,7 +17,7 @@
  */
 
 import * as storage from "./storage.js";
-import { getMeta, getTopics, getChapterQuestions, getZjuQuestion, getZjuSetQuestions, getZjuExams, isZjuQuestionId, topicTitle } from "./questions.js";
+import { getMeta, getTopics, getChapterQuestions, getZjuQuestion, getZjuSetQuestions, getZjuExams, isZjuQuestionId } from "./questions.js";
 import { completedChapters, filterByScope, SCOPE_TEXT, withEffectiveTier, toggleChapterCompleted } from "./tiers.js";
 import { renderMath } from "./math.js";
 import { questionNumber } from "./numbering.js";
@@ -147,6 +147,22 @@ export function setSelectionPopoverQuestion(qid) {
 /* ------------------------------------------------------------------ */
 /* 题目解析与勘误                                                       */
 /* ------------------------------------------------------------------ */
+function isMinorErrataEntry(entry) {
+  return entry.scoring !== "excluded" && (entry.kind === "assumption" || entry.kind === "wording");
+}
+
+function formatNoteGapText(gap) {
+  const raw = String(gap || "").trim();
+  const emptySection = raw.match(/笔记该部分只有HTML注释中的标题、没有正文[：:]\s*([^。]+)/);
+  if (emptySection) {
+    return `当前笔记中「${emptySection[1].trim()}」小节暂无展开正文，建议结合课件或教材补读。`;
+  }
+  if (raw.includes("9-Main Memory.md") && raw.includes("209行")) {
+    return "「分段」内容收在 9-Main Memory.md 第 209 行补充提示中，建议重点核对段号、基址、段长与越界检查。";
+  }
+  return raw;
+}
+
 function explainDetails(q) {
   const wrap = el("div", { class: "explain" });
   wrap.appendChild(el("div", { class: "answer-line", text: `参考答案：${q.originalAnswer || "—"}` }));
@@ -156,17 +172,6 @@ function explainDetails(q) {
     scopeBox.appendChild(el("p", { text: q.zjuScopeNote }));
     wrap.appendChild(scopeBox);
   }
-  if (q.answerReview) {
-    wrap.appendChild(el("p", { class: "qmeta", text: `复核（${q.answerReview.reviewedAt}）：${q.answerReview.conclusion}` }));
-  }
-  const errata = errataBlock(q);
-  if (errata) wrap.appendChild(errata);
-  if (q.disputeFollowup) {
-    wrap.appendChild(el("p", {
-      class: "dispute-followup qmeta",
-      text: `争议复审（${q.disputeFollowup.reviewedAt}）：${q.disputeFollowup.resolution}。${q.disputeFollowup.conclusion}`,
-    }));
-  }
   if (q.type === "multi_blank" && q.optionBlocks && q.optionBlocks.length) {
     wrap.appendChild(el("p", {
       class: "answer-hint",
@@ -175,6 +180,11 @@ function explainDetails(q) {
   }
   const body = el("div", { class: "explain-body", html: q.originalExplanationHtml || "<p>（暂无解析）</p>" });
   wrap.appendChild(body);
+  const supplement = errataBlock(q);
+  if (supplement) wrap.appendChild(supplement);
+  if (q.yearAuditNotice) {
+    wrap.appendChild(el("p", { class: "explain-footnote year-audit", text: q.yearAuditNotice }));
+  }
   const saveSel = el("button", { type: "button", class: "btn ghost small explain-save-sel", text: "+ 存选中解析到收藏" });
   saveSel.addEventListener("click", () => {
     const text = (window.getSelection ? window.getSelection().toString() : "").trim();
@@ -194,25 +204,59 @@ function explainDetails(q) {
 }
 
 function errataBlock(q) {
-  if (!q.errata || !q.errata.length) return null;
-  const box = el("div", { class: "errata" });
-  box.appendChild(el("h4", { text: "本地审核备注" }));
-  const list = el("ul");
-  q.errata.forEach((entry) => {
-    const kind = entry.kind === "disputed_answer"
-      ? "答案存疑"
-      : (entry.kind === "assumption" ? "前提说明" : (entry.kind === "explanation" ? "解析勘误" : "措辞备注"));
-    const item = el("li", { text: `${kind}：${entry.issue}${entry.detail ? ` ${entry.detail}` : ""}` });
-    if (entry.suggestedCorrection) item.appendChild(el("p", { text: `修正建议：${entry.suggestedCorrection}` }));
-    (entry.evidenceLinks || []).forEach((source) => {
-      if (!/^https:\/\//.test(source.url)) return;
-      item.appendChild(el("a", { href: source.url, target: "_blank", rel: "noopener noreferrer", text: ` 依据：${source.title}` }));
+  const entries = (q.errata || []).filter((e) => e && String(e.issue || "").trim());
+  const followupSummary = q.disputeFollowup
+    ? [q.disputeFollowup.resolution, q.disputeFollowup.conclusion].filter(Boolean).join("。")
+    : "";
+  const hasFollowup = Boolean(followupSummary);
+  if (!entries.length && !hasFollowup) return null;
+
+  const isDisputed = q.reviewStatus === "disputed"
+    || hasFollowup
+    || entries.some((e) => e.scoring === "excluded" || e.kind === "disputed_answer");
+  const hasSubstantive = isDisputed || entries.some((e) => !isMinorErrataEntry(e));
+
+  // 仅含前提说明 / 措辞备注的常规题：自然并入解析末尾作为轻量附注，不弹刺眼黄框
+  if (!hasSubstantive) {
+    const noteBox = el("div", { class: "explain-footnote" });
+    entries.forEach((entry) => {
+      const prefix = entry.kind === "assumption" ? "补充前提：" : "补充说明：";
+      const text = [entry.issue, entry.detail, entry.fix].filter(Boolean).join(" ");
+      const p = el("p", { text: `${prefix}${text}` });
+      if (entry.suggestedCorrection) p.appendChild(el("span", { text: `（${entry.suggestedCorrection}）` }));
+      (entry.evidenceLinks || []).forEach((source) => {
+        if (!/^https:\/\//.test(source.url)) return;
+        p.appendChild(el("a", { href: source.url, target: "_blank", rel: "noopener noreferrer", text: ` 依据：${source.title}` }));
+      });
+      noteBox.appendChild(p);
     });
-    list.appendChild(item);
-  });
-  box.appendChild(list);
-  if (q.errata.some((e) => e.scoring === "excluded")) {
-    box.appendChild(el("p", { text: "本题不进入自动计分，只用于阅读与自评。", style: "margin:8px 0 0" }));
+    return noteBox;
+  }
+
+  const box = el("div", { class: `errata${isDisputed ? " is-disputed" : " is-note"}` });
+  box.appendChild(el("h4", { text: isDisputed ? "答案争议与说明" : "解析补充" }));
+  if (entries.length) {
+    const list = el("ul");
+    entries.forEach((entry) => {
+      const parts = [entry.issue, entry.detail, entry.fix].filter(Boolean).join(" ");
+      const item = el("li", { text: parts });
+      if (entry.suggestedCorrection) item.appendChild(el("p", { text: `建议：${entry.suggestedCorrection}` }));
+      (entry.evidenceLinks || []).forEach((source) => {
+        if (!/^https:\/\//.test(source.url)) return;
+        item.appendChild(el("a", { href: source.url, target: "_blank", rel: "noopener noreferrer", text: ` 依据：${source.title}` }));
+      });
+      list.appendChild(item);
+    });
+    box.appendChild(list);
+  }
+  if (hasFollowup) {
+    box.appendChild(el("p", {
+      class: "dispute-followup",
+      text: `结论：${followupSummary}`,
+    }));
+  }
+  if (entries.some((e) => e.scoring === "excluded")) {
+    box.appendChild(el("p", { class: "errata-scoring-note", text: "本题不计入自动得分，仅用于阅读与自评。" }));
   }
   return box;
 }
@@ -230,7 +274,6 @@ export function buildCard(q, ctx = {}) {
   setSelectionPopoverQuestion(q.id);
 
   const card = el("article", { class: "card qcard", "data-qid": q.id });
-  if (q.yearAuditNotice) card.appendChild(el("p", { class: "notice warn year-audit", text: q.yearAuditNotice }));
 
   const head = el("div", { class: "qhead" });
   if (ctx.questionNumber > 0) head.appendChild(badge("第" + ctx.questionNumber + "题", "question-number"));
@@ -308,18 +351,6 @@ export function buildCard(q, ctx = {}) {
       ].filter(Boolean).join(" · "))
     : `${q.source.sectionTitle}${q.source.subsectionTitle ? ` / ${q.source.subsectionTitle}` : ""}${q.source.title ? ` · ${q.source.title}` : ""}`;
   card.appendChild(el("p", { class: "qmeta", text: sourceLine }));
-
-  const needed = (q.prerequisiteTopicIds || []).filter((id) => {
-    const topic = topics.get(id);
-    return topic && !(ctx.meta ? completedChapters(ctx.meta) : new Set()).has(String(topic.chapterId));
-  });
-  if (needed.length) {
-    card.appendChild(el("div", {
-      class: "notice",
-      text: `涉及尚未标记学完的知识点：${needed.map((id) => topicTitle(topics, id)).join("、")}。可点右上角「对照笔记」先快速翻阅。`,
-    }));
-  }
-  (q.prerequisiteGaps || []).forEach((gap) => card.appendChild(el("div", { class: "notice warn", text: `前置缺口：${gap}` })));
 
   const stem = el("div", { class: "stem", html: q.stemHtml });
   card.appendChild(stem);
@@ -593,7 +624,24 @@ export function buildCard(q, ctx = {}) {
       }
     }
     topicSection.appendChild(pillRow);
+    if (q.prerequisiteGaps && q.prerequisiteGaps.length) {
+      const gapDetails = el("details", { class: "q-note-gap" }, [
+        el("summary", { text: "笔记补充提示" }),
+      ]);
+      const gapList = el("ul");
+      q.prerequisiteGaps.forEach((gap) => gapList.appendChild(el("li", { text: formatNoteGapText(gap) })));
+      gapDetails.appendChild(gapList);
+      topicSection.appendChild(gapDetails);
+    }
     card.appendChild(topicSection);
+  } else if (q.prerequisiteGaps && q.prerequisiteGaps.length) {
+    const gapDetails = el("details", { class: "q-note-gap" }, [
+      el("summary", { text: "笔记补充提示" }),
+    ]);
+    const gapList = el("ul");
+    q.prerequisiteGaps.forEach((gap) => gapList.appendChild(el("li", { text: formatNoteGapText(gap) })));
+    gapDetails.appendChild(gapList);
+    card.appendChild(gapDetails);
   }
 
   function paintSubmitted(record) {

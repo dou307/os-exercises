@@ -445,7 +445,7 @@ async function renderHome() {
   heroMain.appendChild(el("div", { class: "home-eyebrow" }, [
     el("span", {
       class: "badge core",
-      text: zjuTotal ? `全库 ${totalQuestions} 题（408 ${baseTotal} 逐题复核 + 浙大 ${zjuTotal}）` : `全库 ${totalQuestions} 题逐题复核`,
+      text: zjuTotal ? `全库 ${totalQuestions} 题（408 ${baseTotal} + 浙大 ${zjuTotal}）` : `全库 ${totalQuestions} 题`,
     }),
     el("span", { class: "badge is-obsidian", text: examTag }),
     ...(sprint.rawDaysToFinish >= 0

@@ -79,26 +79,70 @@ function renderSolution(q, item) {
     }));
     options.appendChild(row);
   }
-  content.append(el("div", { class: "stem", html: q.stemHtml }), options,
-    el("div", { class: "explain" }, [
-      el("strong", { class: "answer-line", text: `参考答案：${q.originalAnswer}` }),
-      el("h4", { text: "参考解析" }),
-      el("div", { class: "explain-body", html: q.originalExplanationHtml || "暂无解析" }),
+  const explainBox = el("div", { class: "explain" }, [
+    el("strong", { class: "answer-line", text: `参考答案：${q.originalAnswer}` }),
+  ]);
+  if (q.zjuScopeNote) {
+    explainBox.appendChild(el("div", { class: "zju-scope-note" }, [
+      el("span", { class: "zju-scope-note-label", text: "浙大口径提醒" }),
+      el("p", { text: q.zjuScopeNote }),
     ]));
-  if (q.answerReview?.conclusion) content.appendChild(el("p", { class: "qmeta", text: `审核意见：${q.answerReview.conclusion}` }));
-  if (q.errata?.length) {
-    const errata = el("div", { class: "errata" }, [el("h4", { text: "审核勘误" })]);
-    for (const entry of q.errata) {
-      errata.appendChild(el("p", { text: [entry.issue, entry.detail].filter(Boolean).join(" ") }));
-      if (entry.suggestedCorrection) errata.appendChild(el("p", { text: `修正建议：${entry.suggestedCorrection}` }));
-      for (const source of entry.evidenceLinks || []) {
-        if (/^https:\/\//i.test(source.url)) errata.appendChild(el("a", {
-          href: source.url, target: "_blank", rel: "noopener noreferrer", text: `依据：${source.title} `,
-        }));
-      }
-    }
-    content.appendChild(errata);
   }
+  explainBox.append(
+    el("h4", { text: "参考解析" }),
+    el("div", { class: "explain-body", html: q.originalExplanationHtml || "暂无解析" }),
+  );
+  const errEntries = (q.errata || []).filter((e) => e && String(e.issue || "").trim());
+  const followupSummary = q.disputeFollowup
+    ? [q.disputeFollowup.resolution, q.disputeFollowup.conclusion].filter(Boolean).join("。")
+    : "";
+  const hasFollowup = Boolean(followupSummary);
+  if (errEntries.length || hasFollowup) {
+    const isDisputed = q.reviewStatus === "disputed"
+      || hasFollowup
+      || errEntries.some((e) => e.scoring === "excluded" || e.kind === "disputed_answer");
+    const hasSubstantive = isDisputed
+      || errEntries.some((e) => e.scoring === "excluded" || !["assumption", "wording"].includes(e.kind));
+    if (!hasSubstantive) {
+      const noteBox = el("div", { class: "explain-footnote" });
+      for (const entry of errEntries) {
+        const prefix = entry.kind === "assumption" ? "补充前提：" : "补充说明：";
+        const p = el("p", { text: `${prefix}${[entry.issue, entry.detail, entry.fix].filter(Boolean).join(" ")}` });
+        if (entry.suggestedCorrection) p.appendChild(el("span", { text: `（${entry.suggestedCorrection}）` }));
+        for (const source of entry.evidenceLinks || []) {
+          if (/^https:\/\//i.test(source.url)) p.appendChild(el("a", {
+            href: source.url, target: "_blank", rel: "noopener noreferrer", text: ` 依据：${source.title}`,
+          }));
+        }
+        noteBox.appendChild(p);
+      }
+      explainBox.appendChild(noteBox);
+    } else {
+      const errata = el("div", { class: `errata${isDisputed ? " is-disputed" : " is-note"}` }, [
+        el("h4", { text: isDisputed ? "答案争议与说明" : "解析补充" }),
+      ]);
+      for (const entry of errEntries) {
+        errata.appendChild(el("p", { text: [entry.issue, entry.detail, entry.fix].filter(Boolean).join(" ") }));
+        if (entry.suggestedCorrection) errata.appendChild(el("p", { text: `建议：${entry.suggestedCorrection}` }));
+        for (const source of entry.evidenceLinks || []) {
+          if (/^https:\/\//i.test(source.url)) errata.appendChild(el("a", {
+            href: source.url, target: "_blank", rel: "noopener noreferrer", text: `依据：${source.title} `,
+          }));
+        }
+      }
+      if (hasFollowup) {
+        errata.appendChild(el("p", { class: "dispute-followup", text: `结论：${followupSummary}` }));
+      }
+      if (errEntries.some((e) => e.scoring === "excluded")) {
+        errata.appendChild(el("p", { class: "errata-scoring-note", text: "本题不计入自动得分，仅用于阅读与自评。" }));
+      }
+      explainBox.appendChild(errata);
+    }
+  }
+  if (q.yearAuditNotice) {
+    explainBox.appendChild(el("p", { class: "explain-footnote year-audit", text: q.yearAuditNotice }));
+  }
+  content.append(el("div", { class: "stem", html: q.stemHtml }), options, explainBox);
   renderMath(content);
   return content;
 }

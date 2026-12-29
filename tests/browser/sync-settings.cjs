@@ -156,7 +156,9 @@ const check = (name, ok) => { checks.push({ name, ok: Boolean(ok) }); console.lo
   await pa.getByRole("button",{name:"查看解析",exact:true}).click();
   check("展开解析可见争议复审",await pa.locator(".dispute-followup").isVisible());
   await visit(pa,"#/q/c4-s2-0-q051");
-  check("错误年份单独显示存档反证",(await pa.locator(".year-audit").innerText()).includes("2009"));
+  check("年份勘误作答前不打扰题面",!await pa.locator(".year-audit").isVisible());
+  await pa.getByRole("button",{name:"查看解析",exact:true}).click();
+  check("展开解析可见年份勘误存档反证",(await pa.locator(".year-audit").innerText()).includes("2009"));
   const legacy=await pa.evaluate(async()=>{
    const s=window.__osExercises.storage;
    const idx=(await(await fetch("data/index.json")).json()).questions;
@@ -167,7 +169,8 @@ const check = (name, ok) => { checks.push({ name, ok: Boolean(ok) }); console.lo
   });
   check("新争议可保留旧分数且当前停止计分",legacy);
   await visit(pa,"#/q/c5-s2-0-q009");
-  check("I/O空标题明确提示前置缺口",(await pa.locator(".qcard").innerText()).includes("HTML注释"));
+  await pa.locator(".q-note-gap summary").click();
+  check("I/O空标题以柔和折叠提示展示且不含开发术语",(await pa.locator(".q-note-gap").innerText()).includes("Buffering")&&!(await pa.locator(".qcard").innerText()).includes("HTML注释"));
   await visit(pa,"#/q/c5-s4-3-q006");
   check("C-SCAN条件缺失题排除自动计分",(await pa.locator(".qhead").innerText()).includes("待核对"));
   await pa.setViewportSize({width:390,height:844});

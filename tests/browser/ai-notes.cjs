@@ -54,6 +54,10 @@ const SSE_OPTIONS = [
     assert.equal(await page.locator(".ai-model-badge").innerText(), "auto/gpt-6-luna");
     assert.equal(await page.locator(".ai-actions button", { hasText: "快捷讲解" }).count(), 1);
     assert.equal(await page.locator(".ai-actions button", { hasText: "逐项排错" }).count(), 1);
+    assert.equal(await page.locator(".ai-actions button", { hasText: "零基础讲" }).count(), 1);
+    assert.equal(await page.locator(".ai-actions button[data-mode]").count(), 3);
+    assert.equal(await page.locator(".ai-actions button", { hasText: "通俗举例" }).count(), 0);
+    assert.equal(await page.locator(".ai-actions button", { hasText: "易错总结" }).count(), 0);
     assert.ok((await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)) <= 0);
 
     // 折叠与展开目录

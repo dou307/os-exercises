@@ -6570,12 +6570,7 @@
       "mappingStatus": "reviewed",
       "mappingReason": "浙大操作系统题源：zju-2025-sld-quiz",
       "reviewStatus": "verified",
-      "errata": [
-        {
-          "kind": "note",
-          "issue": "原 PDF 标注答案由 AI 生成，已按教材概念和计算题逐题复核。"
-        }
-      ],
+      "errata": [],
       "source": {
         "bank": "zju",
         "setId": "zju-2025-sld-quiz",
@@ -6619,12 +6614,7 @@
       "mappingStatus": "reviewed",
       "mappingReason": "浙大操作系统题源：zju-2025-sld-quiz",
       "reviewStatus": "verified",
-      "errata": [
-        {
-          "kind": "note",
-          "issue": "原 PDF 标注答案由 AI 生成，已按教材概念和计算题逐题复核。"
-        }
-      ],
+      "errata": [],
       "source": {
         "bank": "zju",
         "setId": "zju-2025-sld-quiz",
@@ -6689,12 +6679,7 @@
       "mappingStatus": "reviewed",
       "mappingReason": "浙大操作系统题源：zju-2025-sld-quiz",
       "reviewStatus": "verified",
-      "errata": [
-        {
-          "kind": "note",
-          "issue": "原 PDF 标注答案由 AI 生成，已按教材概念和计算题逐题复核。"
-        }
-      ],
+      "errata": [],
       "source": {
         "bank": "zju",
         "setId": "zju-2025-sld-quiz",
@@ -7474,12 +7459,7 @@
       "mappingStatus": "reviewed",
       "mappingReason": "浙大操作系统题源：zju-2025-sld-quiz",
       "reviewStatus": "verified",
-      "errata": [
-        {
-          "kind": "note",
-          "issue": "原 PDF 标注答案由 AI 生成，已按教材概念和计算题逐题复核。"
-        }
-      ],
+      "errata": [],
       "source": {
         "bank": "zju",
         "setId": "zju-2025-sld-quiz",
@@ -7609,12 +7589,7 @@
       "mappingStatus": "reviewed",
       "mappingReason": "浙大操作系统题源：zju-2025-sld-quiz",
       "reviewStatus": "verified",
-      "errata": [
-        {
-          "kind": "note",
-          "issue": "原 PDF 标注答案由 AI 生成，已按教材概念和计算题逐题复核。"
-        }
-      ],
+      "errata": [],
       "source": {
         "bank": "zju",
         "setId": "zju-2025-sld-quiz",
@@ -8199,12 +8174,7 @@
       "mappingStatus": "reviewed",
       "mappingReason": "浙大操作系统题源：zju-2025-sld-quiz",
       "reviewStatus": "verified",
-      "errata": [
-        {
-          "kind": "note",
-          "issue": "原 PDF 标注答案由 AI 生成，已按教材概念和计算题逐题复核。"
-        }
-      ],
+      "errata": [],
       "source": {
         "bank": "zju",
         "setId": "zju-2025-sld-quiz",
@@ -8399,12 +8369,7 @@
       "mappingStatus": "reviewed",
       "mappingReason": "浙大操作系统题源：zju-2025-sld-quiz",
       "reviewStatus": "verified",
-      "errata": [
-        {
-          "kind": "note",
-          "issue": "原 PDF 标注答案由 AI 生成，已按教材概念和计算题逐题复核。"
-        }
-      ],
+      "errata": [],
       "source": {
         "bank": "zju",
         "setId": "zju-2025-sld-quiz",
@@ -8469,12 +8434,7 @@
       "mappingStatus": "reviewed",
       "mappingReason": "浙大操作系统题源：zju-2025-sld-quiz",
       "reviewStatus": "verified",
-      "errata": [
-        {
-          "kind": "note",
-          "issue": "原 PDF 标注答案由 AI 生成，已按教材概念和计算题逐题复核。"
-        }
-      ],
+      "errata": [],
       "source": {
         "bank": "zju",
         "setId": "zju-2025-sld-quiz",
@@ -9061,10 +9021,6 @@
       "reviewStatus": "verified",
       "errata": [
         {
-          "kind": "note",
-          "issue": "原 PDF 标注答案由 AI 生成，已按教材概念和计算题逐题复核。"
-        },
-        {
           "issue": "原小测 PDF 整理答案误标为 A（250000）",
           "fix": "已按 EAT = (1-p)·100 + p·25,000,000 = 105 ns 精确复算更正为 C（5000000）。"
         }
@@ -9523,12 +9479,7 @@
       "mappingStatus": "reviewed",
       "mappingReason": "浙大操作系统题源：zju-2025-sld-quiz",
       "reviewStatus": "verified",
-      "errata": [
-        {
-          "kind": "note",
-          "issue": "原 PDF 标注答案由 AI 生成，已按教材概念和计算题逐题复核。"
-        }
-      ],
+      "errata": [],
       "source": {
         "bank": "zju",
         "setId": "zju-2025-sld-quiz",
@@ -10248,12 +10199,7 @@
       "mappingStatus": "reviewed",
       "mappingReason": "浙大操作系统题源：zju-2025-sld-quiz",
       "reviewStatus": "verified",
-      "errata": [
-        {
-          "kind": "note",
-          "issue": "原 PDF 标注答案由 AI 生成，已按教材概念和计算题逐题复核。"
-        }
-      ],
+      "errata": [],
       "source": {
         "bank": "zju",
         "setId": "zju-2025-sld-quiz",
@@ -10578,12 +10524,7 @@
       "mappingStatus": "reviewed",
       "mappingReason": "浙大操作系统题源：zju-2025-sld-quiz",
       "reviewStatus": "verified",
-      "errata": [
-        {
-          "kind": "note",
-          "issue": "原 PDF 标注答案由 AI 生成，已按教材概念和计算题逐题复核。"
-        }
-      ],
+      "errata": [],
       "source": {
         "bank": "zju",
         "setId": "zju-2025-sld-quiz",

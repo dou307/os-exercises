@@ -84,7 +84,7 @@ const check = (name, value, detail = "") => {
     await page.waitForSelector(".qcard");
     check("争议题刷新后仍可查看解析与自评", await page.locator(".explain").isVisible() && await page.locator(".self-assess").isVisible());
     await goto("#/q/c1-s3-0-q017");
-    check("桥接题显示尚未学完的前置知识", (await page.locator(".qcard").innerText()).includes("涉及尚未标记学完的知识点"));
+    check("桥接题去除了题干上方冗余横幅并保留对照笔记与知识点胶囊", !(await page.locator(".qcard").innerText()).includes("涉及尚未标记学完的知识点") && await page.locator(".qcard .q-note-btn").count() === 1 && await page.locator(".qcard .topic-pill").count() >= 1);
 
     await goto("#/ch/3");
     await page.getByRole("button", { name: "标记本章已学完", exact: true }).click();

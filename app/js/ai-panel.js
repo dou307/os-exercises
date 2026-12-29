@@ -25,12 +25,11 @@ function el(tag, attrs, children) {
 }
 
 const tasks = new Map([
-  ["beginner", ["🌱 零基础讲", "假设学习者从零开始学操作系统、对专业术语还不熟悉。请先用 1 到 2 句通俗生活类比讲懂本题背后的核心概念，再结合本地笔记（如有）一步步推导出正确答案，最后列出易错点。"]],
-  ["explain", ["快捷讲解", "请直接讲清本题的核心原理、解题思路与结论。"]],
-  ["options", ["逐项排错", "请逐项拆解每个选项为何正确或为何错误，若无选项则逐条拆解各空或得分点。"]],
-  ["example", ["通俗举例", "请用一个贴近日常的具体例子解释本题，再将例子对应到题目的条件与结论。"]],
-  ["mistakes", ["易错总结", "请总结本题容易混淆的概念和常见陷阱，给出辨别方法。"]],
+  ["explain", ["快捷讲解", "请直接讲清本题的核心原理、分步解题思路、最终结论与最关键的易错点。"]],
+  ["options", ["逐项排错", "请逐项拆解每个选项为何正确或为何错误（若无选项则逐条拆解各空或得分点），并点明常见混淆陷阱。"]],
+  ["beginner", ["零基础讲", "假设学习者基础薄弱、对专业术语还不熟悉。请先用直白清晰的语言补齐核心概念，再结合本地笔记（如有）一步步推导出正确答案与避坑要点。"]],
 ]);
+const LEGACY_MODES = ["example", "mistakes"];
 
 function htmlToPlain(html) {
   if (!html) return "";
@@ -76,7 +75,7 @@ function readMessages(id) {
 function writeMessages(id, messages) {
   const cache = readCache();
   delete cache[id];
-  for (const mode of tasks.keys()) delete cache[`${id}:${mode}`];
+  for (const mode of [...tasks.keys(), ...LEGACY_MODES]) delete cache[`${id}:${mode}`];
   const entries = Object.entries(cache).sort((a, b) => (b[1]?.ts || 0) - (a[1]?.ts || 0));
   if (messages.length) entries.unshift([id, { messages, ts: Date.now() }]);
   try {
@@ -290,9 +289,9 @@ export function mountAiPanel(host, { question, topics, meta } = {}) {
   const useNotes = el("input", { type: "checkbox" });
   useNotes.checked = getPrefs().aiUseNotes !== false;
   useNotes.addEventListener("change", () => saveSettings({ aiUseNotes: useNotes.checked }), { signal });
-  const save = button("存选中内容", "ghost ai-save-selection");
-  actions.append(save, el("label", { class: "ai-notes-toggle" }, [
-    useNotes, el("span", { text: "结合本地笔记" }),
+  const save = button("存选中", "ghost ai-save-selection", { title: "将划选文字存入本题收藏" });
+  actions.append(save, el("label", { class: "ai-notes-toggle", title: "结合本地 Obsidian 笔记作答" }, [
+    useNotes, el("span", { text: "结合笔记" }),
   ]));
 
   const output = el("div", { class: "ai-output ai-messages", style: "overflow-wrap:anywhere" });

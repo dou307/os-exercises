@@ -1192,12 +1192,38 @@ h3 { font-size: 15.5px; font-weight: 650; margin: 0 0 8px; }
   border-radius: 8px; padding: 4px 12px; font-weight: 700; margin-bottom: 10px;
 }
 .errata {
-  margin-top: 14px; padding: 12px 15px; border-radius: 10px;
-  background: var(--warn-soft); color: var(--warn); font-size: 14px; line-height: 1.7;
+  margin-top: 12px; padding: 11px 14px; border-radius: 10px;
+  background: var(--warn-soft); color: var(--warn); font-size: 13.5px; line-height: 1.68;
   border-left: 3.5px solid var(--warn);
 }
-.errata h4 { margin: 0 0 6px; font-size: 13.5px; }
-.errata ul { margin: 6px 0 0; padding-left: 20px; }
+.errata.is-note {
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border); border-left: 3px solid var(--border-strong);
+}
+.errata h4 { margin: 0 0 6px; font-size: 13px; font-weight: 700; }
+.errata.is-note h4 { color: var(--text-dim); }
+.errata ul { margin: 4px 0 0; padding-left: 18px; }
+.errata li { margin-bottom: 4px; }
+.errata .dispute-followup { margin: 8px 0 0; font-size: 13.5px; }
+.errata .errata-scoring-note { margin: 8px 0 0; font-size: 12.5px; opacity: .9; }
+.explain-footnote {
+  margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border);
+  font-size: 13px; line-height: 1.65; color: var(--text-dim);
+}
+.explain-footnote p { margin: 0 0 4px; }
+.explain-footnote p:last-child { margin-bottom: 0; }
+.q-note-gap {
+  margin-top: 4px; font-size: 12.5px; color: var(--text-dim);
+}
+.q-note-gap summary {
+  cursor: pointer; user-select: none; color: var(--text-dim); font-weight: 600;
+  list-style: none; display: inline-flex; align-items: center; gap: 5px;
+}
+.q-note-gap summary::-webkit-details-marker { display: none; }
+.q-note-gap summary::before { content: "▸"; font-size: 11px; transition: transform .15s; }
+.q-note-gap[open] summary::before { transform: rotate(90deg); }
+.q-note-gap ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
+.q-note-gap li { margin-bottom: 3px; }
 .zju-scope-note {
   margin: 10px 0 12px; padding: 10px 14px; border-radius: 10px;
   background: var(--accent-soft); color: var(--text); font-size: 13.5px; line-height: 1.65;
