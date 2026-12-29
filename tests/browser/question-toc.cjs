@@ -55,6 +55,89 @@ const third = "c1-s1-0-q003";
     assert.equal(layout.overflow, 0);
     console.log(`PASS 桌面右侧目录覆盖本章 ${chapterCount} 题，排在主栏右侧且无横向溢出`);
 
+    // 右侧栏目录与下方工作区之间的上下拖拽调整高度、边界钳位、持久化、键盘微调与双击复位
+    const splitResizer = toc.locator(".rail-split-resizer");
+    await splitResizer.waitFor({ state: "visible" });
+    const initialSplit = await page.evaluate(() => ({
+      tocHeight: document.querySelector("#questionToc .toc-pane").getBoundingClientRect().height,
+      workHeight: document.querySelector("#questionToc .rail-workspace").getBoundingClientRect().height,
+      resizerBox: document.querySelector("#questionToc .rail-split-resizer").getBoundingClientRect(),
+      hostBox: document.getElementById("questionToc").getBoundingClientRect(),
+    }));
+    const dragX = initialSplit.resizerBox.left + initialSplit.resizerBox.width / 2;
+    const dragStartY = initialSplit.resizerBox.top + initialSplit.resizerBox.height / 2;
+    const dragTargetY = Math.min(initialSplit.hostBox.bottom - 220, dragStartY + 120);
+    await page.mouse.move(dragX, dragStartY);
+    await page.mouse.down();
+    await page.mouse.move(dragX, dragTargetY, { steps: 6 });
+    await page.mouse.up();
+    const afterDrag = await page.evaluate(() => ({
+      tocHeight: document.querySelector("#questionToc .toc-pane").getBoundingClientRect().height,
+      workHeight: document.querySelector("#questionToc .rail-workspace").getBoundingClientRect().height,
+      savedPct: localStorage.getItem("os-exercises:toc-height-pct"),
+      cssVar: document.documentElement.style.getPropertyValue("--toc-height"),
+      resizingClass: document.body.classList.contains("is-resizing-rail-split"),
+    }));
+    assert.ok(afterDrag.tocHeight > initialSplit.tocHeight + 40, `期望拖动后目录高度增大：${afterDrag.tocHeight} vs ${initialSplit.tocHeight}`);
+    assert.ok(afterDrag.workHeight >= 180, `期望下方工作区高度受最小 180px 保护：${afterDrag.workHeight}`);
+    assert.ok(Number(afterDrag.savedPct) > 36 && afterDrag.cssVar.endsWith("%"));
+    assert.equal(afterDrag.resizingClass, false);
+
+    // 刷新页面后高度比例持久保留
+    await page.reload({ waitUntil: "networkidle" });
+    await cardFor(first);
+    await splitResizer.waitFor({ state: "visible" });
+    const afterReloadSplit = await page.evaluate(() => ({
+      tocHeight: document.querySelector("#questionToc .toc-pane").getBoundingClientRect().height,
+      savedPct: localStorage.getItem("os-exercises:toc-height-pct"),
+      cssVar: document.documentElement.style.getPropertyValue("--toc-height"),
+    }));
+    assert.equal(afterReloadSplit.savedPct, afterDrag.savedPct);
+    assert.equal(afterReloadSplit.cssVar, afterDrag.cssVar);
+    assert.ok(Math.abs(afterReloadSplit.tocHeight - afterDrag.tocHeight) <= 4);
+
+    // 键盘方向键与 End/Home 边界钳位
+    await splitResizer.focus();
+    await page.keyboard.press("End");
+    const afterEnd = await page.evaluate(() => ({
+      workHeight: document.querySelector("#questionToc .rail-workspace").getBoundingClientRect().height,
+      savedPct: Number(localStorage.getItem("os-exercises:toc-height-pct")),
+    }));
+    assert.ok(afterEnd.workHeight >= 178, `End 键钳位后工作区仍保留足够高度：${afterEnd.workHeight}`);
+    assert.ok(afterEnd.savedPct <= 80);
+    await page.keyboard.press("ArrowUp");
+    const afterArrowUp = Number(await page.evaluate(() => localStorage.getItem("os-exercises:toc-height-pct")));
+    assert.ok(afterArrowUp < afterEnd.savedPct);
+
+    // 双击恢复默认比例并清理本地存储
+    await splitResizer.dblclick();
+    const afterReset = await page.evaluate(() => ({
+      savedPct: localStorage.getItem("os-exercises:toc-height-pct"),
+      cssVar: document.documentElement.style.getPropertyValue("--toc-height"),
+      ariaNow: document.querySelector("#questionToc .rail-split-resizer").getAttribute("aria-valuenow"),
+    }));
+    assert.equal(afterReset.savedPct, null);
+    assert.equal(afterReset.cssVar, "");
+    assert.equal(afterReset.ariaNow, "36");
+
+    // 折叠目录时隐藏上下分隔条，展开后恢复显示
+    await toc.locator(".toc-collapse-btn").click();
+    assert.equal(await splitResizer.isVisible(), false);
+    await toc.locator(".toc-collapse-btn").click();
+    assert.equal(await splitResizer.isVisible(), true);
+
+    // 既有左侧宽度拖动仍正常工作且不冲突
+    const widthBefore = await toc.evaluate((el) => el.getBoundingClientRect().width);
+    const wBox = await toc.locator(".rail-resizer").boundingBox();
+    await page.mouse.move(wBox.x + wBox.width / 2, wBox.y + 120);
+    await page.mouse.down();
+    await page.mouse.move(wBox.x - 60, wBox.y + 120, { steps: 4 });
+    await page.mouse.up();
+    const widthAfter = await toc.evaluate((el) => el.getBoundingClientRect().width);
+    assert.ok(widthAfter > widthBefore + 30, `右侧栏宽度拖动应保持正常：${widthAfter} vs ${widthBefore}`);
+    await toc.locator(".rail-resizer").dblclick();
+    console.log("PASS 右侧栏支持上下拖动调高、边界钳位、持久化、键盘微调与双击复位，且不影响宽度拖动");
+
     const before = await learningRecords();
     await page.evaluate((id) => {
       window.__osExercises.storage.recordAnswer(id, "A", false, "auto");
@@ -94,6 +177,8 @@ const third = "c1-s1-0-q003";
     await page.locator("#tocToggle").click();
     await toc.waitFor({ state: "visible" });
     assert.equal(await page.locator("body").evaluate((body) => body.classList.contains("toc-open")), true);
+    assert.equal(await splitResizer.isVisible(), false);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await toc.locator(`a[data-qid="${second}"]`).click();
     await cardFor(second);
     assert.equal(await page.locator("body").evaluate((body) => body.classList.contains("toc-open")), false);

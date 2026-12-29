@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import html
 import json
 import re
 import sys
@@ -11,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "zju-exams.json"
 CHAPTERS_PATH = ROOT / "data" / "chapters.json"
 TOPICS_PATH = ROOT / "data" / "topics.json"
+EXCLUDED_PATH = ROOT / "data" / "overrides" / "excluded-questions.json"
 ASSET_ROOT = ROOT / "data"
 EXPECTED_SET_COUNTS = {
     "zju-2024-final": 38,
@@ -20,6 +22,125 @@ EXPECTED_SET_COUNTS = {
     "zju-past-constructed": 19,
     "zju-2026-focus-drill": 23,
 }
+
+MIN_EXPLANATION_CHARS = 36
+FAKE_EXPLANATION_PATTERNS = (
+    ("generic_def_rule", re.compile(r"依据题干中的操作系统定义和状态转换规则判断")),
+    ("generic_basic_principle", re.compile(r"该选项符合题干对应的操作系统基本原理")),
+    ("generic_match_cond", re.compile(r"与题干给出的进程、同步、内存或文件系统条件相符")),
+    ("generic_textbook_rule", re.compile(r"符合操作系统教材中的定义或计算规则")),
+    ("generic_tf_rule", re.compile(r"答案由题干陈述是否符合操作系统定义决定")),
+    ("generic_calc_placeholder", re.compile(r"这是计算或程序执行题。答案按进程创建、调度、同步或地址转换的逐步规则计算")),
+    ("generic_disk_placeholder", re.compile(r"磁盘调度按各算法的访问顺序累加磁头移动距离。RAID 容量和小写入吞吐")),
+    ("generic_keep_raw_data", re.compile(r"保留原题中的代码和数据供自答核对")),
+    ("generic_concept_ownership", re.compile(r"已复核各选项的概念归属")),
+    ("generic_stub_only", re.compile(r"^(?:解析[：:]\s*)?(?:正确(?:答案|选项)是\s*[A-F][。.]?\s*)?(?:符合题意|按原题|由定义可知|根据定义可知|参见教材|详见原题|略|暂无解析)[。.]?$")),
+)
+BROKEN_LATEX_RE = re.compile(r"(?<!\$)\^\{\d+\}\$")
+TRUNCATED_STEM_RE = re.compile(r"(?:\bat\s+Line\s*$|shown\s+in\s+following\s*$)", re.I)
+REF_REQUIRES_BLOCK_RE = re.compile(
+    r"\b(?:shown\s+in\s+following|program\s+shown\s+below|code\s+fragment\b|precedence\s+graph\s+below|"
+    r"segment\s+table\s+below|page\s+table\s+is\s+as\s+follows)\b",
+    re.I,
+)
+RAW_MD_TABLE_RE = re.compile(r"\|\s*-{3,}\s*\|")
+LETTER_ONLY_ANS_RE = re.compile(r"^[A-F](?:[,，\s]+[A-F])*$")
+EXPLICIT_VERDICT_RE = re.compile(
+    r"(?:"
+    r"(?:故|因此|所以|综上[，,]?\s*)?(?:应)?(?<!不)(?<!错)(?<!误)选\s*(?:\*\*)?([A-F])(?:\*\*)?(?![、,/，与和及]\s*[A-F])"
+    r"|(?:正确)?(?:答案|选项)\s*(?:为|是|应为|应是)\s*[:：]?\s*(?:\*\*)?([A-F])(?:\*\*)?(?![、,/，与和及]\s*[A-F])"
+    r"|选项\s*(?:\*\*)?([A-F])(?:\*\*)?\s*(?:才是正确答案|为正确答案|是正确答案)"
+    r")"
+)
+
+
+def strip_html_text(raw_html: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", str(raw_html or ""))
+    text = html.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def extract_explicit_verdicts(plain: str) -> list[str]:
+    found: list[str] = []
+    for match in EXPLICIT_VERDICT_RE.finditer(plain):
+        letter = next((g for g in match.groups() if g), "")
+        if letter:
+            found.append(letter)
+    return found
+
+
+def validate_explanation_quality(questions: list[dict], excluded_ids: set[str] | None = None) -> list[str]:
+    """反假解析静态门禁：拦截套话模板、过短占位解析、重复复读解析、残缺公式标记与自相矛盾结论。"""
+    errors: list[str] = []
+    excluded = excluded_ids or set()
+    seen_explanations: dict[str, str] = {}
+    for index, q in enumerate(questions, start=1):
+        if not isinstance(q, dict):
+            continue
+        qid = str(q.get("id") or f"question[{index}]")
+        plain = strip_html_text(q.get("originalExplanationHtml", ""))
+        body = re.sub(r"^解析(?:（[^）]*）|\([^)]*\))?[：:]\s*", "", plain).strip()
+        for rule_name, pattern in FAKE_EXPLANATION_PATTERNS:
+            if pattern.search(plain):
+                errors.append(f"{qid} hit banned fake-explanation template ({rule_name})")
+        if BROKEN_LATEX_RE.search(plain):
+            errors.append(f"{qid} contains broken LaTeX markup in explanation")
+        if len(body) < MIN_EXPLANATION_CHARS:
+            errors.append(
+                f"{qid} explanation too short ({len(body)} < {MIN_EXPLANATION_CHARS} chars)"
+            )
+        if qid not in excluded and q.get("type") == "single_choice":
+            ans = str(q.get("originalAnswer", "")).strip()
+            verdicts = extract_explicit_verdicts(plain)
+            if verdicts and ans not in verdicts:
+                errors.append(
+                    f"{qid} explanation concludes {verdicts} which conflicts with originalAnswer {ans}"
+                )
+        norm = normalized(body)
+        if norm:
+            if norm in seen_explanations:
+                errors.append(
+                    f"{qid} shares duplicate explanation with {seen_explanations[norm]}"
+                )
+            else:
+                seen_explanations[norm] = qid
+    return errors
+
+
+def validate_stem_completeness(questions: list[dict], excluded_ids: set[str] | None = None) -> list[str]:
+    """残缺题干与缺失代码/表格/配图门禁：拦截半句截断、引而不现、裸 Markdown 表格及缺选项字母题。"""
+    errors: list[str] = []
+    excluded = excluded_ids or set()
+    for index, q in enumerate(questions, start=1):
+        if not isinstance(q, dict):
+            continue
+        qid = str(q.get("id") or f"question[{index}]")
+        if qid in excluded:
+            continue
+        stem_html = str(q.get("stemHtml", ""))
+        stem_text = strip_html_text(stem_html)
+        has_zh = bool(re.search(r"[\u4e00-\u9fff]", stem_text))
+        min_len = 10 if has_zh else 18
+        if len(stem_text) < min_len:
+            errors.append(f"{qid} stem too short ({len(stem_text)} < {min_len} chars): {stem_text!r}")
+        if TRUNCATED_STEM_RE.search(stem_text):
+            errors.append(f"{qid} stem appears truncated mid-sentence: {stem_text[-48:]!r}")
+        if RAW_MD_TABLE_RE.search(stem_html):
+            errors.append(f"{qid} stemHtml contains raw Markdown pipe table instead of HTML <table>")
+        if r"\-" in stem_html:
+            errors.append(f"{qid} stemHtml contains raw Markdown escaped hyphen (\\-)")
+        has_block = bool(re.search(r"<(?:pre|table|img)\b", stem_html, re.I))
+        if REF_REQUIRES_BLOCK_RE.search(stem_text) and not has_block:
+            errors.append(f"{qid} stem references code/table/graph but lacks <pre>/<table>/<img>")
+        if q.get("type") == "constructed_response":
+            ans = str(q.get("originalAnswer", "")).strip()
+            if LETTER_ONLY_ANS_RE.fullmatch(ans):
+                has_inline_opts = bool(re.search(r"\bA\.", stem_text) and re.search(r"\bB\.", stem_text))
+                if not has_inline_opts:
+                    errors.append(
+                        f"{qid} constructed_response has letter answer {ans!r} without visible A./B. options"
+                    )
+    return errors
 
 class HTMLReferenceParser(HTMLParser):
     def __init__(self):
@@ -199,6 +320,14 @@ def main() -> int:
             if stem in seen:
                 fail(errors, f"duplicate stem in {set_id}: {seen[stem]} and {qid}")
             seen[stem] = qid
+
+    excluded_ids: set[str] = set()
+    if EXCLUDED_PATH.is_file():
+        excl_doc = json.loads(EXCLUDED_PATH.read_text(encoding="utf-8"))
+        excluded_ids = {str(item["id"]) for item in excl_doc.get("excluded", []) if item.get("id")}
+
+    errors.extend(validate_explanation_quality(questions, excluded_ids=excluded_ids))
+    errors.extend(validate_stem_completeness(questions, excluded_ids=excluded_ids))
 
     if errors:
         print("VERDICT: BLOCK")

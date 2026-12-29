@@ -26,6 +26,7 @@ from chapter_review import load_review, overlay
 from review_ch2_checks import run_checks
 from review_ch3_checks import run_checks as run_memory_checks
 from review_ch45_checks import run_checks as run_remaining_checks
+from validate_zju_exams import validate_explanation_quality
 
 ROOT = Path(__file__).resolve().parents[1]
 VENDOR = ROOT / "vendor" / "kaoyan-408-os"
@@ -416,6 +417,11 @@ def main() -> int:
     check_chapter_review('ch4')
     check_chapter_review('ch5')
     check_answer_consistency()
+    exp_errors = validate_explanation_quality(data["questions"])
+    for err in exp_errors:
+        fail(err)
+    if not exp_errors:
+        notes.append(f"反假解析门禁：{len(data['questions'])} 道 408 题全部通过（零模板、零重复、达有效长度）")
     check_duplicates(data)
 
     report = {"ok": not errors, "errors": errors, "notes": notes}

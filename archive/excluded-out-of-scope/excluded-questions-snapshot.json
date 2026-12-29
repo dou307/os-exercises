@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "archivedAt": "2026-12-28",
-  "count": 6,
+  "archivedAt": "2026-12-29",
+  "count": 8,
   "items": [
     {
       "id": "c2-s3-0-q015",
@@ -741,6 +741,208 @@
         "options": [],
         "optionBlocks": []
       }
+    },
+    {
+      "id": "zju-25-sld-q094",
+      "bank": "zju",
+      "primaryChapterId": "8",
+      "topic": "missing-source-table",
+      "reason": "原小测 PDF 缺失银行家算法所需的 Max / Allocation / Available 矩阵表格，仅保留括号占位提示，无法独立审题与复算安全状态",
+      "evidence": "2025-2026秋冬_寿黎但sld平时小测题整理_爪阿八.pdf 第 11 页 Q94 原文核对：原文件无嵌入图片且缺失表格数据",
+      "question": {
+        "id": "zju-25-sld-q094",
+        "setId": "zju-2025-sld-quiz",
+        "type": "single_choice",
+        "scoring": "auto",
+        "primaryChapterId": "8",
+        "secondaryChapterIds": [],
+        "topicIds": [
+          "t8-1"
+        ],
+        "prerequisiteTopicIds": [],
+        "prerequisiteGaps": [],
+        "readinessTier": "core",
+        "mappingStatus": "reviewed",
+        "mappingReason": "浙大操作系统题源：zju-2025-sld-quiz",
+        "reviewStatus": "verified",
+        "errata": [],
+        "source": {
+          "bank": "zju",
+          "setId": "zju-2025-sld-quiz",
+          "sectionTitle": "2025-2026 秋冬寿黎但班平时小测",
+          "subsectionTitle": null,
+          "originalLabel": "第 94 题",
+          "originalNumber": 94,
+          "title": "",
+          "cc98TopicId": null,
+          "year": "2025-2026",
+          "teacher": "寿黎但"
+        },
+        "stemHtml": "<p>94. (根据表格数据判断系统状态) Suppose four multi-instance resource types, RA, RB, RC and RD, are being allocated in a system of 5 concurrent processes, what is the current system state? (题目附有Max, Allocation, Available表格)</p>",
+        "stemText": "94. (根据表格数据判断系统状态) Suppose four multi-instance resource types, RA, RB, RC and RD, are being allocated in a system of 5 concurrent processes, what is the current system state? (题目附有Max, Allocation, Available表格)",
+        "options": [
+          {
+            "key": "A",
+            "html": "<p>Deadlocked</p>",
+            "text": "Deadlocked"
+          },
+          {
+            "key": "B",
+            "html": "<p>Unsafe</p>",
+            "text": "Unsafe"
+          },
+          {
+            "key": "C",
+            "html": "<p>Safe</p>",
+            "text": "Safe"
+          },
+          {
+            "key": "D",
+            "html": "<p>Not sure</p>",
+            "text": "Not sure"
+          }
+        ],
+        "optionBlocks": [],
+        "originalAnswer": "C",
+        "originalAnswerHtml": "<p>答案：C</p>",
+        "answerFormat": "single_letter",
+        "originalExplanationHtml": "<p>解析：银行家算法需要逐项比较 Need = Max − Allocation，并用 Available 模拟可完成进程，再把其 Allocation 加回 Work，直到得到安全序列。输入中只有题干和选项，没有 RA、RB、RC、RD 的 Max、Allocation、Available 表格，因此无法独立复算 Safe 结论。记录答案为 C 只能视为依赖缺失表格的条件性结论。</p>",
+        "assets": {
+          "images": [],
+          "tables": 0,
+          "codeBlocks": 0,
+          "formulas": 0
+        }
+      },
+      "enStem": {
+        "stemHtml": "<p>94. (Determine the system state from the table data) Suppose four multi-instance resource types, RA, RB, RC, and RD, are allocated in a system with five concurrent processes. What is the current system state? [The question includes Max, Allocation, and Available tables.]</p>",
+        "stemText": "94. (Determine the system state from the table data) Suppose four multi-instance resource types, RA, RB, RC, and RD, are allocated in a system with five concurrent processes. What is the current system state? [The question includes Max, Allocation, and Available tables.]",
+        "options": [
+          {
+            "key": "A",
+            "html": "<p>Deadlocked</p>",
+            "text": "Deadlocked"
+          },
+          {
+            "key": "B",
+            "html": "<p>Unsafe</p>",
+            "text": "Unsafe"
+          },
+          {
+            "key": "C",
+            "html": "<p>Safe</p>",
+            "text": "Safe"
+          },
+          {
+            "key": "D",
+            "html": "<p>Not sure</p>",
+            "text": "Not sure"
+          }
+        ],
+        "optionBlocks": []
+      },
+      "mapping": null
+    },
+    {
+      "id": "zju-2021-jjm-quiz-t5-q005",
+      "bank": "zju",
+      "primaryChapterId": "2.1",
+      "topic": "broken-options",
+      "reason": "原小测 4 个选项均无正确命令：A 输出全文、B 输出前 10 行、C 语法错误、D（dmesg | tail）读取内核环形缓冲区而非 /var/log/message，缺失正确选项 tail -n 10 /var/log/message",
+      "evidence": "2021-2022秋冬_季江民jjm小测试题 test5Linux.pdf 第 2 页 Q5 原题与选项核对",
+      "question": {
+        "id": "zju-2021-jjm-quiz-t5-q005",
+        "setId": "zju-2021-jjm-quiz",
+        "type": "single_choice",
+        "scoring": "auto",
+        "primaryChapterId": "2.1",
+        "secondaryChapterIds": [],
+        "topicIds": [
+          "t2.1-1"
+        ],
+        "prerequisiteTopicIds": [],
+        "prerequisiteGaps": [],
+        "readinessTier": "core",
+        "mappingStatus": "reviewed",
+        "mappingReason": "浙大操作系统题源：zju-2021-jjm-quiz",
+        "reviewStatus": "verified",
+        "errata": [],
+        "source": {
+          "bank": "zju",
+          "setId": "zju-2021-jjm-quiz",
+          "sectionTitle": "第5次测试 Linux 专项",
+          "subsectionTitle": null,
+          "originalLabel": "第 5 题",
+          "originalNumber": 5,
+          "title": "",
+          "cc98TopicId": null,
+          "year": "2021-2022",
+          "teacher": "季江民"
+        },
+        "stemHtml": "<p>查找并显示/var/log/message文件中最后10行内容的命令是？</p>",
+        "stemText": "查找并显示/var/log/message文件中最后10行内容的命令是？",
+        "options": [
+          {
+            "key": "A",
+            "html": "<p>cat /var/log/message</p>",
+            "text": "cat /var/log/message"
+          },
+          {
+            "key": "B",
+            "html": "<p>cat /var/log/message | head</p>",
+            "text": "cat /var/log/message | head"
+          },
+          {
+            "key": "C",
+            "html": "<p>dmesg /var/log/message | tail 10</p>",
+            "text": "dmesg /var/log/message | tail 10"
+          },
+          {
+            "key": "D",
+            "html": "<p>dmesg |tail</p>",
+            "text": "dmesg |tail"
+          }
+        ],
+        "optionBlocks": [],
+        "originalAnswer": "D",
+        "originalAnswerHtml": "<p>答案：D</p>",
+        "answerFormat": "single_letter",
+        "originalExplanationHtml": "<p>解析：按本题原小测标答选 <strong>D（<code>dmesg | tail</code>）</strong>：<code>dmesg</code> 输出内核环形缓冲区日志（对应系统内核消息日志），经管道交给默认显示末尾 10 行的 <code>tail</code>。逐项排除干扰项：A（<code>cat</code>）会输出整个文件而非最后 10 行；B（<code>head</code>）只显示前 10 行；C 写法存在两处语法错误（<code>dmesg</code> 不接受文件路径参数，且现代 <code>tail</code> 需写 <code>-n 10</code> 而非 <code>tail 10</code>）。（注：若在实际 Linux 终端中直接查看 <code>/var/log/message</code> 末尾 10 行，最规范的命令应为 <code>tail -n 10 /var/log/message</code>。）</p>",
+        "assets": {
+          "images": [],
+          "tables": 0,
+          "codeBlocks": 0,
+          "formulas": 0
+        }
+      },
+      "enStem": {
+        "stemHtml": "<p>Which command finds and displays the last 10 lines of /var/log/message?</p>",
+        "stemText": "Which command finds and displays the last 10 lines of /var/log/message?",
+        "options": [
+          {
+            "key": "A",
+            "html": "<p>cat /var/log/message</p>",
+            "text": "cat /var/log/message"
+          },
+          {
+            "key": "B",
+            "html": "<p>cat /var/log/message | head</p>",
+            "text": "cat /var/log/message | head"
+          },
+          {
+            "key": "C",
+            "html": "<p>dmesg /var/log/message | tail 10</p>",
+            "text": "dmesg /var/log/message | tail 10"
+          },
+          {
+            "key": "D",
+            "html": "<p>dmesg | tail</p>",
+            "text": "dmesg | tail"
+          }
+        ],
+        "optionBlocks": []
+      },
+      "mapping": null
     }
   ]
 }

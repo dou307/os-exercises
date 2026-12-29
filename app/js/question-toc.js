@@ -1,4 +1,4 @@
-/** 右侧智慧工作台：上方为可折叠/可筛选本章题目目录，下方为「AI 助手 / Obsidian 笔记」双 Tab（窄屏抽屉为三 Tab）。 */
+/** 右侧智慧工作台：上方为可折叠/可筛选/可上下拖高的本章题目目录，下方为「AI 助手 / Obsidian 笔记」双 Tab（窄屏抽屉为三 Tab）。 */
 
 import * as storage from "./storage.js";
 import { questionGroup, questionNumbers } from "./numbering.js";
@@ -8,7 +8,12 @@ import { mountAiPanel } from "./ai-panel.js";
 import { mountNotesPane } from "./notes-view.js";
 
 const RAIL_WIDTH_KEY = "os-exercises:rail-width";
+const TOC_HEIGHT_KEY = "os-exercises:toc-height-pct";
 const TOC_COLLAPSED_KEY = "os-exercises:toc-collapsed";
+const DEFAULT_TOC_HEIGHT_PCT = 36;
+const MIN_TOC_HEIGHT_PCT = 15;
+const MAX_TOC_HEIGHT_PCT = 80;
+const MIN_WORK_HEIGHT_PX = 180;
 
 const GROUPS = [
   { key: "core", label: SCOPE_TEXT.core },
@@ -65,6 +70,34 @@ function restoreRailWidth() {
   } catch {}
 }
 
+function clampTocPct(pct, minPct = MIN_TOC_HEIGHT_PCT, maxPct = MAX_TOC_HEIGHT_PCT) {
+  const lo = Math.min(minPct, maxPct);
+  const hi = Math.max(minPct, maxPct);
+  return Math.round(Math.max(lo, Math.min(hi, pct)) * 100) / 100;
+}
+
+function readTocHeightPct() {
+  try {
+    const raw = localStorage.getItem(TOC_HEIGHT_KEY);
+    if (raw === null || raw === "") return DEFAULT_TOC_HEIGHT_PCT;
+    const saved = Number(raw);
+    if (Number.isFinite(saved) && saved >= MIN_TOC_HEIGHT_PCT && saved <= MAX_TOC_HEIGHT_PCT) {
+      return clampTocPct(saved);
+    }
+  } catch {}
+  return DEFAULT_TOC_HEIGHT_PCT;
+}
+
+function restoreTocHeight() {
+  const pct = readTocHeightPct();
+  if (pct === DEFAULT_TOC_HEIGHT_PCT) {
+    document.documentElement.style.removeProperty("--toc-height");
+  } else {
+    document.documentElement.style.setProperty("--toc-height", `${pct}%`);
+  }
+  return pct;
+}
+
 function readTocCollapsed() {
   try {
     return localStorage.getItem(TOC_COLLAPSED_KEY) === "1";
@@ -113,12 +146,16 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
   }
 
   restoreRailWidth();
+  let currentTocPct = restoreTocHeight();
   host.hidden = false;
   host.dataset.railTab = "toc";
   host.dataset.workTab = "ai";
   host.replaceChildren();
   document.body.classList.add("question-toc-open");
   setDrawer(false);
+
+  const controller = new AbortController();
+  const { signal } = controller;
 
   // 桌面端左侧拖拽调宽手柄
   const resizer = el("div", {
@@ -145,16 +182,19 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
   };
   resizer.addEventListener("pointerdown", (e) => {
     if (window.innerWidth <= 1180) return;
+    if (e.button !== undefined && e.button !== 0) return;
     dragging = true;
     document.body.classList.add("is-resizing-rail");
     e.preventDefault();
-  });
+  }, { signal });
   resizer.addEventListener("dblclick", () => {
     document.documentElement.style.removeProperty("--rail-width");
     try { localStorage.removeItem(RAIL_WIDTH_KEY); } catch {}
-  });
-  window.addEventListener("pointermove", onPointerMove);
-  window.addEventListener("pointerup", onPointerUp);
+  }, { signal });
+  window.addEventListener("pointermove", onPointerMove, { signal });
+  window.addEventListener("pointerup", onPointerUp, { signal });
+  window.addEventListener("pointercancel", onPointerUp, { signal });
+  window.addEventListener("blur", onPointerUp, { signal });
   host.appendChild(resizer);
 
   const numbers = sequential
@@ -299,6 +339,131 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
   tocPane.appendChild(body);
   host.appendChild(tocPane);
 
+  // 目录与下方工作区之间的上下拖拽分隔条（仅桌面端显示）
+  const splitResizer = el("div", {
+    class: "rail-split-resizer",
+    role: "separator",
+    "aria-orientation": "horizontal",
+    "aria-label": "上下拖动调整题目目录与下方助手高度",
+    "aria-valuemin": String(MIN_TOC_HEIGHT_PCT),
+    "aria-valuemax": String(MAX_TOC_HEIGHT_PCT),
+    "aria-valuenow": String(Math.round(currentTocPct)),
+    tabindex: "0",
+    title: "上下拖动调整目录与下方工作区高度（双击恢复默认）",
+  });
+
+  function getTocPctBounds() {
+    const hostH = host.getBoundingClientRect().height;
+    if (!hostH || hostH < 120) {
+      return { minPct: MIN_TOC_HEIGHT_PCT, maxPct: MAX_TOC_HEIGHT_PCT };
+    }
+    const headH = head.getBoundingClientRect().height || 84;
+    const splitH = splitResizer.getBoundingClientRect().height || 9;
+    const minWorkPx = Math.min(MIN_WORK_HEIGHT_PX, hostH * 0.5);
+    const desiredMinTocPx = Math.max(108, Math.round(headH + 28));
+    const minTocPx = Math.min(desiredMinTocPx, hostH * 0.35);
+    const maxTocPx = Math.max(minTocPx, hostH - splitH - minWorkPx);
+    const rawMinPct = Math.max(MIN_TOC_HEIGHT_PCT, (minTocPx / hostH) * 100);
+    const rawMaxPct = Math.min(MAX_TOC_HEIGHT_PCT, (maxTocPx / hostH) * 100);
+    return {
+      minPct: Math.min(rawMinPct, rawMaxPct),
+      maxPct: Math.max(rawMinPct, rawMaxPct),
+    };
+  }
+
+  function applyTocPct(pct, { persist = true } = {}) {
+    const { minPct, maxPct } = getTocPctBounds();
+    currentTocPct = clampTocPct(pct, minPct, maxPct);
+    document.documentElement.style.setProperty("--toc-height", `${currentTocPct}%`);
+    splitResizer.setAttribute("aria-valuenow", String(Math.round(currentTocPct)));
+    if (persist) {
+      try { localStorage.setItem(TOC_HEIGHT_KEY, String(currentTocPct)); } catch {}
+    }
+  }
+
+  function resetTocPct() {
+    currentTocPct = DEFAULT_TOC_HEIGHT_PCT;
+    document.documentElement.style.removeProperty("--toc-height");
+    splitResizer.setAttribute("aria-valuenow", String(DEFAULT_TOC_HEIGHT_PCT));
+    try { localStorage.removeItem(TOC_HEIGHT_KEY); } catch {}
+  }
+
+  splitResizer.addEventListener("pointerdown", (startEvent) => {
+    if (window.innerWidth <= 1180 || tocPane.classList.contains("is-collapsed")) return;
+    if (startEvent.button !== undefined && startEvent.button !== 0) return;
+    startEvent.preventDefault();
+    document.body.classList.add("is-resizing-rail-split");
+    splitResizer.classList.add("is-dragging");
+    const hostRect = host.getBoundingClientRect();
+    const splitH = splitResizer.getBoundingClientRect().height || 9;
+    const pointerId = startEvent.pointerId;
+    if (splitResizer.setPointerCapture && pointerId !== undefined) {
+      try { splitResizer.setPointerCapture(pointerId); } catch {}
+    }
+    const onSplitMove = (ev) => {
+      if (!hostRect.height) return;
+      const nextPx = ev.clientY - hostRect.top - splitH / 2;
+      applyTocPct((nextPx / hostRect.height) * 100, { persist: true });
+    };
+    const onSplitUp = () => {
+      document.body.classList.remove("is-resizing-rail-split");
+      splitResizer.classList.remove("is-dragging");
+      if (splitResizer.releasePointerCapture && pointerId !== undefined) {
+        try { splitResizer.releasePointerCapture(pointerId); } catch {}
+      }
+      window.removeEventListener("pointermove", onSplitMove);
+      window.removeEventListener("pointerup", onSplitUp);
+      window.removeEventListener("pointercancel", onSplitUp);
+      window.removeEventListener("blur", onSplitUp);
+    };
+    window.addEventListener("pointermove", onSplitMove, { signal });
+    window.addEventListener("pointerup", onSplitUp, { signal });
+    window.addEventListener("pointercancel", onSplitUp, { signal });
+    window.addEventListener("blur", onSplitUp, { signal });
+  }, { signal });
+
+  splitResizer.addEventListener("dblclick", (ev) => {
+    if (window.innerWidth <= 1180 || tocPane.classList.contains("is-collapsed")) return;
+    ev.preventDefault();
+    resetTocPct();
+  }, { signal });
+
+  splitResizer.addEventListener("keydown", (ev) => {
+    if (window.innerWidth <= 1180 || tocPane.classList.contains("is-collapsed")) return;
+    const step = ev.shiftKey ? 8 : 4;
+    if (ev.key === "ArrowUp") {
+      ev.preventDefault();
+      ev.stopPropagation();
+      applyTocPct(currentTocPct - step, { persist: true });
+    } else if (ev.key === "ArrowDown") {
+      ev.preventDefault();
+      ev.stopPropagation();
+      applyTocPct(currentTocPct + step, { persist: true });
+    } else if (ev.key === "Home") {
+      ev.preventDefault();
+      ev.stopPropagation();
+      const { minPct } = getTocPctBounds();
+      applyTocPct(minPct, { persist: true });
+    } else if (ev.key === "End") {
+      ev.preventDefault();
+      ev.stopPropagation();
+      const { maxPct } = getTocPctBounds();
+      applyTocPct(maxPct, { persist: true });
+    } else if (ev.key === "Enter" || ev.key === "0") {
+      ev.preventDefault();
+      ev.stopPropagation();
+      resetTocPct();
+    }
+  }, { signal });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth <= 1180 || tocPane.classList.contains("is-collapsed")) return;
+    if (!document.documentElement.style.getPropertyValue("--toc-height")) return;
+    applyTocPct(currentTocPct, { persist: false });
+  }, { signal });
+
+  host.appendChild(splitResizer);
+
   const applyCollapsed = (collapsed) => {
     tocPane.classList.toggle("is-collapsed", collapsed);
     collapseBtn.textContent = collapsed ? "展开" : "收起";
@@ -310,7 +475,7 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
     const collapsed = !tocPane.classList.contains("is-collapsed");
     applyCollapsed(collapsed);
     writeTocCollapsed(collapsed);
-  });
+  }, { signal });
 
   // 下方：AI 助手 & Obsidian 笔记 双工作区
   const workspace = el("div", { class: "rail-workspace" });
@@ -372,12 +537,10 @@ export function showChapterQuestionToc({ chapterId, chapterTitle, questions, com
   };
 
   const changed = () => update();
-  window.addEventListener("os-exercises:changed", changed);
+  window.addEventListener("os-exercises:changed", changed, { signal });
   host._dispose = () => {
-    window.removeEventListener("os-exercises:changed", changed);
-    window.removeEventListener("pointermove", onPointerMove);
-    window.removeEventListener("pointerup", onPointerUp);
-    document.body.classList.remove("is-resizing-rail");
+    controller.abort();
+    document.body.classList.remove("is-resizing-rail", "is-resizing-rail-split");
     try { if (typeof disposeAi === "function") disposeAi(); } catch {}
     try { if (typeof disposeNotes === "function") disposeNotes(); } catch {}
     if (activeController) activeController = null;

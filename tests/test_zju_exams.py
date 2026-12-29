@@ -77,6 +77,142 @@ class ZjuExamsDatasetTest(unittest.TestCase):
     def test_validate_zju_exams_passes(self):
         self.assertEqual(validate_zju_exams.main(), 0)
 
+    def test_explanation_quality_gate_rejects_fake_templates_stubs_and_duplicates(self):
+        bad_samples = [
+            {
+                "id": "zju-test-1",
+                "originalExplanationHtml": "<p>解析：依据题干中的操作系统定义和状态转换规则判断。</p>",
+            },
+            {
+                "id": "zju-test-2",
+                "originalExplanationHtml": "<p>解析：正确答案是 C。该选项符合题干对应的操作系统基本原理。</p>",
+            },
+            {
+                "id": "zju-test-3",
+                "originalExplanationHtml": "<p>解析：正确选项是 A。0与题干给出的进程、同步、内存或文件系统条件相符。</p>",
+            },
+            {
+                "id": "zju-test-4",
+                "originalExplanationHtml": "<p>解析：正确选项是 B。Isolation符合操作系统教材中的定义或计算规则。</p>",
+            },
+            {
+                "id": "zju-test-5",
+                "originalExplanationHtml": "<p>解析：True/False 判断题已统一为 A=对、B=错，答案由题干陈述是否符合操作系统定义决定。</p>",
+            },
+            {
+                "id": "zju-test-6",
+                "originalExplanationHtml": "<p>解析：进程是资源分配单位。</p>",
+            },
+            {
+                "id": "zju-test-7",
+                "originalExplanationHtml": "<p>解析：目录项中索引节点号占 4 字节共 32 位，因此最多支持 ^{32}$ 个唯一文件标识，文件名长度并非系统瓶颈。</p>",
+            },
+            {
+                "id": "zju-test-8",
+                "originalExplanationHtml": "<p>解析：在分页存储管理中，逻辑地址由页号和页内偏移两部分构成，页表负责把页号映射到物理页框号并完成地址拼接。</p>",
+            },
+            {
+                "id": "zju-test-9",
+                "originalExplanationHtml": "<p>解析：在分页存储管理中，逻辑地址由页号和页内偏移两部分构成，页表负责把页号映射到物理页框号并完成地址拼接。</p>",
+            },
+        ]
+        errs = validate_zju_exams.validate_explanation_quality(bad_samples)
+        joined = "\n".join(errs)
+        self.assertIn("zju-test-1", joined)
+        self.assertIn("zju-test-2", joined)
+        self.assertIn("zju-test-3", joined)
+        self.assertIn("zju-test-4", joined)
+        self.assertIn("zju-test-5", joined)
+        self.assertIn("zju-test-6", joined)
+        self.assertIn("zju-test-7", joined)
+        self.assertIn("zju-test-9", joined)
+        good_sample = [
+            {
+                "id": "zju-test-good",
+                "type": "single_choice",
+                "originalAnswer": "B",
+                "originalExplanationHtml": "<p>解析：TLB 命中耗时 20 + 100 = 120 ns，未命中需查页表与数据共 20 + 100 + 100 = 220 ns；80% 命中率下有效访存时间 EAT = 0.8 × 120 + 0.2 × 220 = 140 ns，故选 B。</p>",
+            }
+        ]
+        self.assertEqual(validate_zju_exams.validate_explanation_quality(good_sample), [])
+
+        conflict_samples = [
+            {
+                "id": "zju-test-conflict-1",
+                "type": "single_choice",
+                "originalAnswer": "A",
+                "originalExplanationHtml": "<p>解析：按分页地址换算 0x11123456 右移 12 位得虚页号 0x11123，故排除 A/B/C，故选 D。</p>",
+            },
+            {
+                "id": "zju-test-conflict-2",
+                "type": "single_choice",
+                "originalAnswer": "A",
+                "originalExplanationHtml": "<p>解析：按 TLB 有效访存时间公式计算得 140 ns，对应 B 项数值，因此正确答案是 B。</p>",
+            },
+            {
+                "id": "zju-test-conflict-3",
+                "type": "single_choice",
+                "originalAnswer": "A",
+                "originalExplanationHtml": "<p>解析：分段管理按逻辑段划分且无页内零头，因此选项 B 才是正确答案，其余三项均存在内部碎片。</p>",
+            },
+            {
+                "id": "zju-test-conflict-4",
+                "type": "single_choice",
+                "originalAnswer": "A",
+                "originalExplanationHtml": "<p>解析：进程调度在单核上依据就绪队列优先级分派 CPU，结合题意分析故应选 C。</p>",
+            },
+        ]
+        conflict_errs = "\n".join(validate_zju_exams.validate_explanation_quality(conflict_samples))
+        for qid in ("zju-test-conflict-1", "zju-test-conflict-2", "zju-test-conflict-3", "zju-test-conflict-4"):
+            self.assertIn(qid, conflict_errs)
+
+    def test_stem_completeness_gate_rejects_truncated_missing_blocks_and_raw_tables(self):
+        bad_stems = [
+            {
+                "id": "zju-stem-1",
+                "type": "constructed_response",
+                "stemHtml": "<p>Using the program shown in following, explain what will be the output at Line</p>",
+                "originalAnswer": "8",
+            },
+            {
+                "id": "zju-stem-2",
+                "type": "single_choice",
+                "stemHtml": "<p>Spinlocks true</p>",
+                "originalAnswer": "B",
+            },
+            {
+                "id": "zju-stem-3",
+                "type": "constructed_response",
+                "stemHtml": "<p>Consider: | P | AT | | --- | --- | | P1 | 0 |</p>",
+                "originalAnswer": "2.5",
+            },
+            {
+                "id": "zju-stem-4",
+                "type": "constructed_response",
+                "stemHtml": "<p>Pick as many correct answers as you can for OS requirements.</p>",
+                "originalAnswer": "A,B,D",
+            },
+            {
+                "id": "zju-stem-5",
+                "type": "single_choice",
+                "stemHtml": "<p>The following code fragment is from the textbook. What is it assuming?</p>",
+                "originalAnswer": "B",
+            },
+        ]
+        errs = validate_zju_exams.validate_stem_completeness(bad_stems)
+        joined = "\n".join(errs)
+        for qid in ("zju-stem-1", "zju-stem-2", "zju-stem-3", "zju-stem-4", "zju-stem-5"):
+            self.assertIn(qid, joined)
+        good_stem = [
+            {
+                "id": "zju-stem-good",
+                "type": "constructed_response",
+                "stemHtml": "<p>Using the program shown below, what is the output at LINE A?</p><pre><code>int x = 8;</code></pre>",
+                "originalAnswer": "8",
+            }
+        ]
+        self.assertEqual(validate_zju_exams.validate_stem_completeness(good_stem), [])
+
     def test_validate_en_stems_passes(self):
         self.assertEqual(validate_en_stems.main(), 0)
 
@@ -91,18 +227,21 @@ class ZjuExamsDatasetTest(unittest.TestCase):
         index = json.loads(index_path.read_text(encoding="utf-8"))
         zju = json.loads(zju_path.read_text(encoding="utf-8"))
 
-        # 408 基准 755 题（已归档移出 5 道明确不考 Monitor/CV 题）与 282 道浙大题合并入 16 章（共 1037 题）
+        # 408 基准 755 题（已归档移出 5 道明确不考 Monitor/CV 题）与 280 道活跃浙大题（归档移出 3 道异常/缺表/错选项题）合并入 16 章（共 1035 题）
         self.assertEqual(meta["counts"]["baseTotal"], 755)
         self.assertEqual(meta["counts"]["zjuTotal"], len(zju["questions"]))
-        self.assertEqual(meta["counts"]["zjuTotal"], 282)
+        self.assertEqual(meta["counts"]["zjuTotal"], 280)
         self.assertEqual(meta["counts"]["total"], 755 + len(zju["questions"]))
         self.assertEqual(len(meta["chapters"]), 16)
         self.assertEqual(len(index["questions"]), 755 + len(zju["questions"]))
         self.assertEqual(sum(1 for q in index["questions"] if q.get("bank") == "408"), 755)
         self.assertEqual(sum(1 for q in index["questions"] if q.get("bank") == "zju"), len(zju["questions"]))
 
-        # 已移出归档的 6 道题不得出现在 dist/data/ 任何构建产物中，且 archive/ 不进入 dist/
-        excluded_ids = {"c2-s3-0-q015", "c2-s3-0-q028", "c2-s3-0-q029", "c2-s3-0-q052", "c2-s3-0-q054", "zju-24f-q026"}
+        # 已移出归档的 8 道题不得出现在 dist/data/ 任何构建产物中，且 archive/ 不进入 dist/
+        excluded_ids = {
+            "c2-s3-0-q015", "c2-s3-0-q028", "c2-s3-0-q029", "c2-s3-0-q052", "c2-s3-0-q054",
+            "zju-24f-q026", "zju-25-sld-q094", "zju-2021-jjm-quiz-t5-q005",
+        }
         index_ids = {q["id"] for q in index["questions"]}
         self.assertTrue(index_ids.isdisjoint(excluded_ids))
         self.assertFalse((dist / "archive").exists())
@@ -128,6 +267,7 @@ class ZjuExamsDatasetTest(unittest.TestCase):
         self.assertEqual(len(meta["zjuExams"]["sets"]), 6)
         self.assertTrue((dist / "assets" / "zju" / "sv39-2024.webp").is_file())
         self.assertTrue((dist / "assets" / "zju" / "ws-hw-fig1.png").is_file())
+        self.assertTrue((dist / "assets" / "zju" / "jjm-t3-q008-clock.jpeg").is_file())
 
 
 if __name__ == "__main__":
