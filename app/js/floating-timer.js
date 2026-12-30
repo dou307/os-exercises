@@ -994,6 +994,7 @@
         role: "subsite",
         subject: script.dataset.subject,
         subjectShort: script.dataset.subjectShort || script.dataset.siteName || script.dataset.subject,
+        subjectColor: script.dataset.subjectColor,
         siteName: script.dataset.siteName,
         hubUrl: script.dataset.hubUrl,
         companionUrl: script.dataset.companionUrl,
