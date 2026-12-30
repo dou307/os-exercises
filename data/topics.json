@@ -468,7 +468,7 @@
    "parentId": "t3-1",
    "title": "Process State",
    "noteFile": "3-Processes.md",
-   "noteLine": 52
+   "noteLine": 42
   },
   {
    "id": "t3-1-2",
@@ -477,7 +477,7 @@
    "parentId": "t3-1",
    "title": "Process Control Block",
    "noteFile": "3-Processes.md",
-   "noteLine": 81
+   "noteLine": 71
   },
   {
    "id": "t3-1-3",
@@ -486,7 +486,7 @@
    "parentId": "t3-1",
    "title": "Threads",
    "noteFile": "3-Processes.md",
-   "noteLine": 128
+   "noteLine": 85
   },
   {
    "id": "t3-2",
@@ -495,7 +495,7 @@
    "parentId": null,
    "title": "Process Scheduling",
    "noteFile": "3-Processes.md",
-   "noteLine": 132
+   "noteLine": 90
   },
   {
    "id": "t3-2-1",
@@ -504,7 +504,7 @@
    "parentId": "t3-2",
    "title": "Scheduling Queues",
    "noteFile": "3-Processes.md",
-   "noteLine": 140
+   "noteLine": 98
   },
   {
    "id": "t3-2-2",
@@ -513,7 +513,7 @@
    "parentId": "t3-2",
    "title": "CPU Scheduling",
    "noteFile": "3-Processes.md",
-   "noteLine": 159
+   "noteLine": 117
   },
   {
    "id": "t3-2-3",
@@ -522,7 +522,7 @@
    "parentId": "t3-2",
    "title": "Context Switch",
    "noteFile": "3-Processes.md",
-   "noteLine": 175
+   "noteLine": 133
   },
   {
    "id": "t3-3",
@@ -531,7 +531,7 @@
    "parentId": null,
    "title": "Operations on Processes",
    "noteFile": "3-Processes.md",
-   "noteLine": 190
+   "noteLine": 148
   },
   {
    "id": "t3-3-1",
@@ -540,7 +540,7 @@
    "parentId": "t3-3",
    "title": "Process Creation",
    "noteFile": "3-Processes.md",
-   "noteLine": 194
+   "noteLine": 152
   },
   {
    "id": "t3-3-2",
@@ -549,7 +549,7 @@
    "parentId": "t3-3",
    "title": "Process Termination",
    "noteFile": "3-Processes.md",
-   "noteLine": 291
+   "noteLine": 215
   },
   {
    "id": "t3-5",
@@ -558,7 +558,7 @@
    "parentId": null,
    "title": "Interprocess Communication",
    "noteFile": "3-Processes.md",
-   "noteLine": 307
+   "noteLine": 231
   },
   {
    "id": "t3-5-1",
@@ -567,7 +567,7 @@
    "parentId": "t3-5",
    "title": "Shared Memory",
    "noteFile": "3-Processes.md",
-   "noteLine": 328
+   "noteLine": 252
   },
   {
    "id": "t3-5-2",
@@ -576,7 +576,7 @@
    "parentId": "t3-5",
    "title": "Message Passing",
    "noteFile": "3-Processes.md",
-   "noteLine": 377
+   "noteLine": 301
   },
   {
    "id": "t3-6",
@@ -585,7 +585,7 @@
    "parentId": null,
    "title": "Communication in Client-Server Systems",
    "noteFile": "3-Processes.md",
-   "noteLine": 448
+   "noteLine": 372
   },
   {
    "id": "t3-6-1",
@@ -594,7 +594,7 @@
    "parentId": "t3-6",
    "title": "Sockets",
    "noteFile": "3-Processes.md",
-   "noteLine": 452
+   "noteLine": 376
   },
   {
    "id": "t3-6-2",
@@ -603,7 +603,7 @@
    "parentId": "t3-6",
    "title": "Remote Procedure Calls",
    "noteFile": "3-Processes.md",
-   "noteLine": 460
+   "noteLine": 384
   },
   {
    "id": "t4-1",

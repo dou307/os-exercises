@@ -192,7 +192,9 @@ function attachQuestions(entries, chapter, { topics, index }, signal) {
   for (const topic of topics.values()) {
     if (String(topic.chapterId) !== String(chapter.id) || !byTopic.has(topic.id)) continue;
     const atLine = byLine.get(Number(topic.noteLine)), slug = headingSlug(topic.title);
-    const entry = atLine && headingSlug(atLine.title) === slug ? atLine
+    const atLineMatches = atLine && (headingSlug(atLine.title) === slug
+      || headingSlug(atLine.title.replace(/（[^）]+）$/, "")) === slug);
+    const entry = atLineMatches ? atLine
       : bySlug.get(slug) || locate(entries, slug) || atLine;
     if (!entry) continue;
     entry.topicIds ??= [];

@@ -111,15 +111,25 @@ def extract_section(
     if title:
         norm_target = title.strip().lower()
         target_slug = heading_slug(title)
-        for i, h in enumerate(headings):
-            if h["title"].strip().lower() == norm_target or h["slug"] == target_slug:
-                target_idx = i
-                break
-        if target_idx is None:
-            for i, h in enumerate(headings):
-                if norm_target in h["title"].strip().lower():
-                    target_idx = i
-                    break
+
+        def pick_nearest(matches: list[int]) -> int:
+            if line is not None and line > 0 and len(matches) > 1:
+                return min(matches, key=lambda idx: abs(headings[idx]["line"] - line))
+            return matches[0]
+
+        exact = [
+            i
+            for i, h in enumerate(headings)
+            if h["title"].strip().lower() == norm_target
+            or h["slug"] == target_slug
+            or heading_slug(re.sub(r"（[^）]+）$", "", h["title"])) == target_slug
+        ]
+        if exact:
+            target_idx = pick_nearest(exact)
+        else:
+            partial = [i for i, h in enumerate(headings) if norm_target in h["title"].strip().lower()]
+            if partial:
+                target_idx = pick_nearest(partial)
 
     if target_idx is None and line is not None and line > 0:
         best_i: int | None = None

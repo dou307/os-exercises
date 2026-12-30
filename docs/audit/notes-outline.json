@@ -4,7 +4,7 @@
     {
       "chapter_key": "1",
       "file": "1-Introduction.md",
-      "sha256": "eda42b34080bee821f3ca291f8048fffdfe03cedf1b6b95c437d6a265ed78ab6",
+      "sha256": "f9c06656d3232703ff764ce012bbb6caebdc91833bcb6a7720b4f6d8c6a5a051",
       "headings": [
         {
           "level": 1,
@@ -107,7 +107,7 @@
     {
       "chapter_key": "2",
       "file": "2-Operating-System Structures.md",
-      "sha256": "db08125c88e14c0bddfe6da875c7a0a9a3e756a9746f905d4ce44b21695519c6",
+      "sha256": "a66a09b22733f30c264cf3bb7da5171f80d3dbe731874c8ac18e75ee815ec2f7",
       "headings": [
         {
           "level": 1,
@@ -259,7 +259,7 @@
     {
       "chapter_key": "2.1",
       "file": "2.1-Rebuilding the Linux Kernel.md",
-      "sha256": "1e49607c826c3444e0044d8428be0283415d879583843d5cf1a2cf7f10c46077",
+      "sha256": "cf11292688152ecded66e100dc651aba339439ca96c668ba66e2dae40552b27c",
       "headings": [
         {
           "level": 1,
@@ -390,7 +390,7 @@
     {
       "chapter_key": "3",
       "file": "3-Processes.md",
-      "sha256": "043f2093ff9573ebe0432f6a3cce6c70ffc108acf7708a0e4cc1c6ecfb260da6",
+      "sha256": "fb7dd4a2e97a64d57712cbaa93e68dd5c6b8e0a8d4c8a89a5620727cbcfd7df1",
       "headings": [
         {
           "level": 1,
@@ -407,112 +407,112 @@
         {
           "level": 3,
           "text": "Process State",
-          "line": 52,
+          "line": 42,
           "topicId": "t3-1-1",
           "parentId": "t3-1"
         },
         {
           "level": 3,
           "text": "Process Control Block",
-          "line": 81,
+          "line": 71,
           "topicId": "t3-1-2",
           "parentId": "t3-1"
         },
         {
           "level": 3,
           "text": "Threads",
-          "line": 128,
+          "line": 85,
           "topicId": "t3-1-3",
           "parentId": "t3-1"
         },
         {
           "level": 2,
           "text": "Process Scheduling",
-          "line": 132,
+          "line": 90,
           "topicId": "t3-2",
           "parentId": null
         },
         {
           "level": 3,
           "text": "Scheduling Queues",
-          "line": 140,
+          "line": 98,
           "topicId": "t3-2-1",
           "parentId": "t3-2"
         },
         {
           "level": 3,
           "text": "CPU Scheduling",
-          "line": 159,
+          "line": 117,
           "topicId": "t3-2-2",
           "parentId": "t3-2"
         },
         {
           "level": 3,
           "text": "Context Switch",
-          "line": 175,
+          "line": 133,
           "topicId": "t3-2-3",
           "parentId": "t3-2"
         },
         {
           "level": 2,
           "text": "Operations on Processes",
-          "line": 190,
+          "line": 148,
           "topicId": "t3-3",
           "parentId": null
         },
         {
           "level": 3,
           "text": "Process Creation",
-          "line": 194,
+          "line": 152,
           "topicId": "t3-3-1",
           "parentId": "t3-3"
         },
         {
           "level": 3,
           "text": "Process Termination",
-          "line": 291,
+          "line": 215,
           "topicId": "t3-3-2",
           "parentId": "t3-3"
         },
         {
           "level": 2,
           "text": "Interprocess Communication",
-          "line": 307,
+          "line": 231,
           "topicId": "t3-5",
           "parentId": null
         },
         {
           "level": 3,
           "text": "Shared Memory",
-          "line": 328,
+          "line": 252,
           "topicId": "t3-5-1",
           "parentId": "t3-5"
         },
         {
           "level": 3,
           "text": "Message Passing",
-          "line": 377,
+          "line": 301,
           "topicId": "t3-5-2",
           "parentId": "t3-5"
         },
         {
           "level": 2,
           "text": "Communication in Client-Server Systems",
-          "line": 448,
+          "line": 372,
           "topicId": "t3-6",
           "parentId": null
         },
         {
           "level": 3,
           "text": "Sockets",
-          "line": 452,
+          "line": 376,
           "topicId": "t3-6-1",
           "parentId": "t3-6"
         },
         {
           "level": 3,
           "text": "Remote Procedure Calls",
-          "line": 460,
+          "line": 384,
           "topicId": "t3-6-2",
           "parentId": "t3-6"
         }
@@ -521,7 +521,7 @@
     {
       "chapter_key": "4",
       "file": "4-Threads and Concurrency.md",
-      "sha256": "5d78cad673067f241fc3b525ce2e773b3bb912b6aee9b757f01962f68fb33dd3",
+      "sha256": "87683e431c9df5bc2d239ea1a26e355eb49a0c741fb2e714ef4bbe508df60384",
       "headings": [
         {
           "level": 1,
@@ -680,7 +680,7 @@
     {
       "chapter_key": "5",
       "file": "5-CPU Scheduling.md",
-      "sha256": "6bf30496c1ce5c90a69154827469a05e719662ec38d436c847e96d02409a8d55",
+      "sha256": "60543862a0b527d3edee327d724847added63f5b01d880f72b1326712bde2ad9",
       "headings": [
         {
           "level": 1,
@@ -909,7 +909,7 @@
     {
       "chapter_key": "6",
       "file": "6-Synchronization Tools.md",
-      "sha256": "f61e6dc0278fbcf6a2708e3de5e68e77fa1e110a83c3f50af6090bb84e56a785",
+      "sha256": "08b57b58578f24306e872f11c83860f7845fc93b84513b7b0fe20a59fefc3dce",
       "headings": [
         {
           "level": 1,
@@ -1019,7 +1019,7 @@
     {
       "chapter_key": "7",
       "file": "7-Synchronization Examples.md",
-      "sha256": "91e27fc7e9445fa354a6a54fb02f674e121818a4d5cabc16c347482d893c7572",
+      "sha256": "b767ef1b234329c3bc9814c659e708a7229777c11e29af6f6b7e9358c5b35117",
       "headings": [
         {
           "level": 1,
@@ -1080,7 +1080,7 @@
     {
       "chapter_key": "8",
       "file": "8-Deadlocks.md",
-      "sha256": "94530d6431c2232b3fe7981609d8c84e7686f6807abbc9e34ae2a9dc4616793e",
+      "sha256": "628379eb8c2c9645c8ca70fd37afc72e52f6a7b9843ab4697c4c101f02afaccd",
       "headings": [
         {
           "level": 1,
@@ -1246,7 +1246,7 @@
     {
       "chapter_key": "9",
       "file": "9-Main Memory.md",
-      "sha256": "657caaca8138dd3c5bc8adbaad1f0d919f387a8d6df34eedb67cfcc69661e4ed",
+      "sha256": "918efdbb69c00a104baaee99937d254fd6d3d064184e92255fc7aa35389ec465",
       "headings": [
         {
           "level": 1,
@@ -1419,7 +1419,7 @@
     {
       "chapter_key": "10",
       "file": "10-Virtual Memory.md",
-      "sha256": "ac9242ce4aa90da91155575dc0f05b848fb6690c434540eb465fdda6768fce14",
+      "sha256": "92c8844442e323d8c68f86a6323e7e9a73a6d371ffe41d82e107b6f071feaf6d",
       "headings": [
         {
           "level": 1,
@@ -1655,7 +1655,7 @@
     {
       "chapter_key": "11",
       "file": "11-Mass-Storage Structure.md",
-      "sha256": "f14cce2e21bc7e5a2895013c9d0fe8b22ae8091c461709aed024dcb8ef17c7a6",
+      "sha256": "23d2bc4f02e142a731619f85faa3d31b162dd227bbec853ca12ee1887990e4d5",
       "headings": [
         {
           "level": 1,
@@ -1835,7 +1835,7 @@
     {
       "chapter_key": "12",
       "file": "12-I／O Systems.md",
-      "sha256": "d57524a024a4faa774e51af085f0a705eacaaf2656380d77b04bc9a506d22f9b",
+      "sha256": "a149d8426d99814413b1bbe96fcf1a8b455aa343dcaee2b44370a9c4c28461ec",
       "headings": [
         {
           "level": 1,
@@ -1987,7 +1987,7 @@
     {
       "chapter_key": "13",
       "file": "13-File-System Interface.md",
-      "sha256": "abec59abbf315b0149799a49bf108d8c1a0e7eae3bf29f871c886c4f33c23d2d",
+      "sha256": "d14f2f6895c659e5058075376ac0b199406aa975cbc9ce7d6ba2b11b6c1c59bf",
       "headings": [
         {
           "level": 1,
@@ -2139,7 +2139,7 @@
     {
       "chapter_key": "14",
       "file": "14-File-System Implementation.md",
-      "sha256": "7ff1012df00d4a201594f80c45c4af4a266f00bb99c093ed4006363a0ff1a110",
+      "sha256": "0e4240de4538fb3dcab822ef6d744bfb786dceaaee16adf29034f936dc49b6b0",
       "headings": [
         {
           "level": 1,
@@ -2291,7 +2291,7 @@
     {
       "chapter_key": "15",
       "file": "15-File-System Internals.md",
-      "sha256": "72d181a536c54cf4001ea5bb040952dd028575cb840f84db948e69c3cafa668f",
+      "sha256": "17600cecb90f8264a05950543de3958fe0e0afa1b1f26cb1dd64d2037b120660",
       "headings": [
         {
           "level": 1,

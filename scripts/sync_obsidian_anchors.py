@@ -35,7 +35,8 @@ REMOVED_TOPIC_REMAP = {
 
 
 def strip_zh_suffix(text: str) -> str:
-    return re.sub(r"（[^）]+）$", "", text).strip()
+    cleaned = re.sub(r"^(?:[🔥🟡]\s+)+", "", text.strip())
+    return re.sub(r"（[^）]+）$", "", cleaned).strip()
 
 
 def norm_key(text: str) -> str:
