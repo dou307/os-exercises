@@ -265,7 +265,7 @@ def main() -> int:
             zju_remapped += 1
     if zju_remapped:
         zju_path.write_text(json.dumps(zju_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"  校验 zju-exams.json：283 题 topicIds 100% 命中有效精简笔记锚点（重映射 {zju_remapped} 题）。")
+    print(f"  校验 zju-exams.json：{len(zju_doc['questions'])} 题 topicIds 100% 命中有效精简笔记锚点（重映射 {zju_remapped} 题）。")
 
     # 重新执行 build_mappings.py，重新生成 chapters.json / topics.json / mappings.json / errata.json
     res = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "scripts" / "build_mappings.py")], cwd=str(ROOT))

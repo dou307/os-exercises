@@ -20,7 +20,7 @@ EXPECTED_SET_COUNTS = {
     "zju-2025-sld-quiz": 103,
     "zju-2021-jjm-quiz": 57,
     "zju-past-constructed": 19,
-    "zju-2026-focus-drill": 23,
+    "zju-2026-focus-drill": 28,
 }
 
 MIN_EXPLANATION_CHARS = 36

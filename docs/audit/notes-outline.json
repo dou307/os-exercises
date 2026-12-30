@@ -1019,7 +1019,7 @@
     {
       "chapter_key": "7",
       "file": "7-Synchronization Examples.md",
-      "sha256": "b767ef1b234329c3bc9814c659e708a7229777c11e29af6f6b7e9358c5b35117",
+      "sha256": "3d44d1acad249a7b617a67b2725fc1c7db22beba5e9e12f01102412ece1a70a3",
       "headings": [
         {
           "level": 1,
@@ -1064,14 +1064,14 @@
         {
           "level": 2,
           "text": "Synchronization within the Kernel",
-          "line": 171,
+          "line": 286,
           "topicId": "t7-n2",
           "parentId": null
         },
         {
           "level": 2,
           "text": "POSIX Synchronization",
-          "line": 197,
+          "line": 312,
           "topicId": "t7-3",
           "parentId": null
         }
@@ -2139,7 +2139,7 @@
     {
       "chapter_key": "14",
       "file": "14-File-System Implementation.md",
-      "sha256": "0e4240de4538fb3dcab822ef6d744bfb786dceaaee16adf29034f936dc49b6b0",
+      "sha256": "3e8082427f81baff00cadba1d0a2dd18562563058550560992a128f206710fca",
       "headings": [
         {
           "level": 1,
@@ -2212,77 +2212,77 @@
         {
           "level": 2,
           "text": "Free-Space Management",
-          "line": 190,
+          "line": 207,
           "topicId": "t14-5",
           "parentId": null
         },
         {
           "level": 3,
           "text": "Bit Vector",
-          "line": 194,
+          "line": 211,
           "topicId": "t14-5-1",
           "parentId": "t14-5"
         },
         {
           "level": 3,
           "text": "Linked List",
-          "line": 205,
+          "line": 222,
           "topicId": "t14-5-2",
           "parentId": "t14-5"
         },
         {
           "level": 3,
           "text": "Grouping",
-          "line": 213,
+          "line": 230,
           "topicId": "t14-5-3",
           "parentId": "t14-5"
         },
         {
           "level": 3,
           "text": "Counting",
-          "line": 217,
+          "line": 234,
           "topicId": "t14-5-4",
           "parentId": "t14-5"
         },
         {
           "level": 2,
           "text": "Efficiency and Performance",
-          "line": 230,
+          "line": 247,
           "topicId": "t14-6",
           "parentId": null
         },
         {
           "level": 3,
           "text": "Efficiency",
-          "line": 234,
+          "line": 251,
           "topicId": "t14-6-1",
           "parentId": "t14-6"
         },
         {
           "level": 3,
           "text": "Performance",
-          "line": 238,
+          "line": 255,
           "topicId": "t14-6-2",
           "parentId": "t14-6"
         },
         {
           "level": 2,
           "text": "Recovery",
-          "line": 259,
+          "line": 276,
           "topicId": "t14-7",
           "parentId": null
         },
         {
           "level": 3,
           "text": "Consistency Checking",
-          "line": 263,
+          "line": 280,
           "topicId": "t14-7-1",
           "parentId": "t14-7"
         },
         {
           "level": 3,
           "text": "Log-Structured File Systems",
-          "line": 273,
+          "line": 290,
           "topicId": "t14-7-2",
           "parentId": "t14-7"
         }

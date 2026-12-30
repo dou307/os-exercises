@@ -61,12 +61,12 @@
       "id": "zju-2026-focus-drill",
       "order": 6,
       "title": "26-27 复习课件精选与薄弱必考强化",
-      "subtitle": "23 题 · 伍赛复习课件原例 + Sv39 / COW / 变参 inode / 磁盘 RAID / ext2 与 VFS",
+      "subtitle": "28 题 · 伍赛课件随堂原题 + 复习课件原例 + Sv39 / COW / 变参 inode / 磁盘 RAID / ext2 与 VFS",
       "year": "2026-2027",
       "teacher": "26-27 考纲精选",
       "category": "drill",
       "cc98TopicIds": [],
-      "note": "收录 26-27 复习课件高复用例题（SRTF、RR、Priority+老化、MLFQ、TLB EAT、二级页表、FIFO/OPT/LRU、Clock）并定向补齐 Sv39、COW 双口径、变参 inode、SCAN/LOOK、多盘面/RAID/Swap、ext2 与 VFS 四对象等薄弱必考专题。"
+      "note": "收录 26-27 复习课件高复用例题（SRTF、RR、Priority+老化、MLFQ、TLB EAT、二级页表、FIFO/OPT/LRU、Clock）、伍赛课件随堂补充原题（Ch6 售票厅/水果盘/司机售票员/睡眠理发师 + Ch11 树形目录串连与连续访盘），并定向补齐 Sv39、COW 双口径、变参 inode、SCAN/LOOK、多盘面/RAID/Swap、ext2 与 VFS 四对象等薄弱必考专题。"
     }
   ],
   "questions": [
@@ -17522,6 +17522,244 @@
       "originalExplanationHtml": "<p>解析：区分三层结构的黄金判据：</p><ul><li>两次独立 <code>open()</code>：在系统级打开文件表中创建<strong>两个独立的 <code>struct file</code></strong>（各自维护独立的 <code>f_pos</code>），仅底层指向同一个 <code>inode</code>。</li><li><code>dup()</code> 复制描述符、或 <code>fork()</code> 继承描述符表：新旧描述符指向<strong>同一个 <code>struct file</code></strong>，因此共享同一个读写偏移 <code>f_pos</code>（一方 <code>read</code>/<code>lseek</code> 会直接移动另一方的偏移）。</li></ul><p>故选 C。</p>",
       "assets": {
         "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q024",
+      "setId": "zju-2026-focus-drill",
+      "type": "constructed_response",
+      "scoring": "self_assess",
+      "primaryChapterId": "7",
+      "secondaryChapterIds": [
+        "6"
+      ],
+      "topicIds": [
+        "t7-n1",
+        "t7-1"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill（伍赛 Ch6 课件 P54 随堂原题）",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "伍赛课件随堂补录原题 · 经典同步问题",
+        "subsectionTitle": null,
+        "originalLabel": "Ch6 课件 P54 随堂题（车站售票厅 20 人限流）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "伍赛课件随堂原题"
+      },
+      "stemHtml": "<p>A railway station ticket hall can hold at most <strong>20 buyers</strong> at any time. When fewer than 20 buyers are inside, an arriving buyer may enter immediately; otherwise, the buyer must wait outside.</p><p>Model each buyer as a concurrent process and manage them with semaphore <code>P</code>/<code>V</code> (<code>wait</code>/<code>signal</code>) operations:</p><ol><li>Define the semaphore and its initial value;</li><li>State the exact physical meaning of positive, zero, and negative values of the semaphore;</li><li>Write the pseudocode for buyer process <code>Pi</code>.</li></ol>",
+      "stemText": "A railway station ticket hall can hold at most 20 buyers at any time. Model each buyer as a process using P/V operations: (1) define the semaphore and initial value; (2) explain the meaning of S>0, S=0, S<0; (3) write the pseudocode for Pi.",
+      "options": [],
+      "optionBlocks": [],
+      "originalAnswer": "semaphore S = 20; S>0: remaining capacity, S=0: full (20 inside), S<0: |S| waiting outside; Process Pi { wait(S); enter & buy ticket; signal(S); }",
+      "originalAnswerHtml": "<p><code>semaphore S = 20</code>；<code>S&gt;0</code> 表示剩余可进入名额，<code>S=0</code> 表示已满 20 人，<code>S&lt;0</code> 表示 <code>|S|</code> 人在厅外等待；进程执行 <code>wait(S) → 进入并购票 → signal(S)</code>。</p>",
+      "answerFormat": "text",
+      "originalExplanationHtml": "<p>解析：这是<strong>计数信号量（Counting Semaphore）限流</strong>的最基本原型，也是考试中常考“信号量取值范围与负数含义”的经典题：</p><ol><li><strong>定义与初值</strong>：设 <code>semaphore S = 20;</code>，表示售票厅初始有 20 个空闲名额。</li><li><strong>取值语义</strong>：<code>S &gt; 0</code> 时，<code>S</code> 等于还能直接进入的人数；<code>S = 0</code> 时，厅内恰好满 20 人且无人排队；<code>S &lt; 0</code> 时，<code>|S|</code> 等于被阻塞在厅外等待队列中的购票者人数。若共有 <code>N</code> 名购票者（<code>N &gt; 20</code>），信号量取值范围为 <code>[20 - N, 20]</code>。</li><li><strong>进程伪代码</strong>：</li></ol><pre><code>semaphore S = 20;\nProcess Pi (i = 1, 2, ...) {\n    wait(S);            // P(S)：申请名额，不足则阻塞\n    enter_hall_and_buy_ticket();\n    signal(S);          // V(S)：离开并释放名额，唤醒等待者\n}</code></pre><p>易错点：仅控制总容量时无需额外设 <code>mutex</code>（因为 20 人可并发在厅内购票，不要求一次只进 1 人）；若题目额外加“门口每次只允许 1 人通过”才需要另设互斥锁。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q025",
+      "setId": "zju-2026-focus-drill",
+      "type": "constructed_response",
+      "scoring": "self_assess",
+      "primaryChapterId": "7",
+      "secondaryChapterIds": [
+        "6"
+      ],
+      "topicIds": [
+        "t7-1-1",
+        "t7-n1"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill（伍赛 Ch6 课件 P55 随堂原题）",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "伍赛课件随堂补录原题 · 经典同步问题",
+        "subsectionTitle": null,
+        "originalLabel": "Ch6 课件 P55 随堂题（水果盘：爸爸/儿子/女儿同步）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "伍赛课件随堂原题"
+      },
+      "stemHtml": "<p>An empty plate on a table can hold at most <strong>one</strong> piece of fruit at a time. The father can place either an <strong>apple</strong> or an <strong>orange</strong> onto the plate when it is empty. The son waits exclusively to eat oranges from the plate, and the daughter waits exclusively to eat apples from the plate.</p><p>Define the required semaphores with their initial values and write the <code>P</code>/<code>V</code> (<code>wait</code>/<code>signal</code>) pseudocode to synchronize the <code>father()</code>, <code>son()</code>, and <code>daughter()</code> processes.</p>",
+      "stemText": "An empty plate holds at most one fruit. Father puts either an apple or an orange when empty; son eats only oranges; daughter eats only apples. Use semaphores (P/V) to synchronize father, son, and daughter.",
+      "options": [],
+      "optionBlocks": [],
+      "originalAnswer": "semaphore plate=1, apple=0, orange=0; father: wait(plate) -> put -> signal(orange/apple); son: wait(orange) -> take -> signal(plate); daughter: wait(apple) -> take -> signal(plate).",
+      "originalAnswerHtml": "<p><code>plate = 1, apple = 0, orange = 0</code>；爸爸先 <code>wait(plate)</code> 放水果后按种类 <code>signal(orange)</code> 或 <code>signal(apple)</code>，儿子/女儿各自等待对应水果取出后 <code>signal(plate)</code>。</p>",
+      "answerFormat": "text",
+      "originalExplanationHtml": "<p>解析：本题是<strong>单槽多类消费者</strong>的生产者-消费者变体（类似 408 经典“吃水果”题）：</p><ul><li><strong>信号量设计</strong>：<code>plate = 1</code>（盘子空槽数，初值 1）；<code>apple = 0</code>（盘中苹果数）；<code>orange = 0</code>（盘中桔子数）。</li><li><strong>为何可省略 <code>mutex</code></strong>：因为盘容量为 <code>1</code>，任意时刻 <code>plate + apple + orange == 1</code>，爸爸、儿子、女儿三者中至多只有一个进程能通过各自的 <code>wait</code> 操作访问盘子，天然互斥。（若盘容量改为 <code>N &gt; 1</code>，则必须增加 <code>mutex = 1</code> 且放在 <code>wait(plate/apple/orange)</code> 之内。）</li></ul><pre><code>semaphore plate = 1, apple = 0, orange = 0;\n\nfather() {\n    while (1) {\n        wait(plate);\n        put_fruit();\n        if (fruit == ORANGE) signal(orange);\n        else signal(apple);\n    }\n}\nson() {\n    while (1) {\n        wait(orange);\n        take_orange();\n        signal(plate);\n        eat_orange();\n    }\n}\ndaughter() {\n    while (1) {\n        wait(apple);\n        take_apple();\n        signal(plate);\n        eat_apple();\n    }\n}</code></pre><p>注意：把 <code>eat_orange()</code> / <code>eat_apple()</code> 放在 <code>signal(plate)</code> 之后，可以让盘子尽早腾空供爸爸放入下一只水果，提高并发度。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q026",
+      "setId": "zju-2026-focus-drill",
+      "type": "constructed_response",
+      "scoring": "self_assess",
+      "primaryChapterId": "7",
+      "secondaryChapterIds": [
+        "6"
+      ],
+      "topicIds": [
+        "t7-n1",
+        "t7-1"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill（伍赛 Ch6 课件 P56–57 随堂原题）",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "伍赛课件随堂补录原题 · 经典同步问题",
+        "subsectionTitle": null,
+        "originalLabel": "Ch6 课件 P56–57 随堂题（公交车司机与售票员同步）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "伍赛课件随堂原题"
+      },
+      "stemHtml": "<p>On a public bus, the <strong>Driver</strong> and the <strong>Conductor</strong> repeatedly execute the following workflows:</p><ul><li><strong>Driver</strong>: <code>start_bus()</code> &rarr; <code>drive_normally()</code> &rarr; <code>stop_at_station()</code></li><li><strong>Conductor</strong>: <code>close_door()</code> &rarr; <code>sell_tickets()</code> &rarr; <code>open_door()</code></li></ul><p>Safety constraints: the driver may start the bus only <strong>after</strong> the conductor closes the door, and the conductor may open the door only <strong>after</strong> the driver stops at the station. Use semaphores to synchronize the two processes.</p>",
+      "stemText": "Bus Driver (start_bus -> drive -> stop_at_station) and Conductor (close_door -> sell_tickets -> open_door). Driver starts only after door closes; conductor opens door only after bus stops. Synchronize with semaphores.",
+      "options": [],
+      "optionBlocks": [],
+      "originalAnswer": "semaphore s1=0 (door closed / allow start), s2=0 (bus stopped / allow open); Driver: wait(s1) -> start -> drive -> stop -> signal(s2); Conductor: close_door -> signal(s1) -> sell_tickets -> wait(s2) -> open_door.",
+      "originalAnswerHtml": "<p><code>semaphore s1 = 0, s2 = 0</code>；司机在启动前 <code>wait(s1)</code>、停车后 <code>signal(s2)</code>；售票员在关门后 <code>signal(s1)</code>、开门前 <code>wait(s2)</code>。</p>",
+      "answerFormat": "text",
+      "originalExplanationHtml": "<p>解析：本题是<strong>双向纯同步（前驱约束）</strong>的标准模板，拆出两条先后依赖边即可：</p><ol><li>依赖边 1：<code>close_door() &rarr; start_bus()</code>，设 <code>semaphore s1 = 0;</code>（关门后 <code>signal(s1)</code>，启动前 <code>wait(s1)</code>）。</li><li>依赖边 2：<code>stop_at_station() &rarr; open_door()</code>，设 <code>semaphore s2 = 0;</code>（到站停车后 <code>signal(s2)</code>，开车门前 <code>wait(s2)</code>）。</li></ol><pre><code>semaphore s1 = 0, s2 = 0;\n\nDriver() {\n    while (1) {\n        wait(s1);           // 等待车门关闭\n        start_bus();\n        drive_normally();\n        stop_at_station();\n        signal(s2);         // 通知售票员已停稳，可开门\n    }\n}\nConductor() {\n    while (1) {\n        close_door();\n        signal(s1);         // 通知司机车门已关，可启动\n        sell_tickets();     // 售票与正常行车可并发执行\n        wait(s2);           // 等待到站停稳\n        open_door();\n    }\n}</code></pre><p>要点：<code>sell_tickets()</code> 夹在 <code>signal(s1)</code> 和 <code>wait(s2)</code> 之间，允许行车途中售票而不阻塞车辆；若将 <code>s1</code> 和 <code>s2</code> 任意初值错设为 <code>1</code> 会导致未关门就发车或未停车就开门。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q027",
+      "setId": "zju-2026-focus-drill",
+      "type": "constructed_response",
+      "scoring": "self_assess",
+      "primaryChapterId": "7",
+      "secondaryChapterIds": [
+        "6"
+      ],
+      "topicIds": [
+        "t7-n1",
+        "t7-1"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill（伍赛 Ch6 课件 P62–63 随堂原题）",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "伍赛课件随堂补录原题 · 经典同步问题",
+        "subsectionTitle": null,
+        "originalLabel": "Ch6 课件 P62–63 随堂题（睡眠理发师 · 5 把等待椅）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "伍赛课件随堂原题"
+      },
+      "stemHtml": "<p>A barbershop has <strong>1 barber</strong> and <strong>5 waiting chairs</strong> (excluding the barber chair). If there are no customers, the barber sleeps. When a customer arrives:</p><ul><li>If an empty waiting chair is available, the customer sits down, wakes up the barber if asleep, and waits for a haircut;</li><li>If all 5 waiting chairs are occupied, the customer leaves the barbershop immediately.</li></ul><p>Use semaphores (and a shared integer counter <code>waiting</code>, since semaphore values cannot be read directly) to write the synchronization pseudocode for <code>barber()</code> and <code>customer()</code>.</p>",
+      "stemText": "Sleeping Barber problem with 1 barber and 5 waiting chairs: barber sleeps when no customers; arriving customer sits and wakes barber if waiting < 5, else leaves. Write semaphore pseudocode for barber() and customer().",
+      "options": [],
+      "optionBlocks": [],
+      "originalAnswer": "semaphore customers=0, barber=0, mutex=1; int waiting=0; barber waits on customers, decrements waiting under mutex, signals barber, cuts hair; customer checks waiting<5 under mutex, increments waiting, signals customers, releases mutex, waits on barber (else releases mutex and leaves).",
+      "originalAnswerHtml": "<p><code>customers = 0, barber = 0, mutex = 1, waiting = 0</code>；顾客在 <code>mutex</code> 保护下检查 <code>waiting &lt; 5</code>，有空椅则 <code>waiting++</code> 并 <code>signal(customers)</code> 后等待 <code>barber</code>，无空椅则先 <code>signal(mutex)</code> 再离开。</p>",
+      "answerFormat": "text",
+      "originalExplanationHtml": "<p>解析：睡眠理发师问题是“<strong>有限等待队列 + 满员直接放弃（非阻塞离开）</strong>”的代表题，由于标准信号量不允许直接读取内部整数值，必须单设共享变量 <code>waiting</code> 并用 <code>mutex</code> 保护：</p><pre><code>semaphore customers = 0;   // 等待理发的顾客数\nsemaphore barber = 0;      // 理发师就绪/通知信号（原课件记为 operator）\nsemaphore mutex = 1;       // 互斥保护 waiting\nint waiting = 0;           // 当前占用等待椅的人数\n\nbarber() {\n    while (1) {\n        wait(customers);   // 无顾客则休眠\n        wait(mutex);\n        waiting--;         // 叫一名等待顾客上理发椅，腾出等待椅\n        signal(barber);    // 唤醒该顾客开始理发\n        signal(mutex);\n        cut_hair();\n    }\n}\ncustomer() {\n    wait(mutex);\n    if (waiting &lt; 5) {\n        waiting++;\n        signal(customers); // 通知/唤醒理发师\n        signal(mutex);\n        wait(barber);      // 等待被叫去理发\n        get_haircut();\n    } else {\n        signal(mutex);     // 满员离开前必须释放 mutex！\n        leave_shop();\n    }\n}</code></pre><p>口径与避坑提示：① <strong>最常见扣分点</strong>是 <code>else</code> 分支忘记 <code>signal(mutex)</code>，会导致后续所有顾客和理发师永久死锁；② 伍赛课件原版（Ch6 P63）把 <code>waiting--</code> 放在顾客 <code>wait(operator)</code> 之后（表示理完发才腾出名额），而经典教材版在理发师叫号时即 <code>waiting--</code>（上理发椅即腾出等待椅），答题时注明 <code>waiting</code> 语义即可保持一致。</p>",
+      "assets": {
+        "images": [],
+        "tables": 0,
+        "codeBlocks": 0,
+        "formulas": 0
+      }
+    },
+    {
+      "id": "zju-26-drill-q028",
+      "setId": "zju-2026-focus-drill",
+      "type": "constructed_response",
+      "scoring": "self_assess",
+      "primaryChapterId": "14",
+      "secondaryChapterIds": [
+        "13"
+      ],
+      "topicIds": [
+        "t14-4",
+        "t14-4-1",
+        "t14-4-2"
+      ],
+      "prerequisiteTopicIds": [],
+      "prerequisiteGaps": [],
+      "readinessTier": "core",
+      "mappingStatus": "reviewed",
+      "mappingReason": "浙大操作系统题源：zju-2026-focus-drill（伍赛 Ch11 课件 P69–71 随堂原题）",
+      "reviewStatus": "verified",
+      "errata": [],
+      "source": {
+        "bank": "zju",
+        "setId": "zju-2026-focus-drill",
+        "sectionTitle": "伍赛课件随堂补录原题 · 目录与文件分配",
+        "subsectionTitle": null,
+        "originalLabel": "Ch11 课件 P69–71 随堂大题（树形目录 590 记录串连 vs 连续访盘）",
+        "originalNumber": null,
+        "title": "",
+        "cc98TopicId": null,
+        "year": "2026-2027",
+        "teacher": "伍赛课件随堂原题"
+      },
+      "stemHtml": "<p>In a disk-based file system, the physical block size is <strong>512 B</strong>. File <code>A</code> contains <strong>590 logical records</strong>, each occupying <strong>255 B</strong>, so each physical block stores 2 logical records. The tree-structured directory containing file <code>A</code> is shown below (intermediate nodes are directory files and leaf nodes are regular files). Each directory entry occupies <strong>127 B</strong>, each physical block stores 4 directory entries, and <strong>the first block of the root directory is permanently resident in memory</strong>.</p><p><img src=\"assets/zju/ch11-tree-dir-io.png\" alt=\"Tree-structured directory with root -> usr -> you -> dir1 -> A\"></p><ol><li>If files use <strong>linked allocation</strong> with a <strong>2 B</strong> link pointer per block, what is the minimum number of disk accesses required to read the entire file <code>A</code> into memory? Explain why.</li><li>If files use <strong>contiguous allocation</strong>, what is the minimum number of disk accesses required to read the <strong>480th logical record</strong> of file <code>A</code> into memory? Explain why.</li></ol>",
+      "stemText": "Block size 512B; File A has 590 records (255B each, 2/block). Tree directory root(bin,dev,etc,boot,usr,tmp)->usr(mike,mary,you,he)->you(file1,dir1,dir2)->dir1(A,B,C). Directory entry 127B (4/block), first block of root resident in memory. (1) Linked allocation (2B pointer): min disk accesses to read whole file A? (2) Contiguous allocation: min disk accesses to read record #480 of A?",
+      "options": [],
+      "optionBlocks": [],
+      "originalAnswer": "(1) 300 disk accesses (slide key: 5 dir + 295 data; note: 299 if skipping resident root block 1); (2) 5 disk accesses (4 dir + 1 data).",
+      "originalAnswerHtml": "<p>(1) 原课件参考答案 <strong>300 次</strong>（目录 5 次 + 数据 295 次；严格免根目录首块读盘为 4 + 295 = 299 次）；(2) <strong>5 次</strong>（目录 4 次 + 数据 1 次）。</p>",
+      "answerFormat": "text",
+      "originalExplanationHtml": "<p>解析：先核对单块容量与目录路径 <code>/usr/you/dir1/A</code> 每一级的块数：</p><ul><li>目录块容量：<code>127 &times; 4 + 2 = 510 &le; 512 B</code>，每块恰好存 4 个目录项 + 1 个 2B 链接字。<code>root</code> 下有 6 个条目（<code>bin, dev, etc, boot</code> 在第 1 块；<code>usr, tmp</code> 在第 2 块），而 <code>usr</code>（4 项）、<code>you</code>（3 项）、<code>dir1</code>（3 项）各占 1 块。</li><li>数据块容量：<code>255 &times; 2 + 2 = 512 B</code>，每块恰好存 2 条逻辑记录 + 1 个 2B 链接字，590 条记录共占 <code>590 / 2 = 295</code> 块。</li></ul><p><strong>第 (1) 问（串连/链接结构读整个文件 A）</strong>：</p><ul><li><strong>读目录</strong>：原课件解答（Ch11 P70）计第 1 次读 <code>root</code> 首块得下块地址、第 2 次读 <code>root</code> 第 2 块得 <code>usr</code>、第 3 次读 <code>usr</code> 得 <code>you</code>、第 4 次读 <code>you</code> 得 <code>dir1</code>、第 5 次读 <code>dir1</code> 得文件 <code>A</code>，共 <strong>5 次</strong>；<em>口径注意</em>：若严格执行题干“根目录第一块常驻内存”，则直接从 <code>root</code> 第 2 块读起仅需 <strong>4 次</strong>（与第 2 问一致）。</li><li><strong>读数据</strong>：顺序沿链读完全部 295 块需 <strong>295 次</strong>。</li><li><strong>总计</strong>：原课件参考答案 <code>5 + 295 = 300</code> 次（严格扣除常驻根目录首块则为 <code>4 + 295 = 299</code> 次）。</li></ul><p><strong>第 (2) 问（连续结构读第 480 号逻辑记录）</strong>：</p><ul><li><strong>读目录</strong>：利用根目录第 1 块常驻内存，1 次读盘取 <code>root</code> 第 2 块得 <code>usr</code>，再依次读 <code>usr</code>、<code>you</code>、<code>dir1</code> 共 <strong>4 次</strong>得到文件 <code>A</code> 的起始物理块号；</li><li><strong>读目标记录</strong>：连续分配支持直接算块偏移（每块 2 条记录，直接算出第 480 号记录所在物理块号），只需 <strong>1 次</strong>读盘；</li><li><strong>总计</strong>：<code>4 + 1 = 5</code> 次。</li></ul>",
+      "assets": {
+        "images": [
+          "assets/zju/ch11-tree-dir-io.png"
+        ],
         "tables": 0,
         "codeBlocks": 0,
         "formulas": 0

@@ -219,7 +219,7 @@
    "file": "7-Synchronization Examples.md",
    "title": "Synchronization Examples",
    "titleZh": "同步实例",
-   "noteSha256": "b767ef1b234329c3bc9814c659e708a7229777c11e29af6f6b7e9358c5b35117",
+   "noteSha256": "3d44d1acad249a7b617a67b2725fc1c7db22beba5e9e12f01102412ece1a70a3",
    "topicIds": [
     "t7-1",
     "t7-1-1",
@@ -444,7 +444,7 @@
    "file": "14-File-System Implementation.md",
    "title": "File-System Implementation",
    "titleZh": "文件系统实现",
-   "noteSha256": "0e4240de4538fb3dcab822ef6d744bfb786dceaaee16adf29034f936dc49b6b0",
+   "noteSha256": "3e8082427f81baff00cadba1d0a2dd18562563058550560992a128f206710fca",
    "topicIds": [
     "t14-1",
     "t14-2",

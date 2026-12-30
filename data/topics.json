@@ -1251,7 +1251,7 @@
    "parentId": null,
    "title": "Synchronization within the Kernel",
    "noteFile": "7-Synchronization Examples.md",
-   "noteLine": 171
+   "noteLine": 286
   },
   {
    "id": "t7-3",
@@ -1260,7 +1260,7 @@
    "parentId": null,
    "title": "POSIX Synchronization",
    "noteFile": "7-Synchronization Examples.md",
-   "noteLine": 197
+   "noteLine": 312
   },
   {
    "id": "t8-1",
@@ -2619,7 +2619,7 @@
    "parentId": null,
    "title": "Free-Space Management",
    "noteFile": "14-File-System Implementation.md",
-   "noteLine": 190
+   "noteLine": 207
   },
   {
    "id": "t14-5-1",
@@ -2628,7 +2628,7 @@
    "parentId": "t14-5",
    "title": "Bit Vector",
    "noteFile": "14-File-System Implementation.md",
-   "noteLine": 194
+   "noteLine": 211
   },
   {
    "id": "t14-5-2",
@@ -2637,7 +2637,7 @@
    "parentId": "t14-5",
    "title": "Linked List",
    "noteFile": "14-File-System Implementation.md",
-   "noteLine": 205
+   "noteLine": 222
   },
   {
    "id": "t14-5-3",
@@ -2646,7 +2646,7 @@
    "parentId": "t14-5",
    "title": "Grouping",
    "noteFile": "14-File-System Implementation.md",
-   "noteLine": 213
+   "noteLine": 230
   },
   {
    "id": "t14-5-4",
@@ -2655,7 +2655,7 @@
    "parentId": "t14-5",
    "title": "Counting",
    "noteFile": "14-File-System Implementation.md",
-   "noteLine": 217
+   "noteLine": 234
   },
   {
    "id": "t14-6",
@@ -2664,7 +2664,7 @@
    "parentId": null,
    "title": "Efficiency and Performance",
    "noteFile": "14-File-System Implementation.md",
-   "noteLine": 230
+   "noteLine": 247
   },
   {
    "id": "t14-6-1",
@@ -2673,7 +2673,7 @@
    "parentId": "t14-6",
    "title": "Efficiency",
    "noteFile": "14-File-System Implementation.md",
-   "noteLine": 234
+   "noteLine": 251
   },
   {
    "id": "t14-6-2",
@@ -2682,7 +2682,7 @@
    "parentId": "t14-6",
    "title": "Performance",
    "noteFile": "14-File-System Implementation.md",
-   "noteLine": 238
+   "noteLine": 255
   },
   {
    "id": "t14-7",
@@ -2691,7 +2691,7 @@
    "parentId": null,
    "title": "Recovery",
    "noteFile": "14-File-System Implementation.md",
-   "noteLine": 259
+   "noteLine": 276
   },
   {
    "id": "t14-7-1",
@@ -2700,7 +2700,7 @@
    "parentId": "t14-7",
    "title": "Consistency Checking",
    "noteFile": "14-File-System Implementation.md",
-   "noteLine": 263
+   "noteLine": 280
   },
   {
    "id": "t14-7-2",
@@ -2709,7 +2709,7 @@
    "parentId": "t14-7",
    "title": "Log-Structured File Systems",
    "noteFile": "14-File-System Implementation.md",
-   "noteLine": 273
+   "noteLine": 290
   },
   {
    "id": "t15-1",

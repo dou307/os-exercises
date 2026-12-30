@@ -227,10 +227,10 @@ class ZjuExamsDatasetTest(unittest.TestCase):
         index = json.loads(index_path.read_text(encoding="utf-8"))
         zju = json.loads(zju_path.read_text(encoding="utf-8"))
 
-        # 408 基准 755 题（已归档移出 5 道明确不考 Monitor/CV 题）与 280 道活跃浙大题（归档移出 3 道异常/缺表/错选项题）合并入 16 章（共 1035 题）
+        # 408 基准 755 题（已归档移出 5 道明确不考 Monitor/CV 题）与 285 道活跃浙大题（归档移出 3 道异常/缺表/错选项题）合并入 16 章（共 1040 题）
         self.assertEqual(meta["counts"]["baseTotal"], 755)
         self.assertEqual(meta["counts"]["zjuTotal"], len(zju["questions"]))
-        self.assertEqual(meta["counts"]["zjuTotal"], 280)
+        self.assertEqual(meta["counts"]["zjuTotal"], 285)
         self.assertEqual(meta["counts"]["total"], 755 + len(zju["questions"]))
         self.assertEqual(len(meta["chapters"]), 16)
         self.assertEqual(len(index["questions"]), 755 + len(zju["questions"]))

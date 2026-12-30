@@ -33,14 +33,14 @@ const check = (name, value) => {
       await page.waitForSelector('main h1');
     };
 
-    // 1. 首页展示合并后的全库 1035 题（408 755 + 浙大 280）、结构化双梯队主/次分区与 16 张章节卡片
+    // 1. 首页展示合并后的全库 1040 题（408 755 + 浙大 285）、结构化双梯队主/次分区与 16 张章节卡片
     await go('');
     const homeText = await page.locator('main').innerText();
-    check('首页展示 1035 总题数与 408 755 + 浙大 280 口径（无开发审核术语）', homeText.includes('1035') && homeText.includes('755') && homeText.includes('280') && !homeText.includes('逐题复核'));
+    check('首页展示 1040 总题数与 408 755 + 浙大 285 口径（无开发审核术语）', homeText.includes('1040') && homeText.includes('755') && homeText.includes('285') && !homeText.includes('逐题复核'));
     check('首页保持 16 张课程章节卡且标出浙大题量', await page.locator('.chapter-card').count() === 16 && homeText.includes('含浙大'));
     check('侧栏与首页保留浙大套卷快捷入口', await page.locator('#chapterNav a[href="#/zju"]').count() === 1 && await page.locator('main a[href="#/zju"]').count() === 1);
     check(
-      '首页结构化拆分为第一梯队（718题=浙大280+核心408 438）与第二梯队拓展池（317题）',
+      '首页结构化拆分为第一梯队（723题=浙大285+核心408 438）与第二梯队拓展池（317题）',
       await page.locator('section.tier-primary[data-tier-section="1"]').count() === 1
         && await page.locator('section.tier-secondary[data-tier-section="2"]').count() === 1
         && await page.locator('section.tier-primary .home-zju-card').count() === 6
@@ -48,7 +48,7 @@ const check = (name, value) => {
         && await page.locator('section.tier-secondary .chapter-card').count() === 8
         && homeText.includes('第一梯队')
         && homeText.includes('第二梯队')
-        && homeText.includes('718')
+        && homeText.includes('723')
         && homeText.includes('317')
     );
     const navText = await page.locator('#chapterNav').innerText();
@@ -117,7 +117,7 @@ const check = (name, value) => {
     const indexData = await page.evaluate(async () => (await fetch('data/index.json')).json());
     const zjuInIndex = indexData.questions.filter((q) => q.bank === 'zju');
     const excludedIds = ['c2-s3-0-q015', 'c2-s3-0-q028', 'c2-s3-0-q029', 'c2-s3-0-q052', 'c2-s3-0-q054', 'zju-24f-q026', 'zju-25-sld-q094', 'zju-2021-jjm-quiz-t5-q005'];
-    check('全库索引合并为 1035 题（755 408 + 280 浙大）且不含已归档异常/超纲题', indexData.questions.length === 1035 && zjuInIndex.length === 280 && excludedIds.every((id) => !indexData.questions.some((q) => q.id === id)));
+    check('全库索引合并为 1040 题（755 408 + 285 浙大）且不含已归档异常/超纲题', indexData.questions.length === 1040 && zjuInIndex.length === 285 && excludedIds.every((id) => !indexData.questions.some((q) => q.id === id)));
 
     await go('#/ch/1');
     const ch1ZjuExpected = zjuInIndex.filter((q) => String(q.ch) === '1').length;
@@ -176,7 +176,7 @@ const check = (name, value) => {
 
     // 3. 浙大套卷视角（#/zju 与 #/zju/<setId>）依然完整可用
     const zjuData = await page.evaluate(async () => (await fetch('data/zju-exams.json')).json());
-    check('浙大套卷 JSON 包含 6 套 280 题', zjuData.sets.length === 6 && zjuData.questions.length === 280);
+    check('浙大套卷 JSON 包含 6 套 285 题', zjuData.sets.length === 6 && zjuData.questions.length === 285);
     await go('#/zju');
     check('浙大套卷总览渲染全部 6 套卡片且亮色无横向溢出', await page.locator('.zju-set-card').count() === 6 && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: path.join(OUT, `${ENGINE}-zju-hub-desktop-light.png`), fullPage: true });
@@ -207,14 +207,15 @@ const check = (name, value) => {
     const favText = await page.locator('main').innerText();
     check('我的收藏正常展示浙大真题且无 undefined', favText.includes('浙大真题') && !favText.includes('undefined'));
 
-    // 5. 带图浙大题目图片完整加载
-    const imgQ = zjuData.questions.find((q) => (q.stemHtml || '').includes('assets/zju/'));
-    await go(`#/q/${encodeURIComponent(imgQ.id)}`);
-    await page.waitForFunction(() => {
-      const imgs = [...document.querySelectorAll('.stem img, .explain-body img')];
-      return imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0);
-    }, { timeout: 5000 });
-    check('浙大带图题目图片完整加载', true);
+    // 5. 带图浙大题目图片完整加载（含新补录的 Ch11 树形目录访盘大题配图）
+    for (const targetQid of [zjuData.questions.find((q) => (q.stemHtml || '').includes('assets/zju/')).id, 'zju-26-drill-q028']) {
+      await go(`#/q/${encodeURIComponent(targetQid)}`);
+      await page.waitForFunction(() => {
+        const imgs = [...document.querySelectorAll('.stem img, .explain-body img')];
+        return imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0);
+      }, { timeout: 5000 });
+    }
+    check('浙大带图题目图片完整加载（含 zju-26-drill-q028 目录树图）', true);
 
     // 6. 综合题自评流程
     const crQ = zjuData.questions.find((q) => q.type === 'constructed_response');
