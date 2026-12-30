@@ -490,8 +490,7 @@
         "primaryChapterId": "14",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t14-3",
-          "t14-2"
+          "t14-3"
         ],
         "prerequisiteTopicIds": [
           "t14-3",
@@ -2431,12 +2430,15 @@
           "14"
         ],
         "topicIds": [
-          "t13-4",
+          "t13-4-2",
+          "t13-3-3",
           "t14-7"
         ],
         "prerequisiteTopicIds": [
-          "t13-4",
-          "t14-7"
+          "t13-4-2",
+          "t13-3-3",
+          "t14-7",
+          "t13-4"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题复核：物理结构可异、优先级非权限、跨目录可同名、备份非访问矩阵，四项按教材均错选D。",
@@ -2462,14 +2464,24 @@
       ],
       "noteEvidence": [
         {
-          "topicId": "t13-4",
+          "topicId": "t13-4-2",
           "noteFile": "13-File-System Interface.md",
-          "noteLine": 200
+          "noteLine": 217
+        },
+        {
+          "topicId": "t13-3-3",
+          "noteFile": "13-File-System Interface.md",
+          "noteLine": 142
         },
         {
           "topicId": "t14-7",
           "noteFile": "14-File-System Implementation.md",
           "noteLine": 276
+        },
+        {
+          "topicId": "t13-4",
+          "noteFile": "13-File-System Interface.md",
+          "noteLine": 200
         }
       ]
     },
@@ -2674,9 +2686,10 @@
         "primaryChapterId": "13",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t13-4"
+          "t13-4-2"
         ],
         "prerequisiteTopicIds": [
+          "t13-4-2",
           "t13-4"
         ],
         "readinessTier": "later",
@@ -2702,6 +2715,11 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t13-4-2",
+          "noteFile": "13-File-System Interface.md",
+          "noteLine": 217
+        },
         {
           "topicId": "t13-4",
           "noteFile": "13-File-System Interface.md",
@@ -2761,9 +2779,10 @@
         "primaryChapterId": "13",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t13-4"
+          "t13-4-2"
         ],
         "prerequisiteTopicIds": [
+          "t13-4-2",
           "t13-4"
         ],
         "readinessTier": "later",
@@ -2789,6 +2808,11 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t13-4-2",
+          "noteFile": "13-File-System Interface.md",
+          "noteLine": 217
+        },
         {
           "topicId": "t13-4",
           "noteFile": "13-File-System Interface.md",
@@ -3957,12 +3981,11 @@
         "primaryChapterId": "13",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t13-1",
           "t13-3"
         ],
         "prerequisiteTopicIds": [
-          "t13-1",
-          "t13-3"
+          "t13-3",
+          "t13-1"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题复核：从用户抽象接口主旨选B按名存取；持久保存和保护也是文件系统目标，不应泛称无关。",
@@ -3988,14 +4011,14 @@
       ],
       "noteEvidence": [
         {
-          "topicId": "t13-1",
-          "noteFile": "13-File-System Interface.md",
-          "noteLine": 14
-        },
-        {
           "topicId": "t13-3",
           "noteFile": "13-File-System Interface.md",
           "noteLine": 111
+        },
+        {
+          "topicId": "t13-1",
+          "noteFile": "13-File-System Interface.md",
+          "noteLine": 14
         }
       ]
     },
@@ -4019,10 +4042,11 @@
         ],
         "topicIds": [
           "t14-1",
-          "t13-4"
+          "t13-4-2"
         ],
         "prerequisiteTopicIds": [
           "t14-1",
+          "t13-4-2",
           "t13-4"
         ],
         "readinessTier": "later",
@@ -4052,6 +4076,11 @@
           "topicId": "t14-1",
           "noteFile": "14-File-System Implementation.md",
           "noteLine": 16
+        },
+        {
+          "topicId": "t13-4-2",
+          "noteFile": "13-File-System Interface.md",
+          "noteLine": 217
         },
         {
           "topicId": "t13-4",
@@ -4414,12 +4443,13 @@
           "14"
         ],
         "topicIds": [
-          "t9-2",
+          "t9-2-2",
           "t14-5-1"
         ],
         "prerequisiteTopicIds": [
-          "t9-2",
-          "t14-5-1"
+          "t9-2-2",
+          "t14-5-1",
+          "t9-2"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题复核：若块号也从1起，块100对应(4,4)选B；题面只明确行列一基，块号零基会变(4,5)，需补块号口径。",
@@ -4445,14 +4475,19 @@
       ],
       "noteEvidence": [
         {
-          "topicId": "t9-2",
+          "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 79
+          "noteLine": 91
         },
         {
           "topicId": "t14-5-1",
           "noteFile": "14-File-System Implementation.md",
           "noteLine": 211
+        },
+        {
+          "topicId": "t9-2",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 79
         }
       ]
     },
@@ -4712,12 +4747,13 @@
           "14"
         ],
         "topicIds": [
-          "t9-2",
+          "t9-2-2",
           "t14-5-1"
         ],
         "prerequisiteTopicIds": [
-          "t9-2",
-          "t14-5-1"
+          "t9-2-2",
+          "t14-5-1",
+          "t9-2"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题复核：16GiB/4KiB=2²²页框，一位一框得512KiB，选C，主归内存而非文件实现。",
@@ -4726,14 +4762,19 @@
       "errata": [],
       "noteEvidence": [
         {
-          "topicId": "t9-2",
+          "topicId": "t9-2-2",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 79
+          "noteLine": 91
         },
         {
           "topicId": "t14-5-1",
           "noteFile": "14-File-System Implementation.md",
           "noteLine": 211
+        },
+        {
+          "topicId": "t9-2",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 79
         }
       ]
     },

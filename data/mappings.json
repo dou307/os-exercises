@@ -29,12 +29,12 @@
    "primaryChapterId": "1",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t1-1",
-    "t1-5"
+    "t1-5",
+    "t1-1"
    ],
    "prerequisiteTopicIds": [
-    "t1-1",
-    "t1-5"
+    "t1-5",
+    "t1-1"
    ],
    "readinessTier": "core",
    "mappingStatus": "verified",
@@ -132,12 +132,12 @@
    "primaryChapterId": "2",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t2-3",
-    "t2-3-1"
+    "t2-3-1",
+    "t2-3"
    ],
    "prerequisiteTopicIds": [
-    "t2-3",
-    "t2-3-1"
+    "t2-3-1",
+    "t2-3"
    ],
    "readinessTier": "later",
    "mappingStatus": "reviewed",
@@ -196,12 +196,12 @@
    "primaryChapterId": "2",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t2-3",
-    "t2-3-1"
+    "t2-3-1",
+    "t2-3"
    ],
    "prerequisiteTopicIds": [
-    "t2-3",
-    "t2-3-1"
+    "t2-3-1",
+    "t2-3"
    ],
    "readinessTier": "later",
    "mappingStatus": "reviewed",
@@ -219,9 +219,11 @@
    "primaryChapterId": "2",
    "secondaryChapterIds": [],
    "topicIds": [
+    "t2-3-1",
     "t2-3"
    ],
    "prerequisiteTopicIds": [
+    "t2-3-1",
     "t2-3"
    ],
    "readinessTier": "later",
@@ -890,12 +892,12 @@
    "primaryChapterId": "2",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t2-3",
-    "t2-3-1"
+    "t2-3-1",
+    "t2-3"
    ],
    "prerequisiteTopicIds": [
-    "t2-3",
-    "t2-3-1"
+    "t2-3-1",
+    "t2-3"
    ],
    "readinessTier": "later",
    "mappingStatus": "reviewed",
@@ -934,12 +936,12 @@
    "primaryChapterId": "2",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t2-3",
-    "t2-3-2"
+    "t2-3-2",
+    "t2-3-1"
    ],
    "prerequisiteTopicIds": [
-    "t2-3",
-    "t2-3-2"
+    "t2-3-2",
+    "t2-3-1"
    ],
    "readinessTier": "later",
    "mappingStatus": "reviewed",
@@ -1226,12 +1228,12 @@
    "primaryChapterId": "2",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t2-3",
-    "t2-3-2"
+    "t2-3-2",
+    "t2-3"
    ],
    "prerequisiteTopicIds": [
-    "t2-3",
-    "t2-3-2"
+    "t2-3-2",
+    "t2-3"
    ],
    "readinessTier": "later",
    "mappingStatus": "reviewed",
@@ -1331,12 +1333,12 @@
    "primaryChapterId": "2",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t2-8",
-    "t2-8-2"
+    "t2-8-2",
+    "t2-8"
    ],
    "prerequisiteTopicIds": [
-    "t2-8",
-    "t2-8-2"
+    "t2-8-2",
+    "t2-8"
    ],
    "readinessTier": "later",
    "mappingStatus": "reviewed",
@@ -1485,10 +1487,12 @@
    "secondaryChapterIds": [],
    "topicIds": [
     "t2-8",
+    "t2-8-3",
     "t2-8-5"
    ],
    "prerequisiteTopicIds": [
     "t2-8",
+    "t2-8-3",
     "t2-8-5"
    ],
    "readinessTier": "later",
@@ -1842,12 +1846,12 @@
    "primaryChapterId": "3",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t3-1",
-    "t3-1-2"
+    "t3-1-2",
+    "t3-1"
    ],
    "prerequisiteTopicIds": [
-    "t3-1",
-    "t3-1-2"
+    "t3-1-2",
+    "t3-1"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：PCB、程序段与数据段共同描述进程；原选 C 与组成定义相符。",
@@ -1869,14 +1873,14 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t3-1",
-      "noteFile": "3-Processes.md",
-      "noteLine": 16
-     },
-     {
       "topicId": "t3-1-2",
       "noteFile": "3-Processes.md",
       "noteLine": 71
+     },
+     {
+      "topicId": "t3-1",
+      "noteFile": "3-Processes.md",
+      "noteLine": 16
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -1972,8 +1976,7 @@
     "4"
    ],
    "topicIds": [
-    "t3-1",
-    "t4-1"
+    "t3-1"
    ],
    "prerequisiteTopicIds": [
     "t3-1",
@@ -2111,9 +2114,11 @@
    "primaryChapterId": "3",
    "secondaryChapterIds": [],
    "topicIds": [
+    "t3-2-2",
     "t3-2"
    ],
    "prerequisiteTopicIds": [
+    "t3-2-2",
     "t3-2"
    ],
    "readinessTier": "later",
@@ -2135,6 +2140,11 @@
      "3-Processes.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t3-2-2",
+      "noteFile": "3-Processes.md",
+      "noteLine": 117
+     },
      {
       "topicId": "t3-2",
       "noteFile": "3-Processes.md",
@@ -2580,8 +2590,7 @@
     "6"
    ],
    "topicIds": [
-    "t3-1",
-    "t6-1"
+    "t3-1"
    ],
    "prerequisiteTopicIds": [
     "t3-1",
@@ -2757,12 +2766,13 @@
     "9"
    ],
    "topicIds": [
-    "t3-1",
+    "t3-1-2",
     "t9-1"
    ],
    "prerequisiteTopicIds": [
-    "t3-1",
+    "t3-1-2",
     "t9-1",
+    "t3-1",
     "t2-5"
    ],
    "readinessTier": "later",
@@ -2788,14 +2798,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t3-1",
+      "topicId": "t3-1-2",
       "noteFile": "3-Processes.md",
-      "noteLine": 16
+      "noteLine": 71
      },
      {
       "topicId": "t9-1",
       "noteFile": "9-Main Memory.md",
       "noteLine": 17
+     },
+     {
+      "topicId": "t3-1",
+      "noteFile": "3-Processes.md",
+      "noteLine": 16
      },
      {
       "topicId": "t2-5",
@@ -3161,10 +3176,10 @@
    "primaryChapterId": "4",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t4-6-2"
+    "t4-6"
    ],
    "prerequisiteTopicIds": [
-    "t4-6-2"
+    "t4-6"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：信号不是全部都可捕获或忽略，SIGKILL、SIGSTOP 是明确反例，原选 D。",
@@ -3187,9 +3202,9 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t4-6-2",
+      "topicId": "t4-6",
       "noteFile": "4-Threads and Concurrency.md",
-      "noteLine": 235
+      "noteLine": 218
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -3202,11 +3217,11 @@
     "2"
    ],
    "topicIds": [
-    "t4-6-2",
+    "t4-6",
     "t2-3"
    ],
    "prerequisiteTopicIds": [
-    "t4-6-2",
+    "t4-6",
     "t2-3",
     "t1-4-2"
    ],
@@ -3233,9 +3248,9 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t4-6-2",
+      "topicId": "t4-6",
       "noteFile": "4-Threads and Concurrency.md",
-      "noteLine": 235
+      "noteLine": 218
      },
      {
       "topicId": "t2-3",
@@ -3258,12 +3273,13 @@
     "3"
    ],
    "topicIds": [
-    "t4-3",
+    "t4-1",
     "t3-2-3"
    ],
    "prerequisiteTopicIds": [
-    "t4-3",
-    "t3-2-3"
+    "t4-1",
+    "t3-2-3",
+    "t4-3"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：线程切换可以发生在不同进程之间并伴随进程地址空间切换，原选 D。",
@@ -3286,14 +3302,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t4-3",
+      "topicId": "t4-1",
       "noteFile": "4-Threads and Concurrency.md",
-      "noteLine": 118
+      "noteLine": 15
      },
      {
       "topicId": "t3-2-3",
       "noteFile": "3-Processes.md",
       "noteLine": 133
+     },
+     {
+      "topicId": "t4-3",
+      "noteFile": "4-Threads and Concurrency.md",
+      "noteLine": 118
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -3390,12 +3411,12 @@
    "primaryChapterId": "4",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t4-1",
-    "t4-2"
+    "t4-2",
+    "t4-1"
    ],
    "prerequisiteTopicIds": [
-    "t4-1",
-    "t4-2"
+    "t4-2",
+    "t4-1"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：并发既可发生在线程之间，也可发生在进程之间，原选 D。",
@@ -3417,14 +3438,14 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t4-1",
-      "noteFile": "4-Threads and Concurrency.md",
-      "noteLine": 15
-     },
-     {
       "topicId": "t4-2",
       "noteFile": "4-Threads and Concurrency.md",
       "noteLine": 73
+     },
+     {
+      "topicId": "t4-1",
+      "noteFile": "4-Threads and Concurrency.md",
+      "noteLine": 15
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -3437,10 +3458,10 @@
     "3"
    ],
    "topicIds": [
-    "t4-1",
-    "t3-1"
+    "t4-1-2"
    ],
    "prerequisiteTopicIds": [
+    "t4-1-2",
     "t4-1",
     "t3-1"
    ],
@@ -3464,6 +3485,11 @@
      "3-Processes.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t4-1-2",
+      "noteFile": "4-Threads and Concurrency.md",
+      "noteLine": 64
+     },
      {
       "topicId": "t4-1",
       "noteFile": "4-Threads and Concurrency.md",
@@ -3648,10 +3674,11 @@
    ],
    "topicIds": [
     "t4-1",
-    "t3-5-1"
+    "t3-5"
    ],
    "prerequisiteTopicIds": [
     "t4-1",
+    "t3-5",
     "t3-5-1"
    ],
    "readinessTier": "later",
@@ -3678,6 +3705,11 @@
       "topicId": "t4-1",
       "noteFile": "4-Threads and Concurrency.md",
       "noteLine": 15
+     },
+     {
+      "topicId": "t3-5",
+      "noteFile": "3-Processes.md",
+      "noteLine": 231
      },
      {
       "topicId": "t3-5-1",
@@ -4180,12 +4212,13 @@
     "4"
    ],
    "topicIds": [
-    "t3-1",
+    "t3-1-3",
     "t4-1"
    ],
    "prerequisiteTopicIds": [
-    "t3-1",
-    "t4-1"
+    "t3-1-3",
+    "t4-1",
+    "t3-1"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：资源分配以进程为单位，线程承担执行调度角色，原选 C。",
@@ -4208,14 +4241,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t3-1",
+      "topicId": "t3-1-3",
       "noteFile": "3-Processes.md",
-      "noteLine": 16
+      "noteLine": 85
      },
      {
       "topicId": "t4-1",
       "noteFile": "4-Threads and Concurrency.md",
       "noteLine": 15
+     },
+     {
+      "topicId": "t3-1",
+      "noteFile": "3-Processes.md",
+      "noteLine": 16
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -4414,8 +4452,7 @@
     "3"
    ],
    "topicIds": [
-    "t4-1",
-    "t3-2-3"
+    "t4-1"
    ],
    "prerequisiteTopicIds": [
     "t4-1",
@@ -4463,12 +4500,13 @@
     "4"
    ],
    "topicIds": [
-    "t3-1",
+    "t3-1-3",
     "t4-1"
    ],
    "prerequisiteTopicIds": [
-    "t3-1",
-    "t4-1"
+    "t3-1-3",
+    "t4-1",
+    "t3-1"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：进程是资源拥有的基本单位，原选 A。",
@@ -4491,14 +4529,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t3-1",
+      "topicId": "t3-1-3",
       "noteFile": "3-Processes.md",
-      "noteLine": 16
+      "noteLine": 85
      },
      {
       "topicId": "t4-1",
       "noteFile": "4-Threads and Concurrency.md",
       "noteLine": 15
+     },
+     {
+      "topicId": "t3-1",
+      "noteFile": "3-Processes.md",
+      "noteLine": 16
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -5053,8 +5096,7 @@
    "primaryChapterId": "4",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t4-1",
-    "t4-4"
+    "t4-1"
    ],
    "prerequisiteTopicIds": [
     "t4-1",
@@ -5101,12 +5143,13 @@
     "9"
    ],
    "topicIds": [
-    "t3-2",
+    "t3-2-2",
     "t9-1"
    ],
    "prerequisiteTopicIds": [
-    "t3-2",
+    "t3-2-2",
     "t9-1",
+    "t3-2",
     "t9-5"
    ],
    "readinessTier": "later",
@@ -5130,14 +5173,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t3-2",
+      "topicId": "t3-2-2",
       "noteFile": "3-Processes.md",
-      "noteLine": 90
+      "noteLine": 117
      },
      {
       "topicId": "t9-1",
       "noteFile": "9-Main Memory.md",
       "noteLine": 17
+     },
+     {
+      "topicId": "t3-2",
+      "noteFile": "3-Processes.md",
+      "noteLine": 90
      },
      {
       "topicId": "t9-5",
@@ -5153,12 +5201,15 @@
    "primaryChapterId": "3",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t3-2",
-    "t3-1-1"
+    "t3-1-1",
+    "t3-3-1",
+    "t3-2-2"
    ],
    "prerequisiteTopicIds": [
-    "t3-2",
-    "t3-1-1"
+    "t3-1-1",
+    "t3-3-1",
+    "t3-2-2",
+    "t3-2"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：高层作业接纳将新作业纳入可运行进程集合，原选 C；区别于 CPU 短程调度。",
@@ -5182,14 +5233,24 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t3-2",
-      "noteFile": "3-Processes.md",
-      "noteLine": 90
-     },
-     {
       "topicId": "t3-1-1",
       "noteFile": "3-Processes.md",
       "noteLine": 42
+     },
+     {
+      "topicId": "t3-3-1",
+      "noteFile": "3-Processes.md",
+      "noteLine": 152
+     },
+     {
+      "topicId": "t3-2-2",
+      "noteFile": "3-Processes.md",
+      "noteLine": 117
+     },
+     {
+      "topicId": "t3-2",
+      "noteFile": "3-Processes.md",
+      "noteLine": 90
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -6140,9 +6201,10 @@
    "primaryChapterId": "3",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t3-2"
+    "t3-1"
    ],
    "prerequisiteTopicIds": [
+    "t3-1",
     "t3-2"
    ],
    "readinessTier": "later",
@@ -6166,6 +6228,11 @@
      "3-Processes.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t3-1",
+      "noteFile": "3-Processes.md",
+      "noteLine": 16
+     },
      {
       "topicId": "t3-2",
       "noteFile": "3-Processes.md",
@@ -6277,12 +6344,13 @@
    "primaryChapterId": "5",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t5-3",
+    "t5-3-2",
     "t5-2"
    ],
    "prerequisiteTopicIds": [
-    "t5-3",
-    "t5-2"
+    "t5-3-2",
+    "t5-2",
+    "t5-3"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：同到达作业中 SJF 平均周转 14 最小，原选 D；解析的优先级方案平均值应为 20 而非 21.6。",
@@ -6306,14 +6374,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t5-3",
+      "topicId": "t5-3-2",
       "noteFile": "5-CPU Scheduling.md",
-      "noteLine": 134
+      "noteLine": 168
      },
      {
       "topicId": "t5-2",
       "noteFile": "5-CPU Scheduling.md",
       "noteLine": 99
+     },
+     {
+      "topicId": "t5-3",
+      "noteFile": "5-CPU Scheduling.md",
+      "noteLine": 134
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -7733,8 +7806,7 @@
    "primaryChapterId": "6",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t6-5",
-    "t6-4"
+    "t6-5"
    ],
    "prerequisiteTopicIds": [
     "t6-5",
@@ -7932,8 +8004,7 @@
    "primaryChapterId": "6",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t6-1",
-    "t6-5"
+    "t6-1"
    ],
    "prerequisiteTopicIds": [
     "t6-1",
@@ -7984,8 +8055,7 @@
    "primaryChapterId": "6",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t6-1",
-    "t6-7"
+    "t6-1"
    ],
    "prerequisiteTopicIds": [
     "t6-1",
@@ -8107,8 +8177,7 @@
     "3"
    ],
    "topicIds": [
-    "t6-1",
-    "t3-1"
+    "t6-1"
    ],
    "prerequisiteTopicIds": [
     "t6-1",
@@ -8213,8 +8282,7 @@
    "primaryChapterId": "6",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t6-5",
-    "t6-3"
+    "t6-5"
    ],
    "prerequisiteTopicIds": [
     "t6-5",
@@ -8271,9 +8339,11 @@
    "primaryChapterId": "6",
    "secondaryChapterIds": [],
    "topicIds": [
+    "t6-5-1",
     "t6-5"
    ],
    "prerequisiteTopicIds": [
+    "t6-5-1",
     "t6-5",
     "t6-1",
     "t3-1-1"
@@ -8299,6 +8369,11 @@
     ],
     "noteLocations": [
      {
+      "topicId": "t6-5-1",
+      "noteFile": "6-Synchronization Tools.md",
+      "noteLine": 355
+     },
+     {
       "topicId": "t6-5",
       "noteFile": "6-Synchronization Tools.md",
       "noteLine": 337
@@ -8322,12 +8397,13 @@
    "primaryChapterId": "6",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t6-3",
-    "t6-5-2"
+    "t6-5-2",
+    "t6-5"
    ],
    "prerequisiteTopicIds": [
-    "t6-3",
     "t6-5-2",
+    "t6-5",
+    "t6-3",
     "t6-1",
     "t3-1-1"
    ],
@@ -8352,14 +8428,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t6-3",
-      "noteFile": "6-Synchronization Tools.md",
-      "noteLine": 160
-     },
-     {
       "topicId": "t6-5-2",
       "noteFile": "6-Synchronization Tools.md",
       "noteLine": 417
+     },
+     {
+      "topicId": "t6-5",
+      "noteFile": "6-Synchronization Tools.md",
+      "noteLine": 337
+     },
+     {
+      "topicId": "t6-3",
+      "noteFile": "6-Synchronization Tools.md",
+      "noteLine": 160
      },
      {
       "topicId": "t6-1",
@@ -8576,8 +8657,7 @@
     "4"
    ],
    "topicIds": [
-    "t6-1",
-    "t4-1"
+    "t6-1"
    ],
    "prerequisiteTopicIds": [
     "t6-1",
@@ -8624,8 +8704,7 @@
     "4"
    ],
    "topicIds": [
-    "t6-1",
-    "t4-1"
+    "t6-1"
    ],
    "prerequisiteTopicIds": [
     "t6-1",
@@ -10222,12 +10301,12 @@
    "primaryChapterId": "6",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t6-1",
-    "t6-3"
+    "t6-3",
+    "t6-1"
    ],
    "prerequisiteTopicIds": [
-    "t6-1",
-    "t6-3"
+    "t6-3",
+    "t6-1"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：两线程各三条加一指令共有 C(6,3)=20 种交错；仅两种不丢更新，概率 1/10，原选 B，须等概率假设。",
@@ -10251,14 +10330,14 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t6-1",
-      "noteFile": "6-Synchronization Tools.md",
-      "noteLine": 61
-     },
-     {
       "topicId": "t6-3",
       "noteFile": "6-Synchronization Tools.md",
       "noteLine": 160
+     },
+     {
+      "topicId": "t6-1",
+      "noteFile": "6-Synchronization Tools.md",
+      "noteLine": 61
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -10365,8 +10444,7 @@
    "primaryChapterId": "6",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t6-1",
-    "t6-2"
+    "t6-1"
    ],
    "prerequisiteTopicIds": [
     "t6-1",
@@ -10410,12 +10488,12 @@
    "primaryChapterId": "8",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t8-3",
-    "t8-3-1"
+    "t8-3-1",
+    "t8-3"
    ],
    "prerequisiteTopicIds": [
-    "t8-3",
-    "t8-3-1"
+    "t8-3-1",
+    "t8-3"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：循环等待可形成死锁，原选 C；死循环不等于饥饿，自死锁说明并非至少两个进程才会死锁。",
@@ -10438,14 +10516,14 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t8-3",
-      "noteFile": "8-Deadlocks.md",
-      "noteLine": 35
-     },
-     {
       "topicId": "t8-3-1",
       "noteFile": "8-Deadlocks.md",
       "noteLine": 37
+     },
+     {
+      "topicId": "t8-3",
+      "noteFile": "8-Deadlocks.md",
+      "noteLine": 35
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -10520,10 +10598,13 @@
    ],
    "topicIds": [
     "t8-5",
-    "t5-3-4"
+    "t8-5-1",
+    "t8-5-4"
    ],
    "prerequisiteTopicIds": [
     "t8-5",
+    "t8-5-1",
+    "t8-5-4",
     "t5-3-4"
    ],
    "readinessTier": "later",
@@ -10550,6 +10631,16 @@
       "topicId": "t8-5",
       "noteFile": "8-Deadlocks.md",
       "noteLine": 94
+     },
+     {
+      "topicId": "t8-5-1",
+      "noteFile": "8-Deadlocks.md",
+      "noteLine": 98
+     },
+     {
+      "topicId": "t8-5-4",
+      "noteFile": "8-Deadlocks.md",
+      "noteLine": 117
      },
      {
       "topicId": "t5-3-4",
@@ -10875,10 +10966,14 @@
    "primaryChapterId": "8",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t8-8"
+    "t8-8",
+    "t8-8-1",
+    "t8-8-2"
    ],
    "prerequisiteTopicIds": [
-    "t8-8"
+    "t8-8",
+    "t8-8-1",
+    "t8-8-2"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：死锁恢复通常选择相关进程，但牺牲策略不是逻辑上禁止影响其他进程，保留 D 的教材选择。",
@@ -10903,6 +10998,16 @@
       "topicId": "t8-8",
       "noteFile": "8-Deadlocks.md",
       "noteLine": 378
+     },
+     {
+      "topicId": "t8-8-1",
+      "noteFile": "8-Deadlocks.md",
+      "noteLine": 382
+     },
+     {
+      "topicId": "t8-8-2",
+      "noteFile": "8-Deadlocks.md",
+      "noteLine": 387
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -10913,10 +11018,14 @@
    "primaryChapterId": "8",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t8-8"
+    "t8-8",
+    "t8-8-1",
+    "t8-8-2"
    ],
    "prerequisiteTopicIds": [
-    "t8-8"
+    "t8-8",
+    "t8-8-1",
+    "t8-8-2"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：终止、剥夺可抢占资源或回退可恢复死锁，原选 B。",
@@ -10941,6 +11050,16 @@
       "topicId": "t8-8",
       "noteFile": "8-Deadlocks.md",
       "noteLine": 378
+     },
+     {
+      "topicId": "t8-8-1",
+      "noteFile": "8-Deadlocks.md",
+      "noteLine": 382
+     },
+     {
+      "topicId": "t8-8-2",
+      "noteFile": "8-Deadlocks.md",
+      "noteLine": 387
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -12101,10 +12220,12 @@
    "primaryChapterId": "8",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t8-6"
+    "t8-6",
+    "t8-7"
    ],
    "prerequisiteTopicIds": [
     "t8-6",
+    "t8-7",
     "t8-3-1",
     "t8-6-1"
    ],
@@ -12131,6 +12252,11 @@
       "topicId": "t8-6",
       "noteFile": "8-Deadlocks.md",
       "noteLine": 136
+     },
+     {
+      "topicId": "t8-7",
+      "noteFile": "8-Deadlocks.md",
+      "noteLine": 296
      },
      {
       "topicId": "t8-3-1",
@@ -12650,10 +12776,13 @@
    "secondaryChapterIds": [],
    "topicIds": [
     "t5-3",
-    "t5-2"
+    "t5-3-1",
+    "t5-3-3"
    ],
    "prerequisiteTopicIds": [
     "t5-3",
+    "t5-3-1",
+    "t5-3-3",
     "t5-2"
    ],
    "readinessTier": "later",
@@ -12681,6 +12810,16 @@
       "noteLine": 134
      },
      {
+      "topicId": "t5-3-1",
+      "noteFile": "5-CPU Scheduling.md",
+      "noteLine": 142
+     },
+     {
+      "topicId": "t5-3-3",
+      "noteFile": "5-CPU Scheduling.md",
+      "noteLine": 223
+     },
+     {
       "topicId": "t5-2",
       "noteFile": "5-CPU Scheduling.md",
       "noteLine": 99
@@ -12696,15 +12835,15 @@
     "5"
    ],
    "topicIds": [
-    "t3-2",
+    "t3-2-2",
     "t5-3-2",
-    "t5-3-4",
-    "t5-1-3"
+    "t5-3-4"
    ],
    "prerequisiteTopicIds": [
-    "t3-2",
+    "t3-2-2",
     "t5-3-2",
     "t5-3-4",
+    "t3-2",
     "t5-1-3"
    ],
    "readinessTier": "later",
@@ -12732,9 +12871,9 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t3-2",
+      "topicId": "t3-2-2",
       "noteFile": "3-Processes.md",
-      "noteLine": 90
+      "noteLine": 117
      },
      {
       "topicId": "t5-3-2",
@@ -12745,6 +12884,11 @@
       "topicId": "t5-3-4",
       "noteFile": "5-CPU Scheduling.md",
       "noteLine": 259
+     },
+     {
+      "topicId": "t3-2",
+      "noteFile": "3-Processes.md",
+      "noteLine": 90
      },
      {
       "topicId": "t5-1-3",
@@ -12911,14 +13055,16 @@
     "5"
    ],
    "topicIds": [
-    "t3-2",
-    "t5-3",
+    "t3-2-2",
+    "t5-3-2",
     "t5-1-3"
    ],
    "prerequisiteTopicIds": [
+    "t3-2-2",
+    "t5-3-2",
+    "t5-1-3",
     "t3-2",
-    "t5-3",
-    "t5-1-3"
+    "t5-3"
    ],
    "readinessTier": "supplement",
    "mappingReason": "逐题依据：最多接纳二作业、接纳 HRRN 与运行 SRTF，完成 J1/J4/J2/J5/J3，平均周转 75，原答案成立。",
@@ -12944,6 +13090,21 @@
     ],
     "noteLocations": [
      {
+      "topicId": "t3-2-2",
+      "noteFile": "3-Processes.md",
+      "noteLine": 117
+     },
+     {
+      "topicId": "t5-3-2",
+      "noteFile": "5-CPU Scheduling.md",
+      "noteLine": 168
+     },
+     {
+      "topicId": "t5-1-3",
+      "noteFile": "5-CPU Scheduling.md",
+      "noteLine": 40
+     },
+     {
       "topicId": "t3-2",
       "noteFile": "3-Processes.md",
       "noteLine": 90
@@ -12952,11 +13113,6 @@
       "topicId": "t5-3",
       "noteFile": "5-CPU Scheduling.md",
       "noteLine": 134
-     },
-     {
-      "topicId": "t5-1-3",
-      "noteFile": "5-CPU Scheduling.md",
-      "noteLine": 40
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -13015,11 +13171,11 @@
    ],
    "topicIds": [
     "t6-1",
-    "t6-5",
-    "t4-1"
+    "t6-4"
    ],
    "prerequisiteTopicIds": [
     "t6-1",
+    "t6-4",
     "t6-5",
     "t4-1",
     "t3-1-1"
@@ -13051,6 +13207,11 @@
       "noteLine": 61
      },
      {
+      "topicId": "t6-4",
+      "noteFile": "6-Synchronization Tools.md",
+      "noteLine": 301
+     },
+     {
       "topicId": "t6-5",
       "noteFile": "6-Synchronization Tools.md",
       "noteLine": 337
@@ -13076,10 +13237,10 @@
     "7"
    ],
    "topicIds": [
-    "t6-5",
-    "t7-1-1"
+    "t6-5-1"
    ],
    "prerequisiteTopicIds": [
+    "t6-5-1",
     "t6-5",
     "t7-1-1",
     "t6-1",
@@ -13108,6 +13269,11 @@
      "3-Processes.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t6-5-1",
+      "noteFile": "6-Synchronization Tools.md",
+      "noteLine": 355
+     },
      {
       "topicId": "t6-5",
       "noteFile": "6-Synchronization Tools.md",
@@ -13439,12 +13605,12 @@
    "primaryChapterId": "6",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t6-1",
-    "t6-2"
+    "t6-2",
+    "t6-1"
    ],
    "prerequisiteTopicIds": [
-    "t6-1",
-    "t6-2"
+    "t6-2",
+    "t6-1"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：先检查后置 flag 可双进；先置再检查可双等，原反例成立，限定原子标志/顺序一致伪代码。",
@@ -13466,14 +13632,14 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t6-1",
-      "noteFile": "6-Synchronization Tools.md",
-      "noteLine": 61
-     },
-     {
       "topicId": "t6-2",
       "noteFile": "6-Synchronization Tools.md",
       "noteLine": 101
+     },
+     {
+      "topicId": "t6-1",
+      "noteFile": "6-Synchronization Tools.md",
+      "noteLine": 61
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -14253,11 +14419,11 @@
     "4"
    ],
    "topicIds": [
-    "t6-1",
-    "t6-5",
-    "t4-1"
+    "t6-5-1",
+    "t6-1"
    ],
    "prerequisiteTopicIds": [
+    "t6-5-1",
     "t6-1",
     "t6-5",
     "t4-1",
@@ -14284,6 +14450,11 @@
      "3-Processes.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t6-5-1",
+      "noteFile": "6-Synchronization Tools.md",
+      "noteLine": 355
+     },
      {
       "topicId": "t6-1",
       "noteFile": "6-Synchronization Tools.md",
@@ -14435,13 +14606,12 @@
     "3"
    ],
    "topicIds": [
-    "t6-3",
     "t6-5-2",
-    "t3-2-3"
+    "t6-3"
    ],
    "prerequisiteTopicIds": [
-    "t6-3",
     "t6-5-2",
+    "t6-3",
     "t3-2-3",
     "t1-2-1",
     "t1-4-2",
@@ -14470,14 +14640,14 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t6-3",
-      "noteFile": "6-Synchronization Tools.md",
-      "noteLine": 160
-     },
-     {
       "topicId": "t6-5-2",
       "noteFile": "6-Synchronization Tools.md",
       "noteLine": 417
+     },
+     {
+      "topicId": "t6-3",
+      "noteFile": "6-Synchronization Tools.md",
+      "noteLine": 160
      },
      {
       "topicId": "t3-2-3",
@@ -14619,12 +14789,12 @@
    "primaryChapterId": "6",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t6-1",
-    "t6-5-1"
+    "t6-5-1",
+    "t6-1"
    ],
    "prerequisiteTopicIds": [
-    "t6-1",
     "t6-5-1",
+    "t6-1",
     "t3-1-1"
    ],
    "readinessTier": "later",
@@ -14648,14 +14818,14 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t6-1",
-      "noteFile": "6-Synchronization Tools.md",
-      "noteLine": 61
-     },
-     {
       "topicId": "t6-5-1",
       "noteFile": "6-Synchronization Tools.md",
       "noteLine": 355
+     },
+     {
+      "topicId": "t6-1",
+      "noteFile": "6-Synchronization Tools.md",
+      "noteLine": 61
      },
      {
       "topicId": "t3-1-1",
@@ -15286,10 +15456,10 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2",
-    "t9-1-3"
+    "t9-n1"
    ],
    "prerequisiteTopicIds": [
+    "t9-n1",
     "t9-2",
     "t9-1-3"
    ],
@@ -15316,6 +15486,11 @@
      "9-Main Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t9-n1",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 142
+     },
      {
       "topicId": "t9-2",
       "noteFile": "9-Main Memory.md",
@@ -16071,10 +16246,10 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2",
-    "t9-3-4"
+    "t9-n1"
    ],
    "prerequisiteTopicIds": [
+    "t9-n1",
     "t9-2",
     "t9-3-4"
    ],
@@ -16100,6 +16275,11 @@
     ],
     "noteLocations": [
      {
+      "topicId": "t9-n1",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 142
+     },
+     {
       "topicId": "t9-2",
       "noteFile": "9-Main Memory.md",
       "noteLine": 79
@@ -16118,9 +16298,10 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2"
+    "t9-n1"
    ],
    "prerequisiteTopicIds": [
+    "t9-n1",
     "t9-2"
    ],
    "readinessTier": "later",
@@ -16145,6 +16326,11 @@
     ],
     "noteLocations": [
      {
+      "topicId": "t9-n1",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 142
+     },
+     {
       "topicId": "t9-2",
       "noteFile": "9-Main Memory.md",
       "noteLine": 79
@@ -16158,10 +16344,10 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-4",
-    "t9-2"
+    "t9-1-3"
    ],
    "prerequisiteTopicIds": [
+    "t9-1-3",
     "t9-4",
     "t9-2",
     "t9-3-1",
@@ -16186,6 +16372,11 @@
      "9-Main Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t9-1-3",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 52
+     },
      {
       "topicId": "t9-4",
       "noteFile": "9-Main Memory.md",
@@ -16215,9 +16406,10 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-3"
+    "t9-3-1"
    ],
    "prerequisiteTopicIds": [
+    "t9-3-1",
     "t9-3"
    ],
    "readinessTier": "later",
@@ -16239,6 +16431,11 @@
      "9-Main Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t9-3-1",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 161
+     },
      {
       "topicId": "t9-3",
       "noteFile": "9-Main Memory.md",
@@ -16330,9 +16527,10 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2"
+    "t9-n1"
    ],
    "prerequisiteTopicIds": [
+    "t9-n1",
     "t9-2"
    ],
    "readinessTier": "later",
@@ -16356,6 +16554,11 @@
      "9-Main Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t9-n1",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 142
+     },
      {
       "topicId": "t9-2",
       "noteFile": "9-Main Memory.md",
@@ -16515,9 +16718,10 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2"
+    "t9-2-2"
    ],
    "prerequisiteTopicIds": [
+    "t9-2-2",
     "t9-2"
    ],
    "readinessTier": "later",
@@ -16539,6 +16743,11 @@
      "9-Main Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t9-2-2",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 91
+     },
      {
       "topicId": "t9-2",
       "noteFile": "9-Main Memory.md",
@@ -16689,10 +16898,10 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2",
-    "t9-3-4"
+    "t9-n1"
    ],
    "prerequisiteTopicIds": [
+    "t9-n1",
     "t9-2",
     "t9-3-4"
    ],
@@ -16717,6 +16926,11 @@
      "9-Main Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t9-n1",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 142
+     },
      {
       "topicId": "t9-2",
       "noteFile": "9-Main Memory.md",
@@ -16774,9 +16988,10 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2"
+    "t9-2-2"
    ],
    "prerequisiteTopicIds": [
+    "t9-2-2",
     "t9-2"
    ],
    "readinessTier": "later",
@@ -16798,6 +17013,11 @@
      "9-Main Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t9-2-2",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 91
+     },
      {
       "topicId": "t9-2",
       "noteFile": "9-Main Memory.md",
@@ -16850,9 +17070,12 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2"
+    "t9-n1",
+    "t9-1-3"
    ],
    "prerequisiteTopicIds": [
+    "t9-n1",
+    "t9-1-3",
     "t9-2"
    ],
    "readinessTier": "later",
@@ -16878,6 +17101,16 @@
     ],
     "noteLocations": [
      {
+      "topicId": "t9-n1",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 142
+     },
+     {
+      "topicId": "t9-1-3",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 52
+     },
+     {
       "topicId": "t9-2",
       "noteFile": "9-Main Memory.md",
       "noteLine": 79
@@ -16891,10 +17124,12 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2",
-    "t9-3-2"
+    "t9-n1",
+    "t9-3-1"
    ],
    "prerequisiteTopicIds": [
+    "t9-n1",
+    "t9-3-1",
     "t9-2",
     "t9-3-2"
    ],
@@ -16922,6 +17157,16 @@
     ],
     "noteLocations": [
      {
+      "topicId": "t9-n1",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 142
+     },
+     {
+      "topicId": "t9-3-1",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 161
+     },
+     {
       "topicId": "t9-2",
       "noteFile": "9-Main Memory.md",
       "noteLine": 79
@@ -16940,12 +17185,13 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2",
+    "t9-n1",
     "t9-3-1"
    ],
    "prerequisiteTopicIds": [
-    "t9-2",
-    "t9-3-1"
+    "t9-n1",
+    "t9-3-1",
+    "t9-2"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：用户按段号和段内位移理解段页地址空间，二维；位编码再拆段内页号/页内偏移是三个字段，原选 B。",
@@ -16970,14 +17216,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t9-2",
+      "topicId": "t9-n1",
       "noteFile": "9-Main Memory.md",
-      "noteLine": 79
+      "noteLine": 142
      },
      {
       "topicId": "t9-3-1",
       "noteFile": "9-Main Memory.md",
       "noteLine": 161
+     },
+     {
+      "topicId": "t9-2",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 79
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -16988,10 +17239,12 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2",
-    "t9-3-2"
+    "t9-n1",
+    "t9-3-1"
    ],
    "prerequisiteTopicIds": [
+    "t9-n1",
+    "t9-3-1",
     "t9-2",
     "t9-3-2"
    ],
@@ -17017,6 +17270,16 @@
      "9-Main Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t9-n1",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 142
+     },
+     {
+      "topicId": "t9-3-1",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 161
+     },
      {
       "topicId": "t9-2",
       "noteFile": "9-Main Memory.md",
@@ -17088,9 +17351,10 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2"
+    "t9-n1"
    ],
    "prerequisiteTopicIds": [
+    "t9-n1",
     "t9-2"
    ],
    "readinessTier": "later",
@@ -17115,6 +17379,11 @@
     ],
     "noteLocations": [
      {
+      "topicId": "t9-n1",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 142
+     },
+     {
       "topicId": "t9-2",
       "noteFile": "9-Main Memory.md",
       "noteLine": 79
@@ -17128,9 +17397,10 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2"
+    "t9-n1"
    ],
    "prerequisiteTopicIds": [
+    "t9-n1",
     "t9-2"
    ],
    "readinessTier": "later",
@@ -17155,6 +17425,11 @@
     ],
     "noteLocations": [
      {
+      "topicId": "t9-n1",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 142
+     },
+     {
       "topicId": "t9-2",
       "noteFile": "9-Main Memory.md",
       "noteLine": 79
@@ -17168,12 +17443,13 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2",
+    "t9-n1",
     "t9-3-1"
    ],
    "prerequisiteTopicIds": [
-    "t9-2",
-    "t9-3-1"
+    "t9-n1",
+    "t9-3-1",
+    "t9-2"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：用户空间按逻辑段组织，各段再分页映射物理帧，原选 B。",
@@ -17198,14 +17474,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t9-2",
+      "topicId": "t9-n1",
       "noteFile": "9-Main Memory.md",
-      "noteLine": 79
+      "noteLine": 142
      },
      {
       "topicId": "t9-3-1",
       "noteFile": "9-Main Memory.md",
       "noteLine": 161
+     },
+     {
+      "topicId": "t9-2",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 79
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -17572,9 +17853,10 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2"
+    "t9-n1"
    ],
    "prerequisiteTopicIds": [
+    "t9-n1",
     "t9-2"
    ],
    "readinessTier": "later",
@@ -17598,6 +17880,11 @@
      "9-Main Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t9-n1",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 142
+     },
      {
       "topicId": "t9-2",
       "noteFile": "9-Main Memory.md",
@@ -17803,12 +18090,13 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2",
+    "t9-n1",
     "t9-2-1"
    ],
    "prerequisiteTopicIds": [
-    "t9-2",
-    "t9-2-1"
+    "t9-n1",
+    "t9-2-1",
+    "t9-2"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：段二长300而偏移400，越界，不能直接相加得4400，原选 D。",
@@ -17832,14 +18120,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t9-2",
+      "topicId": "t9-n1",
       "noteFile": "9-Main Memory.md",
-      "noteLine": 79
+      "noteLine": 142
      },
      {
       "topicId": "t9-2-1",
       "noteFile": "9-Main Memory.md",
       "noteLine": 83
+     },
+     {
+      "topicId": "t9-2",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 79
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -17888,10 +18181,10 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2",
-    "t9-3-4"
+    "t9-n1"
    ],
    "prerequisiteTopicIds": [
+    "t9-n1",
     "t9-2",
     "t9-3-4"
    ],
@@ -17916,6 +18209,11 @@
      "9-Main Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t9-n1",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 142
+     },
      {
       "topicId": "t9-2",
       "noteFile": "9-Main Memory.md",
@@ -18182,10 +18480,10 @@
     "9"
    ],
    "topicIds": [
-    "t10-2",
-    "t9-3-2"
+    "t10-2-1"
    ],
    "prerequisiteTopicIds": [
+    "t10-2-1",
     "t10-2",
     "t9-3-2"
    ],
@@ -18210,6 +18508,11 @@
     ],
     "noteLocations": [
      {
+      "topicId": "t10-2-1",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 53
+     },
+     {
       "topicId": "t10-2",
       "noteFile": "10-Virtual Memory.md",
       "noteLine": 49
@@ -18228,12 +18531,11 @@
    "primaryChapterId": "10",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t10-2",
     "t10-9-2"
    ],
    "prerequisiteTopicIds": [
-    "t10-2",
-    "t10-9-2"
+    "t10-9-2",
+    "t10-2"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：同样顺序扫描且帧数不变，大页通常减少首次调入页数，保留 B 的趋势；小范围扫描可能次数不变。",
@@ -18255,14 +18557,14 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t10-2",
-      "noteFile": "10-Virtual Memory.md",
-      "noteLine": 49
-     },
-     {
       "topicId": "t10-9-2",
       "noteFile": "10-Virtual Memory.md",
       "noteLine": 485
+     },
+     {
+      "topicId": "t10-2",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 49
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -18349,9 +18651,10 @@
    "primaryChapterId": "10",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t10-2"
+    "t10-2-1"
    ],
    "prerequisiteTopicIds": [
+    "t10-2-1",
     "t10-2"
    ],
    "readinessTier": "later",
@@ -18374,6 +18677,11 @@
     ],
     "noteLocations": [
      {
+      "topicId": "t10-2-1",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 53
+     },
+     {
       "topicId": "t10-2",
       "noteFile": "10-Virtual Memory.md",
       "noteLine": 49
@@ -18388,10 +18696,11 @@
    "secondaryChapterIds": [],
    "topicIds": [
     "t10-1",
-    "t10-2"
+    "t10-2-1"
    ],
    "prerequisiteTopicIds": [
     "t10-1",
+    "t10-2-1",
     "t10-2"
    ],
    "readinessTier": "later",
@@ -18419,6 +18728,11 @@
       "noteLine": 18
      },
      {
+      "topicId": "t10-2-1",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 53
+     },
+     {
       "topicId": "t10-2",
       "noteFile": "10-Virtual Memory.md",
       "noteLine": 49
@@ -18433,10 +18747,11 @@
    "secondaryChapterIds": [],
    "topicIds": [
     "t10-1",
-    "t10-6-2"
+    "t10-9-5"
    ],
    "prerequisiteTopicIds": [
     "t10-1",
+    "t10-9-5",
     "t10-6-2"
    ],
    "readinessTier": "later",
@@ -18464,6 +18779,11 @@
       "noteLine": 18
      },
      {
+      "topicId": "t10-9-5",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 513
+     },
+     {
       "topicId": "t10-6-2",
       "noteFile": "10-Virtual Memory.md",
       "noteLine": 394
@@ -18479,10 +18799,10 @@
     "9"
    ],
    "topicIds": [
-    "t10-2",
-    "t9-3"
+    "t10-2-1"
    ],
    "prerequisiteTopicIds": [
+    "t10-2-1",
     "t10-2",
     "t9-3"
    ],
@@ -18506,6 +18826,11 @@
      "9-Main Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t10-2-1",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 53
+     },
      {
       "topicId": "t10-2",
       "noteFile": "10-Virtual Memory.md",
@@ -19308,12 +19633,13 @@
    "primaryChapterId": "10",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t10-6",
+    "t10-6-1",
     "t10-4"
    ],
    "prerequisiteTopicIds": [
-    "t10-6",
+    "t10-6-1",
     "t10-4",
+    "t10-6",
     "t9-3-1",
     "t10-2-1"
    ],
@@ -19338,14 +19664,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t10-6",
+      "topicId": "t10-6-1",
       "noteFile": "10-Virtual Memory.md",
-      "noteLine": 371
+      "noteLine": 375
      },
      {
       "topicId": "t10-4",
       "noteFile": "10-Virtual Memory.md",
       "noteLine": 143
+     },
+     {
+      "topicId": "t10-6",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 371
      },
      {
       "topicId": "t9-3-1",
@@ -19404,9 +19735,10 @@
    "primaryChapterId": "10",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t10-2"
+    "t10-2-1"
    ],
    "prerequisiteTopicIds": [
+    "t10-2-1",
     "t10-2"
    ],
    "readinessTier": "later",
@@ -19428,6 +19760,11 @@
      "10-Virtual Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t10-2-1",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 53
+     },
      {
       "topicId": "t10-2",
       "noteFile": "10-Virtual Memory.md",
@@ -19588,12 +19925,11 @@
    "primaryChapterId": "10",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t10-4",
     "t10-2-3"
    ],
    "prerequisiteTopicIds": [
-    "t10-4",
     "t10-2-3",
+    "t10-4",
     "t9-3-1",
     "t10-2-1"
    ],
@@ -19618,14 +19954,14 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t10-4",
-      "noteFile": "10-Virtual Memory.md",
-      "noteLine": 143
-     },
-     {
       "topicId": "t10-2-3",
       "noteFile": "10-Virtual Memory.md",
       "noteLine": 98
+     },
+     {
+      "topicId": "t10-4",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 143
      },
      {
       "topicId": "t9-3-1",
@@ -19744,9 +20080,10 @@
    "primaryChapterId": "10",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t10-2"
+    "t10-2-1"
    ],
    "prerequisiteTopicIds": [
+    "t10-2-1",
     "t10-2"
    ],
    "readinessTier": "later",
@@ -19769,6 +20106,11 @@
     ],
     "noteLocations": [
      {
+      "topicId": "t10-2-1",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 53
+     },
+     {
       "topicId": "t10-2",
       "noteFile": "10-Virtual Memory.md",
       "noteLine": 49
@@ -19784,10 +20126,10 @@
     "9"
    ],
    "topicIds": [
-    "t10-2",
-    "t9-2"
+    "t10-2-1"
    ],
    "prerequisiteTopicIds": [
+    "t10-2-1",
     "t10-2",
     "t9-2"
    ],
@@ -19812,6 +20154,11 @@
     ],
     "noteLocations": [
      {
+      "topicId": "t10-2-1",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 53
+     },
+     {
       "topicId": "t10-2",
       "noteFile": "10-Virtual Memory.md",
       "noteLine": 49
@@ -19832,10 +20179,12 @@
     "9"
    ],
    "topicIds": [
-    "t10-1",
-    "t9-3-4"
+    "t10-2-1",
+    "t13-5"
    ],
    "prerequisiteTopicIds": [
+    "t10-2-1",
+    "t13-5",
     "t10-1",
     "t9-3-4"
    ],
@@ -19857,9 +20206,20 @@
    "reviewEvidence": {
     "noteFiles": [
      "10-Virtual Memory.md",
+     "13-File-System Interface.md",
      "9-Main Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t10-2-1",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 53
+     },
+     {
+      "topicId": "t13-5",
+      "noteFile": "13-File-System Interface.md",
+      "noteLine": 236
+     },
      {
       "topicId": "t10-1",
       "noteFile": "10-Virtual Memory.md",
@@ -20046,12 +20406,13 @@
    "primaryChapterId": "10",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t10-6",
+    "t10-6-1",
     "t10-2-3"
    ],
    "prerequisiteTopicIds": [
-    "t10-6",
-    "t10-2-3"
+    "t10-6-1",
+    "t10-2-3",
+    "t10-6"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：给定利用率提示抖动，加RAM是治本方案；更快磁盘仍可能缩短换页等待，原题能提高性能不保证只选D。",
@@ -20075,14 +20436,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t10-6",
+      "topicId": "t10-6-1",
       "noteFile": "10-Virtual Memory.md",
-      "noteLine": 371
+      "noteLine": 375
      },
      {
       "topicId": "t10-2-3",
       "noteFile": "10-Virtual Memory.md",
       "noteLine": 98
+     },
+     {
+      "topicId": "t10-6",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 371
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -20093,10 +20459,12 @@
    "primaryChapterId": "10",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t10-6",
-    "t10-2-3"
+    "t10-6-2",
+    "t10-5-3"
    ],
    "prerequisiteTopicIds": [
+    "t10-6-2",
+    "t10-5-3",
     "t10-6",
     "t10-2-3"
    ],
@@ -20121,6 +20489,16 @@
      "10-Virtual Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t10-6-2",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 394
+     },
+     {
+      "topicId": "t10-5-3",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 342
+     },
      {
       "topicId": "t10-6",
       "noteFile": "10-Virtual Memory.md",
@@ -20266,10 +20644,10 @@
     "9"
    ],
    "topicIds": [
-    "t10-2",
-    "t9-3"
+    "t10-2-1"
    ],
    "prerequisiteTopicIds": [
+    "t10-2-1",
     "t10-2",
     "t9-3"
    ],
@@ -20293,6 +20671,11 @@
      "9-Main Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t10-2-1",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 53
+     },
      {
       "topicId": "t10-2",
       "noteFile": "10-Virtual Memory.md",
@@ -20845,11 +21228,14 @@
    "primaryChapterId": "10",
    "secondaryChapterIds": [],
    "topicIds": [
+    "t10-2-3",
     "t10-4",
-    "t10-6-2"
+    "t10-5-2"
    ],
    "prerequisiteTopicIds": [
+    "t10-2-3",
     "t10-4",
+    "t10-5-2",
     "t10-6-2",
     "t9-3-1",
     "t10-2-1"
@@ -20877,9 +21263,19 @@
     ],
     "noteLocations": [
      {
+      "topicId": "t10-2-3",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 98
+     },
+     {
       "topicId": "t10-4",
       "noteFile": "10-Virtual Memory.md",
       "noteLine": 143
+     },
+     {
+      "topicId": "t10-5-2",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 328
      },
      {
       "topicId": "t10-6-2",
@@ -21046,10 +21442,12 @@
     "9"
    ],
    "topicIds": [
-    "t10-1",
-    "t9-3-4"
+    "t10-2-1",
+    "t13-5"
    ],
    "prerequisiteTopicIds": [
+    "t10-2-1",
+    "t13-5",
     "t10-1",
     "t9-3-4"
    ],
@@ -21071,9 +21469,20 @@
    "reviewEvidence": {
     "noteFiles": [
      "10-Virtual Memory.md",
+     "13-File-System Interface.md",
      "9-Main Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t10-2-1",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 53
+     },
+     {
+      "topicId": "t13-5",
+      "noteFile": "13-File-System Interface.md",
+      "noteLine": 236
+     },
      {
       "topicId": "t10-1",
       "noteFile": "10-Virtual Memory.md",
@@ -21231,12 +21640,13 @@
    "primaryChapterId": "9",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t9-2",
+    "t9-n1",
     "t9-2-1"
    ],
    "prerequisiteTopicIds": [
-    "t9-2",
-    "t9-2-1"
+    "t9-n1",
+    "t9-2-1",
+    "t9-2"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题依据：逐个做段号/段长检查，合法地址640/2360/1750，其余三项越界，原答案成立。",
@@ -21262,14 +21672,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t9-2",
+      "topicId": "t9-n1",
       "noteFile": "9-Main Memory.md",
-      "noteLine": 79
+      "noteLine": 142
      },
      {
       "topicId": "t9-2-1",
       "noteFile": "9-Main Memory.md",
       "noteLine": 83
+     },
+     {
+      "topicId": "t9-2",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 79
      }
     ],
     "reviewedAt": "2026-10-23",
@@ -21759,9 +22174,10 @@
    "primaryChapterId": "10",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t10-4"
+    "t10-n1"
    ],
    "prerequisiteTopicIds": [
+    "t10-n1",
     "t10-4",
     "t9-3-1",
     "t10-2-1"
@@ -21789,6 +22205,11 @@
     ],
     "noteLocations": [
      {
+      "topicId": "t10-n1",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 303
+     },
+     {
       "topicId": "t10-4",
       "noteFile": "10-Virtual Memory.md",
       "noteLine": 143
@@ -21814,10 +22235,12 @@
     "5"
    ],
    "topicIds": [
-    "t10-6",
-    "t5-2"
+    "t10-6-1",
+    "t10-6-2"
    ],
    "prerequisiteTopicIds": [
+    "t10-6-1",
+    "t10-6-2",
     "t10-6",
     "t5-2"
    ],
@@ -21841,6 +22264,16 @@
      "5-CPU Scheduling.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t10-6-1",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 375
+     },
+     {
+      "topicId": "t10-6-2",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 394
+     },
      {
       "topicId": "t10-6",
       "noteFile": "10-Virtual Memory.md",
@@ -22007,9 +22440,14 @@
    "primaryChapterId": "10",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t10-4"
+    "t10-n1",
+    "t10-4-4",
+    "t10-4-5"
    ],
    "prerequisiteTopicIds": [
+    "t10-n1",
+    "t10-4-4",
+    "t10-4-5",
     "t10-4",
     "t9-3-1",
     "t10-2-1"
@@ -22036,6 +22474,21 @@
      "9-Main Memory.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t10-n1",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 303
+     },
+     {
+      "topicId": "t10-4-4",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 227
+     },
+     {
+      "topicId": "t10-4-5",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 267
+     },
      {
       "topicId": "t10-4",
       "noteFile": "10-Virtual Memory.md",
@@ -22486,12 +22939,15 @@
    "primaryChapterId": "10",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t10-4",
-    "t10-4-5"
+    "t10-2-2",
+    "t10-4-5",
+    "t10-6-2"
    ],
    "prerequisiteTopicIds": [
-    "t10-4",
+    "t10-2-2",
     "t10-4-5",
+    "t10-6-2",
+    "t10-4",
     "t9-3-1",
     "t10-2-1"
    ],
@@ -22518,14 +22974,24 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t10-4",
+      "topicId": "t10-2-2",
       "noteFile": "10-Virtual Memory.md",
-      "noteLine": 143
+      "noteLine": 90
      },
      {
       "topicId": "t10-4-5",
       "noteFile": "10-Virtual Memory.md",
       "noteLine": 267
+     },
+     {
+      "topicId": "t10-6-2",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 394
+     },
+     {
+      "topicId": "t10-4",
+      "noteFile": "10-Virtual Memory.md",
+      "noteLine": 143
      },
      {
       "topicId": "t9-3-1",
@@ -23221,8 +23687,7 @@
    "primaryChapterId": "14",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t14-3",
-    "t14-2"
+    "t14-3"
    ],
    "prerequisiteTopicIds": [
     "t14-3",
@@ -24884,12 +25349,15 @@
     "14"
    ],
    "topicIds": [
-    "t13-4",
+    "t13-4-2",
+    "t13-3-3",
     "t14-7"
    ],
    "prerequisiteTopicIds": [
-    "t13-4",
-    "t14-7"
+    "t13-4-2",
+    "t13-3-3",
+    "t14-7",
+    "t13-4"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题复核：物理结构可异、优先级非权限、跨目录可同名、备份非访问矩阵，四项按教材均错选D。",
@@ -24914,14 +25382,24 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t13-4",
+      "topicId": "t13-4-2",
       "noteFile": "13-File-System Interface.md",
-      "noteLine": 200
+      "noteLine": 217
+     },
+     {
+      "topicId": "t13-3-3",
+      "noteFile": "13-File-System Interface.md",
+      "noteLine": 142
      },
      {
       "topicId": "t14-7",
       "noteFile": "14-File-System Implementation.md",
       "noteLine": 276
+     },
+     {
+      "topicId": "t13-4",
+      "noteFile": "13-File-System Interface.md",
+      "noteLine": 200
      }
     ],
     "reviewedAt": "2026-11-17",
@@ -25103,9 +25581,10 @@
    "primaryChapterId": "13",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t13-4"
+    "t13-4-2"
    ],
    "prerequisiteTopicIds": [
+    "t13-4-2",
     "t13-4"
    ],
    "readinessTier": "later",
@@ -25129,6 +25608,11 @@
      "13-File-System Interface.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t13-4-2",
+      "noteFile": "13-File-System Interface.md",
+      "noteLine": 217
+     },
      {
       "topicId": "t13-4",
       "noteFile": "13-File-System Interface.md",
@@ -25183,9 +25667,10 @@
    "primaryChapterId": "13",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t13-4"
+    "t13-4-2"
    ],
    "prerequisiteTopicIds": [
+    "t13-4-2",
     "t13-4"
    ],
    "readinessTier": "later",
@@ -25209,6 +25694,11 @@
      "13-File-System Interface.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t13-4-2",
+      "noteFile": "13-File-System Interface.md",
+      "noteLine": 217
+     },
      {
       "topicId": "t13-4",
       "noteFile": "13-File-System Interface.md",
@@ -26221,12 +26711,11 @@
    "primaryChapterId": "13",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t13-1",
     "t13-3"
    ],
    "prerequisiteTopicIds": [
-    "t13-1",
-    "t13-3"
+    "t13-3",
+    "t13-1"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题复核：从用户抽象接口主旨选B按名存取；持久保存和保护也是文件系统目标，不应泛称无关。",
@@ -26250,14 +26739,14 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t13-1",
-      "noteFile": "13-File-System Interface.md",
-      "noteLine": 14
-     },
-     {
       "topicId": "t13-3",
       "noteFile": "13-File-System Interface.md",
       "noteLine": 111
+     },
+     {
+      "topicId": "t13-1",
+      "noteFile": "13-File-System Interface.md",
+      "noteLine": 14
      }
     ],
     "reviewedAt": "2026-11-17",
@@ -26271,10 +26760,11 @@
    ],
    "topicIds": [
     "t14-1",
-    "t13-4"
+    "t13-4-2"
    ],
    "prerequisiteTopicIds": [
     "t14-1",
+    "t13-4-2",
     "t13-4"
    ],
    "readinessTier": "later",
@@ -26303,6 +26793,11 @@
       "topicId": "t14-1",
       "noteFile": "14-File-System Implementation.md",
       "noteLine": 16
+     },
+     {
+      "topicId": "t13-4-2",
+      "noteFile": "13-File-System Interface.md",
+      "noteLine": 217
      },
      {
       "topicId": "t13-4",
@@ -26622,12 +27117,13 @@
     "14"
    ],
    "topicIds": [
-    "t9-2",
+    "t9-2-2",
     "t14-5-1"
    ],
    "prerequisiteTopicIds": [
-    "t9-2",
-    "t14-5-1"
+    "t9-2-2",
+    "t14-5-1",
+    "t9-2"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题复核：若块号也从1起，块100对应(4,4)选B；题面只明确行列一基，块号零基会变(4,5)，需补块号口径。",
@@ -26652,14 +27148,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t9-2",
+      "topicId": "t9-2-2",
       "noteFile": "9-Main Memory.md",
-      "noteLine": 79
+      "noteLine": 91
      },
      {
       "topicId": "t14-5-1",
       "noteFile": "14-File-System Implementation.md",
       "noteLine": 211
+     },
+     {
+      "topicId": "t9-2",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 79
      }
     ],
     "reviewedAt": "2026-11-17",
@@ -26898,12 +27399,13 @@
     "14"
    ],
    "topicIds": [
-    "t9-2",
+    "t9-2-2",
     "t14-5-1"
    ],
    "prerequisiteTopicIds": [
-    "t9-2",
-    "t14-5-1"
+    "t9-2-2",
+    "t14-5-1",
+    "t9-2"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题复核：16GiB/4KiB=2²²页框，一位一框得512KiB，选C，主归内存而非文件实现。",
@@ -26930,14 +27432,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t9-2",
+      "topicId": "t9-2-2",
       "noteFile": "9-Main Memory.md",
-      "noteLine": 79
+      "noteLine": 91
      },
      {
       "topicId": "t14-5-1",
       "noteFile": "14-File-System Implementation.md",
       "noteLine": 211
+     },
+     {
+      "topicId": "t9-2",
+      "noteFile": "9-Main Memory.md",
+      "noteLine": 79
      }
     ],
     "reviewedAt": "2026-11-17",
@@ -28513,9 +29020,10 @@
    "primaryChapterId": "12",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t12-1"
+    "t12-3"
    ],
    "prerequisiteTopicIds": [
+    "t12-3",
     "t12-1"
    ],
    "readinessTier": "later",
@@ -28539,6 +29047,11 @@
      "12-I／O Systems.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t12-3",
+      "noteFile": "12-I／O Systems.md",
+      "noteLine": 238
+     },
      {
       "topicId": "t12-1",
       "noteFile": "12-I／O Systems.md",
@@ -30352,12 +30865,13 @@
     "11"
    ],
    "topicIds": [
-    "t12-1",
+    "t12-3",
     "t11-2"
    ],
    "prerequisiteTopicIds": [
-    "t12-1",
-    "t11-2"
+    "t12-3",
+    "t11-2",
+    "t12-1"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题复核：教材把设备相关中断和磁盘调度归驱动选B；现代Linux调度常在块层，驱动可C等高级语言实现。",
@@ -30384,14 +30898,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t12-1",
+      "topicId": "t12-3",
       "noteFile": "12-I／O Systems.md",
-      "noteLine": 17
+      "noteLine": 238
      },
      {
       "topicId": "t11-2",
       "noteFile": "11-Mass-Storage Structure.md",
       "noteLine": 92
+     },
+     {
+      "topicId": "t12-1",
+      "noteFile": "12-I／O Systems.md",
+      "noteLine": 17
      }
     ],
     "reviewedAt": "2026-11-17",
@@ -30402,12 +30921,13 @@
    "primaryChapterId": "12",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t12-1",
+    "t12-3",
     "t12-2-7"
    ],
    "prerequisiteTopicIds": [
-    "t12-1",
-    "t12-2-7"
+    "t12-3",
+    "t12-2-7",
+    "t12-1"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题复核：教材高层数据分析不属通用驱动职责，选D；实际驱动可持有DMA环和缓冲，不能泛称驱动不缓冲。",
@@ -30433,14 +30953,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t12-1",
+      "topicId": "t12-3",
       "noteFile": "12-I／O Systems.md",
-      "noteLine": 17
+      "noteLine": 238
      },
      {
       "topicId": "t12-2-7",
       "noteFile": "12-I／O Systems.md",
       "noteLine": 204
+     },
+     {
+      "topicId": "t12-1",
+      "noteFile": "12-I／O Systems.md",
+      "noteLine": 17
      }
     ],
     "reviewedAt": "2026-11-17",
@@ -30495,12 +31020,13 @@
     "12"
    ],
    "topicIds": [
-    "t2-3",
+    "t2-3-2",
     "t12-2"
    ],
    "prerequisiteTopicIds": [
-    "t2-3",
-    "t12-2"
+    "t2-3-2",
+    "t12-2",
+    "t2-3"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题复核：进入内核用陷入/系统调用指令选A；printf可能先在用户缓冲，特权指令故障本身也可能陷入，不能把后者说成不切态。",
@@ -30525,14 +31051,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t2-3",
+      "topicId": "t2-3-2",
       "noteFile": "2-Operating-System Structures.md",
-      "noteLine": 74
+      "noteLine": 133
      },
      {
       "topicId": "t12-2",
       "noteFile": "12-I／O Systems.md",
       "noteLine": 115
+     },
+     {
+      "topicId": "t2-3",
+      "noteFile": "2-Operating-System Structures.md",
+      "noteLine": 74
      }
     ],
     "reviewedAt": "2026-11-17",
@@ -30545,8 +31076,7 @@
     "1"
    ],
    "topicIds": [
-    "t12-1",
-    "t1-4-1"
+    "t12-1"
    ],
    "prerequisiteTopicIds": [
     "t12-1",
@@ -30909,9 +31439,10 @@
    "primaryChapterId": "12",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t12-1"
+    "t12-3"
    ],
    "prerequisiteTopicIds": [
+    "t12-3",
     "t12-1"
    ],
    "readinessTier": "later",
@@ -30935,6 +31466,11 @@
      "12-I／O Systems.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t12-3",
+      "noteFile": "12-I／O Systems.md",
+      "noteLine": 238
+     },
      {
       "topicId": "t12-1",
       "noteFile": "12-I／O Systems.md",
@@ -31502,9 +32038,10 @@
    "primaryChapterId": "11",
    "secondaryChapterIds": [],
    "topicIds": [
-    "t11-2"
+    "t11-2-5"
    ],
    "prerequisiteTopicIds": [
+    "t11-2-5",
     "t11-2"
    ],
    "readinessTier": "later",
@@ -31529,6 +32066,11 @@
      "11-Mass-Storage Structure.md"
     ],
     "noteLocations": [
+     {
+      "topicId": "t11-2-5",
+      "noteFile": "11-Mass-Storage Structure.md",
+      "noteLine": 160
+     },
      {
       "topicId": "t11-2",
       "noteFile": "11-Mass-Storage Structure.md",
@@ -32238,12 +32780,13 @@
     "14"
    ],
    "topicIds": [
-    "t11-2",
+    "t11-2-5",
     "t14-6-2"
    ],
    "prerequisiteTopicIds": [
-    "t11-2",
-    "t14-6-2"
+    "t11-2-5",
+    "t14-6-2",
+    "t11-2"
    ],
    "readinessTier": "later",
    "mappingReason": "逐题复核：分区本身没有保证I/O加速选B；预读/延迟写/布局优化也需合适工作负载，不是每次都更快。",
@@ -32269,14 +32812,19 @@
     ],
     "noteLocations": [
      {
-      "topicId": "t11-2",
+      "topicId": "t11-2-5",
       "noteFile": "11-Mass-Storage Structure.md",
-      "noteLine": 92
+      "noteLine": 160
      },
      {
       "topicId": "t14-6-2",
       "noteFile": "14-File-System Implementation.md",
       "noteLine": 255
+     },
+     {
+      "topicId": "t11-2",
+      "noteFile": "11-Mass-Storage Structure.md",
+      "noteLine": 92
      }
     ],
     "reviewedAt": "2026-11-17",

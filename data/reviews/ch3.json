@@ -357,10 +357,10 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2",
-          "t9-1-3"
+          "t9-n1"
         ],
         "prerequisiteTopicIds": [
+          "t9-n1",
           "t9-2",
           "t9-1-3"
         ],
@@ -372,6 +372,11 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t9-n1",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 142
+        },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
@@ -1138,10 +1143,10 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2",
-          "t9-3-4"
+          "t9-n1"
         ],
         "prerequisiteTopicIds": [
+          "t9-n1",
           "t9-2",
           "t9-3-4"
         ],
@@ -1165,6 +1170,11 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t9-n1",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 142
+        },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
@@ -1192,9 +1202,10 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2"
+          "t9-n1"
         ],
         "prerequisiteTopicIds": [
+          "t9-n1",
           "t9-2"
         ],
         "readinessTier": "later",
@@ -1205,6 +1216,11 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t9-n1",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 142
+        },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
@@ -1227,10 +1243,10 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-4",
-          "t9-2"
+          "t9-1-3"
         ],
         "prerequisiteTopicIds": [
+          "t9-1-3",
           "t9-4",
           "t9-2",
           "t9-3-1",
@@ -1242,6 +1258,11 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t9-1-3",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 52
+        },
         {
           "topicId": "t9-4",
           "noteFile": "9-Main Memory.md",
@@ -1279,9 +1300,10 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-3"
+          "t9-3-1"
         ],
         "prerequisiteTopicIds": [
+          "t9-3-1",
           "t9-3"
         ],
         "readinessTier": "later",
@@ -1302,6 +1324,11 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t9-3-1",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 161
+        },
         {
           "topicId": "t9-3",
           "noteFile": "9-Main Memory.md",
@@ -1405,9 +1432,10 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2"
+          "t9-n1"
         ],
         "prerequisiteTopicIds": [
+          "t9-n1",
           "t9-2"
         ],
         "readinessTier": "later",
@@ -1418,6 +1446,11 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t9-n1",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 142
+        },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
@@ -1596,9 +1629,10 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2"
+          "t9-2-2"
         ],
         "prerequisiteTopicIds": [
+          "t9-2-2",
           "t9-2"
         ],
         "readinessTier": "later",
@@ -1619,6 +1653,11 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t9-2-2",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 91
+        },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
@@ -1788,10 +1827,10 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2",
-          "t9-3-4"
+          "t9-n1"
         ],
         "prerequisiteTopicIds": [
+          "t9-n1",
           "t9-2",
           "t9-3-4"
         ],
@@ -1803,6 +1842,11 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t9-n1",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 142
+        },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
@@ -1875,9 +1919,10 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2"
+          "t9-2-2"
         ],
         "prerequisiteTopicIds": [
+          "t9-2-2",
           "t9-2"
         ],
         "readinessTier": "later",
@@ -1886,6 +1931,11 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t9-2-2",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 91
+        },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
@@ -1942,9 +1992,12 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2"
+          "t9-n1",
+          "t9-1-3"
         ],
         "prerequisiteTopicIds": [
+          "t9-n1",
+          "t9-1-3",
           "t9-2"
         ],
         "readinessTier": "later",
@@ -1970,6 +2023,16 @@
       ],
       "noteEvidence": [
         {
+          "topicId": "t9-n1",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 142
+        },
+        {
+          "topicId": "t9-1-3",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 52
+        },
+        {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
           "noteLine": 79
@@ -1992,10 +2055,12 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2",
-          "t9-3-2"
+          "t9-n1",
+          "t9-3-1"
         ],
         "prerequisiteTopicIds": [
+          "t9-n1",
+          "t9-3-1",
           "t9-2",
           "t9-3-2"
         ],
@@ -2023,6 +2088,16 @@
       ],
       "noteEvidence": [
         {
+          "topicId": "t9-n1",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 142
+        },
+        {
+          "topicId": "t9-3-1",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 161
+        },
+        {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
           "noteLine": 79
@@ -2049,12 +2124,13 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2",
+          "t9-n1",
           "t9-3-1"
         ],
         "prerequisiteTopicIds": [
-          "t9-2",
-          "t9-3-1"
+          "t9-n1",
+          "t9-3-1",
+          "t9-2"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题依据：用户按段号和段内位移理解段页地址空间，二维；位编码再拆段内页号/页内偏移是三个字段，原选 B。",
@@ -2066,14 +2142,19 @@
       "errata": [],
       "noteEvidence": [
         {
-          "topicId": "t9-2",
+          "topicId": "t9-n1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 79
+          "noteLine": 142
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
           "noteLine": 161
+        },
+        {
+          "topicId": "t9-2",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 79
         }
       ]
     },
@@ -2092,10 +2173,12 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2",
-          "t9-3-2"
+          "t9-n1",
+          "t9-3-1"
         ],
         "prerequisiteTopicIds": [
+          "t9-n1",
+          "t9-3-1",
           "t9-2",
           "t9-3-2"
         ],
@@ -2108,6 +2191,16 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t9-n1",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 142
+        },
+        {
+          "topicId": "t9-3-1",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 161
+        },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
@@ -2196,9 +2289,10 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2"
+          "t9-n1"
         ],
         "prerequisiteTopicIds": [
+          "t9-n1",
           "t9-2"
         ],
         "readinessTier": "later",
@@ -2209,6 +2303,11 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t9-n1",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 142
+        },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
@@ -2231,9 +2330,10 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2"
+          "t9-n1"
         ],
         "prerequisiteTopicIds": [
+          "t9-n1",
           "t9-2"
         ],
         "readinessTier": "later",
@@ -2244,6 +2344,11 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t9-n1",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 142
+        },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
@@ -2266,12 +2371,13 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2",
+          "t9-n1",
           "t9-3-1"
         ],
         "prerequisiteTopicIds": [
-          "t9-2",
-          "t9-3-1"
+          "t9-n1",
+          "t9-3-1",
+          "t9-2"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题依据：用户空间按逻辑段组织，各段再分页映射物理帧，原选 B。",
@@ -2283,14 +2389,19 @@
       "errata": [],
       "noteEvidence": [
         {
-          "topicId": "t9-2",
+          "topicId": "t9-n1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 79
+          "noteLine": 142
         },
         {
           "topicId": "t9-3-1",
           "noteFile": "9-Main Memory.md",
           "noteLine": 161
+        },
+        {
+          "topicId": "t9-2",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 79
         }
       ]
     },
@@ -2665,9 +2776,10 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2"
+          "t9-n1"
         ],
         "prerequisiteTopicIds": [
+          "t9-n1",
           "t9-2"
         ],
         "readinessTier": "later",
@@ -2678,6 +2790,11 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t9-n1",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 142
+        },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
@@ -2884,12 +3001,13 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2",
+          "t9-n1",
           "t9-2-1"
         ],
         "prerequisiteTopicIds": [
-          "t9-2",
-          "t9-2-1"
+          "t9-n1",
+          "t9-2-1",
+          "t9-2"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题依据：段二长300而偏移400，越界，不能直接相加得4400，原选 D。",
@@ -2900,14 +3018,19 @@
       "errata": [],
       "noteEvidence": [
         {
-          "topicId": "t9-2",
+          "topicId": "t9-n1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 79
+          "noteLine": 142
         },
         {
           "topicId": "t9-2-1",
           "noteFile": "9-Main Memory.md",
           "noteLine": 83
+        },
+        {
+          "topicId": "t9-2",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 79
         }
       ]
     },
@@ -2959,10 +3082,10 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2",
-          "t9-3-4"
+          "t9-n1"
         ],
         "prerequisiteTopicIds": [
+          "t9-n1",
           "t9-2",
           "t9-3-4"
         ],
@@ -2974,6 +3097,11 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t9-n1",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 142
+        },
         {
           "topicId": "t9-2",
           "noteFile": "9-Main Memory.md",
@@ -3247,10 +3375,10 @@
           "9"
         ],
         "topicIds": [
-          "t10-2",
-          "t9-3-2"
+          "t10-2-1"
         ],
         "prerequisiteTopicIds": [
+          "t10-2-1",
           "t10-2",
           "t9-3-2"
         ],
@@ -3260,6 +3388,11 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t10-2-1",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 53
+        },
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
@@ -3287,12 +3420,11 @@
         "primaryChapterId": "10",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t10-2",
           "t10-9-2"
         ],
         "prerequisiteTopicIds": [
-          "t10-2",
-          "t10-9-2"
+          "t10-9-2",
+          "t10-2"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题依据：同样顺序扫描且帧数不变，大页通常减少首次调入页数，保留 B 的趋势；小范围扫描可能次数不变。",
@@ -3313,14 +3445,14 @@
       ],
       "noteEvidence": [
         {
-          "topicId": "t10-2",
-          "noteFile": "10-Virtual Memory.md",
-          "noteLine": 49
-        },
-        {
           "topicId": "t10-9-2",
           "noteFile": "10-Virtual Memory.md",
           "noteLine": 485
+        },
+        {
+          "topicId": "t10-2",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 49
         }
       ]
     },
@@ -3405,9 +3537,10 @@
         "primaryChapterId": "10",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t10-2"
+          "t10-2-1"
         ],
         "prerequisiteTopicIds": [
+          "t10-2-1",
           "t10-2"
         ],
         "readinessTier": "later",
@@ -3416,6 +3549,11 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t10-2-1",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 53
+        },
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
@@ -3439,10 +3577,11 @@
         "secondaryChapterIds": [],
         "topicIds": [
           "t10-1",
-          "t10-2"
+          "t10-2-1"
         ],
         "prerequisiteTopicIds": [
           "t10-1",
+          "t10-2-1",
           "t10-2"
         ],
         "readinessTier": "later",
@@ -3455,6 +3594,11 @@
           "topicId": "t10-1",
           "noteFile": "10-Virtual Memory.md",
           "noteLine": 18
+        },
+        {
+          "topicId": "t10-2-1",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 53
         },
         {
           "topicId": "t10-2",
@@ -3479,10 +3623,11 @@
         "secondaryChapterIds": [],
         "topicIds": [
           "t10-1",
-          "t10-6-2"
+          "t10-9-5"
         ],
         "prerequisiteTopicIds": [
           "t10-1",
+          "t10-9-5",
           "t10-6-2"
         ],
         "readinessTier": "later",
@@ -3495,6 +3640,11 @@
           "topicId": "t10-1",
           "noteFile": "10-Virtual Memory.md",
           "noteLine": 18
+        },
+        {
+          "topicId": "t10-9-5",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 513
         },
         {
           "topicId": "t10-6-2",
@@ -3520,10 +3670,10 @@
           "9"
         ],
         "topicIds": [
-          "t10-2",
-          "t9-3"
+          "t10-2-1"
         ],
         "prerequisiteTopicIds": [
+          "t10-2-1",
           "t10-2",
           "t9-3"
         ],
@@ -3533,6 +3683,11 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t10-2-1",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 53
+        },
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
@@ -4369,12 +4524,13 @@
         "primaryChapterId": "10",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t10-6",
+          "t10-6-1",
           "t10-4"
         ],
         "prerequisiteTopicIds": [
-          "t10-6",
+          "t10-6-1",
           "t10-4",
+          "t10-6",
           "t9-3-1",
           "t10-2-1"
         ],
@@ -4385,14 +4541,19 @@
       "errata": [],
       "noteEvidence": [
         {
-          "topicId": "t10-6",
+          "topicId": "t10-6-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 371
+          "noteLine": 375
         },
         {
           "topicId": "t10-4",
           "noteFile": "10-Virtual Memory.md",
           "noteLine": 143
+        },
+        {
+          "topicId": "t10-6",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 371
         },
         {
           "topicId": "t9-3-1",
@@ -4454,9 +4615,10 @@
         "primaryChapterId": "10",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t10-2"
+          "t10-2-1"
         ],
         "prerequisiteTopicIds": [
+          "t10-2-1",
           "t10-2"
         ],
         "readinessTier": "later",
@@ -4465,6 +4627,11 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t10-2-1",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 53
+        },
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
@@ -4616,12 +4783,11 @@
         "primaryChapterId": "10",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t10-4",
           "t10-2-3"
         ],
         "prerequisiteTopicIds": [
-          "t10-4",
           "t10-2-3",
+          "t10-4",
           "t9-3-1",
           "t10-2-1"
         ],
@@ -4644,14 +4810,14 @@
       ],
       "noteEvidence": [
         {
-          "topicId": "t10-4",
-          "noteFile": "10-Virtual Memory.md",
-          "noteLine": 143
-        },
-        {
           "topicId": "t10-2-3",
           "noteFile": "10-Virtual Memory.md",
           "noteLine": 98
+        },
+        {
+          "topicId": "t10-4",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 143
         },
         {
           "topicId": "t9-3-1",
@@ -4793,9 +4959,10 @@
         "primaryChapterId": "10",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t10-2"
+          "t10-2-1"
         ],
         "prerequisiteTopicIds": [
+          "t10-2-1",
           "t10-2"
         ],
         "readinessTier": "later",
@@ -4816,6 +4983,11 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t10-2-1",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 53
+        },
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
@@ -4840,10 +5012,10 @@
           "9"
         ],
         "topicIds": [
-          "t10-2",
-          "t9-2"
+          "t10-2-1"
         ],
         "prerequisiteTopicIds": [
+          "t10-2-1",
           "t10-2",
           "t9-2"
         ],
@@ -4853,6 +5025,11 @@
       },
       "errata": [],
       "noteEvidence": [
+        {
+          "topicId": "t10-2-1",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 53
+        },
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
@@ -4883,10 +5060,12 @@
           "9"
         ],
         "topicIds": [
-          "t10-1",
-          "t9-3-4"
+          "t10-2-1",
+          "t13-5"
         ],
         "prerequisiteTopicIds": [
+          "t10-2-1",
+          "t13-5",
           "t10-1",
           "t9-3-4"
         ],
@@ -4910,6 +5089,16 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t10-2-1",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 53
+        },
+        {
+          "topicId": "t13-5",
+          "noteFile": "13-File-System Interface.md",
+          "noteLine": 236
+        },
         {
           "topicId": "t10-1",
           "noteFile": "10-Virtual Memory.md",
@@ -5101,12 +5290,13 @@
         "primaryChapterId": "10",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t10-6",
+          "t10-6-1",
           "t10-2-3"
         ],
         "prerequisiteTopicIds": [
-          "t10-6",
-          "t10-2-3"
+          "t10-6-1",
+          "t10-2-3",
+          "t10-6"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题依据：给定利用率提示抖动，加RAM是治本方案；更快磁盘仍可能缩短换页等待，原题能提高性能不保证只选D。",
@@ -5129,14 +5319,19 @@
       ],
       "noteEvidence": [
         {
-          "topicId": "t10-6",
+          "topicId": "t10-6-1",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 371
+          "noteLine": 375
         },
         {
           "topicId": "t10-2-3",
           "noteFile": "10-Virtual Memory.md",
           "noteLine": 98
+        },
+        {
+          "topicId": "t10-6",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 371
         }
       ]
     },
@@ -5157,10 +5352,12 @@
         "primaryChapterId": "10",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t10-6",
-          "t10-2-3"
+          "t10-6-2",
+          "t10-5-3"
         ],
         "prerequisiteTopicIds": [
+          "t10-6-2",
+          "t10-5-3",
           "t10-6",
           "t10-2-3"
         ],
@@ -5184,6 +5381,16 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t10-6-2",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 394
+        },
+        {
+          "topicId": "t10-5-3",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 342
+        },
         {
           "topicId": "t10-6",
           "noteFile": "10-Virtual Memory.md",
@@ -5333,10 +5540,10 @@
           "9"
         ],
         "topicIds": [
-          "t10-2",
-          "t9-3"
+          "t10-2-1"
         ],
         "prerequisiteTopicIds": [
+          "t10-2-1",
           "t10-2",
           "t9-3"
         ],
@@ -5358,6 +5565,11 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t10-2-1",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 53
+        },
         {
           "topicId": "t10-2",
           "noteFile": "10-Virtual Memory.md",
@@ -5927,11 +6139,14 @@
         "primaryChapterId": "10",
         "secondaryChapterIds": [],
         "topicIds": [
+          "t10-2-3",
           "t10-4",
-          "t10-6-2"
+          "t10-5-2"
         ],
         "prerequisiteTopicIds": [
+          "t10-2-3",
           "t10-4",
+          "t10-5-2",
           "t10-6-2",
           "t9-3-1",
           "t10-2-1"
@@ -5957,9 +6172,19 @@
       ],
       "noteEvidence": [
         {
+          "topicId": "t10-2-3",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 98
+        },
+        {
           "topicId": "t10-4",
           "noteFile": "10-Virtual Memory.md",
           "noteLine": 143
+        },
+        {
+          "topicId": "t10-5-2",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 328
         },
         {
           "topicId": "t10-6-2",
@@ -6118,10 +6343,12 @@
           "9"
         ],
         "topicIds": [
-          "t10-1",
-          "t9-3-4"
+          "t10-2-1",
+          "t13-5"
         ],
         "prerequisiteTopicIds": [
+          "t10-2-1",
+          "t13-5",
           "t10-1",
           "t9-3-4"
         ],
@@ -6145,6 +6372,16 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t10-2-1",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 53
+        },
+        {
+          "topicId": "t13-5",
+          "noteFile": "13-File-System Interface.md",
+          "noteLine": 236
+        },
         {
           "topicId": "t10-1",
           "noteFile": "10-Virtual Memory.md",
@@ -6326,12 +6563,13 @@
         "primaryChapterId": "9",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t9-2",
+          "t9-n1",
           "t9-2-1"
         ],
         "prerequisiteTopicIds": [
-          "t9-2",
-          "t9-2-1"
+          "t9-n1",
+          "t9-2-1",
+          "t9-2"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题依据：逐个做段号/段长检查，合法地址640/2360/1750，其余三项越界，原答案成立。",
@@ -6342,14 +6580,19 @@
       "errata": [],
       "noteEvidence": [
         {
-          "topicId": "t9-2",
+          "topicId": "t9-n1",
           "noteFile": "9-Main Memory.md",
-          "noteLine": 79
+          "noteLine": 142
         },
         {
           "topicId": "t9-2-1",
           "noteFile": "9-Main Memory.md",
           "noteLine": 83
+        },
+        {
+          "topicId": "t9-2",
+          "noteFile": "9-Main Memory.md",
+          "noteLine": 79
         }
       ]
     },
@@ -6856,9 +7099,10 @@
         "primaryChapterId": "10",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t10-4"
+          "t10-n1"
         ],
         "prerequisiteTopicIds": [
+          "t10-n1",
           "t10-4",
           "t9-3-1",
           "t10-2-1"
@@ -6883,6 +7127,11 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t10-n1",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 303
+        },
         {
           "topicId": "t10-4",
           "noteFile": "10-Virtual Memory.md",
@@ -6917,10 +7166,12 @@
           "5"
         ],
         "topicIds": [
-          "t10-6",
-          "t5-2"
+          "t10-6-1",
+          "t10-6-2"
         ],
         "prerequisiteTopicIds": [
+          "t10-6-1",
+          "t10-6-2",
           "t10-6",
           "t5-2"
         ],
@@ -6942,6 +7193,16 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t10-6-1",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 375
+        },
+        {
+          "topicId": "t10-6-2",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 394
+        },
         {
           "topicId": "t10-6",
           "noteFile": "10-Virtual Memory.md",
@@ -7143,9 +7404,14 @@
         "primaryChapterId": "10",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t10-4"
+          "t10-n1",
+          "t10-4-4",
+          "t10-4-5"
         ],
         "prerequisiteTopicIds": [
+          "t10-n1",
+          "t10-4-4",
+          "t10-4-5",
           "t10-4",
           "t9-3-1",
           "t10-2-1"
@@ -7170,6 +7436,21 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t10-n1",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 303
+        },
+        {
+          "topicId": "t10-4-4",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 227
+        },
+        {
+          "topicId": "t10-4-5",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 267
+        },
         {
           "topicId": "t10-4",
           "noteFile": "10-Virtual Memory.md",
@@ -7646,12 +7927,15 @@
         "primaryChapterId": "10",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t10-4",
-          "t10-4-5"
+          "t10-2-2",
+          "t10-4-5",
+          "t10-6-2"
         ],
         "prerequisiteTopicIds": [
-          "t10-4",
+          "t10-2-2",
           "t10-4-5",
+          "t10-6-2",
+          "t10-4",
           "t9-3-1",
           "t10-2-1"
         ],
@@ -7662,14 +7946,24 @@
       "errata": [],
       "noteEvidence": [
         {
-          "topicId": "t10-4",
+          "topicId": "t10-2-2",
           "noteFile": "10-Virtual Memory.md",
-          "noteLine": 143
+          "noteLine": 90
         },
         {
           "topicId": "t10-4-5",
           "noteFile": "10-Virtual Memory.md",
           "noteLine": 267
+        },
+        {
+          "topicId": "t10-6-2",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 394
+        },
+        {
+          "topicId": "t10-4",
+          "noteFile": "10-Virtual Memory.md",
+          "noteLine": 143
         },
         {
           "topicId": "t9-3-1",

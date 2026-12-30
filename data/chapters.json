@@ -120,7 +120,7 @@
    "file": "4-Threads and Concurrency.md",
    "title": "Threads and Concurrency",
    "titleZh": "线程与并发",
-   "noteSha256": "87683e431c9df5bc2d239ea1a26e355eb49a0c741fb2e714ef4bbe508df60384",
+   "noteSha256": "3dbe5854205153b51a5b20246b134de5984c82b79b2686461ceb0d11288cd8e5",
    "topicIds": [
     "t4-1",
     "t4-1-1",
@@ -139,10 +139,7 @@
     "t4-5-2",
     "t4-6",
     "t4-6-1",
-    "t4-6-2",
-    "t4-6-3",
-    "t4-6-4",
-    "t4-6-5"
+    "t4-6-3"
    ]
   },
   {

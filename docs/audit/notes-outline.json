@@ -521,7 +521,7 @@
     {
       "chapter_key": "4",
       "file": "4-Threads and Concurrency.md",
-      "sha256": "87683e431c9df5bc2d239ea1a26e355eb49a0c741fb2e714ef4bbe508df60384",
+      "sha256": "3dbe5854205153b51a5b20246b134de5984c82b79b2686461ceb0d11288cd8e5",
       "headings": [
         {
           "level": 1,
@@ -649,30 +649,9 @@
         },
         {
           "level": 3,
-          "text": "Signal Handling",
-          "line": 235,
-          "topicId": "t4-6-2",
-          "parentId": "t4-6"
-        },
-        {
-          "level": 3,
           "text": "Thread Cancellation",
-          "line": 241,
+          "line": 234,
           "topicId": "t4-6-3",
-          "parentId": "t4-6"
-        },
-        {
-          "level": 3,
-          "text": "Thread-Local Storage",
-          "line": 247,
-          "topicId": "t4-6-4",
-          "parentId": "t4-6"
-        },
-        {
-          "level": 3,
-          "text": "Scheduler Activation",
-          "line": 251,
-          "topicId": "t4-6-5",
           "parentId": "t4-6"
         }
       ]

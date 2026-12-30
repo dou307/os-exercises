@@ -27,6 +27,9 @@ LOCAL_CONFIG_PATH = ROOT / "config.local.json"
 # 已从精简版笔记中移除的旧 topicId -> 最近的现存有效 topicId
 REMOVED_TOPIC_REMAP = {
     "t3-4-1": "t3-2-3",   # Restricted Operations -> Context Switch
+    "t4-6-2": "t4-6",     # Signal Handling -> Threading Issues（Ch4 笔记已精简移除）
+    "t4-6-4": "t4-6",     # Thread-Local Storage -> Threading Issues（同上）
+    "t4-6-5": "t4-6",     # Scheduler Activation -> Threading Issues（同上）
     "t6-6": "t6-5",       # Monitors -> Semaphores（Monitor 单选题已在 build.py 剔除；保留信号量题的辅助标签改指 Semaphores）
     "t6-6-1": "t6-5",     # Monitor Usage -> Semaphores（同上）
     "t10-4-7": "t10-4",   # Page-Buffering -> Page Replacement

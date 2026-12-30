@@ -759,40 +759,13 @@
    "noteLine": 226
   },
   {
-   "id": "t4-6-2",
-   "chapterId": "4",
-   "level": 3,
-   "parentId": "t4-6",
-   "title": "Signal Handling",
-   "noteFile": "4-Threads and Concurrency.md",
-   "noteLine": 235
-  },
-  {
    "id": "t4-6-3",
    "chapterId": "4",
    "level": 3,
    "parentId": "t4-6",
    "title": "Thread Cancellation",
    "noteFile": "4-Threads and Concurrency.md",
-   "noteLine": 241
-  },
-  {
-   "id": "t4-6-4",
-   "chapterId": "4",
-   "level": 3,
-   "parentId": "t4-6",
-   "title": "Thread-Local Storage",
-   "noteFile": "4-Threads and Concurrency.md",
-   "noteLine": 247
-  },
-  {
-   "id": "t4-6-5",
-   "chapterId": "4",
-   "level": 3,
-   "parentId": "t4-6",
-   "title": "Scheduler Activation",
-   "noteFile": "4-Threads and Concurrency.md",
-   "noteLine": 251
+   "noteLine": 234
   },
   {
    "id": "t5-1",

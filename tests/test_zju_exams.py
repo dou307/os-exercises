@@ -268,6 +268,45 @@ class ZjuExamsDatasetTest(unittest.TestCase):
         self.assertTrue((dist / "assets" / "zju" / "sv39-2024.webp").is_file())
         self.assertTrue((dist / "assets" / "zju" / "ws-hw-fig1.png").is_file())
         self.assertTrue((dist / "assets" / "zju" / "jjm-t3-q008-clock.jpeg").is_file())
+        self.assertTrue((dist / "assets" / "zju" / "ch11-tree-dir-io.png").is_file())
+
+    def test_topic_mappings_match_chapter_and_are_granular(self):
+        topics = {
+            t["id"]: str(t["chapterId"])
+            for t in json.loads((ROOT / "data" / "topics.json").read_text(encoding="utf-8"))["topics"]
+        }
+        mappings = json.loads((ROOT / "data" / "mappings.json").read_text(encoding="utf-8"))["byQuestion"]
+        zju = json.loads((ROOT / "data" / "zju-exams.json").read_text(encoding="utf-8"))["questions"]
+
+        for qid, m in mappings.items():
+            tids = m.get("topicIds") or []
+            self.assertTrue(tids, f"408 {qid} missing topicIds")
+            for tid in tids:
+                self.assertIn(tid, topics, f"408 {qid} unknown topic {tid}")
+            self.assertEqual(topics[tids[0]], str(m["primaryChapterId"]), f"408 {qid} topic[0] chapter mismatch")
+
+        zju_by_id = {}
+        ch4_t0 = []
+        for q in zju:
+            qid = q["id"]
+            zju_by_id[qid] = q
+            tids = q.get("topicIds") or []
+            self.assertTrue(tids, f"zju {qid} missing topicIds")
+            for tid in tids:
+                self.assertIn(tid, topics, f"zju {qid} unknown topic {tid}")
+            self.assertEqual(topics[tids[0]], str(q["primaryChapterId"]), f"zju {qid} topic[0] chapter mismatch")
+            if str(q["primaryChapterId"]) == "4":
+                ch4_t0.append(tids[0])
+
+        # 防回退：第 4 章浙大题不再全部堆积在 t4-1 Overview
+        self.assertGreaterEqual(len(set(ch4_t0)), 6)
+        self.assertLessEqual(ch4_t0.count("t4-1"), 3)
+        self.assertEqual(zju_by_id["zju-25-sld-q030"]["topicIds"][0], "t4-3-1")
+        self.assertEqual(zju_by_id["zju-25-sld-q037"]["topicIds"][0], "t4-6-3")
+        self.assertEqual(zju_by_id["zju-25-sld-q038"]["topicIds"][0], "t4-6-1")
+        self.assertEqual(zju_by_id["zju-24-ws-q008"]["topicIds"][0], "t4-6-1")
+        self.assertEqual(zju_by_id["zju-25-sld-q073"]["primaryChapterId"], "10")
+        self.assertEqual(zju_by_id["zju-25-sld-q073"]["topicIds"][0], "t10-8-1")
 
 
 if __name__ == "__main__":

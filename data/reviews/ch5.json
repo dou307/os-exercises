@@ -924,9 +924,10 @@
         "primaryChapterId": "12",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t12-1"
+          "t12-3"
         ],
         "prerequisiteTopicIds": [
+          "t12-3",
           "t12-1"
         ],
         "readinessTier": "later",
@@ -952,6 +953,11 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t12-3",
+          "noteFile": "12-I／O Systems.md",
+          "noteLine": 238
+        },
         {
           "topicId": "t12-1",
           "noteFile": "12-I／O Systems.md",
@@ -3102,12 +3108,13 @@
           "11"
         ],
         "topicIds": [
-          "t12-1",
+          "t12-3",
           "t11-2"
         ],
         "prerequisiteTopicIds": [
-          "t12-1",
-          "t11-2"
+          "t12-3",
+          "t11-2",
+          "t12-1"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题复核：教材把设备相关中断和磁盘调度归驱动选B；现代Linux调度常在块层，驱动可C等高级语言实现。",
@@ -3135,14 +3142,19 @@
       ],
       "noteEvidence": [
         {
-          "topicId": "t12-1",
+          "topicId": "t12-3",
           "noteFile": "12-I／O Systems.md",
-          "noteLine": 17
+          "noteLine": 238
         },
         {
           "topicId": "t11-2",
           "noteFile": "11-Mass-Storage Structure.md",
           "noteLine": 92
+        },
+        {
+          "topicId": "t12-1",
+          "noteFile": "12-I／O Systems.md",
+          "noteLine": 17
         }
       ]
     },
@@ -3163,12 +3175,13 @@
         "primaryChapterId": "12",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t12-1",
+          "t12-3",
           "t12-2-7"
         ],
         "prerequisiteTopicIds": [
-          "t12-1",
-          "t12-2-7"
+          "t12-3",
+          "t12-2-7",
+          "t12-1"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题复核：教材高层数据分析不属通用驱动职责，选D；实际驱动可持有DMA环和缓冲，不能泛称驱动不缓冲。",
@@ -3196,14 +3209,19 @@
       ],
       "noteEvidence": [
         {
-          "topicId": "t12-1",
+          "topicId": "t12-3",
           "noteFile": "12-I／O Systems.md",
-          "noteLine": 17
+          "noteLine": 238
         },
         {
           "topicId": "t12-2-7",
           "noteFile": "12-I／O Systems.md",
           "noteLine": 204
+        },
+        {
+          "topicId": "t12-1",
+          "noteFile": "12-I／O Systems.md",
+          "noteLine": 17
         }
       ]
     },
@@ -3280,12 +3298,13 @@
           "12"
         ],
         "topicIds": [
-          "t2-3",
+          "t2-3-2",
           "t12-2"
         ],
         "prerequisiteTopicIds": [
-          "t2-3",
-          "t12-2"
+          "t2-3-2",
+          "t12-2",
+          "t2-3"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题复核：进入内核用陷入/系统调用指令选A；printf可能先在用户缓冲，特权指令故障本身也可能陷入，不能把后者说成不切态。",
@@ -3311,14 +3330,19 @@
       ],
       "noteEvidence": [
         {
-          "topicId": "t2-3",
+          "topicId": "t2-3-2",
           "noteFile": "2-Operating-System Structures.md",
-          "noteLine": 74
+          "noteLine": 133
         },
         {
           "topicId": "t12-2",
           "noteFile": "12-I／O Systems.md",
           "noteLine": 115
+        },
+        {
+          "topicId": "t2-3",
+          "noteFile": "2-Operating-System Structures.md",
+          "noteLine": 74
         }
       ]
     },
@@ -3341,8 +3365,7 @@
           "1"
         ],
         "topicIds": [
-          "t12-1",
-          "t1-4-1"
+          "t12-1"
         ],
         "prerequisiteTopicIds": [
           "t12-1",
@@ -3770,9 +3793,10 @@
         "primaryChapterId": "12",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t12-1"
+          "t12-3"
         ],
         "prerequisiteTopicIds": [
+          "t12-3",
           "t12-1"
         ],
         "readinessTier": "later",
@@ -3798,6 +3822,11 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t12-3",
+          "noteFile": "12-I／O Systems.md",
+          "noteLine": 238
+        },
         {
           "topicId": "t12-1",
           "noteFile": "12-I／O Systems.md",
@@ -4475,9 +4504,10 @@
         "primaryChapterId": "11",
         "secondaryChapterIds": [],
         "topicIds": [
-          "t11-2"
+          "t11-2-5"
         ],
         "prerequisiteTopicIds": [
+          "t11-2-5",
           "t11-2"
         ],
         "readinessTier": "later",
@@ -4504,6 +4534,11 @@
         }
       ],
       "noteEvidence": [
+        {
+          "topicId": "t11-2-5",
+          "noteFile": "11-Mass-Storage Structure.md",
+          "noteLine": 160
+        },
         {
           "topicId": "t11-2",
           "noteFile": "11-Mass-Storage Structure.md",
@@ -5275,12 +5310,13 @@
           "14"
         ],
         "topicIds": [
-          "t11-2",
+          "t11-2-5",
           "t14-6-2"
         ],
         "prerequisiteTopicIds": [
-          "t11-2",
-          "t14-6-2"
+          "t11-2-5",
+          "t14-6-2",
+          "t11-2"
         ],
         "readinessTier": "later",
         "mappingReason": "逐题复核：分区本身没有保证I/O加速选B；预读/延迟写/布局优化也需合适工作负载，不是每次都更快。",
@@ -5307,14 +5343,19 @@
       ],
       "noteEvidence": [
         {
-          "topicId": "t11-2",
+          "topicId": "t11-2-5",
           "noteFile": "11-Mass-Storage Structure.md",
-          "noteLine": 92
+          "noteLine": 160
         },
         {
           "topicId": "t14-6-2",
           "noteFile": "14-File-System Implementation.md",
           "noteLine": 255
+        },
+        {
+          "topicId": "t11-2",
+          "noteFile": "11-Mass-Storage Structure.md",
+          "noteLine": 92
         }
       ]
     },
